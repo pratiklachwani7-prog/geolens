@@ -1,0 +1,23 @@
+{
+  "query": "Ahmedabad",
+  "status": 200,
+  "type": "FeatureCollection",
+  "count": 2,
+  "results": [
+    {
+      "name": "Ahmedabad",
+      "coordinates": [
+        72.5800568,
+        23.0215374
+      ]
+    },
+    {
+      "name": "Ahmedabad",
+      "coordinates": [
+        72.2974907,
+        22.745539
+      ]
+    }
+  ],
+  "note": "One controlled live Photon request; no automated tile requests. Availability is point-in-time only."
+}

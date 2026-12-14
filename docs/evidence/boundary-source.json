@@ -1,0 +1,8 @@
+{
+  "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_110m_admin_0_countries.geojson",
+  "source_sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+  "output_sha256": "c0e449ea59652417aef7755016f43a7916617357fa3cdbc1477dcd5204dd1801",
+  "features": 177,
+  "bytes": 262495,
+  "license": "Natural Earth public domain"
+}

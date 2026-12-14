@@ -1,0 +1,34 @@
+{
+  "node": "v26.13.0",
+  "platform": "win32",
+  "cpu": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+  "totalMemoryMB": 16205,
+  "freeMemoryMB": 1872,
+  "points": 1000,
+  "hull": {
+    "medianMs": 0.667500000000004,
+    "maxMs": 1.2541999999999973,
+    "runs": 30
+  },
+  "path": {
+    "medianMs": 0.1320999999999941,
+    "maxMs": 0.566599999999994,
+    "runs": 30
+  },
+  "allPairs50": {
+    "medianMs": 0.0893999999999977,
+    "maxMs": 0.5531000000000006,
+    "runs": 30
+  },
+  "guard1000": {
+    "medianMs": 0.0002000000000066393,
+    "maxMs": 0.0020999999999986585,
+    "runs": 30
+  },
+  "distance1000": {
+    "medianMs": 0.057699999999996976,
+    "maxMs": 0.19780000000000086,
+    "runs": 30
+  },
+  "note": "Algorithm timings only. Not a marker-rendering or public-service benchmark."
+}

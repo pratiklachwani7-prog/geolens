@@ -10,21 +10,21 @@ User stories: find an ambiguous city and choose its country; paste five cities a
 
 ## Requirements and acceptance
 
-| ID | Outcome / acceptance | Primary verification seam |
-|---|---|---|
-| F01 | India default; global pan/zoom, reset, fit, resize, expand, loading/failure, visible attribution | Real Leaflet browser UI with local tile fixture |
-| F02 | Explicit search, disambiguation, loading, empty/error, cancel/stale protection, throttle/cache | Photon adapter and browser UI |
-| F03 | Add/select/focus/remove/clear, coordinates/type/admin, duplicates, reorder | Workspace reducer and browser UI |
-| F04 | Paste newline list or explicitly split comma list; each query manually initiated and each result confirmed | Parser and browser UI |
-| F05 | Validated decimal coordinates, map click pins, rename and coordinate edit | Validation and browser UI |
-| F06 | Numbered accessible markers, selection synchronized with list, safe labels | Real map DOM |
-| F07 | Markers, ordered path, closed outline/fill, all pairs, hull; degeneracy and crossing warnings | Spatial module + mode UI |
-| F08 | Haversine distances, legs, path length, perimeter, bounded pairwise table | Known reference distance and browser UI |
-| F09 | Four compass sorts, original/custom order, initial bearing, wrapped longitude | Spatial and workspace seams |
-| F10 | Multiple country boundaries; independent visibility; missing state/country fallback is explicit | Local Natural Earth dataset + browser fixture |
-| F11 | Marker/label toggles, marker/line colors, fill, line width, settings reset, map/grid themes | Browser UI |
-| F12 | Versioned local state, settings/order/camera restored; corrupt/storage-denied fallback; full reset | Persistence seam + reload UI |
-| F13 | Desktop map workspace; mobile stacked/collapsible panels, focus rings, labels, keyboard alternatives | Chromium desktop/mobile and axe |
+| ID  | Outcome / acceptance                                                                                       | Primary verification seam                       |
+| --- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| F01 | India default; global pan/zoom, reset, fit, resize, expand, loading/failure, visible attribution           | Real Leaflet browser UI with local tile fixture |
+| F02 | Explicit search, disambiguation, loading, empty/error, cancel/stale protection, throttle/cache             | Photon adapter and browser UI                   |
+| F03 | Add/select/focus/remove/clear, coordinates/type/admin, duplicates, reorder                                 | Workspace reducer and browser UI                |
+| F04 | Paste newline list or explicitly split comma list; each query manually initiated and each result confirmed | Parser and browser UI                           |
+| F05 | Validated decimal coordinates, map click pins, rename and coordinate edit                                  | Validation and browser UI                       |
+| F06 | Numbered accessible markers, selection synchronized with list, safe labels                                 | Real map DOM                                    |
+| F07 | Markers, ordered path, closed outline/fill, all pairs, hull; degeneracy and crossing warnings              | Spatial module + mode UI                        |
+| F08 | Haversine distances, legs, path length, perimeter, bounded pairwise table                                  | Known reference distance and browser UI         |
+| F09 | Four compass sorts, original/custom order, initial bearing, wrapped longitude                              | Spatial and workspace seams                     |
+| F10 | Multiple country boundaries; independent visibility; missing state/country fallback is explicit            | Local Natural Earth dataset + browser fixture   |
+| F11 | Marker/label toggles, marker/line colors, fill, line width, settings reset, map/grid themes                | Browser UI                                      |
+| F12 | Versioned local state, settings/order/camera restored; corrupt/storage-denied fallback; full reset         | Persistence seam + reload UI                    |
+| F13 | Desktop map workspace; mobile stacked/collapsible panels, focus rings, labels, keyboard alternatives       | Chromium desktop/mobile and axe                 |
 
 Nonfunctional: no accounts/backend/paid infrastructure; no secrets; no analytics; type-safe validated external data; tests never call public services; limits shown rather than silent truncation. No promise of universal provider coverage or unlimited rendering. Target practical testing: 1,000 points, all-pairs limited to 1,225 edges (50 points), hull and crossing checks bounded independently.
 
@@ -60,6 +60,7 @@ sequenceDiagram
 Application shell: dark forest header with brand and local-workspace status; ivory left panel (~360px) for Explore / Add coordinates / pasted queue; dominant map; compact floating mode selector and map tools; bottom spatial summary and expandable comparison details. Teal active states, orange selected marker, numbered labels; system sans typography and monospaced coordinates. No external font requests. Mobile: same reading order, collapsible input panel, map with minimum 440px height, controls wrap. Progressive disclosure for styling and pairwise tables. Map-click pin mode is explicit and exits after a drop; keyboard users use the coordinate form.
 
 Wireframe:
+
 ```text
 GEOLENS                 Spatial explorer        Local workspace
 Locations               | Map tools / reset / fit / expand
@@ -81,17 +82,17 @@ Owner's brief preauthorizes these interfaces: pure spatial functions (distance, 
 
 ## Failure/security/resource register
 
-| Risk | Response |
-|---|---|
-| Photon demo throttles or disappears | Explicit errors, cancellation, manual queries, 1.2s spacing, session cache, runtime provider config; replace before public scale |
-| OSM tiles unavailable | Error with retry, grid theme retains local overlays; do not prefetch or cache offline |
-| Provider privacy | Query/viewport leave browser only for selected services; explain before search; never send selected points to analytics |
-| Corrupt localStorage / quota | Validate version, coordinates, fields and settings; warn and recover; keep current memory state |
-| Quadratic all-pairs / intersection work | Edge budget, bounded diagnostics and explicit warning |
-| Dateline/polar topology | Minimal circular longitude span for fit/sort/hull; spherical distance; local planar hull; document hemisphere/pole limitations |
-| Dataset disputes/generalization | Natural Earth 1:110m country outlines, no endorsement, not legal/survey boundaries; state boundaries partial |
-| RAM/disk | ~2 GB free RAM / 31 GB disk observed; no containers/DB/Java; local dependencies, sequential checks |
-| Name collision | Existing getgeolens.com product; retain owner name for this cycle, review branding before commercial launch |
+| Risk                                    | Response                                                                                                                         |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Photon demo throttles or disappears     | Explicit errors, cancellation, manual queries, 1.2s spacing, session cache, runtime provider config; replace before public scale |
+| OSM tiles unavailable                   | Error with retry, grid theme retains local overlays; do not prefetch or cache offline                                            |
+| Provider privacy                        | Query/viewport leave browser only for selected services; explain before search; never send selected points to analytics          |
+| Corrupt localStorage / quota            | Validate version, coordinates, fields and settings; warn and recover; keep current memory state                                  |
+| Quadratic all-pairs / intersection work | Edge budget, bounded diagnostics and explicit warning                                                                            |
+| Dateline/polar topology                 | Minimal circular longitude span for fit/sort/hull; spherical distance; local planar hull; document hemisphere/pole limitations   |
+| Dataset disputes/generalization         | Natural Earth 1:110m country outlines, no endorsement, not legal/survey boundaries; state boundaries partial                     |
+| RAM/disk                                | ~2 GB free RAM / 31 GB disk observed; no containers/DB/Java; local dependencies, sequential checks                               |
+| Name collision                          | Existing getgeolens.com product; retain owner name for this cycle, review branding before commercial launch                      |
 
 ## Documentation and delivery
 

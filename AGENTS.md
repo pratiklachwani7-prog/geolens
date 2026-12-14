@@ -1,6 +1,6 @@
 # GeoLens agent entry point
 
-Read `C:\Users\FIRST\.codex\RTK.md` when available; prefix shell commands with `rtk` (PowerShell builtins via `rtk proxy powershell -NoProfile -Command ...`).
+Read the host's `RTK.md` when available; prefix shell commands with `rtk` (PowerShell builtins via `rtk proxy powershell -NoProfile -Command ...`).
 
 Read docs/PROJECT_STATUS.md, docs/DEVELOPMENT_PLAN.md, docs/adr/001-lightweight-spatial-workspace.md and docs/DATA_PROVIDERS.md before changes. Owner authorized autonomous Phase 1 development, new public repository and verified publication. No paid resources or unapproved later phases. Preserve existing changes and never expose personal information or credentials.
 

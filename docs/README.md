@@ -1,0 +1,23 @@
+# Engineering documentation index
+
+GeoLens consolidates related responsibilities rather than generating empty duplicate documents.
+
+| Responsibility                                                                                             | Authoritative document                                                                         |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Overview, problem, product vision, users/stories, functional/nonfunctional requirements, scope, acceptance | DEVELOPMENT_PLAN.md and root README.md                                                         |
+| Competitor/provider/name analysis, feasibility, policy/licenses                                            | DATA_PROVIDERS.md; design risk/resource register                                               |
+| Technology alternatives, stack decisions and migration tradeoffs                                           | adr/001-lightweight-spatial-workspace.md; DEPENDENCY_CATALOG.md                                |
+| System/component architecture, data models, external API contract, UI flow/wireframe                       | DEVELOPMENT_PLAN.md, actual domain/types.ts and providers/photon.ts                            |
+| Security/privacy/input validation and production constraints                                               | root SECURITY.md, SECURITY_REVIEW.md, DATA_PROVIDERS.md                                        |
+| Tests/TDD/verification and performance                                                                     | DEVELOPMENT_PLAN.md; evidence/TDD_LOG.md; evidence/VERIFICATION.md; evidence/*performance.json |
+| Milestone sequence/dependencies, resource requirements, Git workflow, definition of done                   | DEVELOPMENT_PLAN.md; PROJECT_STATUS.md                                                         |
+| Future Phase 2–6 work, railway prerequisites                                                               | ROADMAP.md                                                                                     |
+| Feature requirements → code → tests → limitations                                                          | FEATURE_CODE_MAP.md; KNOWN_LIMITATIONS.md                                                      |
+| Setup/install/use/test                                                                                     | root README.md                                                                                 |
+| Deployment and troubleshooting                                                                             | DEPLOYMENT_GUIDE.md; TROUBLESHOOTING.md                                                        |
+| Learning handbook, prerequisites/exercises/interview preparation, execution walkthrough                    | root toLearn.md; learning/STUDY_GUIDE.md; learning/CODE_WALKTHROUGHS.md                        |
+| Current resumable state / final delivery evidence                                                          | PROJECT_STATUS.md; FINAL_REPORT.md                                                             |
+| Code/data licensing and contribution process                                                               | root LICENSE, CONTRIBUTING.md, SECURITY.md, CHANGELOG.md; THIRD_PARTY_NOTICES.md               |
+| Agent instructions and skills                                                                              | root AGENTS.md; SKILLS_APPLIED.md                                                              |
+
+No backend endpoint/API specification, database schema or deployment URL is invented: this phase is a frontend-only static application. Every substantive source requirement appears in the design or feature map; known limitations distinguish coverage gaps from implemented behavior. Check the checkpoint before resuming; evidence is dated and revision-specific.
