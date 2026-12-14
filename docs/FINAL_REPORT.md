@@ -2,7 +2,7 @@
 
 GeoLens is a working **local** geospatial explorer for understanding places together rather than navigating roads. React/TypeScript/Vite + Leaflet run in the browser; localStorage persists the workspace. No backend/database/accounts/paid infrastructure.
 
-Source publication is **blocked**: CLI account `pratiklachwani7-prog` is authenticated, but repository creation was denied through GraphQL and REST by token permissions. Browser fallback is unavailable. Requested public `geolens` repository was **not created**. No push, hosted CI, tag/release or deployed URL is claimed. Branch: `main`; `git log -1` identifies the delivered commit. PROJECT_STATUS has exact resume commands; scope/design approval already exists.
+V1 continuation (2026-12-15): source publication targets a **private GeoLens repository**, superseding the initial public-repository plan. The CLI identity is valid but private repository creation still returned GraphQL denial and REST HTTP 403. A supported owner browser/device sign-in was started; current outcome is in PROJECT_STATUS. No repository, push, hosted CI or deployment is claimed without remote evidence. Releases/tags/packages/external deployment are explicitly outside authorization. Branch main and commit a41c5c with all prior history are preserved. See V1_RELEASE_READINESS and HANDOVER for current gates and exact next actions.
 
 ## Every Phase 1 feature
 
@@ -44,6 +44,12 @@ Verify: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npx p
 
 ## Remaining work
 
-Independent local work is complete. Owner-dependent next action: correct GitHub authorization through normal settings/login without sharing secrets in chat, verify intended repository remains absent/unrelated, create it public, set matching topics, push verified main, observe hosted CI at its exact head, then consider first source release. CI config is prepared but unexecuted remotely; deployment is separate.
+Local V1 readiness was reverified without rebuilding features. Authentication remains the current owner-dependent gate to the authorized private repository creation, normal main/upstream push, remote verification and existing CI. Use the supported CLI browser flow rather than sharing tokens. No force-push, unrelated history overwrite or visibility change is authorized. No release or external deployment may be created under this continuation. Root screenshot/ is absent; generated README captures remain labeled. A fresh dated benchmark and sanitized auth diagnosis accompany the existing verification evidence.
 
 Retained limits: country-only coarse boundaries, provider capacity/coverage/no SLA, spherical distance/local planar hull/fill, large DOM lists/labels, browser-local unencrypted/no-backup state, Chromium-only tested devices and naming collision. Future scope remains Phase 2 spatial tools/licensed state data, Phase 3 personal/cloud workspace, Phase 4 lawful train schedules, Phase 5 actual track graphs/pathfinding, Phase 6 production capacity/observability. Profile large point/list rendering before adding infrastructure. See KNOWN_LIMITATIONS and ROADMAP.
+
+## Continuation evidence and proposal
+
+Fresh local results: 8 unit/integration tests, 15 production-browser tests in 25.6s, typecheck/lint/build and zero-advisory audit. New 1,000-label sample: about 3.65s initial load and 1.68s hull update, including UI/test overhead. Production code and earlier evidence are preserved; details are in evidence/v1-browser-performance-2026-12-15.json and V1_RELEASE_READINESS. README now links a controlled local demonstration walkthrough, current handover and a concise four-workstream proposal. Human-readable Markdown remains below 600 lines. Existing 24 learning entries are preserved; GL-LEARN-025 adds the newly encountered app-vs-CLI authentication distinction.
+
+Photon policy was re-read from its current source README: demo searches must be very occasional. Built-in cities/local grid avoid live geocoding for demonstrations. Recurring/public hosting needs a provider/capacity decision and separately authorized deployment. Indian boundaries, geographic accuracy, railway visualization and large-workspace optimization are **proposal-only** in designs/002-next-phase-proposal.md; no future-phase implementation occurred.

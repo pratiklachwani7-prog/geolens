@@ -1,50 +1,62 @@
 # GeoLens project status
 
-Latest verified implementation commit: `ab821fcfc2da9ac9fe42046114c8087cf8017dac` (`feat: build and verify GeoLens Phase 1 spatial explorer`). The subsequent documentation checkpoint records learning/evidence and formats design prose; no production behavior changed after this verification.
+Checkpoint: 2026-12-15, V1 release-readiness continuation. **Local demonstration candidate ready with known limits. Private GitHub creation/push and hosted CI remain pending sufficient CLI authorization.** No external deployment or release is authorized.
 
-Checkpoint: 2026-12-15 (session began 2026-12-14). Phase 1 local implementation delivered. **M11 remote publication/hosted CI/release blocked by GitHub token permissions.**
+## Current scope and preserved baseline
 
-## Milestones and remaining scope
+The latest owner instruction supersedes the initial public-repository plan: new **private `GeoLens`**, normal main/upstream push, remote/history/tree verification and existing CI. Do not modify existing visibility, force-push, rewrite history, overwrite unrelated content, create releases/tags, publish packages or deploy externally. Future work needs design approval.
 
-M0 discovery, M1 internally reviewed design, M2 tooling, M3 map, M4 search, M5 locations/custom/bulk, M6 modes, M7 calculations/order, M8 country boundaries/styles, M9 persistence/responsive/accessibility and M10 local quality/security are complete locally. M8 boundary coverage is explicitly partial: generalized country outlines only; states/districts fall back to markers. M11 local documentation/learning/traceability/evidence are complete; remote delivery remains blocked. Future phases2–6 are unimplemented as scoped.
+Branch `main`. Preserved baseline `ba41c5c`; original history `f7f5176` (design), `ab821fc` (implementation), `ba41c5c` (verification/learning checkpoint). Application source is unchanged during this continuation. The readiness documentation checkpoint is local HEAD; use `rtk git log -1 --format=fuller` for its own exact hash, which cannot be embedded inside itself.
 
-## Git and external blocker
+M0-M10 and local M11 documentation are complete at the existing Phase 1 scope. Country boundaries are explicitly partial: generalized countries only, states/districts unavailable with marker fallback. V1 public/recurring hosting remains conditional on provider capacity and separate deployment authorization. Phase 2-6 functionality was not implemented.
 
-Branch `main`. Design commit `f7f5176`. The delivered source/docs are the local HEAD carrying this checkpoint; run `rtk git log -1 --format=fuller` for its exact immutable hash (a commit cannot contain its own hash).
+## GitHub authentication / repository / CI
 
-Authenticated public account: `pratiklachwani7-prog`. Requested public repository `pratiklachwani7-prog/geolens` was not found before creation. `gh repo create geolens --public --source . --remote origin` returned `GraphQL: Resource not accessible by personal access token (createRepository)`. A direct REST create attempt returned HTTP403 with the same permission error. A subsequent topics attempt returned 404 because creation failed. No unrelated repository was changed.
+| Item                           | Observed status                                                                                                                                       |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Local CLI account              | `pratiklachwani7-prog`, ID259825041, keyring/HTTPS; identity call HTTP200                                                                             |
+| ChatGPT GitHub connection      | Enabled, separate from CLI; no repository-write tool exposed in this session; recorded scopes empty, not treated as definitive denial                 |
+| Current creation credential    | GraphQL denied `createRepository`; REST `POST /user/repos` with private true returned403, "Resource not accessible by personal access token"          |
+| Permission evidence            | API accepted-permissions header `administration=write; repository_creation=write`; no credential values displayed/stored                              |
+| Intended repository            | `pratiklachwani7-prog/GeoLens`; lookup could not resolve under the current credential. No created/reused repository or actual repository URL verified |
+| Auth recovery                  | Supported CLI browser/device flow started; owner confirmation required. Its successful completion must be observed, not assumed                       |
+| Origin / upstream              | None configured; no successful push or remote main exists locally                                                                                     |
+| Local / remote commit match    | Local readiness HEAD exists; remote SHA unavailable, therefore no match claimed                                                                       |
+| Actions                        | Workflow is tracked/prepared; no push-triggered hosted run or hosted pass/failure verified                                                            |
+| Release / package / deployment | Not performed and outside continuation authorization                                                                                                  |
 
-**No repository created, no origin configured, no code pushed, no hosted CI run, no tag/release/deployment.** Browser fallback was also unavailable: native pipe and browser access host could not connect; no apps/browsers exposed. Credentials/security settings were not changed or bypassed. Authenticated CLI identity does not prove repository-creation permission.
+See [sanitized diagnosis](evidence/v1-auth-diagnosis-2026-12-15.md). Identity success is not repository-creation authorization. No unrelated repository was modified and no authentication/security control bypassed.
 
-## Verification and documentation
+## Fresh local verification
 
-Windows / Node 26.13.0 / npm 11.12.1 / Git 2.53.0. Latest completed production-browser suite: **15 passed**, one Chromium worker, ~27s. Unit/integration: **2 Vitest +6 native Node tests passed**, with many behavioral assertions. Typecheck/lint/format/build/audit results: evidence/VERIFICATION.md. No coverage percentage configured. Desktop1440/mobile375 axe checks passed selected states. Automated tests never contacted public tiles/search. One controlled live Photon HTTP request returned 200 with two Ahmedabad candidates; not a live browser/CORS uptime claim.
+Windows / Node26.13.0 / Chromium160.0.8195.19. Available RAM measured about2.8GB before checks; one test/browser worker.
 
-Real1,000-marker/label and pure algorithm performance recorded separately. Large labeled workspaces still take seconds; no unlimited-capacity promise. Initial free RAM ~2GB, later variable; single-worker checks, no containers/DB/global installs. Read the evidence JSON files for actual current measurements/environment.
+- `npm run typecheck`: exit0.
+- `npm run lint`: exit0, zero warnings.
+- `npm test`: exit0, 2 Vitest +6 native Node tests.
+- `npm run build`: exit0, unchanged production content; JS408.60KB /125.04KB gzip, CSS33.14KB /11.06KB gzip.
+- `npm run test:e2e`: exit0, **15 passed in25.6s** on production preview. Includes responsive/axe, persistence, search failure/cancellation/cache/config, safe text, pin/edit/reorder/style/reset and map failure cases.
+- `npm audit --json`: exit0, zero known advisories in all severities. No coverage percentage configured.
+- `npm run format:check`: exit0. Final Markdown/link/diff/hygiene results are recorded in [V1 readiness](V1_RELEASE_READINESS.md) and dated evidence.
+- History safety scan: 3 original revisions, 80 unique blobs, no known-token/private-key pattern or tracked `.env`/node_modules/dist/cache/report finding. This is a bounded scan, not a comprehensive secret detector.
 
-Documentation responsibility index: docs/README.md. Root toLearn.md has 24 project-specific entries; study guide and execution walkthroughs reference actual source/tests. FEATURE_CODE_MAP covers F01–F13, including partial boundaries. DEPENDENCY_CATALOG records20 direct versions/licenses/import roles. Known limitations, direct security review, final report, deployment and troubleshooting are explicit.
+Automated tests contacted no public search/tile service. Fresh 1,000-label benchmark (~3.65s load, ~1.68s hull update including UI/test overhead) is saved separately in evidence/v1-browser-performance-2026-12-15.json; original evidence remains unchanged. Large-workspace performance limitations remain honest.
 
-## Provider state and known issues
+## Documentation / screenshots / providers
 
-Photon reasonable-use demo, explicit manual queries, app-lifetime100-query cache and 1.2s spacing; no automatic batch. OSM standard raster with visible attribution/referrer; no offline tile download. Local pinned Natural Earth countries. Runtime configuration resolves before external map/search requests; failure uses documented defaults with a visible notice. Public-scale hosting needs provider/operator review. No paid resources/backend/database/accounts/analytics. Main retained gaps: state boundaries, large-list/label rendering, cross-browser/manual screen-reader certification, public hosting/provider capacity and existing GeoLens naming collision. See KNOWN_LIMITATIONS.
+README, FINAL_REPORT, HANDOVER, V1_RELEASE_READINESS, DEMO_GUIDE, security/provider/deployment records and documentation index are current. Existing24 learning topics preserved; GL-LEARN-025 adds the new CLI/app authorization concept. All human-readable Markdown remains below600 lines; no unnecessary split or empty continuation file.
 
-## Exact next action
+Root `screenshot/` is absent. No genuine user images integrated or invented. Existing README-generated local-grid evidence images remain labeled. Missing user capture categories and non-sensitive capture guidance are in DEMO_GUIDE.
 
-All remaining work depends on appropriate GitHub authorization or a working authorized browser. Do not paste tokens into chat/source. Owner must use normal GitHub CLI/token settings for repository creation/access, contents and workflows as needed; fine-grained repository selection may also need updating after creation. Do not broaden unrelated access automatically.
+Photon policy was re-read: its demo is for **very occasional searches** only, not a recurring/public-service entitlement. Manual1.2s spacing and100-query memory cache do not change that policy. Built-in cities/local grid support a demo without geocoding. OSM HTTPS attribution/referrer/browser cache behavior and no-prefetch requirement reviewed; Natural Earth provenance/license retained. No paid/heavy self-hosted geocoder or new service installed.
 
-```sh
-rtk git status --short
-rtk proxy gh auth status
-rtk proxy gh repo view pratiklachwani7-prog/geolens --json name,url,isPrivate
-```
+## Exact next action / handover
 
-If still absent, create it (never overwrite an unrelated repository):
+1. Complete the pending owner-controlled GitHub CLI browser/device sign-in. If expired, run `rtk proxy gh auth login --hostname github.com --git-protocol https --web --scopes workflow` and complete its new browser step. Never paste tokens into chat/source or reuse expired device codes.
+2. Verify the resulting CLI owner is `pratiklachwani7-prog` using sanitized status/identity output. Re-inspect the intended repository. A 404 under a restricted token alone is not proof an inaccessible private repository is absent.
+3. If absent, create `GeoLens --private --source . --remote origin` with the existing history and no auto-initialized files. If it exists, inspect owner, visibility/default branch and full history; do not change visibility or overwrite unrelated content.
+4. Verify intended files committed and `ba41c5c` remains an ancestor; inspect the actual remote. Push normally with `rtk git push -u origin main`, no force. Fetch and compare exact main/origin-main SHA and remote README/src/docs/workflow/history.
+5. Observe the normal push-triggered workflow at the exact head; fix legitimate authorized CI defects with local checks and normal commits/pushes. If Actions settings/quota block it, record exact owner action; do not enable paid billing automatically.
+6. Update docs with actual repository URL, visibility/default branch, published SHA, CI URL/conclusion; commit/push and verify that final head too. Until evidence exists, report creation/push/CI as pending rather than complete.
 
-```sh
-rtk proxy gh repo create geolens --public --description "An interactive geospatial exploration platform for multiple locations, spatial boundaries, and geographical distances." --source . --remote origin
-rtk proxy gh repo edit pratiklachwani7-prog/geolens --add-topic geospatial --add-topic gis --add-topic maps --add-topic leaflet --add-topic openstreetmap --add-topic geojson --add-topic react --add-topic typescript --add-topic spatial-analysis --add-topic geocoding --add-topic data-visualization
-rtk git push -u origin main
-rtk proxy gh run list --repo pratiklachwani7-prog/geolens --limit 5
-```
-
-Inspect the actual run for the pushed HEAD and its real conclusion. Fix any failures, update this checkpoint, then consider a `v0.1.0` source release with explicit limits. Local checks are not hosted CI. No deployment is implied. Local run: `rtk proxy npm run dev`; root README covers install/use/tests. No additional scope/design approval is required.
+[HANDOVER](HANDOVER.md) has full resume commands. [DEMO_GUIDE](DEMO_GUIDE.md) starts a local production preview. [Proposal002](designs/002-next-phase-proposal.md) covers state/district boundaries, geographic accuracy, railway geometry and performance; **proposal only, awaiting design approval**. Recommend bounded performance profiling before a licensed state-boundary pilot.

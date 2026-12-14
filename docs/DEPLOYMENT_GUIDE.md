@@ -2,9 +2,11 @@
 
 No production hosting or billable service is provisioned by this repository. Source publication and CI are separate from deployment.
 
+The 2026-12-15 continuation authorizes a **private GeoLens source repository and normal main push only**. It does not authorize deployment, publishing packages, creating releases/tags or changing repository visibility. Local demonstration instructions are in [DEMO_GUIDE](DEMO_GUIDE.md); deployment remains a future owner decision even after CI passes.
+
 1. Run `npm ci` using the checked-in lockfile, then `npm run build`.
 2. Serve `dist/` from an HTTPS static host. Root-path hosting is the default; for a subpath configure Vite `base` before build. Assets/config/data requests use `import.meta.env.BASE_URL`.
-3. Before public traffic, assess provider terms and expected volume. Replace the default demo Photon and donated raster service with a permitted operator-controlled configuration as needed. Edit deployed `config.json` without rebuilding; avoid caching this file indefinitely. No secrets in it.
+3. Before recurring/public traffic, select an expressly permitted provider/capacity arrangement. Photon currently permits only very occasional searches on its demo; this is not covered by per-browser 1.2s spacing. No hosted geocoder is provisioned by this task. Edit deployed `config.json` without rebuilding after an approved choice; avoid caching this file indefinitely. No secrets in it.
 4. Set headers: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Content-Security-Policy` with `frame-ancestors 'none'` plus the document's source restrictions. Adjust allowed service origins deliberately. No inline scripts or eval. Leaflet positioning/color controls use inline style attributes; style restrictions must account for this.
 5. Manually smoke-test search with one non-sensitive query, attribution, boundary display, tiles and storage. Do not run automated tile scanning on public OSM. Automated smoke tests use fixtures.
 6. Check runtime network origins, errors and cache behavior. Document actual deployed URL and evidence; none is claimed merely by creating GitHub CI.

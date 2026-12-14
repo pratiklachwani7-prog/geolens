@@ -1,0 +1,12 @@
+{
+  "environment": "win32",
+  "browser": "160.0.8195.19",
+  "points": 1000,
+  "labels": true,
+  "markersMs": 3646.6470000000004,
+  "hullUpdateMs": 1684.6701000000003,
+  "note": "One local fixture run; timings include UI/DOM/test overhead, not a browser-independent guarantee. External tiles/search blocked.",
+  "verifiedRevision": "ba41c5c",
+  "observedDate": "2026-12-15",
+  "context": "V1 continuation: existing production build, 15-test full browser suite, no application changes"
+}

@@ -2,6 +2,8 @@
 
 Design reviewed internally on 2026-12-14; progression authorized by the owner's initiation brief. No production feature code existed at review. Scope: Phase 1 only.
 
+Publication amendment, 2026-12-15: the owner superseded the initial public-repository plan with a **private `GeoLens`** repository, normal main/upstream push and remote/CI verification. Preserve `ba41c5c` and history; no force-push, existing visibility changes, release creation, packages or external deployment. New-phase work is proposal-only until approved.
+
 ## Product and users
 
 **Don't just navigate geography. Understand it.** People learning geography, students, researchers and travelers need to compare a set of places without generating navigation routes. Success means finding and confirming places, arranging them, seeing their relationships and explaining the distinction between geographical connections and travel routes.

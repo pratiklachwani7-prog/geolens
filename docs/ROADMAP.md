@@ -1,5 +1,7 @@
 # Roadmap
 
+V1 continuation, 2026-12-15: [Proposal 002](designs/002-next-phase-proposal.md) covers a licensed India administrative-boundary pilot, explicit geographic accuracy models, lawful railway data/geometry and measured large-workspace optimization. Proposal only; owner design approval is required before implementing any of these workstreams. Private source publication and existing CI are authorized; releases/packages/deployment are not.
+
 Phase 1: core map/spatial explorer; current authorized scope. Country boundaries supported where matched; state geometry is a reported limitation.
 
 Phase 2: design spatial queries, radius/group/filter tools, richer comparisons and properly licensed state boundaries after assessing spherical topology requirements. No speculative endpoints now.

@@ -1,0 +1,31 @@
+# GeoLens handover
+
+Date: 2026-12-15. Continue the existing project, not a scaffold. Read AGENTS, PROJECT_STATUS and V1_RELEASE_READINESS first. Preserve `ba41c5c`, its ancestors and all verified feature behavior.
+
+## Current authorized scope
+
+Create or safely inspect the intended **private `GeoLens`** repository under authenticated owner `pratiklachwani7-prog`, connect origin, normal main push/upstream, verify remote and existing CI, update docs. Later user authorization supersedes initial public-repository instructions. No visibility change, force-push/history rewrite, unrelated merge/overwrite, release/tag, packages, paid service or external deployment. Next-phase proposal requires owner design approval before implementation.
+
+## Ready local work
+
+V1 source remains unchanged from the preserved baseline; fresh 2 Vitest +6 native and15 production-browser tests passed, plus typecheck/lint/build/audit. Source is frontend-only React/TypeScript/Vite/Leaflet, versioned localStorage, Photon manual queries, OSM tiles and pinned local countries. Country-only boundaries and slow large labeled sets remain explicit limitations. New dated benchmark preserves old benchmark evidence. No owner workspace data was changed by isolated test contexts.
+
+README now links local demo/readiness/handover/proposal. Root `screenshot/` is absent; existing images are generated fixture captures, not user photos. No fabricated screenshots. toLearn keeps GL-LEARN-001 through024 and adds025 for auth planes/permission diagnosis. All Markdown stays under600 lines; no continuation split was needed. New state/accuracy/railway/performance work is design-only.
+
+## Authentication and publication checkpoint
+
+The enabled ChatGPT GitHub connection does not supply a repository-write tool or replace local CLI credentials. CLI identity succeeded, but private creation failed both GraphQL and REST (HTTP403). Accepted-permissions header: `administration=write; repository_creation=write`. No credentials were displayed or stored. Sanitized details: evidence/v1-auth-diagnosis-2026-12-15.md.
+
+A supported browser/device `gh auth login --hostname github.com --git-protocol https --web --scopes workflow` flow was started, requiring the owner to complete the browser step. Check PROJECT_STATUS for its latest outcome. If the code/session expired, rerun the command locally; do not reuse an expired code, request a token in chat or automate permission grants. Do not treat an uncompleted flow as authentication success.
+
+## Exact resumption procedure
+
+1. `rtk git status --short`, `rtk git branch --show-current`, `rtk git log -5 --oneline`, `rtk git remote -v`; inspect any new work. Never reinitialize/reset.
+2. Check `gh` identity/status through a sanitized wrapper that omits the credential line. If authentication changed, confirm intended owner before creation.
+3. `rtk proxy gh repo view pratiklachwani7-prog/GeoLens --json nameWithOwner,url,isPrivate,isEmpty,defaultBranchRef,viewerPermission`. A 404 under a restricted token is not proof no inaccessible private repository exists.
+4. If absent and authorized, `rtk proxy gh repo create GeoLens --private --description "Geospatial exploration workspace for places, spatial relationships and geographical distances." --source . --remote origin`. Inspect any conflict rather than overwrite it. REST creation is an authorized alternative only if needed; verify result before setting origin.
+5. Inspect remote history. Empty intended repo: `rtk git push -u origin main`. Nonempty intended repo: fetch and inspect ancestry; normal fast-forward only. Stop on unrelated/diverged history.
+6. `rtk git fetch origin`, compare `main` and `origin/main`, inspect actual remote README/src/docs/workflow/commit tree and push-triggered Actions run. Fix authorized CI defects with targeted tests and new commits, never weaken checks.
+7. Update status/final report/readiness/auth evidence with actual URL/private visibility/default branch/SHA/CI URL and outcome. Commit/push normally and verify the final documentation head's CI.
+
+Local demonstration: `rtk proxy npm run build` then `rtk proxy npm run preview -- --port 4173 --strictPort`; open localhost and use DEMO_GUIDE. No external deployment is authorized. Application source did not change during readiness review, so repeat broader local tests only after real code/config changes or a newly observed failure.

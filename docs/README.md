@@ -2,6 +2,8 @@
 
 GeoLens consolidates related responsibilities rather than generating empty duplicate documents.
 
+V1 continuation entry points: [release readiness](V1_RELEASE_READINESS.md), [handover](HANDOVER.md), [local demo](DEMO_GUIDE.md), [next-phase proposal](designs/002-next-phase-proposal.md). Human-readable Markdown is kept within 600 lines; numbered continuations are only needed when a document reaches that threshold.
+
 | Responsibility                                                                                             | Authoritative document                                                                         |
 | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | Overview, problem, product vision, users/stories, functional/nonfunctional requirements, scope, acceptance | DEVELOPMENT_PLAN.md and root README.md                                                         |

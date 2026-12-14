@@ -4,6 +4,8 @@
 
 A local geospatial workspace for seeing how places relate: ordered connections, closed outlines, all-pairs comparisons, convex hulls, geographical distances and compass ordering. Source, verification and publication status are in [PROJECT_STATUS](docs/PROJECT_STATUS.md). State/district boundary coverage remains partial; supported country outlines are included.
 
+V1 is ready for a controlled local demonstration. The 2026-12-15 publication instruction targets a **private `GeoLens` repository**; creating a release, changing visibility and external deployment are not authorized. See the current [release-readiness checklist](docs/V1_RELEASE_READINESS.md) and [five-minute demo guide](docs/DEMO_GUIDE.md).
+
 ## Run locally
 
 Use Node 26 or later, npm and a modern browser. Node 26 is required for the native TypeScript test runner used here; Node 26.13.0 was verified locally.
@@ -49,7 +51,7 @@ Screenshot uses local Natural Earth geography; no public tiles were requested by
 
 ## Provider and privacy notice
 
-Search uses the [Photon demo](https://github.com/komoot/photon#demo-server), which permits reasonable project use and may throttle/ban extensive traffic without guarantees. Submit queries manually; pasted lists require one explicit search and selection per item. Search sends the query to Photon. Do not submit confidential personal addresses. OpenStreetMap receives the viewed tile area/IP/referrer under its [tile policy](https://operations.osmfoundation.org/policies/tiles/). No offline tile downloads, analytics or background geocoding. A public-scale deployment needs a provider/operator review; a per-browser throttle does not enforce aggregate traffic.
+Search uses the [Photon demo](https://github.com/komoot/photon#demo-server). Its current source documentation permits **very occasional searches** and gives no availability guarantee; for other usage it directs projects to their own instance. Submit queries manually; pasted lists require one explicit search and selection per item. The built-in cities/local-grid demonstration needs no live geocoding. Search sends the query to Photon; avoid confidential personal addresses. OpenStreetMap receives the viewed tile area/IP/referrer under its [tile policy](https://operations.osmfoundation.org/policies/tiles/). No offline tile downloads, analytics or background geocoding. Recurring/public hosting needs a provider/operator decision; per-browser spacing is not an aggregate usage entitlement.
 
 Workspace points, styles and camera stay in browser-local storage, which is unencrypted. Clearing site data removes them. Country outlines use Natural Earth; states may have no outline. Boundary choices and coarse geometry are not legal or sovereignty claims. [Provider details and licenses](docs/DATA_PROVIDERS.md).
 
@@ -62,5 +64,6 @@ Workspace points, styles and camera stay in browser-local storage, which is unen
 - [Agent continuation](AGENTS.md)
 - [Feature-to-code map](docs/FEATURE_CODE_MAP.md), [code walkthroughs](docs/learning/CODE_WALKTHROUGHS.md), [dependency catalog](docs/DEPENDENCY_CATALOG.md)
 - [Documentation index](docs/README.md), [deployment](docs/DEPLOYMENT_GUIDE.md), [troubleshooting](docs/TROUBLESHOOTING.md)
+- [Handover](docs/HANDOVER.md), [V1 readiness](docs/V1_RELEASE_READINESS.md), [next-phase design proposal](docs/designs/002-next-phase-proposal.md) (approval required before implementation)
 
 MIT applies to original code. OpenStreetMap data and Natural Earth data retain separate terms. This project is unaffiliated with the existing GeoLens geospatial catalog product; naming collision is documented for future branding review.

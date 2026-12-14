@@ -1,5 +1,7 @@
 # Phase 1 direct security review
 
+V1 continuation, 2026-12-15: re-reviewed unchanged production source and runtime configuration. Fresh audit reported zero known advisories; all three preserved revisions and 80 unique blobs passed known-secret pattern and tracked-artifact checks. These scans are bounded evidence, not a security certification. Local `.env*` files were absent; node_modules/dist remain ignored. The owner authorized **private GeoLens creation/main push only**, with no visibility/release/deployment change. Sanitized permission diagnosis is in evidence/v1-auth-diagnosis-2026-12-15.md; credentials and device codes are not recorded in project files.
+
 Scope: TypeScript/React/Leaflet frontend, runtime config, network/storage adapters, dependency lockfile and GitHub Actions. Direct internal review only; no independent reviewer or penetration-test certification.
 
 ## Findings

@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-15",
+  "verifiedApplicationRevision": "ba41c5c7bd57d201ce29c556c3ca1dfc4f9fa71c",
+  "productionChanged": false,
+  "checks": {
+    "typecheck": {
+      "exit": 0
+    },
+    "lint": {
+      "exit": 0,
+      "warnings": 0
+    },
+    "unitIntegration": {
+      "exit": 0,
+      "vitestPassed": 2,
+      "nativeNodePassed": 6
+    },
+    "build": {
+      "exit": 0,
+      "jsBytesApprox": 408600,
+      "jsGzipBytesApprox": 125040
+    },
+    "productionBrowser": {
+      "exit": 0,
+      "passed": 15,
+      "durationSeconds": 25.6,
+      "workers": 1,
+      "externalServiceFixtures": true
+    },
+    "dependencyAudit": {
+      "exit": 0,
+      "knownVulnerabilities": 0
+    },
+    "format": {
+      "exit": 0
+    },
+    "documentation": {
+      "markdownFiles": 30,
+      "over600Lines": 0,
+      "brokenLocalMarkdownLinks": 0,
+      "learningEntries": 25
+    },
+    "initialHistoryScan": {
+      "revisions": 3,
+      "uniqueBlobs": 80,
+      "knownSecretPatterns": 0,
+      "unwantedTrackedArtifacts": 0
+    }
+  },
+  "screenshots": {
+    "rootUserScreenshotDirectoryPresent": false,
+    "existingGeneratedCapturesPreserved": true
+  },
+  "publicationAuthorization": {
+    "repository": "GeoLens",
+    "visibility": "private",
+    "normalMainPush": true,
+    "forcePush": false,
+    "visibilityChange": false,
+    "release": false,
+    "packages": false,
+    "deployment": false
+  },
+  "remoteStatus": "Not created/pushed; current CLI creation denied; owner browser/device flow pending",
+  "hostedCi": "Not triggered/verified without successful push",
+  "notes": [
+    "Bounded secret scan and automated accessibility checks are not certifications.",
+    "Fresh browser timings are in a separate dated JSON; baseline evidence retained.",
+    "No credentials or device codes stored."
+  ]
+}

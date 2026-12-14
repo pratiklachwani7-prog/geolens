@@ -291,3 +291,17 @@ Git snapshots reviewed changes into commits; a branch names a changing history t
 Files: workflow, `.gitignore`, contributing/security policies, project status and final report. Tools: Git/GitHub CLI already available; no package import. Resources: [Git book](https://git-scm.com/book/en/v2), [GitHub Actions](https://docs.github.com/en/actions). Interview: why can a local build pass while Linux CI fails? Exercise: follow a workflow run to its exact head SHA and distinguish branch/release/deployment state.
 
 - [ ] Inspect commits/diffs; trace hosted checks; explain source publication versus deployment.
+
+## GL-LEARN-025 — Authentication planes and least-privilege permission diagnosis
+
+Status: Used during V1 publication preparation; not yet studied by owner. Priority: High · Difficulty: Intermediate · Introduced: V1 continuation, 2026-12-15.
+
+A connected ChatGPT GitHub app and an authenticated local `gh` process are separate authorization planes. A successful identity lookup proves who a credential represents, not that it may create a repository, push a workflow or inspect Actions. In this session the plugin was enabled and CLI identity succeeded, but repository creation returned HTTP 403. The API's accepted-permissions header identified `administration=write; repository_creation=write`; scopes were not disclosed by the identity endpoint. An empty recorded connector scope list is not proof that all connector actions are denied.
+
+The safe execution flow is: inspect identity without printing credentials → inspect intended repository → scan existing history → use the authorized creation operation → inspect the exact permission failure → if necessary, let the owner complete the supported GitHub CLI browser/device flow. Never read or paste access tokens into project files or chat. Starting a login is not successful authentication; creating an empty repository is not a push; a push is not successful CI or deployment.
+
+Tool: preinstalled GitHub CLI, no npm package. Actual operational references: [V1 readiness](docs/V1_RELEASE_READINESS.md), [auth evidence](docs/evidence/v1-auth-diagnosis-2026-12-15.md), [handover](docs/HANDOVER.md). Existing actions workflow remains `.github/workflows/ci.yml`; no production module implements login. New authorization is private GeoLens creation/push/verification only, with no history rewrite, visibility change, release, packages or external deployment.
+
+Interview: why can `gh api user` succeed while `POST /user/repos` fails? How do you distinguish a missing permission from a missing repository without leaking credentials? Exercise: explain the trust/permission path and remote-commit verification using sanitized evidence, then describe how you would request only the access needed for this task. Resource: [GitHub CLI authentication](https://cli.github.com/manual/gh_auth_login).
+
+- [ ] Explain app vs CLI authorization; interpret the sanitized 403; distinguish identity/create/push/CI/deploy; reproduce diagnosis without exposing secrets.
