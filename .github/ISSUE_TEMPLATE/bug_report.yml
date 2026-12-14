@@ -1,0 +1,14 @@
+name: Bug report
+description: Report reproducible behavior without private locations or credentials
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps and expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Browser, OS, and observed error
+      description: Use synthetic coordinates; omit private workspace data.

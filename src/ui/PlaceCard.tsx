@@ -1,0 +1,83 @@
+import { memo } from 'react';
+import type { Place } from '../domain/types';
+
+type Props = {
+  place: Place;
+  index: number;
+  last: boolean;
+  selected: boolean;
+  color: string;
+  onSelect: (id: string) => void;
+  onFocus: (id: string) => void;
+  onMove: (id: string, delta: number) => void;
+  onEdit: (place: Place) => void;
+  onRemove: (id: string) => void;
+};
+
+/** Stable callbacks keep large lists from rebuilding every card on map/style updates. */
+export const PlaceCard = memo(function PlaceCard({
+  place: p,
+  index: i,
+  last,
+  selected,
+  color,
+  onSelect,
+  onFocus,
+  onMove,
+  onEdit,
+  onRemove,
+}: Props) {
+  return (
+    <li data-testid="location-card" className={selected ? 'active' : ''}>
+      <div className="place-main">
+        <span className="place-number" style={{ backgroundColor: color }}>
+          {i + 1}
+        </span>
+        <button
+          className="place-select"
+          onClick={() => onSelect(p.id)}
+          aria-pressed={selected}
+        >
+          <strong>{p.name}</strong>
+          <span>
+            {p.kind} · {p.admin || 'Details unavailable'}
+          </span>
+          <small>
+            {p.lat.toFixed(5)}°, {p.lon.toFixed(5)}°
+          </small>
+        </button>
+      </div>
+      <div className="place-actions">
+        <button
+          aria-label={`Move ${p.name} up`}
+          disabled={i === 0}
+          onClick={() => onMove(p.id, -1)}
+        >
+          ↑
+        </button>
+        <button
+          aria-label={`Move ${p.name} down`}
+          disabled={last}
+          onClick={() => onMove(p.id, 1)}
+        >
+          ↓
+        </button>
+        <button aria-label={`Focus ${p.name}`} onClick={() => onFocus(p.id)}>
+          Focus
+        </button>
+        {p.custom && (
+          <button aria-label={`Edit ${p.name}`} onClick={() => onEdit(p)}>
+            Edit
+          </button>
+        )}
+        <button
+          className="remove"
+          aria-label={`Remove ${p.name}`}
+          onClick={() => onRemove(p.id)}
+        >
+          Remove
+        </button>
+      </div>
+    </li>
+  );
+});

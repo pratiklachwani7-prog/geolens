@@ -1,0 +1,58 @@
+import { test, expect } from '@playwright/test';
+import { writeFileSync } from 'node:fs';
+import { initialWorkspace } from '../../src/domain/workspace';
+
+test('measures 1000 real markers and prevents quadratic connections beyond the budget', async ({
+  page,
+}) => {
+  await page.route('https://tile.openstreetmap.org/**', (r) => r.abort());
+  await page.route('https://photon.komoot.io/**', (r) => r.abort());
+  const workspace = initialWorkspace();
+  workspace.settings.theme = 'grid';
+  workspace.places = Array.from({ length: 1000 }, (_, i) => ({
+    id: `perf:${i}`,
+    name: `Synthetic ${i}`,
+    lat: 19 + (i % 40) * 0.1,
+    lon: 70 + Math.floor(i / 40) * 0.1,
+    kind: 'custom point',
+    admin: 'Synthetic performance fixture',
+    countryCode: '',
+    custom: true,
+    sequence: i,
+  }));
+  await page.addInitScript(
+    (w) => localStorage.setItem('geolens.workspace.v1', JSON.stringify(w)),
+    workspace,
+  );
+  const start = performance.now();
+  await page.goto('/');
+  await expect(page.locator('.geolens-marker')).toHaveCount(1000);
+  const markersMs = performance.now() - start;
+  await page.getByRole('button', { name: 'All-to-all', exact: true }).click();
+  await expect(
+    page.getByText(/All-to-all supports up to 50 points/),
+  ).toBeVisible();
+  const hullStart = performance.now();
+  await page.getByRole('button', { name: 'Convex hull', exact: true }).click();
+  await expect(
+    page.getByRole('button', { name: 'Convex hull', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.geolens-marker')).toHaveCount(1000);
+  const hullUpdateMs = performance.now() - hullStart;
+  writeFileSync(
+    'docs/evidence/browser-performance.json',
+    JSON.stringify(
+      {
+        environment: process.platform,
+        browser: await page.context().browser()!.version(),
+        points: 1000,
+        labels: true,
+        markersMs,
+        hullUpdateMs,
+        note: 'One local fixture run; timings include UI/DOM/test overhead, not a browser-independent guarantee. External tiles/search blocked.',
+      },
+      null,
+      2,
+    ),
+  );
+});
