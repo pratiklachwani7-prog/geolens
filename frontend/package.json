@@ -16,8 +16,8 @@
     "test": "vitest run && node --test tests/*.spec.mjs",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "format": "prettier --write src tests *.json *.ts *.html .github",
-    "format:check": "prettier --check src tests *.json *.ts *.html .github",
+    "format": "prettier --write src tests scripts *.json *.ts *.js *.html ../.github",
+    "format:check": "prettier --check src tests scripts *.json *.ts *.js *.html ../.github",
     "perf": "node scripts/performance.mjs"
   },
   "dependencies": {

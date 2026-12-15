@@ -1,5 +1,11 @@
 # GeoLens learning handbook
 
+Current V2 paths are repository-root relative; application/package/config/tests/assets/scripts now live in `frontend/`. Run npm snippets from that directory. Dated V1 evidence retains the original revision/path meaning. The storage key and V1 schema were not changed by this structural migration.
+
+## GL-LEARN-026 — V2 repository architecture
+
+Used during the approved frontend isolation migration, not yet studied by owner. [Dedicated module](docs/learning/026-repository-architecture.md) covers frontend/backend and client/server execution, static SPAs, monorepo fundamentals, modular/feature organization, package/lock/node_modules, build/env/output, TypeScript resolution/relative imports/aliases, API/CORS, local versus remote persistence, future PostgreSQL/PostGIS and CI cwd/cache configuration. It includes actual before/after files, examples, tradeoffs, tests, official resources, interview prompts and exercises. New concepts are implemented only where explicitly labeled; backend/DB remain reserved/planned.
+
 Status of every entry below: **used in the project, not yet studied by the owner**. Work through [the study guide](docs/learning/STUDY_GUIDE.md), run `npm ci`, and use the exact versions/licenses in [DEPENDENCY_CATALOG](docs/DEPENDENCY_CATALOG.md). Original algorithms are local TypeScript, not hidden behind Turf. Git history supplies the relevant implementation revision; do not memorize an invented commit.
 
 Each entry gives a mechanism, GeoLens execution flow, actual source/test references, an interview prompt and a practical exercise. Prerequisites build progressively: JavaScript functions → arrays/objects → TypeScript → browser events → React → spatial algorithms → integration/CI. Mark study completion only after personally explaining and reproducing the feature.
@@ -10,9 +16,9 @@ Priority: High · Difficulty: Beginner · Introduced: M1/M5.
 
 GIS connects descriptive information to positions on Earth. Latitude measures north/south angle (−90…90); longitude measures east/west (−180…180). WGS84 is the geographic reference used by stored points; EPSG:4326 identifies a geographic CRS, while EPSG:3857 identifies the Web Mercator projection used by the map. A coordinate is not a pixel: a projection plus viewport converts between them. Degrees are not uniform meters, especially longitude near poles.
 
-GeoLens stores `{lat, lon}` in `src/domain/types.ts` (`Point`, `Place`). `CoordinatesForm` → `validateCoordinates` in `src/domain/spatial.ts` → `App.addCustom` → workspace → map. Leaflet transforms the degrees to screen coordinates; we never store screen pixels as locations. Ranges and decimal syntax are validated; empty strings and exponent notation are rejected. Poles can be stored/calculated but Web Mercator clips their visual positions near ±85.05°.
+GeoLens stores `{lat, lon}` in `frontend/src/domain/types.ts` (`Point`, `Place`). `CoordinatesForm` → `validateCoordinates` in `frontend/src/domain/spatial.ts` → `App.addCustom` → workspace → map. Leaflet transforms the degrees to screen coordinates; we never store screen pixels as locations. Ranges and decimal syntax are validated; empty strings and exponent notation are rejected. Poles can be stored/calculated but Web Mercator clips their visual positions near ±85.05°.
 
-Package/provider: no coordinate package; Leaflet handles projection. See [Leaflet CRS](https://leafletjs.com/reference-1.9.4.html#crs). Tests: `tests/geometry.spec.mjs`, browser custom-point cases. Prerequisite: numbers/functions. Interview: why does a longitude degree represent different distances at different latitudes? Exercise: add 0°,0°, then 90°,0°, and explain the map projection limitation.
+Package/provider: no coordinate package; Leaflet handles projection. See [Leaflet CRS](https://leafletjs.com/reference-1.9.4.html#crs). Tests: `frontend/tests/geometry.spec.mjs`, browser custom-point cases. Prerequisite: numbers/functions. Interview: why does a longitude degree represent different distances at different latitudes? Exercise: add 0°,0°, then 90°,0°, and explain the map projection limitation.
 
 - [ ] Explain CRS vs coordinates; reproduce validation; explain without AI.
 
@@ -22,9 +28,9 @@ Priority: High · Difficulty: Intermediate · Introduced: M3.
 
 Interactive maps request a small set of square tiles for the visible viewport. XYZ tile coordinates identify horizontal/vertical index and zoom. Each higher zoom divides the world into more tiles; panning changes visible indices, not the stored locations. Raster tiles contain pixels with baked-in labels/style. Vector tiles contain geometry styled by a renderer and often use WebGL/GPU processing. Leaflet's raster/SVG/Canvas path meets this phase without introducing a vector service or WebGL pipeline.
 
-In `src/map/MapView.tsx`, `L.tileLayer` uses the runtime XYZ URL, waits for user navigation, and reports loading/error/load events. The renderer, OSM basemap data, standard cartographic style and tile server are distinct responsibilities. Grid theme instead draws local Natural Earth geography without external tiles. No offline prefetch or forced automated panning.
+In `frontend/src/map/MapView.tsx`, `L.tileLayer` uses the runtime XYZ URL, waits for user navigation, and reports loading/error/load events. The renderer, OSM basemap data, standard cartographic style and tile server are distinct responsibilities. Grid theme instead draws local Natural Earth geography without external tiles. No offline prefetch or forced automated panning.
 
-Leaflet 1.9.4 was selected over MapLibre for this lightweight raster workspace after official documentation/release research. Install through `npm ci`. Test fixtures intercept tile URLs in `tests/e2e/*`; these verify integration/error handling, not public tile uptime. Resources: [tile policy](https://operations.osmfoundation.org/policies/tiles/), [tileLayer](https://leafletjs.com/reference-1.9.4.html#tilelayer). Interview: why doesn't an open-source renderer imply a free unlimited basemap? Exercise: switch to grid, disable network, and identify which features still work.
+Leaflet 1.9.4 was selected over MapLibre for this lightweight raster workspace after official documentation/release research. Install through `npm ci`. Test fixtures intercept tile URLs in `frontend/tests/e2e/*`; these verify integration/error handling, not public tile uptime. Resources: [tile policy](https://operations.osmfoundation.org/policies/tiles/), [tileLayer](https://leafletjs.com/reference-1.9.4.html#tilelayer). Interview: why doesn't an open-source renderer imply a free unlimited basemap? Exercise: switch to grid, disable network, and identify which features still work.
 
 - [ ] Explain XYZ/zoom and raster vs vector; inspect layer events; reproduce grid mode.
 
@@ -36,7 +42,7 @@ The camera is the center plus zoom; bounds describe an enclosing region. Fit-bou
 
 `longitudeFrame` prevents a naive −179…179 box spanning almost the entire world. Map drawing shifts longitudes by a whole world copy near the current center. Controls and caption space affect fit padding. `ResizeObserver` invalidates dimensions without fabricating a new camera.
 
-Package: Leaflet plus native ResizeObserver; actual file `src/map/MapView.tsx`. Tests: `tests/e2e/resilience.spec.ts` dateline/focus/initialization cases. Source reading: follow `MapRequest` from `App.askMap` into the map effect. Resource: [Leaflet map methods](https://leafletjs.com/reference-1.9.4.html#map). Interview: why must a DOM library have explicit effect cleanup in React? Exercise: focus Fiji, reload, and inspect persisted camera rather than assuming fit always runs.
+Package: Leaflet plus native ResizeObserver; actual file `frontend/src/map/MapView.tsx`. Tests: `frontend/tests/e2e/resilience.spec.ts` dateline/focus/initialization cases. Source reading: follow `MapRequest` from `App.askMap` into the map effect. Resource: [Leaflet map methods](https://leafletjs.com/reference-1.9.4.html#map). Interview: why must a DOM library have explicit effect cleanup in React? Exercise: focus Fiji, reload, and inspect persisted camera rather than assuming fit always runs.
 
 - [ ] Trace request → camera → storage; reproduce dateline fit and resize.
 
@@ -46,7 +52,7 @@ Priority: High · Difficulty: Beginner–Intermediate · Introduced: M2/M5.
 
 React renders functions from props/state and updates the DOM when that state changes. Props flow down; callbacks carry user intent up. GeoLens keeps the authoritative workspace in `App` with `useReducer`; form text stays local to each form. A selected ID, not a copied selected-place object, keeps marker/list selection consistent. Conditional rendering handles search/coordinates and error/empty states. Keys preserve stable place identity while arrays reorder.
 
-Read `src/App.tsx`, `src/ui/SearchPanel.tsx`, `src/ui/CoordinatesForm.tsx`, and `src/ui/PlaceCard.tsx`. An Add button calls the parent, the reducer returns a new workspace, React updates cards and MapView updates markers. `memo` plus stable callbacks prevents rebuilding every card when unrelated map settings change. This is an optimization, not a substitute for immutable state.
+Read `frontend/src/App.tsx`, `frontend/src/ui/SearchPanel.tsx`, `frontend/src/ui/CoordinatesForm.tsx`, and `frontend/src/ui/PlaceCard.tsx`. An Add button calls the parent, the reducer returns a new workspace, React updates cards and MapView updates markers. `memo` plus stable callbacks prevents rebuilding every card when unrelated map settings change. This is an optimization, not a substitute for immutable state.
 
 Packages: `react`, `react-dom` from npm, discovered via the proposed stack and official research; selected over manual DOM for explicit state/UI composition. Installed using `npm ci`; versions in catalog. Tests: both browser suites verify real interactions. Resource: [React Learn](https://react.dev/learn). Interview: why are array-index keys wrong for reordered locations? Exercise: remove `memo` temporarily in a scratch branch and compare large-list profiling, preserving behavior.
 
@@ -60,7 +66,7 @@ Priority: High · Difficulty: Intermediate · Introduced: M3/M4/M9.
 
 `MapView.current` bridges imperative event listeners to the latest props. Rendering and marker effects are separated so a connection-mode change does not recreate every marker. `SpatialInfo` derives legs and pairwise comparisons from places; storing another total in state would risk drift. `SearchPanel` references the current abort controller/version to reject stale work.
 
-Package: React, imported by the actual modules above; `eslint-plugin-react-hooks` checks rules/dependencies in `eslint.config.js`. Tests: persistence/reload, stale search and performance browser cases. Resource: [synchronizing effects](https://react.dev/learn/synchronizing-with-effects). Prerequisite: closures and object identity. Interview: what stale-closure bug would a permanently captured `onDrop` handler cause? Exercise: draw the distinction between render-derived data and effects that communicate with Leaflet/storage.
+Package: React, imported by the actual modules above; `eslint-plugin-react-hooks` checks rules/dependencies in `frontend/eslint.config.js`. Tests: persistence/reload, stale search and performance browser cases. Resource: [synchronizing effects](https://react.dev/learn/synchronizing-with-effects). Prerequisite: closures and object identity. Interview: what stale-closure bug would a permanently captured `onDrop` handler cause? Exercise: draw the distinction between render-derived data and effects that communicate with Leaflet/storage.
 
 - [ ] Explain dependencies and cleanup; trace a callback closure; reproduce derived totals.
 
@@ -68,11 +74,11 @@ Package: React, imported by the actual modules above; `eslint-plugin-react-hooks
 
 Priority: High · Difficulty: Intermediate · Introduced: M2.
 
-TypeScript checks declared shapes before execution; it does not make network JSON trustworthy. `Point`, `Place`, `Settings` and `Workspace` in `src/domain/types.ts` express the application's contracts. Discriminated action unions let `transition` choose behavior by `type`; generics let `sortPoints` retain extra place fields. Type-only imports disappear at runtime.
+TypeScript checks declared shapes before execution; it does not make network JSON trustworthy. `Point`, `Place`, `Settings` and `Workspace` in `frontend/src/domain/types.ts` express the application's contracts. Discriminated action unions let `transition` choose behavior by `type`; generics let `sortPoints` retain extra place fields. Type-only imports disappear at runtime.
 
 Unknown JSON must first be narrowed using record/type/range checks. `normalizePhoton` validates geometry/names; `restoreWorkspace` checks version, IDs, selected reference, coordinates, booleans, color syntax, camera and size, then reconstructs known fields. A cast alone would bypass these protections.
 
-Packages: `typescript`, React/Leaflet/GeoJSON/Node type packages, discovered from official docs and npm metadata. Selected instead of untyped JavaScript for maintainability; Vite transpilation still requires separate `tsc --noEmit` checking. Tests: `tests/search.spec.mjs`, `tests/workspace.spec.mjs`. Resource: [TypeScript handbook](https://www.typescriptlang.org/docs/handbook/intro.html). Interview: why does `JSON.parse(raw) as Workspace` not validate a workspace? Exercise: tamper with a saved `lineColor` to `url(evil)` in a synthetic fixture and explain recovery.
+Packages: `typescript`, React/Leaflet/GeoJSON/Node type packages, discovered from official docs and npm metadata. Selected instead of untyped JavaScript for maintainability; Vite transpilation still requires separate `tsc --noEmit` checking. Tests: `frontend/tests/search.spec.mjs`, `frontend/tests/workspace.spec.mjs`. Resource: [TypeScript handbook](https://www.typescriptlang.org/docs/handbook/intro.html). Interview: why does `JSON.parse(raw) as Workspace` not validate a workspace? Exercise: tamper with a saved `lineColor` to `url(evil)` in a synthetic fixture and explain recovery.
 
 - [ ] Explain compile-time vs runtime safety; inspect narrowing; reproduce a discriminated union.
 
@@ -84,7 +90,7 @@ Geocoding converts a descriptive query into candidate locations. Reverse geocodi
 
 `createGeocoder` → HTTP → `normalizePhoton` → candidate buttons → explicit confirmation → `App.add` → reducer/map. IDs include OSM type and ID to distinguish object namespaces. Administrative fields help distinguish identically named cities. Never auto-select the first candidate. Custom coordinates bypass search entirely.
 
-Provider: Photon komoot demo, not an installed npm package, selected after evaluating Nominatim policy and alternatives. No key or billable service; endpoint in `public/config.json`. Runtime source `src/providers/photon.ts`; UI `SearchPanel`; tests `tests/search.spec.mjs` and ambiguity browser case. Official resource: [Photon](https://github.com/komoot/photon). Interview: why can two results both correctly be named Ahmedabad? Exercise: use the synthetic Springfield fixture and explain the state information before choosing.
+Provider: Photon komoot demo, not an installed npm package, selected after evaluating Nominatim policy and alternatives. No key or billable service; endpoint in `frontend/public/config.json`. Runtime source `frontend/src/providers/photon.ts`; UI `SearchPanel`; tests `frontend/tests/search.spec.mjs` and ambiguity browser case. Official resource: [Photon](https://github.com/komoot/photon). Interview: why can two results both correctly be named Ahmedabad? Exercise: use the synthetic Springfield fixture and explain the state information before choosing.
 
 - [ ] Distinguish geocoding/reverse/routing; normalize a fixture; explain provider coverage.
 
@@ -96,7 +102,7 @@ Async requests can finish out of order. Aborting saves work, but a request versi
 
 `createGeocoder` combines user cancellation and a 12-second timeout with `AbortSignal.any`, omits credentials, checks HTTP status, bounds response text and validates JSON. Empty, malformed, 429 and other failed responses have distinct behavior; none become fabricated places.
 
-Package: native Fetch/AbortController, React UI; no Axios dependency needed. Files: `src/providers/photon.ts`, `src/ui/SearchPanel.tsx`. Tests: provider fixture and stale-response browser case. Resource: [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController). Interview: why is abort alone insufficient protection against stale responses? Exercise: delay the first fixture response and change the query before it completes.
+Package: native Fetch/AbortController, React UI; no Axios dependency needed. Files: `frontend/src/providers/photon.ts`, `frontend/src/ui/SearchPanel.tsx`. Tests: provider fixture and stale-response browser case. Resource: [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController). Interview: why is abort alone insufficient protection against stale responses? Exercise: delay the first fixture response and change the query before it completes.
 
 - [ ] Trace request version checks; reproduce cancellation/error/empty states independently.
 
@@ -118,9 +124,9 @@ Priority: High · Difficulty: Intermediate · Introduced: M8.
 
 GeoJSON describes geometries, Features with properties and FeatureCollections. Position arrays use **longitude first**, unlike Leaflet's common `[latitude, longitude]` calls. A Polygon includes rings; holes differ from exterior rings; a MultiPolygon holds separate polygon parts. Country outlines can therefore include islands and holes rather than a single bounding rectangle.
 
-`scripts/update-boundaries.py` downloads one pinned Natural Earth revision, keeps geometry, reduces descriptive properties and records source/output hashes. `selectBoundaries` matches country codes, collects multiple features, and reports unsupported states instead of inventing center-point circles. `MapView` gives the collection to `L.geoJSON` on an independent toggle. Grid theme uses the same coarse dataset for context.
+`frontend/scripts/update-boundaries.py` downloads one pinned Natural Earth revision, keeps geometry, reduces descriptive properties and records source/output hashes. `selectBoundaries` matches country codes, collects multiple features, and reports unsupported states instead of inventing center-point circles. `MapView` gives the collection to `L.geoJSON` on an independent toggle. Grid theme uses the same coarse dataset for context.
 
-Dataset: Natural Earth public domain; types: `@types/geojson`; renderer: Leaflet. Tests: `tests/boundaries.test.ts`, browser boundary toggle. Resources: [RFC 7946](https://datatracker.ietf.org/doc/html/rfc7946), [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/). Edge cases: disputed sovereignty, omitted territories, generalized coastlines, unsupported states, dateline splits. Interview: why is a search point not a true boundary? Exercise: inspect one MultiPolygon and its rings without changing upstream geometry.
+Dataset: Natural Earth public domain; types: `@types/geojson`; renderer: Leaflet. Tests: `frontend/tests/boundaries.test.ts`, browser boundary toggle. Resources: [RFC 7946](https://datatracker.ietf.org/doc/html/rfc7946), [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/). Edge cases: disputed sovereignty, omitted territories, generalized coastlines, unsupported states, dateline splits. Interview: why is a search point not a true boundary? Exercise: inspect one MultiPolygon and its rings without changing upstream geometry.
 
 - [ ] Explain GeoJSON coordinate order/rings; trace boundary matching; explain licensing and accuracy.
 
@@ -130,7 +136,7 @@ Priority: High · Difficulty: Intermediate · Introduced: M7.
 
 Haversine computes the central angle between two latitude/longitude positions on a sphere. GeoLens uses mean Earth radius 6371.0088 km: `h = sin²(Δφ/2) + cos φ1 cos φ2 sin²(Δλ/2)` then `2R asin(sqrt(h))`. Degree inputs are converted to radians. Clamping `h` to [0,1] prevents roundoff near antipodes from producing an invalid square root/arcsine.
 
-`distanceKm` in `src/domain/spatial.ts` feeds consecutive legs, total path, shape/hull perimeter and bounded pairwise tables in `SpatialInfo`. Distances are geographical shortest great-circle approximations, never driving/walking/rail distances. They ignore elevation and ellipsoidal flattening; spherical error can be about 0.5% relative to ellipsoidal calculations ([GeoPy distance discussion](https://geopy.readthedocs.io/en/stable/#calculating-distance)). GeoPy is a reference, **not** an installed dependency.
+`distanceKm` in `frontend/src/domain/spatial.ts` feeds consecutive legs, total path, shape/hull perimeter and bounded pairwise tables in `SpatialInfo`. Distances are geographical shortest great-circle approximations, never driving/walking/rail distances. They ignore elevation and ellipsoidal flattening; spherical error can be about 0.5% relative to ellipsoidal calculations ([GeoPy distance discussion](https://geopy.readthedocs.io/en/stable/#calculating-distance)). GeoPy is a reference, **not** an installed dependency.
 
 Tests: London–Paris independent reference, equatorial arc and dateline cases. Prerequisite: trigonometry and radians. Interview: why use Haversine rather than Euclidean differences in degrees? Exercise: calculate one equatorial degree independently, then compare with a high-latitude longitude degree.
 
@@ -144,7 +150,7 @@ Initial bearing is the direction clockwise from true north when starting a short
 
 `geodesicLine` uses spherical interpolation between endpoints, sampling no more than about three angular degrees per segment, then keeps adjacent longitudes continuous. This makes map lines broadly consistent with spherical distance rather than stretching across the dateline. Exact antipodal interpolation is ambiguous: the current visual fallback interpolates coordinates and is not a unique geodesic solution. Polygon fill remains planar while outline arcs are sampled.
 
-Package: local TypeScript math; renderer consumes `[lat, lon]` samples. Files: `src/domain/spatial.ts`, `MapView`, `SpatialInfo`. Tests: `tests/geometry.spec.mjs`, `tests/connections.spec.mjs`. Prerequisites: Haversine, atan2, coordinate wrapping. Interview: why can a shortest path look curved on a flat map? Exercise: connect high-latitude cities and explain the initial bearing versus the changing heading.
+Package: local TypeScript math; renderer consumes `[lat, lon]` samples. Files: `frontend/src/domain/spatial.ts`, `MapView`, `SpatialInfo`. Tests: `frontend/tests/geometry.spec.mjs`, `frontend/tests/connections.spec.mjs`. Prerequisites: Haversine, atan2, coordinate wrapping. Interview: why can a shortest path look curved on a flat map? Exercise: connect high-latitude cities and explain the initial bearing versus the changing heading.
 
 - [ ] Explain atan2/null bearing; trace sampled arcs; describe antipodal limits honestly.
 
@@ -168,7 +174,7 @@ An open path with n places has up to n−1 consecutive edges. A closed outline a
 
 `visualization` generates edges and diagnostics. Cross products test orientation; segment intersection checks non-adjacent edges including touching/overlap. Collinear/duplicate cases, polar/global span and >300-point diagnostics disable fill appropriately. Above 300 points the O(n²) crossing check is intentionally skipped; the outline remains available. Polygon winding/area are not analytic features in this phase. No numeric area is fabricated.
 
-Files: `src/domain/spatial.ts` (`cross`, `intersects`, `visualization`); tests `tests/connections.spec.mjs`. Alternatives: Turf/robust GIS engines would be justified for Phase 2 spherical topology, not required for this restricted visual module. Interview: why does changing input order change a polygon but not its hull? Exercise: order a square's corners as a bow tie, observe fill suppression and fix the order.
+Files: `frontend/src/domain/spatial.ts` (`cross`, `intersects`, `visualization`); tests `frontend/tests/connections.spec.mjs`. Alternatives: Turf/robust GIS engines would be justified for Phase 2 spherical topology, not required for this restricted visual module. Interview: why does changing input order change a polygon but not its hull? Exercise: order a square's corners as a bow tie, observe fill suppression and fix the order.
 
 - [ ] Explain open vs closed topology; reproduce degeneracy/crossing handling.
 
@@ -180,7 +186,7 @@ A convex hull is the smallest convex envelope around a point set in the chosen p
 
 `hull` returns one/two points gracefully and excludes collinear interior points. `visualization(...,'hull')` closes a valid envelope; MapView draws it and SpatialInfo totals its perimeter. This is a local lon/lat-plane hull, not a spherical world envelope. >180°/polar data disables fill and warns.
 
-Package: original TypeScript, selected instead of full Turf to keep a small testable interface. Files/tests: `spatial.hull`, `tests/connections.spec.mjs`, performance harness. Resource: [monotone chain explanation](https://en.wikibooks.org/wiki/Algorithm_Implementation/Geometry/Convex_hull/Monotone_chain). Interview: why doesn't the while loop make this O(n²) after sorting? Exercise: trace the two stacks for four corners and one center point.
+Package: original TypeScript, selected instead of full Turf to keep a small testable interface. Files/tests: `spatial.hull`, `frontend/tests/connections.spec.mjs`, performance harness. Resource: [monotone chain explanation](https://en.wikibooks.org/wiki/Algorithm_Implementation/Geometry/Convex_hull/Monotone_chain). Interview: why doesn't the while loop make this O(n²) after sorting? Exercise: trace the two stacks for four corners and one center point.
 
 - [ ] Trace both chains; explain amortized cost; reproduce collinear and interior-point cases.
 
@@ -192,7 +198,7 @@ Arrays represent user order. IDs represent identity independently of display nam
 
 `isDuplicate` checks provider ID or nearly equal coordinates, including +180°/−180° and coincident poles. A custom edit cannot move onto another point or edit a provider-defined place. Removing the selected place chooses an existing remaining ID. Persistence checks selected IDs actually exist. UI disabling is convenience; coordinate/name validation also lives in the reducer.
 
-Files: `src/domain/workspace.ts`, `src/domain/spatial.ts`, `PlaceCard`. Tests: `tests/workspace.spec.mjs`. Prerequisite: object references and array operations. Interview: why is `splice` on existing state dangerous? Why include OSM object type in an ID? Exercise: reorder three places, restore original order, and show sequence numbers did not change.
+Files: `frontend/src/domain/workspace.ts`, `frontend/src/domain/spatial.ts`, `PlaceCard`. Tests: `frontend/tests/workspace.spec.mjs`. Prerequisite: object references and array operations. Interview: why is `splice` on existing state dangerous? Why include OSM object type in an ID? Exercise: reorder three places, restore original order, and show sequence numbers did not change.
 
 - [ ] Explain identity vs order; trace immutable transitions; reproduce duplicate dateline regression.
 
@@ -202,7 +208,7 @@ Priority: High · Difficulty: Intermediate · Introduced: M6/M7/M10.
 
 All-to-all edges grow as n(n−1)/2: 50 points create 1,225 edges; 1,000 would create 499,500. GeoLens refuses all-to-all rendering and pairwise tables above 50, with a visible explanation. It still permits the points, path and hull. A 300-point bound prevents quadratic polygon intersection diagnostics from freezing larger workspaces. There is no arbitrary five/ten-place product limit.
 
-`scripts/performance.mjs` measures local algorithms over repeated runs and reports median/max plus environment. `tests/e2e/performance.spec.ts` measures real 1,000-marker/label rendering and mode updates with network blocked. DOM cards, labels and React updates cost more than pure hull math, so algorithm speed alone does not prove UI responsiveness. Marker effects were separated from connection effects; cards are memoized. Large labeled workspaces still take seconds; the UI reports this limitation.
+`frontend/scripts/performance.mjs` measures local algorithms over repeated runs and reports median/max plus environment. `frontend/tests/e2e/performance.spec.ts` measures real 1,000-marker/label rendering and mode updates with network blocked. DOM cards, labels and React updates cost more than pure hull math, so algorithm speed alone does not prove UI responsiveness. Marker effects were separated from connection effects; cards are memoized. Large labeled workspaces still take seconds; the UI reports this limitation.
 
 Files/evidence: `spatial.MAX_PAIR_POINTS`, `MapView`, `PlaceCard`, `docs/evidence/*performance.json`. Interview: why does a fast O(n log n) hull not make the whole app fast? Exercise: compute edge counts for 100 and 500, then compare DOM and algorithm measurements. Spatial indexing is deferred until justified.
 
@@ -228,7 +234,7 @@ Separate interfaces make complex behavior testable without a full map. Spatial f
 
 UI → domain/provider → renderer/storage flows are documented in the development plan. Real fixtures and network responses are two adapters behind the provider interface. A lightweight React error boundary catches render crashes; map/provider-specific failures preserve independent controls. Database/auth/cloud/railway graph requirements are future designs, not hidden current dependencies. PostGIS would become useful for persistent server-side spatial queries, not merely because the application displays coordinates.
 
-Files: `src/domain/*`, `src/providers/photon.ts`, `src/map/MapView.tsx`, `src/main.tsx`; ADR 001 explains alternatives/tradeoffs. Interview: why don't we need Express/PostGIS for this phase? Exercise: sketch a second geocoder adapter without leaking provider-specific raw fields into the UI, then explain what a runtime config change can and cannot do.
+Files: `frontend/src/domain/*`, `frontend/src/providers/photon.ts`, `frontend/src/map/MapView.tsx`, `frontend/src/main.tsx`; ADR 001 explains alternatives/tradeoffs. Interview: why don't we need Express/PostGIS for this phase? Exercise: sketch a second geocoder adapter without leaking provider-specific raw fields into the UI, then explain what a runtime config change can and cannot do.
 
 - [ ] Trace module contracts; explain frontend-only choice; separate roadmap from implementation.
 
@@ -240,7 +246,7 @@ Tests should observe behavior at agreed interfaces. Unit tests exercise pure geo
 
 RED→GREEN evidence is in `docs/evidence/TDD_LOG.md`. Initial missing-module failures establish absent features; explicit distance/persistence/dateline regressions provide sharper behavioral evidence. Source/style scaffolding is not claimed to be test-driven. The immediate-reload bug and footer contrast violation were observed before fixes. No coverage percentage is claimed because coverage instrumentation is not configured.
 
-Packages: `vitest`, `@playwright/test`, `@axe-core/playwright`, Node test/assert; imports in tests/configs. Run `npm test`, build, then `npm run test:e2e`. Resources: [Vitest](https://vitest.dev/guide/), [Playwright](https://playwright.dev/docs/intro). Interview: what does a passing mocked API test fail to prove? Exercise: break longitude wrapping and confirm the targeted regression goes red.
+Packages: `vitest`, `@playwright/test`, `@axe-core/playwright`, Node test/assert; imports in frontend/tests/configs. Run `npm test`, build, then `npm run test:e2e`. Resources: [Vitest](https://vitest.dev/guide/), [Playwright](https://playwright.dev/docs/intro). Interview: what does a passing mocked API test fail to prove? Exercise: break longitude wrapping and confirm the targeted regression goes red.
 
 - [ ] Explain each test layer; reproduce a real RED/GREEN cycle; distinguish runtime/fixture/live evidence.
 
@@ -260,11 +266,11 @@ Files: `styles.css`, `ConfirmDialog`, `CoordinatesForm`, `MapView`, `PlaceCard`;
 
 Priority: High · Difficulty: Intermediate · Introduced: M1/M10.
 
-External strings remain untrusted even if an API is reputable. React escapes names; Leaflet tooltips receive DOM elements built with `textContent`, never raw provider HTML. Coordinates/colors/schema are validated; URLs must be HTTPS and cannot contain credentials. CSP restricts scripts/connect/image sources; inline scripts/eval are not allowed. Leaflet requires dynamically positioned inline style attributes, so the style policy accounts for them. Frame protection and other production headers belong to the hosting layer.
+External strings remain untrusted even if an API is reputable. React escapes names; Leaflet tooltips receive DOM elements built with `textContent`, never raw provider HTML. Coordinates/colors/schema are validated; URLs must be HTTPS and cannot contain credentials. CSP restricts frontend/scripts/connect/image sources; inline frontend/scripts/eval are not allowed. Leaflet requires dynamically positioned inline style attributes, so the style policy accounts for them. Frame protection and other production headers belong to the hosting layer.
 
 No private keys, analytics, accounts or remote workspace persistence. Photon sees submitted queries; OSM sees requested tiles/IP/referrer. Local storage is unencrypted. Code MIT does not replace data licenses: OSM/Photon-derived data is ODbL; Natural Earth is public domain; dependency notices remain separate. No unauthorized scraping or provider bypass.
 
-Files: `photon.ts`, `workspace.ts`, `MapView`, `index.html`, `SECURITY.md`, provider notices. Tests include malicious name text rendering/storage denial. Audit reports known dependency advisories only. Resources: [OWASP XSS](https://owasp.org/www-community/attacks/xss/), [CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP). Interview: why is a Vite environment variable not a secret? Exercise: inspect the built bundle and identify every network origin.
+Files: `photon.ts`, `workspace.ts`, `MapView`, `frontend/index.html`, `SECURITY.md`, provider notices. Tests include malicious name text rendering/storage denial. Audit reports known dependency advisories only. Resources: [OWASP XSS](https://owasp.org/www-community/attacks/xss/), [CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP). Interview: why is a Vite environment variable not a secret? Exercise: inspect the built bundle and identify every network origin.
 
 - [ ] Explain trust boundaries, XSS sinks, CSP and data obligations; reproduce safe text rendering.
 
@@ -272,9 +278,9 @@ Files: `photon.ts`, `workspace.ts`, `MapView`, `index.html`, `SECURITY.md`, prov
 
 Priority: High · Difficulty: Beginner–Intermediate · Introduced: M2.
 
-Vite serves modules during development and creates optimized static assets for deployment. Current Vite uses Rolldown; TypeScript checking is a separate command. The browser entry is `index.html` → `src/main.tsx` → App. ESM imports connect modules; type-only imports are erased. Node 26 runs tooling and native TypeScript-stripping tests, not an application backend.
+Vite serves modules during development and creates optimized static assets for deployment. Current Vite uses Rolldown; TypeScript checking is a separate command. The browser entry is `frontend/index.html` → `frontend/src/main.tsx` → App. ESM imports connect modules; type-only imports are erased. Node 26 runs tooling and native TypeScript-stripping tests, not an application backend.
 
-`package.json` defines direct versions/scripts; `package-lock.json` fixes the complete dependency graph and integrity hashes. Use `npm ci` to reproduce it. ESLint/TypeScript catch different errors; Prettier standardizes source formatting. A successful build does not prove runtime interaction, provider uptime or hosted CI success. Runtime `config.json` can change service endpoints without rebuilding; it cannot change compiled adapter semantics or override host CSP.
+`frontend/package.json` defines direct versions/scripts; `frontend/package-lock.json` fixes the complete dependency graph and integrity hashes. Use `npm ci` to reproduce it. ESLint/TypeScript catch different errors; Prettier standardizes source formatting. A successful build does not prove runtime interaction, provider uptime or hosted CI success. Runtime `config.json` can change service endpoints without rebuilding; it cannot change compiled adapter semantics or override host CSP.
 
 Packages: Vite, React plugin, TypeScript, ESLint/typescript-eslint/hooks plugin/globals, Prettier; exact imports/configs in catalog. Official resources: [Vite guide](https://vite.dev/guide/), [npm ci](https://docs.npmjs.com/cli/commands/npm-ci). Interview: dependency range vs lockfile vs installed version? Exercise: explain all scripts and why `npm run build` starts with `tsc --noEmit`.
 

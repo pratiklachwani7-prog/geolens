@@ -249,7 +249,10 @@ test('mobile controls, expanded view and populated desktop meet automated access
   await page
     .getByRole('heading', { name: 'Every place has a relationship.' })
     .click();
-  await page.screenshot({ path: 'docs/evidence/desktop.png', fullPage: true });
+  await page.screenshot({
+    path: '../docs/evidence/desktop.png',
+    fullPage: true,
+  });
   await page.getByRole('button', { name: 'Expand map', exact: true }).click();
   await expect(
     page.getByRole('button', { name: 'Exit expanded', exact: true }),
@@ -270,7 +273,10 @@ test('mobile controls, expanded view and populated desktop meet automated access
   await page
     .getByRole('heading', { name: 'Every place has a relationship.' })
     .click();
-  await page.screenshot({ path: 'docs/evidence/mobile.png', fullPage: true });
+  await page.screenshot({
+    path: '../docs/evidence/mobile.png',
+    fullPage: true,
+  });
 });
 
 test('initialization errors preserve the usable location controls', async ({

@@ -40,7 +40,7 @@ test('measures 1000 real markers and prevents quadratic connections beyond the b
   await expect(page.locator('.geolens-marker')).toHaveCount(1000);
   const hullUpdateMs = performance.now() - hullStart;
   writeFileSync(
-    'docs/evidence/browser-performance.json',
+    '../docs/evidence/browser-performance.json',
     JSON.stringify(
       {
         environment: process.platform,

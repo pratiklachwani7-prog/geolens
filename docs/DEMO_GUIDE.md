@@ -5,6 +5,7 @@ Date: 2026-12-15. This is a **local demonstration**, not a deployed website or p
 ## Prepare
 
 ```sh
+cd frontend
 npm ci
 npm run build
 npm run preview -- --port 4173 --strictPort

@@ -1,5 +1,7 @@
 # Static deployment
 
+After V2 isolation, run npm install/build/preview commands from `frontend/`; deployable output is `frontend/dist`. Root docs/CI/backend reservation are not build output. Historical V1 commands refer to the earlier root layout.
+
 No production hosting or billable service is provisioned by this repository. Source publication and CI are separate from deployment.
 
 The 2026-12-15 continuation authorizes a **private GeoLens source repository and normal main push only**. It does not authorize deployment, publishing packages, creating releases/tags or changing repository visibility. Local demonstration instructions are in [DEMO_GUIDE](DEMO_GUIDE.md); deployment remains a future owner decision even after CI passes.

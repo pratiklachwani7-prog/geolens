@@ -102,4 +102,4 @@ This consolidated plan owns requirements, system/data/API design, wireframe, ris
 
 Git: inspect diff, exclude credentials/generated output/personal paths; Conventional Commits; authenticated new public `geolens`, never overwrite existing unrelated repository; minimum-read CI permissions. Static `dist` deployable to HTTPS host; publication of source authorized, no billable hosting or automatic public deployment. Hosted CI must be observed separately.
 
-Definition of done: all core F01–F13 outcomes verified, boundary coverage limitations explicit, tests/type/lint/build/audit observed, traceability and handbook current, remote revision and CI verified or documented external blocker. Future railway/accounts/cloud phases remain unimplemented.
+Definition of done: all core F01–F13 outcomes verified, boundary coverage limitations explicit, frontend/tests/type/lint/build/audit observed, traceability and handbook current, remote revision and CI verified or documented external blocker. Future railway/accounts/cloud phases remain unimplemented.

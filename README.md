@@ -4,18 +4,21 @@
 
 A local geospatial workspace for seeing how places relate: ordered connections, closed outlines, all-pairs comparisons, convex hulls, geographical distances and compass ordering. Source, verification and publication status are in [PROJECT_STATUS](docs/PROJECT_STATUS.md). State/district boundary coverage remains partial; supported country outlines are included.
 
-V1 is ready for a controlled local demonstration. The 2026-12-15 publication instruction targets a **private `GeoLens` repository**; creating a release, changing visibility and external deployment are not authorized. See the current [release-readiness checklist](docs/V1_RELEASE_READINESS.md) and [five-minute demo guide](docs/DEMO_GUIDE.md).
+V1 is the preserved baseline; the approved V2 cycle is active. The application is independently installed/run/tested in `frontend/`; `backend/` is reserved, with no server runtime. Current work/verification: [autonomous checkpoint](docs/AUTONOMOUS_SESSION_STATUS.md) and [execution plan](docs/plans/V2_EXECUTION_PLAN.md). V2 authorizes new public source repository creation and normal pushes, without altering existing visibility; releases/packages/public app deployment remain outside scope. The V1 [readiness checklist](docs/V1_RELEASE_READINESS.md) and [demo guide](docs/DEMO_GUIDE.md) describe the starting behavior.
 
 ## Run locally
 
 Use Node 26 or later, npm and a modern browser. Node 26 is required for the native TypeScript test runner used here; Node 26.13.0 was verified locally.
 
 ```sh
+cd frontend
 npm ci
 npm run dev
 ```
 
 Open the localhost URL printed by Vite (normally http://127.0.0.1:5173). Development is local; no account, API key, backend or database required. `npm run build` produces `dist`; `npm run preview` serves the production build locally.
+
+All npm commands below execute from rontend/. Root docs/policies/CI remain project-wide; ackend/ is reserved with no runtime.
 
 ## Verification
 

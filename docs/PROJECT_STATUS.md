@@ -1,5 +1,7 @@
 # GeoLens project status
 
+**V2 active:** read [AUTONOMOUS_SESSION_STATUS](AUTONOMOUS_SESSION_STATUS.md) and [execution plan](plans/V2_EXECUTION_PLAN.md) for the current autonomous cycle. The approved addendum isolates frontend/package/assets/tests/scripts in `frontend/`; npm commands run there. V2 approves the scoped feature backlog and new public source creation, superseding V1 pending-design/private-creation gates below. Existing visibility remains unchanged; no release/package/app deployment. The following V1 checkpoint is retained as historical starting context.
+
 Checkpoint: 2026-12-15, V1 release-readiness continuation. **Local demonstration candidate ready with known limits. Private GitHub creation/push and hosted CI remain pending sufficient CLI authorization.** No external deployment or release is authorized.
 
 ## Current scope and preserved baseline
@@ -8,7 +10,7 @@ The latest owner instruction supersedes the initial public-repository plan: new 
 
 Branch `main`. Preserved baseline `ba41c5c`; original history `f7f5176` (design), `ab821fc` (implementation), `ba41c5c` (verification/learning checkpoint). Application source is unchanged during this continuation. The readiness documentation checkpoint is local HEAD; use `rtk git log -1 --format=fuller` for its own exact hash, which cannot be embedded inside itself.
 
-M0-M10 and local M11 documentation are complete at the existing Phase 1 scope. Country boundaries are explicitly partial: generalized countries only, states/districts unavailable with marker fallback. V1 public/recurring hosting remains conditional on provider capacity and separate deployment authorization. Phase 2-6 functionality was not implemented.
+M0-M10 and local M11 documentation are complete at the existing Phase 1 scope. Country boundaries are explicitly partial: generalized countries only, states/districts unavailable with marker fallback. V1 frontend/public/recurring hosting remains conditional on provider capacity and separate deployment authorization. Phase 2-6 functionality was not implemented.
 
 ## GitHub authentication / repository / CI
 

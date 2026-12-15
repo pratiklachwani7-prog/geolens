@@ -5,7 +5,7 @@ Read the source alongside these explanations; file/function names are actual. Th
 ## Confirm a searched place
 
 1. A user types into `SearchPanel`'s controlled input. Input changes call `invalidate`: abort old work, increment a version, clear obsolete results/status.
-2. Submit invokes `createGeocoder` from `src/providers/photon.ts`. It validates the query, checks a session Map cache and the 1.2-second request gap, constructs a URL with URLSearchParams, and calls injected/native fetch with cancellation plus timeout.
+2. Submit invokes `createGeocoder` from `frontend/src/providers/photon.ts`. It validates the query, checks a session Map cache and the 1.2-second request gap, constructs a URL with URLSearchParams, and calls injected/native fetch with cancellation plus timeout.
 3. HTTP errors do not become results. A bounded response is parsed and `normalizePhoton` checks FeatureCollection/Point geometry, finite coordinate ranges and usable text. OSM type+ID form stable IDs. Optional admin tags improve disambiguation.
 4. Only a matching request version updates the result UI. Each result is a button; the user chooses it. `App.add` rejects duplicates and dispatches `add`.
 5. `transition` validates the place again, assigns the next original sequence, appends it immutably and selects its ID. React renders the list; `MapView` builds the marker; a fit request moves the camera. The immediate save effect serializes the workspace.

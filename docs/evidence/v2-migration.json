@@ -1,0 +1,23 @@
+{
+  "environment": "win32",
+  "browser": "160.0.8195.19",
+  "points": 1000,
+  "labels": true,
+  "markersMs": 3871.7210999999998,
+  "hullUpdateMs": 2149.3209000000006,
+  "note": "One local fixture run; timings include UI/DOM/test overhead, not a browser-independent guarantee. External tiles/search blocked.",
+  "phase": "V2 frontend migration",
+  "date": "2026-12-15",
+  "baseline": "32b85e3",
+  "unitAndIntegrationPassed": 8,
+  "browserPassed": 15,
+  "browserSeconds": 25.9,
+  "buildAssetHashesIdentical": true,
+  "lockfileByteIdentical": true,
+  "devHttpPaths": [
+    "/",
+    "/src/main.tsx",
+    "/config.json",
+    "/data/countries.geojson"
+  ]
+}

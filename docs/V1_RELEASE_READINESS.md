@@ -35,7 +35,7 @@ Final formatting/link/history checks are completed at the commit gate; see dated
 
 ## Demo/deployment/release boundaries
 
-- [DEMO_GUIDE](DEMO_GUIDE.md) gives a local production-preview walkthrough using built-in cities/grid. Very occasional live queries are optional; public/recurring usage needs a provider/capacity decision.
+- [DEMO_GUIDE](DEMO_GUIDE.md) gives a local production-preview walkthrough using built-in cities/grid. Very occasional live queries are optional; frontend/public/recurring usage needs a provider/capacity decision.
 - No public hosting, visibility change, Git tag/GitHub release or package publication is included. Preparing a V1 candidate does not authorize those operations.
 - Remaining deployment work: explicit hosting authorization, service capacity/terms, HTTPS/security/cache headers, intentional base path/CSP/runtime config and an approved manual smoke test. No hosted URL exists yet.
 - Future work is the [proposal](designs/002-next-phase-proposal.md), not implemented scope. Recommended first action: approve a bounded large-workspace profiling plan, followed by a licensed Indian state-boundary pilot.

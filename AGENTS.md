@@ -1,5 +1,7 @@
 # GeoLens agent entry point
 
+V2 mission and architecture addendum (2026-12-15) supersede prior V1-only design gates: performance, licensed Indian state/UT boundaries, spatial/radius tools, local workspaces/groups/import-export, UX and bounded lawful railway exploration are approved. New public source repository creation/push is authorized; never change an existing visibility. Preserve all history, no release/package/public app deployment or paid resources. Read docs/AUTONOMOUS_SESSION_STATUS.md and docs/plans/V2_EXECUTION_PLAN.md first. Application/package/assets/tests/scripts live in frontend; run npm commands there. Backend is reserved documentation only. Keep structural refactor and behavioral features in separate verified commits.
+
 Read the host's `RTK.md` when available; prefix shell commands with `rtk` (PowerShell builtins via `rtk proxy powershell -NoProfile -Command ...`).
 
 Read docs/PROJECT_STATUS.md, docs/HANDOVER.md, docs/DEVELOPMENT_PLAN.md, docs/adr/001-lightweight-spatial-workspace.md and docs/DATA_PROVIDERS.md before changes. The 2026-12-15 continuation supersedes the initial public-repository plan: create a new **private `GeoLens`** repository, connect origin, push main normally, set upstream, verify remote and existing CI. Preserve `ba41c5c` and all history. Do not change an existing repository's visibility, force-push, overwrite unrelated history, create releases/tags, publish packages, deploy externally or add paid services. Future phases require design approval before implementation.
