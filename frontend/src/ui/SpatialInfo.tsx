@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type { Place, Mode } from '../domain/types';
 import {
   bearing,
@@ -12,6 +12,8 @@ export const formatDistance = (n: number) =>
     n,
   ) + ' km';
 export function SpatialInfo({ places, mode }: { places: Place[]; mode: Mode }) {
+  const [legsOpen, setLegsOpen] = useState(false);
+  const [pairsOpen, setPairsOpen] = useState(false);
   const legs = useMemo(
     () =>
       places.slice(1).map((p, i) => ({
@@ -26,11 +28,11 @@ export function SpatialInfo({ places, mode }: { places: Place[]; mode: Mode }) {
   const total = legs.reduce((n, l) => n + l.km, 0);
   const perimeter = shape.edges.reduce((n, [a, b]) => n + distanceKm(a, b), 0);
   const pairs = useMemo(() => {
-    if (places.length > MAX_PAIR_POINTS) return [];
+    if (!pairsOpen || places.length > MAX_PAIR_POINTS) return [];
     return places.flatMap((a, i) =>
       places.slice(i + 1).map((b) => ({ a, b, km: distanceKm(a, b) })),
     );
-  }, [places]);
+  }, [places, pairsOpen]);
   return (
     <section className="spatial-info" aria-labelledby="spatial-heading">
       <div className="spatial-title">
@@ -75,83 +77,86 @@ export function SpatialInfo({ places, mode }: { places: Place[]; mode: Mode }) {
         </p>
       )}
       {legs.length > 0 && (
-        <details>
+        <details onToggle={(e) => setLegsOpen(e.currentTarget.open)}>
           <summary>
             Consecutive distances & initial bearings{' '}
             <span>{legs.length} legs</span>
           </summary>
-          <div className="table-scroll">
-            <table>
-              <caption className="sr-only">
-                Consecutive geographical distances and clockwise bearing from
-                north
-              </caption>
-              <thead>
-                <tr>
-                  <th>From → To</th>
-                  <th>Distance</th>
-                  <th>Initial bearing</th>
-                </tr>
-              </thead>
-              <tbody>
-                {legs.map((l) => (
-                  <tr key={`${l.from.id}:${l.to.id}`}>
-                    <td>
-                      {l.from.name} → {l.to.name}
-                    </td>
-                    <td>{formatDistance(l.km)}</td>
-                    <td>
-                      {l.bearing === null
-                        ? 'Undefined'
-                        : `${l.bearing.toFixed(1)}°`}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
-      )}
-      {places.length > 1 && (
-        <details>
-          <summary>
-            Pairwise distance comparison{' '}
-            <span>
-              {places.length > MAX_PAIR_POINTS
-                ? '50-point safeguard'
-                : `${pairs.length} pairs`}
-            </span>
-          </summary>
-          {places.length > MAX_PAIR_POINTS ? (
-            <p className="hint">
-              Pairwise comparison is available for up to 50 places. Consecutive
-              distances remain available.
-            </p>
-          ) : (
+          {legsOpen && (
             <div className="table-scroll">
               <table>
                 <caption className="sr-only">
-                  All pairs of selected places and their geographical distance
+                  Consecutive geographical distances and clockwise bearing from
+                  north
                 </caption>
                 <thead>
                   <tr>
-                    <th>Places</th>
+                    <th>From → To</th>
                     <th>Distance</th>
+                    <th>Initial bearing</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {pairs.map((p) => (
-                    <tr key={`${p.a.id}:${p.b.id}`}>
+                  {legs.map((l) => (
+                    <tr key={`${l.from.id}:${l.to.id}`}>
                       <td>
-                        {p.a.name} ↔ {p.b.name}
+                        {l.from.name} → {l.to.name}
                       </td>
-                      <td>{formatDistance(p.km)}</td>
+                      <td>{formatDistance(l.km)}</td>
+                      <td>
+                        {l.bearing === null
+                          ? 'Undefined'
+                          : `${l.bearing.toFixed(1)}°`}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           )}
+        </details>
+      )}
+      {places.length > 1 && (
+        <details onToggle={(e) => setPairsOpen(e.currentTarget.open)}>
+          <summary>
+            Pairwise distance comparison{' '}
+            <span>
+              {places.length > MAX_PAIR_POINTS
+                ? '50-point safeguard'
+                : `${(places.length * (places.length - 1)) / 2} pairs`}
+            </span>
+          </summary>
+          {pairsOpen &&
+            (places.length > MAX_PAIR_POINTS ? (
+              <p className="hint">
+                Pairwise comparison is available for up to 50 places.
+                Consecutive distances remain available.
+              </p>
+            ) : (
+              <div className="table-scroll">
+                <table>
+                  <caption className="sr-only">
+                    All pairs of selected places and their geographical distance
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Places</th>
+                      <th>Distance</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pairs.map((p) => (
+                      <tr key={`${p.a.id}:${p.b.id}`}>
+                        <td>
+                          {p.a.name} ↔ {p.b.name}
+                        </td>
+                        <td>{formatDistance(p.km)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
         </details>
       )}
       <p className="hint">

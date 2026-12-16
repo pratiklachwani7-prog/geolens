@@ -1,0 +1,125 @@
+import L from 'leaflet';
+import type { Place } from '../domain/types';
+import { longitudeFrame } from '../domain/spatial';
+
+type Entry = {
+  marker: L.Marker;
+  dot: HTMLDivElement;
+  label: HTMLSpanElement | null;
+  name: string;
+  index: number;
+  selected: boolean;
+  color: string;
+};
+type View = {
+  places: Place[];
+  selectedId: string | null;
+  markers: boolean;
+  labels: boolean;
+  color: string;
+};
+
+/** Keep stable Leaflet/DOM identity; updates never replace a focused marker. */
+export function createMarkerLayer(map: L.Map, onSelect: (id: string) => void) {
+  const group = L.layerGroup().addTo(map),
+    entries = new Map<string, Entry>();
+  return {
+    update({ places, selectedId, markers, labels, color }: View) {
+      const ids = new Set(markers ? places.map((p) => p.id) : []);
+      for (const [id, entry] of entries)
+        if (!ids.has(id)) {
+          entry.marker.remove();
+          entries.delete(id);
+        }
+      if (!markers) return;
+      const frame = longitudeFrame(places),
+        xs = places.map((p) => frame.unwrap(p.lon));
+      const middle = places.length
+        ? (Math.min(...xs) + Math.max(...xs)) / 2
+        : 0;
+      const offset = 360 * Math.round((map.getCenter().lng - middle) / 360);
+      places.forEach((p, i) => {
+        const position: L.LatLngTuple = [p.lat, frame.unwrap(p.lon) + offset];
+        let entry = entries.get(p.id);
+        if (!entry) {
+          const dot = document.createElement('div');
+          dot.className = 'marker-number';
+          const icon = L.divIcon({
+            html: dot,
+            className: 'geolens-marker',
+            iconSize: [32, 38],
+            iconAnchor: [16, 36],
+          });
+          const marker = L.marker(position, {
+            icon,
+            keyboard: true,
+            title: p.name,
+          })
+            .on('click', () => onSelect(p.id))
+            .on('keydown', (event: L.LeafletKeyboardEvent) => {
+              if (
+                event.originalEvent.key === 'Enter' ||
+                event.originalEvent.key === ' '
+              ) {
+                L.DomEvent.stop(event.originalEvent);
+                onSelect(p.id);
+              }
+            })
+            .addTo(group);
+          entry = {
+            marker,
+            dot,
+            label: null,
+            name: '',
+            index: -1,
+            selected: false,
+            color: '',
+          };
+          entries.set(p.id, entry);
+        }
+        const c = entry.marker.getLatLng();
+        if (c.lat !== position[0] || c.lng !== position[1])
+          entry.marker.setLatLng(position);
+        if (entry.index !== i || entry.name !== p.name) {
+          entry.dot.textContent = String(i + 1);
+          const element = entry.marker.getElement();
+          element?.setAttribute('aria-label', `${i + 1}. ${p.name}`);
+          element?.setAttribute('title', `${i + 1}. ${p.name}`);
+          entry.index = i;
+        }
+        if (entry.color !== color) {
+          entry.dot.style.backgroundColor = color;
+          entry.color = color;
+        }
+        const selected = selectedId === p.id;
+        if (entry.selected !== selected) {
+          entry.dot.classList.toggle('selected', selected);
+          entry.marker.setZIndexOffset(selected ? 1000 : 0);
+          entry.selected = selected;
+        }
+        if (labels) {
+          if (!entry.label) {
+            entry.label = document.createElement('span');
+            entry.marker.bindTooltip(entry.label, {
+              permanent: true,
+              direction: 'top',
+              offset: [0, -35],
+              className: 'place-label',
+            });
+          }
+          if (entry.name !== p.name || !entry.label.textContent)
+            entry.label.textContent = p.name;
+        } else if (entry.label) {
+          entry.marker.unbindTooltip();
+          entry.label = null;
+        }
+        entry.name = p.name;
+      });
+    },
+    remove() {
+      group.clearLayers();
+      group.remove();
+      entries.clear();
+    },
+  };
+}

@@ -1,5 +1,9 @@
 # GeoLens learning handbook
 
+## GL-LEARN-027 — Map performance and stable identity
+
+Used, not yet studied. [Measured map performance](docs/learning/027-map-performance.md): incremental Leaflet marker identity, keyboard activation/focus, effect separation, paged lists, lazy disclosure tables and honest before/after long-task measurement. Actual code and RED→GREEN browser seams are linked in the module.
+
 Current V2 paths are repository-root relative; application/package/config/tests/assets/scripts now live in `frontend/`. Run npm snippets from that directory. Dated V1 evidence retains the original revision/path meaning. The storage key and V1 schema were not changed by this structural migration.
 
 ## GL-LEARN-026 — V2 repository architecture

@@ -17,7 +17,7 @@ import { CoordinatesForm } from './ui/CoordinatesForm';
 import { Appearance } from './ui/Appearance';
 import { SpatialInfo } from './ui/SpatialInfo';
 import { ConfirmDialog } from './ui/ConfirmDialog';
-import { PlaceCard } from './ui/PlaceCard';
+import { PlaceList } from './ui/PlaceList';
 import { ModeIcon } from './ui/ModeIcon';
 
 const modes: {
@@ -383,23 +383,16 @@ export default function App() {
                       <option value="west">West → East</option>
                     </select>
                   </label>
-                  <ol className="place-list">
-                    {workspace.places.map((p, i) => (
-                      <PlaceCard
-                        key={p.id}
-                        place={p}
-                        index={i}
-                        last={i === workspace.places.length - 1}
-                        selected={workspace.selectedId === p.id}
-                        color={workspace.settings.markerColor}
-                        onSelect={select}
-                        onFocus={focusPlace}
-                        onMove={movePlace}
-                        onEdit={editPlace}
-                        onRemove={removePlace}
-                      />
-                    ))}
-                  </ol>
+                  <PlaceList
+                    places={workspace.places}
+                    selectedId={workspace.selectedId}
+                    color={workspace.settings.markerColor}
+                    onSelect={select}
+                    onFocus={focusPlace}
+                    onMove={movePlace}
+                    onEdit={editPlace}
+                    onRemove={removePlace}
+                  />
                 </>
               ) : (
                 <div className="empty-state">

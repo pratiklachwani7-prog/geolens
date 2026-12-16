@@ -403,6 +403,17 @@ p {
   max-height: 505px;
   overflow: auto;
 }
+.location-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0 16px;
+  font-size: 11px;
+}
+.location-pages button {
+  min-height: 36px;
+}
 .place-list li {
   border: 1px solid var(--border);
   border-radius: 8px;

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createMarkerLayer } from './markers';
 import L from 'leaflet';
 import type { FeatureCollection } from 'geojson';
 import type { Camera, Point, Workspace } from '../domain/types';
@@ -147,7 +148,6 @@ export function MapView(props: Props) {
   useEffect(() => {
     const m = map.current;
     if (!m || !ready) return;
-    const { places, settings } = props.workspace;
     const group = L.layerGroup().addTo(m);
     const frame = longitudeFrame(places);
     const middle = places.length
@@ -160,6 +160,43 @@ export function MapView(props: Props) {
       p.lat,
       frame.unwrap(p.lon) + offset,
     ];
+    const shape = visualization(places, settings.mode);
+    for (const [a, b] of shape.edges) {
+      const points = geodesicLine({ ...a, lon: position(a)[1] }, b);
+      L.polyline(points, {
+        color: settings.lineColor,
+        weight: settings.lineWidth,
+        opacity: 0.85,
+        interactive: false,
+      }).addTo(group);
+    }
+    if (settings.fill && shape.canFill) {
+      // Outline is sampled geodesically; fill remains a visual planar approximation.
+      L.polygon(shape.polygon.map(position), {
+        stroke: false,
+        fillColor: settings.lineColor,
+        fillOpacity: 0.12,
+        interactive: false,
+      }).addTo(group);
+    }
+    return () => {
+      group.clearLayers();
+      group.remove();
+    };
+  }, [
+    ready,
+    places,
+    settings.mode,
+    settings.lineColor,
+    settings.lineWidth,
+    settings.fill,
+    camera.lon,
+  ]);
+
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !ready) return;
+    const group = L.layerGroup().addTo(m);
     if (settings.theme === 'grid' && countries)
       L.geoJSON(countries, {
         style: {
@@ -186,83 +223,31 @@ export function MapView(props: Props) {
         interactive: false,
       }).addTo(group);
     }
-    const shape = visualization(places, settings.mode);
-    for (const [a, b] of shape.edges) {
-      const points = geodesicLine({ ...a, lon: position(a)[1] }, b);
-      L.polyline(points, {
-        color: settings.lineColor,
-        weight: settings.lineWidth,
-        opacity: 0.85,
-        interactive: false,
-      }).addTo(group);
-    }
-    if (settings.fill && shape.canFill) {
-      // Outline is sampled geodesically; fill remains a visual planar approximation.
-      L.polygon(shape.polygon.map(position), {
-        stroke: false,
-        fillColor: settings.lineColor,
-        fillOpacity: 0.12,
-        interactive: false,
-      }).addTo(group);
-    }
     return () => {
       group.clearLayers();
       group.remove();
     };
-  }, [ready, props.workspace, countries]);
+  }, [ready, countries, places, settings.theme, settings.boundaries]);
 
+  const markerLayer = useRef<ReturnType<typeof createMarkerLayer> | null>(null);
   useEffect(() => {
     const m = map.current;
     if (!m || !ready) return;
-    const group = L.layerGroup().addTo(m);
-    const frame = longitudeFrame(places);
-    const middle = places.length
-      ? (Math.min(...places.map((p) => frame.unwrap(p.lon))) +
-          Math.max(...places.map((p) => frame.unwrap(p.lon)))) /
-        2
-      : 0;
-    const offset = 360 * Math.round((m.getCenter().lng - middle) / 360);
-    const position = (p: Point): L.LatLngTuple => [
-      p.lat,
-      frame.unwrap(p.lon) + offset,
-    ];
-    if (settings.markers)
-      places.forEach((p, i) => {
-        const element = document.createElement('div');
-        element.className = `marker-number ${selectedId === p.id ? 'selected' : ''}`;
-        element.style.backgroundColor = settings.markerColor;
-        element.textContent = String(i + 1);
-        const icon = L.divIcon({
-          html: element,
-          className: 'geolens-marker',
-          iconSize: [32, 38],
-          iconAnchor: [16, 36],
-        });
-        const marker = L.marker(position(p), {
-          icon,
-          title: `${i + 1}. ${p.name}`,
-          alt: `Select ${p.name}`,
-          keyboard: true,
-          zIndexOffset: selectedId === p.id ? 1000 : 0,
-        })
-          .on('click', () => current.current.onSelect(p.id))
-          .addTo(group);
-        marker.getElement()?.setAttribute('aria-label', `${i + 1}. ${p.name}`);
-        if (settings.labels) {
-          const label = document.createElement('span');
-          label.textContent = p.name;
-          marker.bindTooltip(label, {
-            permanent: true,
-            direction: 'top',
-            offset: [0, -35],
-            className: 'place-label',
-          });
-        }
-      });
+    const layer = createMarkerLayer(m, (id) => current.current.onSelect(id));
+    markerLayer.current = layer;
     return () => {
-      group.clearLayers();
-      group.remove();
+      layer.remove();
+      markerLayer.current = null;
     };
+  }, [ready]);
+  useEffect(() => {
+    markerLayer.current?.update({
+      places,
+      selectedId,
+      markers: settings.markers,
+      labels: settings.labels,
+      color: settings.markerColor,
+    });
   }, [
     ready,
     places,
