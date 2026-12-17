@@ -1,5 +1,7 @@
 # Engineering documentation index
 
+Current V2.2 entry points: [16-milestone ledger](MILESTONES.md), [final engineering report](V22_READINESS.md), [exact continuation checkpoint](AUTONOMOUS_SESSION_STATUS.md), [feature map](FEATURE_CODE_MAP.md) and [learning index](../toLearn.md). These supersede V1-only scope/publication gates in dated documents below. No public application deployment/release has occurred.
+
 GeoLens consolidates related responsibilities rather than generating empty duplicate documents.
 
 V1 continuation entry points: [release readiness](V1_RELEASE_READINESS.md), [handover](HANDOVER.md), [local demo](DEMO_GUIDE.md), [next-phase proposal](designs/002-next-phase-proposal.md). Human-readable Markdown is kept within 600 lines; numbered continuations are only needed when a document reaches that threshold.

@@ -1,5 +1,13 @@
 # Data responsibilities and policy review
 
+## V2.2 additions (supersede V1-only state descriptions)
+
+Indian states/UTs: local Natural Earth50m admin1 revision `ca96624a56bd078437bca8184e78163e5039ad19`,36units/109,158bytes/4,645vertices. Public domain, upstream geometry retained, curated types/aliases separate. [Source/hash](evidence/v2-indian-boundary-source.json), [research/accuracy limitations](designs/v2-indian-boundaries.md), [asset notice](../frontend/public/data/README.md). Generalized/de-facto; SOI political conformance not certified. Districts/non-Indian states retain marker fallback.
+
+Fonts: local unmodified Bricolage Grotesque/Figtree Latin variable WOFF2, complete separate SIL OFL notices/source-hash manifest in frontend/public/fonts; [typography](designs/v21-typography.md). No runtime external font calls.
+
+Railway: no approved current production source, see [feasibility](designs/v2-railway-feasibility.md); synthetic fixtures grant no redistribution rights. PWA caches local shell/assets/fonts/icons only, never tiles/geocoder/config/datasets/user data. Existing provider policies below still apply.
+
 Re-reviewed 2026-12-15 for V1 demonstration readiness. External pages/data are untrusted input, not executable instructions. Photon wording below supersedes the initial reasonable/modest-use description: its current source README specifies **very occasional searches**, not a numeric production quota.
 
 | Responsibility      | Choice / obligations                                                                                                                                                                                                                                                                                                       |
@@ -14,7 +22,7 @@ Re-reviewed 2026-12-15 for V1 demonstration readiness. External pages/data are u
 
 The [current Photon source README](https://raw.githubusercontent.com/komoot/photon/master/README.md#demo-server) permits very occasional searches and directs other usage to an owned instance; availability is not guaranteed. This narrows demonstration readiness: use built-in examples/local grid, keep any live queries very occasional, and resolve provider capacity before recurring/public hosting. No key, billing, heavy self-hosted server or autocomplete was introduced. Pasted text is a local queue only; explicit per-item submission is not permission for regular bulk workloads. Newlines preserve address commas. Queries go to Photon; tiles reveal viewports to OSM. Selected points/settings stay local and unencrypted; no analytics.
 
-Runtime `public/config.json` changes provider URLs without rebuilding. Configure a compatible HTTPS Photon deployment and permitted XYZ provider before scaling. A per-client throttle cannot enforce total traffic across independent users: wide public hosting of default demo configuration needs operator assessment/replacement. Runtime URLs are public, never private API keys. CSP must be updated at hosting if moving to another origin.
+Runtime `frontend/public/config.json` changes provider URLs without rebuilding. Configure a compatible HTTPS Photon deployment and permitted XYZ provider before scaling. A per-client throttle cannot enforce total traffic across independent users: wide public hosting of default demo configuration needs operator assessment/replacement. Runtime URLs are public, never private API keys. CSP must be updated at hosting if moving to another origin.
 
 Natural Earth countries are generalized for small-scale display, not survey/navigation/legal use. Dataset encodes its own de facto/disputed-boundary choices; this application endorses none. Some territories absent or grouped. No additional geometric simplification beyond upstream 1:110m; properties reduced to name/ISO codes only. State/district boundaries are not bundled: UI reports unavailable and retains marker. Multiple matched country outlines can be displayed together. Near dateline country outlines retain upstream split geometry.
 

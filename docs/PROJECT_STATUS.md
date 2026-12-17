@@ -1,5 +1,7 @@
 # GeoLens project status
 
+**V2.2 current:**14/16completed,0in progress,2blocked (railway source/GitHub publication). Verified source d8a0a65;52Vitest+6native,98browser passes/4explicit skips/0failures,types/lint/format/build,audit0. Final documentation checkpoint follows. See [milestones](MILESTONES.md), [readiness/report](V22_READINESS.md), [next action](AUTONOMOUS_SESSION_STATUS.md). Public source creation authorized; no app deployment/release. All V1 statements below are historical.
+
 **V2 active:** read [AUTONOMOUS_SESSION_STATUS](AUTONOMOUS_SESSION_STATUS.md) and [execution plan](plans/V2_EXECUTION_PLAN.md) for the current autonomous cycle. The approved addendum isolates frontend/package/assets/tests/scripts in `frontend/`; npm commands run there. V2 approves the scoped feature backlog and new public source creation, superseding V1 pending-design/private-creation gates below. Existing visibility remains unchanged; no release/package/app deployment. The following V1 checkpoint is retained as historical starting context.
 
 Checkpoint: 2026-12-15, V1 release-readiness continuation. **Local demonstration candidate ready with known limits. Private GitHub creation/push and hosted CI remain pending sufficient CLI authorization.** No external deployment or release is authorized.

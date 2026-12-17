@@ -1,15 +1,32 @@
-# V2 autonomous checkpoint
+# GeoLens V2.2 continuation checkpoint
 
-Starting revision `32b85e3`, branch main, clean original tree; existing history preserved. V2 mission and restructuring addendum read. Owner authorizes all scoped designs/implementation/tests/commits and a new public source repository; existing visibility unchanged, no releases/packages/deployment. No owner interview required for already approved scope.
+2026-12-17 Asia/Calcutta. All feasible approved local development and verification completed. Current phase V2-M15: external publication blocker. **14/16milestones completed,0in progress,2blocked** (M12real railway source, M15GitHub publication). Authoritative detail: [MILESTONES](MILESTONES.md), [readiness/report](V22_READINESS.md).
 
-Current task: frontend directory migration verified, final documentation/check/commit gate in progress. Plan/design/internal review: [V2_EXECUTION_PLAN](plans/V2_EXECUTION_PLAN.md). npm ci from unchanged lock, types/lint/format/build and all8unit/integration +15browser regressions passed from frontend; production asset hashes unchanged. Dev server HTTP200 for HTML/module/config/country asset; stopped the temporary server. Evidence v2-migration.json. Backend reserved README only, V1 storage key/schema preserved.
+## Commits and working state
 
-Observed baseline: types/lint/format/build exit0; 2 Vitest +6 native tests pass;15 production-browser tests pass in30.3s; audit0 known advisories. Node26/Windows, ~2GB free RAM, one worker. Existing root benchmark was refreshed by the baseline browser test; preserve original record and save fresh dated V2 copy before migration.
+- Migration `2f998de`; performance `477b2b9`; railway foundation `c1c15f9`; integrated responsive/spatial/workspace/PWA source and evidence **`d8a0a65`**. All prior history preserved, main branch.
+- Final documentation/checkpoint commit follows the source commit; read `git log -1 --oneline` for its exact own hash. No runtime changes after verified integration. Final Git status must be clean; publication remains unperformed.
+- Application/package/assets/tests/scripts in frontend; backend README only. Root generated folders remain ignored. No reset/deletion of user data, visibility change, force push, release/package/store/app deployment or paid resources.
 
-Parallel work: boundary-source research and railway-source feasibility agents, disjoint docs initially. They will own specific frontend feature/test/data paths only after migration completes; root owns shared integration. No claim of independent final review.
+## Observed verification
 
-External status: no origin. CLI still fine-grained PAT, no GH_TOKEN/GITHUB_TOKEN/config override. Connector now exposes repository reads; intended pratiklachwani7-prog/GeoLens lookup404. Creation not retried with unchanged credential. No live provider calls in tests. Root screenshot/ remains absent.
+-52Vitest cases in10files +6native Node cases passed.
+-3engines/102scheduled browser cases: **98passed,4explicit skips,0failures/flaky**. Chromium34pass; Firefox32pass+2PWA skips; WebKit32pass+2PWA skips. Evidence `evidence/v22-cross-browser.json`.
+-Each engine:14widths320–1920 ×5destinations, landscape coordinate entry, dark axe checks390/768/1440, real file/storage/group/keyboard/provider workflows. Continuous resizing/intermediate widths and200%CSS text entry pass; browser-toolbar zoom/physical virtual keyboards remain manual, not claimed.
+-TypeScript/build/lint/format pass. Audit0advisories; bounded secret/local-link/Markdown600line scan no findings. Verbatim upstream OFL notices retain two original EOL spaces; .gitattributes scopes that whitespace exception only to those license texts.
+-Final1000labeled fixtures: desktop restore530ms/select84ms/hull218ms;390pxphone575/102/183ms. Local budgets satisfied, one run/scenario with automation/paint overhead, no universal/field performance claim. Final evidence files `v2-performance-v22-final-desktop.json` and `v2-performance-v22-final-mobile.json`.
+-Actual generated app screenshots reviewed for all5destinations light/dark phone/tablet/desktop and detailed map widths320/390/430/768/1024/1280/1440/1920. Files in evidence/v21; no public tile/search calls or user-provided screenshot claim. Interrupted old artifact refreshes retained in evidence/v22-retained; original historical evidence bytes restored.
 
-Next exact action: record baseline evidence and commit plan; Git-move frontend source/config/tests/assets/scripts into frontend, reserve backend README, repair CI/output/docs paths, install from preserved lock, rerun complete migration suite and commit dedicated refactor. Then continue performance → boundary → spatial → workspace → UX → rail/quality work; do not stop after relocation.
+## Implemented scope and limits
 
-Remaining workstreams and acceptance: execution plan table. Record every meaningful slice's actual checks, commit and next task here. Never mark V2 complete with major approved items unfinished.
+Five destinations/one map, local licensed fonts/tokens/themes/units/sheets; stable marker focus/bounded labels/paged list/drag+keyboard ordering/reduced motion; local36Indian regions independently styled/fitted; bounded spherical area/pairs/extremes/extent/radius/click measurement; named collections/groups/backup/recovery/untrusted JSON/CSV/GeoJSON; bounded PWA manifest/icons/shell cache/passive update. Existing V1 key/schema preserved with optional validated additions. All5original modes retained. Learning001–034 preserved/extended; none marked studied.
+
+Real railway source remains blocked by rights/provenance/freshness;17synthetic normalization/graph cases are the completed foundation, no current trains/live tracking/track geometry. Indian source is generalized/de-facto, not SOI certified. Provider aggregate capacity/policy and actual device/hosting checks remain release gates. PWA warmed shell works in Chromium; no tile/provider/config/dataset/user cache, no full offline maps. No actual device/store/native SDK work claimed.
+
+## External blocker and exact next action
+
+CLI account pratiklachwani7-prog still uses fine-grained PAT, no GH_TOKEN/GITHUB_TOKEN/config overrides; no origin. Connected GitHub target lookup404; prior creation403 not retried with unchanged credential. No push/remote SHA/hosted CI verified.
+
+Owner action when available: authorize a GitHub CLI credential able to create a new repository and write its contents/workflow (for example complete `gh auth login --web --hostname github.com --git-protocol https --scopes repo,workflow`, then verify CLI switched credentials), or create the **new empty public GeoLens** repository and grant the CLI access. Do not change an existing visibility or overwrite unrelated history.
+
+After capability changes: inspect intended owner/repo/visibility/history, connect origin, normally push main/set upstream, compare local/remote SHA and inspect actual hosted CI. Keep app deployment/releases/packages separately unauthorized. Do not repeat benchmarks/live providers/implemented milestones merely to resume. Railway work resumes only with a suitable permitted, attributable and sufficiently reliable source.

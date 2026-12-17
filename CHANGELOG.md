@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — V2.2 verified local continuation (2026-12-17)
+
+- Completed the five-destination responsive cartographic redesign, local licensed fonts, themes, units and accessible sheets/navigation.
+- Integrated36Indian source regions, bounded advanced geometry/radius/measurement, saved workspaces/groups/recovery and validated JSON/CSV/GeoJSON.
+- Preserved marker focus; bounded dense labels and list DOM. Final1000labeled desktop restore530ms/select84ms, phone575/102ms in local fixtures.
+- Added bounded PWA shell/passive-update readiness and synthetic railway foundations; real timetable source and GitHub creation remain blocked.
+- Verified52Vitest+6native and98browser passes across3engines,4explicit PWA skips; no deployment/release published. See docs/V22_READINESS.md for exact limits/evidence.
+
 ## Unreleased
 
 ### V1 readiness continuation — 2026-12-15

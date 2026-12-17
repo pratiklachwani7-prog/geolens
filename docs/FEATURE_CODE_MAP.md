@@ -1,4 +1,25 @@
-# Phase 1 traceability
+# GeoLens feature traceability
+
+## V2.2 current implementation
+
+Rows supersede historical V1-only statements below. Actual final evidence: [readiness](V22_READINESS.md). Source paths relative to frontend/src; tests in frontend/tests. Implementation is distinct from milestone completion.
+
+| Feature | Source / action-to-output | Tests / learning |
+|---|---|---|
+| Five destinations/responsive | App → ui/ExplorerShell hash → one reducer/map; styles.css tokens/fonts/sheets | navigation-v21/visual-v21/viewport-flow;031/032 |
+| Markers/performance | map/markers registry; bounded labels+selected pin, all markers retained | dense-labels/performance-regressions;027 |
+| Motion/reorder | explicit App token → bounded SVG; PlaceList pointer capture/PlaceCard keyboard moves | creation-motion/reorder-v22;031 |
+| Indian36regions | features/boundaries/indianRegions.ts, indianBoundaries.ts, IndianBoundaryPanel.tsx → lazy local data/pane/style/fit | indian-boundaries/geospatial-v2/country regression;028 |
+| Spatial intelligence | features/spatial/analysis.ts, measurements.ts, polygon.ts, SpatialTools.tsx → radius/temporary clicks |12pure spatial-v2 and geospatial browser;029 |
+| Saved/group recovery | features/workspaces/library.ts, WorkspacePanel.tsx; features/groups/groups.ts, GroupPanel.tsx → backup/collection/visibility/colors | pure and real workspaces-v2 journeys;030 |
+| File interchange | features/workspaces/interchange.ts → bounded parse/validate/dedupe/persist; native Blob export | import-export-v2/real uploads/downloads/race/storage denial;030 |
+| Preferences | validated geolens.preferences.v1 → semantic dark/light and SpatialInfo km/mi | navigation/visual checks;031 |
+| Railway foundation | features/railway/railway.ts, graph.ts → synthetic normalization/bounded Dijkstra only |17pure cases;033; production source blocked |
+| PWA shell | pwa.ts/public manifest/icons/sw.js → bounded local cache/passive update |7worker cases/Chromium offline+two-tab update;034 |
+
+Backend is documentation-only. No accounts/cloud service, road routing, real timetable feed or public app deployment. Exact paths/caveats/official sources and exercises are in learning modules.
+
+## Historical V1 mapping
 
 Requirements and failure/acceptance design are in DEVELOPMENT_PLAN. Evidence commands/results are in evidence/VERIFICATION.md; actual remote/CI revision is in PROJECT_STATUS. Tests execute real browser controls with deterministic service fixtures, not public tile requests.
 
@@ -18,4 +39,4 @@ Requirements and failure/acceptance design are in DEVELOPMENT_PLAN. Evidence com
 | F12 persistence              | `readLocal`, immediate App save, `restoreWorkspace`, native reset dialog                                        | native corrupt schema/colors/coordinates and browser reload/immediate-save/camera/storage denial/reset; origin-local unencrypted storage, no backup                             |
 | F13 responsive/accessibility | `styles.css`, native labeled controls/dialog, marker names, map/list alternatives, reduced-motion and skip link | desktop1440/mobile375 axe, keyboard Escape and controls, no horizontal overflow; Chromium only, no full manual screen-reader certification                                      |
 
-No road/rail routing, accounts, cloud/database, import/export or collaboration are implemented. These remain in ROADMAP and the approval-pending next-phase proposal. Learning entries GL-LEARN-001…024 and learning/CODE_WALKTHROUGHS explain existing features; GL-LEARN-025 covers V1 publication authentication diagnosis. Fresh continuation verification is in V1_RELEASE_READINESS; production features were not rebuilt.
+Historical V1 scope: road/rail routing, accounts, cloud/database and collaboration were absent; import/export was added in V2. Learning001–025 remains preserved,026–034 covers the continuation. Current implementation/evidence is listed above.

@@ -1,5 +1,7 @@
 # GeoLens development contract
 
+V2.2 current scope/acceptance is tracked in [MILESTONES](MILESTONES.md), with [final report](V22_READINESS.md) and [responsive design/review/plan](designs/v21-responsive-design.md). The approved V2/V2.1/V2.2 briefs supersede older future-design/private-publication gates below. Preserve the historical V1 contract while using current verified evidence.
+
 Design reviewed internally on 2026-12-14; progression authorized by the owner's initiation brief. No production feature code existed at review. Scope: Phase 1 only.
 
 Publication amendment, 2026-12-15: the owner superseded the initial public-repository plan with a **private `GeoLens`** repository, normal main/upstream push and remote/CI verification. Preserve `ba41c5c` and history; no force-push, existing visibility changes, release creation, packages or external deployment. New-phase work is proposal-only until approved.

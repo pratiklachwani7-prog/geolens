@@ -1,72 +1,63 @@
 # GeoLens
 
-**Don't just navigate geography. Understand it.**
-
-A local geospatial workspace for seeing how places relate: ordered connections, closed outlines, all-pairs comparisons, convex hulls, geographical distances and compass ordering. Source, verification and publication status are in [PROJECT_STATUS](docs/PROJECT_STATUS.md). State/district boundary coverage remains partial; supported country outlines are included.
-
-V1 is the preserved baseline; the approved V2 cycle is active. The application is independently installed/run/tested in `frontend/`; `backend/` is reserved, with no server runtime. Current work/verification: [autonomous checkpoint](docs/AUTONOMOUS_SESSION_STATUS.md) and [execution plan](docs/plans/V2_EXECUTION_PLAN.md). V2 authorizes new public source repository creation and normal pushes, without altering existing visibility; releases/packages/public app deployment remain outside scope. The V1 [readiness checklist](docs/V1_RELEASE_READINESS.md) and [demo guide](docs/DEMO_GUIDE.md) describe the starting behavior.
+A local geographic workspace for collecting places, exploring their arrangement and keeping maps on your device. React/Leaflet frontend; no account or running backend.
 
 ## Run locally
 
-Use Node 26 or later, npm and a modern browser. Node 26 is required for the native TypeScript test runner used here; Node 26.13.0 was verified locally.
+Node26+, npm and Git. All application commands run inside frontend:
 
-```sh
+```powershell
 cd frontend
 npm ci
 npm run dev
 ```
 
-Open the localhost URL printed by Vite (normally http://127.0.0.1:5173). Development is local; no account, API key, backend or database required. `npm run build` produces `dist`; `npm run preview` serves the production build locally.
+Open the local URL printed by Vite. Built-in examples and **Local grid** work without public tile/geocoder calls. Ordinary search is explicit and results require confirmation. Queries leave the browser for the configured provider; do not send private addresses.
 
-All npm commands below execute from rontend/. Root docs/policies/CI remain project-wide; ackend/ is reserved with no runtime.
+## Explore
 
-## Verification
+- **Home:** find a place, custom pin, path, area, import and continue current map.
+- **Maps:** select/focus/reorder places, five visualization modes, distance/bearing/perimeter/pairs, advanced spatial tools, radius and temporary click measurements. Phone details sheet supports buttons, keyboard and dragging.
+- **New pin:** deliberate worldwide search, pasted local queue, coordinates and custom-point editing. Map drop has coordinate-entry alternative.
+- **Layers:** basemap, markers/labels/countries,36Indian states/UTs independently styled/fitted, local groups, app theme and km/mi display.
+- **Saved:** actual named local maps with save/open/rename/duplicate/delete recovery, previous save, JSON/CSV/GeoJSON imports and exports. Keep exported backups: browser storage is local, unencrypted and can be cleared or evicted.
 
-```sh
+Connected path stays open; closed shape follows order; convex hull ignores interior/order; all-to-all is limited50points. Lines are geographic connections, never road/rail travel routes. Spherical calculations/generalized fills are not surveying tools. Dense maps keep all points but sample permanent labels; select any pin for its name. Lists show100rows/page; move buttons remain alternatives to dragging.
+
+## Verify
+
+```powershell
+cd frontend
 npm run typecheck
 npm run lint
 npm test
+npm run format:check
 npm run build
-npx playwright install chromium --only-shell
 npm run test:e2e
+npx playwright install firefox webkit
+npm run test:compat
 npm audit
+python scripts/verify-repository.py
 ```
 
-Browser tests intercept external services. They must never consume public tile/search capacity. Scripts use one worker for constrained machines. `npm run perf` records local algorithm timings; it is not a promise of unlimited marker capacity. Formatting: `npm run format` / `npm run format:check`.
+One test/browser worker; automated tests intercept public map/search services. Browser tests use the production preview. Compatibility config covers Chromium/Firefox/WebKit; engines install into Playwright's standard user cache. Actual device/zoom/keyboard/store testing remains a separate checklist. [Latest evidence and limitations](docs/V22_READINESS.md), [16milestones](docs/MILESTONES.md), [continuation checkpoint](docs/AUTONOMOUS_SESSION_STATUS.md).
 
-Browser tests serve the production build: run `npm run build` before `npm run test:e2e`. Test reports are generated under `playwright-report/`; `npx playwright show-report` opens them. Tests may refresh local screenshot/performance evidence; CI uploads its evidence as artifacts.
+Profiler (unique evidence name; never overwrites an existing run): `node scripts/profile-workspaces.mjs my-desktop-run`, or append `mobile` for390px fixtures. Timings include automation/paint overhead, not field Core Web Vitals.
 
-## Use the workspace
+## Data, privacy and readiness
 
-1. Start with **Try five Indian cities**, or search a name and confirm the right candidate. Nothing is added merely because it is the first search result.
-2. **Paste list** accepts newlines; enable comma splitting only for simple names. Prepare list, Search next, choose a match or Skip for every item.
-3. **Coordinates** adds a named decimal point. **Drop a pin** enables one click/tap; custom points can be edited and renamed. Escape cancels placement.
-4. Use **Arrange by** for north/south/east/west/original order. Up/down buttons create a custom order. Focus moves to a place; Fit places frames the set; India view resets the camera.
-5. Choose Markers only, Connected path, Closed shape, All-to-all or Convex hull. An ordered shape follows your list; a hull encloses outer points independently of order. Lines represent geography, never actual travel routes.
-6. Open **Map appearance** for colors, line width, labels, fill, country boundaries or the local grid basemap. Open the distance details for consecutive legs, bearings and bounded pairwise comparisons.
-7. The current workspace saves locally. Clear all removes points; Reset workspace also resets styling/camera. Both ask for in-app confirmation. Browser site-data clearing also removes the workspace.
+Default raster tiles: OpenStreetMap standard, visible attribution, normal browser caching, no prefetch/offline download. Photon public demo is for **very occasional manual searches**, no availability guarantee or aggregate traffic entitlement. No autocomplete/background batch geocoding. Before recurring/public hosting, resolve provider/operator capacity and policy. Runtime `frontend/public/config.json` is public configuration, never credentials. [Providers/terms](docs/DATA_PROVIDERS.md).
 
-Keyboard: native form/buttons, map arrow/zoom controls, marker Enter selection, up/down reorder buttons and a coordinate alternative to map clicking. Mobile has Show/Hide panel; Expand map enlarges the canvas, Escape exits. [Known limitations](docs/KNOWN_LIMITATIONS.md).
+Natural Earth country/state outlines are pinned, public domain, generalized/de-facto;36Indian source units, no districts/non-Indian states. SOI political conformity is not certified; licenses/disclaimers do not establish accuracy/compliance. [Source research](docs/designs/v2-indian-boundaries.md).
 
-![GeoLens local-grid example workspace](docs/evidence/desktop.png)
+PWA manifest/icons and bounded local shell cache are implemented. Warmed controlled visits can reload the shell offline; no full offline maps, tiles, geocoder/config/dataset/user-data caching. Updates wait for app tabs to close, without forced reload. [Mobile/PWA limits and future Capacitor plan](docs/designs/v21-mobile-readiness.md). No native SDK/store publishing or app deployment performed.
 
-Screenshot uses local Natural Earth geography; no public tiles were requested by the automated capture. [Mobile capture](docs/evidence/mobile.png).
+Railway research and17synthetic schedule/graph tests exist. Real timetable search is blocked by source rights/provenance/freshness; no fictional schedules/live tracking/verified track geometry. [Research](docs/designs/v2-railway-feasibility.md).
 
-## Provider and privacy notice
+## Repository and learning
 
-Search uses the [Photon demo](https://github.com/komoot/photon#demo-server). Its current source documentation permits **very occasional searches** and gives no availability guarantee; for other usage it directs projects to their own instance. Submit queries manually; pasted lists require one explicit search and selection per item. The built-in cities/local-grid demonstration needs no live geocoding. Search sends the query to Photon; avoid confidential personal addresses. OpenStreetMap receives the viewed tile area/IP/referrer under its [tile policy](https://operations.osmfoundation.org/policies/tiles/). No offline tile downloads, analytics or background geocoding. Recurring/public hosting needs a provider/operator decision; per-browser spacing is not an aggregate usage entitlement.
+`frontend/` contains app/package/assets/tests/scripts. `backend/README.md` reserves future architecture only; no server/database/authentication is needed. Root holds docs/policies/GitHub workflow. History is preserved. New public source-repository creation/push is authorized; unchanged CLI creation permissions still block publication. No existing visibility changes, force push, release/package/public app deployment or paid service.
 
-Workspace points, styles and camera stay in browser-local storage, which is unencrypted. Clearing site data removes them. Country outlines use Natural Earth; states may have no outline. Boundary choices and coarse geometry are not legal or sovereignty claims. [Provider details and licenses](docs/DATA_PROVIDERS.md).
+[Feature-to-code map](docs/FEATURE_CODE_MAP.md) · [Dependency catalog](docs/DEPENDENCY_CATALOG.md) · [Learning handbook](toLearn.md) · [ADRs](docs/adr/001-lightweight-spatial-workspace.md) · [Handover](docs/HANDOVER.md) · [Documentation index](docs/README.md).
 
-## Engineering and learning
-
-- [Product, architecture, design and acceptance](docs/DEVELOPMENT_PLAN.md)
-- [Architectural decisions](docs/adr/001-lightweight-spatial-workspace.md)
-- [Future roadmap](docs/ROADMAP.md)
-- [Learning handbook](toLearn.md) and [reading order](docs/learning/STUDY_GUIDE.md)
-- [Agent continuation](AGENTS.md)
-- [Feature-to-code map](docs/FEATURE_CODE_MAP.md), [code walkthroughs](docs/learning/CODE_WALKTHROUGHS.md), [dependency catalog](docs/DEPENDENCY_CATALOG.md)
-- [Documentation index](docs/README.md), [deployment](docs/DEPLOYMENT_GUIDE.md), [troubleshooting](docs/TROUBLESHOOTING.md)
-- [Handover](docs/HANDOVER.md), [V1 readiness](docs/V1_RELEASE_READINESS.md), [next-phase design proposal](docs/designs/002-next-phase-proposal.md) (approval required before implementation)
-
-MIT applies to original code. OpenStreetMap data and Natural Earth data retain separate terms. This project is unaffiliated with the existing GeoLens geospatial catalog product; naming collision is documented for future branding review.
+MIT applies to original code; datasets and self-hosted fonts retain separate notices. No affiliation with other products named GeoLens; naming collision remains documented for future branding review.

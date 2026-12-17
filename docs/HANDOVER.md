@@ -1,5 +1,7 @@
 # GeoLens handover
 
+**V2.2 final handover:**14/16completed,0in progress,2external blockers; source d8a0a65,rail foundation c1c15f9. Clean final docs checkpoint follows. Read [checkpoint](AUTONOMOUS_SESSION_STATUS.md), [milestones](MILESTONES.md), [report](V22_READINESS.md). Run npm in frontend; resume only external GitHub/railway blockers when access/data change. No app deployment/visibility changes. V1 content below is historical.
+
 V2 supersedes this V1 handover: current task/approvals/checks are in [AUTONOMOUS_SESSION_STATUS](AUTONOMOUS_SESSION_STATUS.md). Source/package/config/tests/assets/helpers are under frontend; npm runs there. Existing modules/key/schema/history preserved. The V2 feature backlog and internal design progression are approved; public source creation is authorized for a new repo only, without changing an existing visibility. V1-only design gates below are historical, not new approval requirements.
 
 Date: 2026-12-15. Continue the existing project, not a scaffold. Read AGENTS, PROJECT_STATUS and V1_RELEASE_READINESS first. Preserve `ba41c5c`, its ancestors and all verified feature behavior.
