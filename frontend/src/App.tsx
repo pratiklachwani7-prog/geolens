@@ -19,6 +19,14 @@ import { SpatialInfo } from './ui/SpatialInfo';
 import { ConfirmDialog } from './ui/ConfirmDialog';
 import { PlaceList } from './ui/PlaceList';
 import { ModeIcon } from './ui/ModeIcon';
+import { ExplorerShell, useDestination } from './ui/ExplorerShell';
+import { WorkspacePanel } from './features/workspaces/WorkspacePanel';
+import { GroupPanel } from './features/groups/GroupPanel';
+import { visiblePlaces } from './features/groups/groups';
+import { IndianBoundaryPanel } from './features/boundaries/IndianBoundaryPanel';
+import { findIndianRegion } from './features/boundaries/indianRegions';
+import type { ExplorationSettings, Workspace } from './domain/types';
+import { SpatialTools } from './features/spatial/SpatialTools';
 
 const modes: {
   id: Mode;
@@ -68,6 +76,29 @@ function readLocal() {
 }
 
 export default function App() {
+  const [destination, navigate] = useDestination();
+  const [preferences, setPreferences] = useState<{
+    theme: 'light' | 'dark';
+    units: 'km' | 'mi';
+  }>(() => {
+    try {
+      const raw = JSON.parse(
+        localStorage.getItem('geolens.preferences.v1') ?? '{}',
+      );
+      return {
+        theme: raw.theme === 'dark' ? 'dark' : 'light',
+        units: raw.units === 'mi' ? 'mi' : 'km',
+      };
+    } catch {
+      return { theme: 'light', units: 'km' };
+    }
+  });
+  useEffect(() => {
+    document.documentElement.dataset.theme = preferences.theme;
+  }, [preferences.theme]);
+  const [measuring, setMeasuring] = useState(false),
+    [measured, setMeasured] = useState<Point[]>([]),
+    [locating, setLocating] = useState(false);
   const [snapshot] = useState(readLocal);
   const [workspace, dispatch] = useReducer(transition, snapshot.workspace);
   const [storageWarning, setStorageWarning] = useState(snapshot.warning),
@@ -81,6 +112,7 @@ export default function App() {
     [collapsed, setCollapsed] = useState(false),
     [sort, setSort] = useState<SortOrder>('custom');
   const [request, setRequest] = useState<MapRequest>({ type: 'fit', token: 0 });
+  const [creationToken, setCreationToken] = useState(0);
   const [confirmation, setConfirmation] = useState<'clear' | 'reset' | null>(
     null,
   );
@@ -97,11 +129,15 @@ export default function App() {
     (camera: Camera) => dispatch({ type: 'camera', camera }),
     [],
   );
-  const editPlace = useCallback((place: Place) => {
-    setTab('coordinates');
-    setEditing(place);
-    setPinMode(false);
-  }, []);
+  const editPlace = useCallback(
+    (place: Place) => {
+      navigate('new');
+      setTab('coordinates');
+      setEditing(place);
+      setPinMode(false);
+    },
+    [navigate],
+  );
   const removePlace = useCallback(
     (id: string) => {
       dispatch({ type: 'remove', id });
@@ -250,206 +286,250 @@ export default function App() {
     () => createGeocoder(config.photonUrl),
     [config.photonUrl],
   );
+
   const activeMode = modes.find((m) => m.id === workspace.settings.mode)!;
-  return (
-    <div className={`app ${expanded ? 'expanded' : ''}`}>
-      <a className="skip-link" href="#workspace-panel">
-        Skip to location controls
-      </a>
-      <header className="app-header">
-        <a href="./" className="brand" aria-label="GeoLens home">
-          <svg aria-hidden="true" viewBox="0 0 40 40">
-            <path d="m7 31 11-23 15 23Z" />
-            <circle cx="18" cy="8" r="4" />
-            <circle cx="7" cy="31" r="4" />
-            <circle cx="33" cy="31" r="4" />
-          </svg>
-          <span>
-            GeoLens<span className="brand-dot">.</span>
-          </span>
-        </a>
-        <div className="header-divider" />
-        <span className="header-title">Spatial explorer</span>
-        <div className="local-status">
-          <span aria-hidden="true" /> Local workspace
+  const exploration: ExplorationSettings = workspace.exploration ?? {
+    boundaryIds: [],
+    boundaryStyle: {
+      fillColor: '#4f63d8',
+      outlineColor: '#2b3a9e',
+      opacity: 0.18,
+      weight: 2,
+    },
+    radius: { centerId: null, km: 10, visible: false, color: '#4f63d8' },
+  };
+  const replace = (next: Workspace) =>
+    dispatch({ type: 'replace', workspace: next });
+  const updateExploration = (changes: Partial<ExplorationSettings>) =>
+    replace({ ...workspace, exploration: { ...exploration, ...changes } });
+  const mapWorkspace = useMemo(
+    () => ({ ...workspace, places: visiblePlaces(workspace) }),
+    [workspace],
+  );
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        'geolens.preferences.v1',
+        JSON.stringify(preferences),
+      );
+    } catch {
+      /* Session preferences remain usable when storage is unavailable. */
+    }
+  }, [preferences]);
+  const fitBoundaries = (ids: string[]) => {
+    const regions = ids.map(findIndianRegion).filter((r) => !!r);
+    if (!regions.length) return;
+    setRequest((r) => ({
+      type: 'bounds',
+      bounds: [
+        Math.min(...regions.map((r) => r.bounds[0])),
+        Math.min(...regions.map((r) => r.bounds[1])),
+        Math.max(...regions.map((r) => r.bounds[2])),
+        Math.max(...regions.map((r) => r.bounds[3])),
+      ],
+      token: r.token + 1,
+    }));
+  };
+  function locate() {
+    if (!navigator.geolocation) {
+      setMessage('Location is unavailable. Add coordinates instead.');
+      return;
+    }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLocating(false);
+        setTab('coordinates');
+        navigate('new');
+        addCustom(
+          { lat: position.coords.latitude, lon: position.coords.longitude },
+          'My location',
+        );
+      },
+      () => {
+        setLocating(false);
+        setMessage(
+          'Location could not be obtained. You can add coordinates instead.',
+        );
+      },
+      { timeout: 10000, maximumAge: 60000, enableHighAccuracy: false },
+    );
+  }
+  const editor = (
+    <>
+      <div className="entry-tabs" role="group" aria-label="Add locations">
+        {(
+          [
+            { id: 'search', label: 'Search' },
+            { id: 'bulk', label: 'Paste list' },
+            { id: 'coordinates', label: 'Coordinates' },
+          ] as const
+        ).map((t) => (
+          <button
+            key={t.id}
+            aria-pressed={tab === t.id}
+            onClick={() => {
+              setTab(t.id);
+              setEditing(null);
+              setPinMode(false);
+            }}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      {tab === 'coordinates' ? (
+        <CoordinatesForm
+          key={editing?.id ?? 'new'}
+          editing={editing}
+          onSubmit={addCustom}
+          onCancel={() => setEditing(null)}
+          pinMode={pinMode}
+          onDrop={() => {
+            setEditing(null);
+            setMeasuring(false);
+            setPinMode((v) => !v);
+            navigate('map');
+          }}
+        />
+      ) : configReady ? (
+        <SearchPanel
+          key={config.photonUrl}
+          search={geocoder}
+          bulk={tab === 'bulk'}
+          onAdd={add}
+        />
+      ) : (
+        <p role="status">Loading search provider…</p>
+      )}
+    </>
+  );
+  const placeList = (
+    <section className="places-section" aria-labelledby="places-heading">
+      <div className="section-heading">
+        <h2 id="places-heading">
+          Your places <span className="count">{workspace.places.length}</span>
+        </h2>
+        {workspace.places.length > 0 && (
+          <button
+            className="text-button"
+            onClick={() => setConfirmation('clear')}
+          >
+            Clear all
+          </button>
+        )}
+      </div>
+      {workspace.places.length > 0 ? (
+        <>
+          <label className="sort-label">
+            Arrange by
+            <select
+              value={sort}
+              onChange={(e) => {
+                const order = e.target.value as SortOrder;
+                setSort(order);
+                dispatch({
+                  type: 'order',
+                  places: sortPoints(workspace.places, order),
+                });
+              }}
+            >
+              <option value="custom">Custom order</option>
+              <option value="original">Original input order</option>
+              <option value="north">North → South</option>
+              <option value="south">South → North</option>
+              <option value="east">East → West</option>
+              <option value="west">West → East</option>
+            </select>
+          </label>
+          <PlaceList
+            places={workspace.places}
+            selectedId={workspace.selectedId}
+            color={workspace.settings.markerColor}
+            onSelect={select}
+            onFocus={focusPlace}
+            onMove={movePlace}
+            onEdit={editPlace}
+            onRemove={removePlace}
+            onReorder={(places) => {
+              setSort('custom');
+              dispatch({ type: 'order', places });
+            }}
+          />
+        </>
+      ) : (
+        <div className="empty-state">
+          <strong>Start somewhere.</strong>
+          <p>Add places to discover their connections.</p>
+          <button
+            className="secondary"
+            onClick={() => {
+              loadExample();
+              navigate('map');
+            }}
+          >
+            Try five Indian cities
+          </button>
+          <button className="text-button" onClick={() => navigate('new')}>
+            Add your first place
+          </button>
         </div>
-      </header>
-      <main className="workspace-layout">
-        <aside
-          className={`sidebar ${collapsed ? 'collapsed' : ''}`}
-          id="workspace-panel"
-          aria-label="Location workspace"
-        >
-          <div className="sidebar-title">
-            <div>
-              <span className="eyebrow">YOUR GEOGRAPHY, IN FOCUS</span>
-              <h1>Explore the connections.</h1>
-            </div>
-            <button
-              className="collapse-button secondary"
-              onClick={() => setCollapsed((v) => !v)}
-              aria-expanded={!collapsed}
-            >
-              {collapsed ? 'Show panel' : 'Hide panel'}
-            </button>
-          </div>
-          <div className="sidebar-content">
-            <p className="intro">
-              Gather places. Discover their arrangement.
-              <br />
-              See the bigger picture.
-            </p>
-            <div className="entry-tabs" role="group" aria-label="Add locations">
-              {(
-                [
-                  { id: 'search', label: 'Search' },
-                  { id: 'bulk', label: 'Paste list' },
-                  { id: 'coordinates', label: 'Coordinates' },
-                ] as const
-              ).map((t) => (
-                <button
-                  key={t.id}
-                  aria-pressed={tab === t.id}
-                  onClick={() => {
-                    setTab(t.id);
-                    setEditing(null);
-                    setPinMode(false);
-                  }}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-            {tab === 'coordinates' ? (
-              <CoordinatesForm
-                key={editing?.id ?? 'new'}
-                editing={editing}
-                onSubmit={addCustom}
-                onCancel={() => setEditing(null)}
-                pinMode={pinMode}
-                onDrop={() => {
-                  setEditing(null);
-                  setPinMode((v) => !v);
-                }}
-              />
-            ) : configReady ? (
-              <SearchPanel
-                key={config.photonUrl}
-                search={geocoder}
-                bulk={tab === 'bulk'}
-                onAdd={add}
-              />
-            ) : (
-              <p role="status">Loading search provider…</p>
-            )}
-            <section
-              className="places-section"
-              aria-labelledby="places-heading"
-            >
-              <div className="section-heading">
-                <h2 id="places-heading">
-                  Your places{' '}
-                  <span className="count">{workspace.places.length}</span>
-                </h2>
-                {workspace.places.length > 0 && (
-                  <button
-                    className="text-button"
-                    onClick={() => setConfirmation('clear')}
-                  >
-                    Clear all
-                  </button>
-                )}
-              </div>
-              {workspace.places.length > 0 ? (
-                <>
-                  <label className="sort-label">
-                    Arrange by
-                    <select
-                      value={sort}
-                      onChange={(e) => {
-                        const order = e.target.value as SortOrder;
-                        setSort(order);
-                        dispatch({
-                          type: 'order',
-                          places: sortPoints(workspace.places, order),
-                        });
-                      }}
-                    >
-                      <option value="custom">Custom order</option>
-                      <option value="original">Original input order</option>
-                      <option value="north">North → South</option>
-                      <option value="south">South → North</option>
-                      <option value="east">East → West</option>
-                      <option value="west">West → East</option>
-                    </select>
-                  </label>
-                  <PlaceList
-                    places={workspace.places}
-                    selectedId={workspace.selectedId}
-                    color={workspace.settings.markerColor}
-                    onSelect={select}
-                    onFocus={focusPlace}
-                    onMove={movePlace}
-                    onEdit={editPlace}
-                    onRemove={removePlace}
-                  />
-                </>
-              ) : (
-                <div className="empty-state">
-                  <svg viewBox="0 0 80 60" aria-hidden="true">
-                    <path d="m12 45 25-31 30 29-55 2" />
-                    <circle cx="12" cy="45" r="4" />
-                    <circle cx="37" cy="14" r="4" />
-                    <circle cx="67" cy="43" r="4" />
-                  </svg>
-                  <strong>A fresh perspective starts here.</strong>
-                  <p>
-                    Search for your first place, or explore a familiar corner of
-                    India.
-                  </p>
-                  <button className="secondary" onClick={loadExample}>
-                    Try five Indian cities
-                  </button>
-                </div>
-              )}
-            </section>
-            <Appearance
-              settings={workspace.settings}
-              onChange={(settings) => dispatch({ type: 'settings', settings })}
-            />
-            <div className="sidebar-footer">
-              <span>Saved on this device · no account</span>
-              <button
-                className="text-button"
-                onClick={() => setConfirmation('reset')}
-              >
-                Reset workspace
-              </button>
-            </div>
-          </div>
-        </aside>
-        <div className="main-column">
-          <section className="map-section" aria-label="Map exploration">
+      )}
+    </section>
+  );
+  return (
+    <>
+      <ExplorerShell
+        destination={destination}
+        navigate={navigate}
+        theme={preferences.theme}
+        placeCount={workspace.places.length}
+        collapsed={collapsed}
+        onCollapse={() => setCollapsed((v) => !v)}
+        expanded={expanded}
+        onExpand={() => setExpanded((v) => !v)}
+        map={
+          <>
             <div className="map-topbar">
-              <div>
-                <span className="eyebrow">A DIFFERENT POINT OF VIEW</span>
-                <h2>Every place has a relationship.</h2>
+              <div className="map-context">
+                <span className="context-dot" />
+                {pinMode
+                  ? 'Drop a pin'
+                  : measuring
+                    ? 'Click map to measure'
+                    : 'Your world, connected'}
               </div>
               <div className="map-actions">
+                <button
+                  className="secondary"
+                  onClick={() => {
+                    navigate('new');
+                    setCollapsed(false);
+                  }}
+                >
+                  Search places
+                </button>
                 <button className="secondary" onClick={() => askMap('reset')}>
                   India view
                 </button>
                 <button
                   className="secondary"
                   onClick={() => askMap('fit')}
-                  disabled={!workspace.places.length}
+                  disabled={!mapWorkspace.places.length}
                 >
                   Fit places
                 </button>
                 <button
                   className="secondary"
-                  onClick={() => setExpanded((v) => !v)}
+                  onClick={locate}
+                  disabled={locating}
+                >
+                  {locating ? 'Locating…' : 'My location'}
+                </button>
+                <button
+                  className="secondary"
                   aria-pressed={expanded}
+                  onClick={() => setExpanded((v) => !v)}
                 >
                   {expanded ? 'Exit expanded' : 'Expand map'}
                 </button>
@@ -464,25 +544,36 @@ export default function App() {
                 <button
                   key={mode.id}
                   aria-pressed={workspace.settings.mode === mode.id}
-                  onClick={() =>
-                    dispatch({ type: 'settings', settings: { mode: mode.id } })
-                  }
+                  onClick={() => {
+                    setCreationToken((n) => n + 1);
+                    dispatch({ type: 'settings', settings: { mode: mode.id } });
+                  }}
                 >
                   <ModeIcon mode={mode.id} />
-                  {mode.label}
+                  <span>{mode.label}</span>
                 </button>
               ))}
             </div>
-            <div className="map-wrap">
+            <div
+              className={`map-wrap ${creationToken > 0 && workspace.places.length <= 50 ? (creationToken % 2 ? 'path-build-a' : 'path-build-b') : ''}`}
+            >
               {configReady ? (
                 <MapView
-                  workspace={workspace}
+                  workspace={mapWorkspace}
+                  creationToken={creationToken}
                   tileUrl={config.tileUrl}
                   pinMode={pinMode}
                   request={request}
                   onSelect={select}
                   onDrop={drop}
                   onCamera={camera}
+                  measuring={measuring}
+                  measured={measured}
+                  onMeasure={(p) =>
+                    setMeasured((previous) =>
+                      previous.length < 1000 ? [...previous, p] : previous,
+                    )
+                  }
                 />
               ) : (
                 <p className="map-loading" role="status">
@@ -497,31 +588,230 @@ export default function App() {
                   <strong>
                     {pinMode
                       ? 'Click the map to place your pin'
-                      : activeMode.label}
+                      : measuring
+                        ? 'Measurement mode'
+                        : activeMode.label}
                   </strong>
                   <p>
                     {pinMode
-                      ? 'One click adds a custom point. Cancel from Coordinates.'
-                      : activeMode.description}
+                      ? 'One click adds a custom point.'
+                      : measuring
+                        ? 'Click points on the map. Distance is geographical, not a travel route.'
+                        : activeMode.description}
                   </p>
+                  {(pinMode || measuring) && (
+                    <button
+                      className="text-button"
+                      onClick={() => {
+                        setPinMode(false);
+                        setMeasuring(false);
+                      }}
+                    >
+                      Finish map action
+                    </button>
+                  )}
                 </div>
               </div>
-              <div className="map-legend">
-                <span className="legend-point" /> Selected places{' '}
-                <span className="legend-line" /> Geographical connections
-              </div>
             </div>
-          </section>
-          <SpatialInfo
-            places={workspace.places}
-            mode={workspace.settings.mode}
+          </>
+        }
+      >
+        {destination === 'home' && (
+          <div className="home-view">
+            <p className="intro">
+              Collect places. Trace a path.
+              <br />
+              Discover the shape of your world.
+            </p>
+            <div className="home-orbit" aria-hidden="true">
+              <svg viewBox="0 0 280 150">
+                <path d="m25 112 70-68 78 57 77-74" />
+                <path className="orbit-area" d="m25 112 70-68 155-17-77 74Z" />
+                <circle cx="25" cy="112" r="9" />
+                <circle cx="95" cy="44" r="9" />
+                <circle cx="173" cy="101" r="9" />
+                <circle className="orbit-selected" cx="250" cy="27" r="11" />
+              </svg>
+              <span>Every place has a relationship.</span>
+            </div>
+            <button className="primary wide" onClick={() => navigate('new')}>
+              Find a place <span aria-hidden="true">↗</span>
+            </button>
+            <div className="quick-actions">
+              <button
+                className="secondary"
+                onClick={() => {
+                  setTab('coordinates');
+                  navigate('new');
+                }}
+              >
+                Drop a custom pin
+              </button>
+              <button
+                className="secondary"
+                onClick={() => {
+                  dispatch({ type: 'settings', settings: { mode: 'path' } });
+                  navigate('map');
+                }}
+              >
+                Create a path
+              </button>
+              <button
+                className="secondary"
+                onClick={() => {
+                  dispatch({ type: 'settings', settings: { mode: 'hull' } });
+                  navigate('map');
+                }}
+              >
+                Explore an area
+              </button>
+              <button className="secondary" onClick={() => navigate('saved')}>
+                Import a map
+              </button>
+            </div>
+            <div className="overview-card">
+              <span>Current workspace</span>
+              <strong>
+                {workspace.places.length} places, countless perspectives.
+              </strong>
+              <p>Saved locally on this device. No account needed.</p>
+              <button className="text-button" onClick={() => navigate('map')}>
+                Continue exploring →
+              </button>
+            </div>
+            {workspace.places.length === 0 && (
+              <button
+                className="secondary wide"
+                onClick={() => {
+                  loadExample();
+                  navigate('map');
+                }}
+              >
+                Try five Indian cities
+              </button>
+            )}
+            <a className="text-link" href="#saved">
+              Open saved workspaces →
+            </a>
+          </div>
+        )}
+        {destination === 'new' && (
+          <>
+            {editor}
+            {placeList}
+          </>
+        )}
+        {destination === 'map' && (
+          <>
+            {placeList}
+            <SpatialInfo
+              places={mapWorkspace.places}
+              mode={workspace.settings.mode}
+              units={preferences.units}
+            />
+            <SpatialTools
+              places={mapWorkspace.places}
+              selectedId={workspace.selectedId}
+              radius={exploration.radius}
+              onRadiusChange={(radius) => updateExploration({ radius })}
+              measuring={measuring}
+              onMeasuringChange={(value) => {
+                setMeasuring(value);
+                setPinMode(false);
+              }}
+              measured={measured}
+              onClearMeasurements={() => setMeasured([])}
+            />
+          </>
+        )}
+        {destination === 'layers' && (
+          <>
+            <label>
+              App theme
+              <select
+                aria-label="App theme"
+                value={preferences.theme}
+                onChange={(e) =>
+                  setPreferences((p) => ({
+                    ...p,
+                    theme: e.target.value as 'light' | 'dark',
+                  }))
+                }
+              >
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
+            <label>
+              Distance display units
+              <select
+                value={preferences.units}
+                onChange={(e) =>
+                  setPreferences((p) => ({
+                    ...p,
+                    units: e.target.value as 'km' | 'mi',
+                  }))
+                }
+              >
+                <option value="km">Kilometers</option>
+                <option value="mi">Miles</option>
+              </select>
+            </label>
+            <Appearance
+              settings={workspace.settings}
+              onChange={(settings) => dispatch({ type: 'settings', settings })}
+            />
+            <IndianBoundaryPanel
+              selectedIds={exploration.boundaryIds}
+              onSelectionChange={(boundaryIds) =>
+                updateExploration({ boundaryIds })
+              }
+              onFit={fitBoundaries}
+              style={{
+                ...exploration.boundaryStyle,
+                visible: exploration.boundaryStyle.visible ?? true,
+              }}
+              onStyleChange={(style) =>
+                updateExploration({
+                  boundaryStyle: { ...exploration.boundaryStyle, ...style },
+                })
+              }
+            />
+            <GroupPanel
+              workspace={workspace}
+              onChange={replace}
+              onSelectGroup={(id) => {
+                const selected = workspace.places.find((p) => p.groupId === id);
+                if (selected) focusPlace(selected.id);
+              }}
+            />
+            <div className="sidebar-footer">
+              <span>Local preferences · no account</span>
+              <button
+                className="text-button"
+                onClick={() => setConfirmation('reset')}
+              >
+                Reset workspace
+              </button>
+            </div>
+          </>
+        )}
+        {destination === 'saved' && (
+          <WorkspacePanel
+            workspace={workspace}
+            onChange={replace}
+            onOpen={(next) => {
+              replace(next);
+              setEditing(null);
+              setPinMode(false);
+              setMeasuring(false);
+              setMeasured([]);
+              askMap('fit');
+              navigate('map');
+            }}
           />
-          <footer className="main-footer">
-            <span>Don't just navigate geography. Understand it.</span>
-            <span>GeoLens · Phase 1</span>
-          </footer>
-        </div>
-      </main>
+        )}
+      </ExplorerShell>
       <div className="announcements" aria-live="polite" aria-atomic="true">
         {message}
         {message && (
@@ -561,6 +851,6 @@ export default function App() {
           }}
         />
       )}
-    </div>
+    </>
   );
 }

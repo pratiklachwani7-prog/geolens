@@ -1,0 +1,623 @@
+[
+  {
+    "id": "IN-AN",
+    "name": "Andaman and Nicobar Islands",
+    "sourceId": "IND-2474",
+    "sourceIso": "IN-AN",
+    "sourceName": "Andaman and Nicobar",
+    "sourceType": "Union Territory",
+    "kind": "union-territory",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": [
+      "Andaman and Nicobar",
+      "Andaman and Nicobar Islands",
+      "Andaman & Nicobar Islands"
+    ],
+    "bounds": [92.352832, 6.748682, 93.92959, 13.545459],
+    "center": {
+      "lat": 10.1470705,
+      "lon": 93.141211
+    }
+  },
+  {
+    "id": "IN-AP",
+    "name": "Andhra Pradesh",
+    "sourceId": "IND-2441",
+    "sourceIso": "IN-AP",
+    "sourceName": "Andhra Pradesh",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Andhra Pradesh"],
+    "bounds": [76.719483, 12.63264, 84.769629, 19.160588],
+    "center": {
+      "lat": 15.896614,
+      "lon": 80.74455599999999
+    }
+  },
+  {
+    "id": "IN-AR",
+    "name": "Arunachal Pradesh",
+    "sourceId": "IND-3299",
+    "sourceIso": "IN-AR",
+    "sourceName": "Arunachal Pradesh",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Arunachal Pradesh"],
+    "bounds": [91.579351, 26.654794, 97.343547, 29.447143],
+    "center": {
+      "lat": 28.0509685,
+      "lon": 94.461449
+    }
+  },
+  {
+    "id": "IN-AS",
+    "name": "Assam",
+    "sourceId": "IND-2477",
+    "sourceIso": "IN-AS",
+    "sourceName": "Assam",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Assam"],
+    "bounds": [89.687784, 24.132507, 96.007194, 27.993305],
+    "center": {
+      "lat": 26.062905999999998,
+      "lon": 92.847489
+    }
+  },
+  {
+    "id": "IN-BR",
+    "name": "Bihar",
+    "sourceId": "IND-3258",
+    "sourceIso": "IN-BR",
+    "sourceName": "Bihar",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Bihar"],
+    "bounds": [83.323317, 24.307354, 88.297174, 27.491346],
+    "center": {
+      "lat": 25.89935,
+      "lon": 85.81024550000001
+    }
+  },
+  {
+    "id": "IN-CH",
+    "name": "Chandigarh",
+    "sourceId": "IND-2427",
+    "sourceIso": "IN-CH",
+    "sourceName": "Chandigarh",
+    "sourceType": "Union Territory",
+    "kind": "union-territory",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Chandigarh"],
+    "bounds": [76.703773, 30.677404, 76.82728, 30.789129],
+    "center": {
+      "lat": 30.7332665,
+      "lon": 76.76552649999999
+    }
+  },
+  {
+    "id": "IN-CT",
+    "name": "Chhattisgarh",
+    "sourceId": "IND-3260",
+    "sourceIso": "IN-CT",
+    "sourceName": "Chhattisgarh",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Chhattisgarh", "Chattisgarh", "IN-CG"],
+    "bounds": [80.270377, 17.776073, 84.352195, 24.140232],
+    "center": {
+      "lat": 20.9581525,
+      "lon": 82.311286
+    }
+  },
+  {
+    "id": "IN-DH",
+    "name": "Dadra and Nagar Haveli and Daman and Diu",
+    "sourceId": "IND-2445",
+    "sourceIso": "IN-DH",
+    "sourceName": "Dadra and Nagar Haveli and Daman and Diu",
+    "sourceType": "Union Territory",
+    "kind": "union-territory",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Dadra and Nagar Haveli and Daman and Diu"],
+    "bounds": [72.896667, 20.039811, 73.166315, 20.330258],
+    "center": {
+      "lat": 20.1850345,
+      "lon": 73.03149099999999
+    }
+  },
+  {
+    "id": "IN-DL",
+    "name": "Delhi",
+    "sourceId": "IND-2428",
+    "sourceIso": "IN-DL",
+    "sourceName": "Delhi",
+    "sourceType": "Union Territory",
+    "kind": "union-territory",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": [
+      "Delhi",
+      "NCT of Delhi",
+      "National Capital Territory of Delhi",
+      "Delhi (NCT)"
+    ],
+    "bounds": [76.836892, 28.432606, 77.337533, 28.882088],
+    "center": {
+      "lat": 28.657347,
+      "lon": 77.08721249999999
+    }
+  },
+  {
+    "id": "IN-GA",
+    "name": "Goa",
+    "sourceId": "IND-3265",
+    "sourceIso": "IN-GA",
+    "sourceName": "Goa",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Goa"],
+    "bounds": [73.678865, 14.890286, 74.30423, 15.774857],
+    "center": {
+      "lat": 15.3325715,
+      "lon": 73.9915475
+    }
+  },
+  {
+    "id": "IN-GJ",
+    "name": "Gujarat",
+    "sourceId": "IND-3264",
+    "sourceIso": "IN-GJ",
+    "sourceName": "Gujarat",
+    "sourceType": null,
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Gujarat"],
+    "bounds": [68.165039, 20.078027, 74.458122, 24.708363],
+    "center": {
+      "lat": 22.393195,
+      "lon": 71.31158049999999
+    }
+  },
+  {
+    "id": "IN-HR",
+    "name": "Haryana",
+    "sourceId": "IND-2430",
+    "sourceIso": "IN-HR",
+    "sourceName": "Haryana",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Haryana"],
+    "bounds": [74.466494, 27.679293, 77.585063, 30.907597],
+    "center": {
+      "lat": 29.293445,
+      "lon": 76.0257785
+    }
+  },
+  {
+    "id": "IN-HP",
+    "name": "Himachal Pradesh",
+    "sourceId": "IND-2429",
+    "sourceIso": "IN-HP",
+    "sourceName": "Himachal Pradesh",
+    "sourceType": "Union Territory",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Himachal Pradesh"],
+    "bounds": [75.601618, 30.382926, 78.993349, 33.23146],
+    "center": {
+      "lat": 31.807192999999998,
+      "lon": 77.2974835
+    }
+  },
+  {
+    "id": "IN-JK",
+    "name": "Jammu and Kashmir",
+    "sourceId": "IND-2431",
+    "sourceIso": "IN-JK",
+    "sourceName": "Jammu and Kashmir",
+    "sourceType": "Union Territory",
+    "kind": "union-territory",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Jammu and Kashmir"],
+    "bounds": [73.794493, 32.300587, 76.739843, 34.765398],
+    "center": {
+      "lat": 33.5329925,
+      "lon": 75.267168
+    }
+  },
+  {
+    "id": "IN-JH",
+    "name": "Jharkhand",
+    "sourceId": "IND-3256",
+    "sourceIso": "IN-JH",
+    "sourceName": "Jharkhand",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Jharkhand"],
+    "bounds": [83.337063, 21.986126, 87.895442, 25.323778],
+    "center": {
+      "lat": 23.654952,
+      "lon": 85.6162525
+    }
+  },
+  {
+    "id": "IN-KA",
+    "name": "Karnataka",
+    "sourceId": "IND-2446",
+    "sourceIso": "IN-KA",
+    "sourceName": "Karnataka",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Karnataka"],
+    "bounds": [74.097044, 11.625596, 78.568362, 18.460269],
+    "center": {
+      "lat": 15.0429325,
+      "lon": 76.332703
+    }
+  },
+  {
+    "id": "IN-KL",
+    "name": "Kerala",
+    "sourceId": "IND-2442",
+    "sourceIso": "IN-KL",
+    "sourceName": "Kerala",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Kerala"],
+    "bounds": [74.893953, 8.28424, 77.398615, 12.751445],
+    "center": {
+      "lat": 10.5178425,
+      "lon": 76.14628400000001
+    }
+  },
+  {
+    "id": "IN-LA",
+    "name": "Ladakh",
+    "sourceId": "IND-20012",
+    "sourceIso": "IN-LA",
+    "sourceName": "Ladakh",
+    "sourceType": "Union Territory",
+    "kind": "union-territory",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Ladakh"],
+    "bounds": [75.347547, 32.35818, 79.499106, 35.495922],
+    "center": {
+      "lat": 33.927051,
+      "lon": 77.4233265
+    }
+  },
+  {
+    "id": "IN-LD",
+    "name": "Lakshadweep",
+    "sourceId": "IND-2443",
+    "sourceIso": "IN-LD",
+    "sourceName": "Lakshadweep",
+    "sourceType": "Union Territory",
+    "kind": "union-territory",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Lakshadweep"],
+    "bounds": [72.772461, 8.251953, 73.083594, 11.262744],
+    "center": {
+      "lat": 9.757348499999999,
+      "lon": 72.92802750000001
+    }
+  },
+  {
+    "id": "IN-MP",
+    "name": "Madhya Pradesh",
+    "sourceId": "IND-3261",
+    "sourceIso": "IN-MP",
+    "sourceName": "Madhya Pradesh",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Madhya Pradesh"],
+    "bounds": [74.025694, 21.074812, 82.808414, 26.851049],
+    "center": {
+      "lat": 23.9629305,
+      "lon": 78.41705400000001
+    }
+  },
+  {
+    "id": "IN-MH",
+    "name": "Maharashtra",
+    "sourceId": "IND-2447",
+    "sourceIso": "IN-MH",
+    "sourceName": "Maharashtra",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Maharashtra"],
+    "bounds": [72.667773, 15.611105, 80.893905, 22.023049],
+    "center": {
+      "lat": 18.817077,
+      "lon": 76.780839
+    }
+  },
+  {
+    "id": "IN-MN",
+    "name": "Manipur",
+    "sourceId": "IND-2478",
+    "sourceIso": "IN-MN",
+    "sourceName": "Manipur",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Manipur"],
+    "bounds": [92.995492, 23.872083, 94.707584, 25.684221],
+    "center": {
+      "lat": 24.778152,
+      "lon": 93.851538
+    }
+  },
+  {
+    "id": "IN-ML",
+    "name": "Meghalaya",
+    "sourceId": "IND-2489",
+    "sourceIso": "IN-ML",
+    "sourceName": "Meghalaya",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Meghalaya"],
+    "bounds": [89.796307, 25.005686, 92.805529, 26.089261],
+    "center": {
+      "lat": 25.547473500000002,
+      "lon": 91.300918
+    }
+  },
+  {
+    "id": "IN-MZ",
+    "name": "Mizoram",
+    "sourceId": "IND-3300",
+    "sourceIso": "IN-MZ",
+    "sourceName": "Mizoram",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Mizoram"],
+    "bounds": [92.24608, 21.97809, 93.41495, 24.471091],
+    "center": {
+      "lat": 23.2245905,
+      "lon": 92.830515
+    }
+  },
+  {
+    "id": "IN-NL",
+    "name": "Nagaland",
+    "sourceId": "IND-2479",
+    "sourceIso": "IN-NL",
+    "sourceName": "Nagaland",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Nagaland"],
+    "bounds": [93.335936, 25.2058, 95.246448, 27.033182],
+    "center": {
+      "lat": 26.119491,
+      "lon": 94.291192
+    }
+  },
+  {
+    "id": "IN-OR",
+    "name": "Odisha",
+    "sourceId": "IND-2444",
+    "sourceIso": "IN-OR",
+    "sourceName": "Odisha",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Odisha", "Orissa", "IN-OD"],
+    "bounds": [81.39403, 17.79695, 87.478635, 22.556737],
+    "center": {
+      "lat": 20.176843499999997,
+      "lon": 84.43633249999999
+    }
+  },
+  {
+    "id": "IN-PY",
+    "name": "Puducherry",
+    "sourceId": "IND-3262",
+    "sourceIso": "IN-PY",
+    "sourceName": "Puducherry",
+    "sourceType": "Union Territory",
+    "kind": "union-territory",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Puducherry", "Pondicherry"],
+    "bounds": [79.68602, 10.768848, 79.850195, 11.99994],
+    "center": {
+      "lat": 11.384394,
+      "lon": 79.7681075
+    }
+  },
+  {
+    "id": "IN-PB",
+    "name": "Punjab",
+    "sourceId": "IND-3249",
+    "sourceIso": "IN-PB",
+    "sourceName": "Punjab",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Punjab"],
+    "bounds": [73.882705, 29.561788, 76.904898, 32.516749],
+    "center": {
+      "lat": 31.0392685,
+      "lon": 75.3938015
+    }
+  },
+  {
+    "id": "IN-RJ",
+    "name": "Rajasthan",
+    "sourceId": "IND-3250",
+    "sourceIso": "IN-RJ",
+    "sourceName": "Rajasthan",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Rajasthan"],
+    "bounds": [69.470003, 23.036062, 78.22306, 30.222083],
+    "center": {
+      "lat": 26.6290725,
+      "lon": 73.8465315
+    }
+  },
+  {
+    "id": "IN-SK",
+    "name": "Sikkim",
+    "sourceId": "IND-3259",
+    "sourceIso": "IN-SK",
+    "sourceName": "Sikkim",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Sikkim"],
+    "bounds": [88.000898, 27.085117, 88.89135, 28.09335],
+    "center": {
+      "lat": 27.5892335,
+      "lon": 88.446124
+    }
+  },
+  {
+    "id": "IN-TN",
+    "name": "Tamil Nadu",
+    "sourceId": "IND-3263",
+    "sourceIso": "IN-TN",
+    "sourceName": "Tamil Nadu",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Tamil Nadu", "Tamilnadu"],
+    "bounds": [76.240752, 8.07832, 80.342383, 13.467614],
+    "center": {
+      "lat": 10.772967,
+      "lon": 78.2915675
+    }
+  },
+  {
+    "id": "IN-TG",
+    "name": "Telangana",
+    "sourceId": "IND-20011",
+    "sourceIso": "IN-TG",
+    "sourceName": "Telangana",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Telangana", "Telengana", "IN-TS"],
+    "bounds": [77.257435, 15.832953, 81.775781, 19.866152],
+    "center": {
+      "lat": 17.8495525,
+      "lon": 79.51660799999999
+    }
+  },
+  {
+    "id": "IN-TR",
+    "name": "Tripura",
+    "sourceId": "IND-3301",
+    "sourceIso": "IN-TR",
+    "sourceName": "Tripura",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Tripura"],
+    "bounds": [91.160462, 22.979683, 92.325352, 24.545276],
+    "center": {
+      "lat": 23.7624795,
+      "lon": 91.742907
+    }
+  },
+  {
+    "id": "IN-UP",
+    "name": "Uttar Pradesh",
+    "sourceId": "IND-3253",
+    "sourceIso": "IN-UP",
+    "sourceName": "Uttar Pradesh",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Uttar Pradesh"],
+    "bounds": [77.064681, 23.911047, 84.605513, 30.394915],
+    "center": {
+      "lat": 27.152981,
+      "lon": 80.83509699999999
+    }
+  },
+  {
+    "id": "IN-UT",
+    "name": "Uttarakhand",
+    "sourceId": "IND-3254",
+    "sourceIso": "IN-UT",
+    "sourceName": "Uttarakhand",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["Uttarakhand", "Uttaranchal", "IN-UK"],
+    "bounds": [77.585063, 28.737316, 81.010229, 31.426222],
+    "center": {
+      "lat": 30.081769,
+      "lon": 79.297646
+    }
+  },
+  {
+    "id": "IN-WB",
+    "name": "West Bengal",
+    "sourceId": "IND-3257",
+    "sourceIso": "IN-WB",
+    "sourceName": "West Bengal",
+    "sourceType": "State",
+    "kind": "state",
+    "countryCode": "IN",
+    "administrativeLevel": 1,
+    "aliases": ["West Bengal"],
+    "bounds": [85.828901, 21.584375, 89.888498, 27.248035],
+    "center": {
+      "lat": 24.416205,
+      "lon": 87.8586995
+    }
+  }
+]

@@ -11,7 +11,21 @@ export const formatDistance = (n: number) =>
   new Intl.NumberFormat('en', { maximumFractionDigits: n < 10 ? 2 : 1 }).format(
     n,
   ) + ' km';
-export function SpatialInfo({ places, mode }: { places: Place[]; mode: Mode }) {
+export function SpatialInfo({
+  places,
+  mode,
+  units = 'km',
+}: {
+  places: Place[];
+  mode: Mode;
+  units?: 'km' | 'mi';
+}) {
+  const displayDistance = (n: number) =>
+    units === 'mi'
+      ? new Intl.NumberFormat('en', { maximumFractionDigits: 2 }).format(
+          n / 1.609344,
+        ) + ' mi'
+      : formatDistance(n);
   const [legsOpen, setLegsOpen] = useState(false);
   const [pairsOpen, setPairsOpen] = useState(false);
   const legs = useMemo(
@@ -58,7 +72,7 @@ export function SpatialInfo({ places, mode }: { places: Place[]; mode: Mode }) {
         )}
         <div>
           <span>Total connected path</span>
-          <strong>{formatDistance(total)}</strong>
+          <strong>{displayDistance(total)}</strong>
         </div>
         <div>
           <span>
@@ -66,7 +80,7 @@ export function SpatialInfo({ places, mode }: { places: Place[]; mode: Mode }) {
           </span>
           <strong>
             {places.length >= 3 && (mode === 'shape' || mode === 'hull')
-              ? formatDistance(perimeter)
+              ? displayDistance(perimeter)
               : '—'}
           </strong>
         </div>
@@ -102,7 +116,7 @@ export function SpatialInfo({ places, mode }: { places: Place[]; mode: Mode }) {
                       <td>
                         {l.from.name} → {l.to.name}
                       </td>
-                      <td>{formatDistance(l.km)}</td>
+                      <td>{displayDistance(l.km)}</td>
                       <td>
                         {l.bearing === null
                           ? 'Undefined'
@@ -150,7 +164,7 @@ export function SpatialInfo({ places, mode }: { places: Place[]; mode: Mode }) {
                         <td>
                           {p.a.name} ↔ {p.b.name}
                         </td>
-                        <td>{formatDistance(p.km)}</td>
+                        <td>{displayDistance(p.km)}</td>
                       </tr>
                     ))}
                   </tbody>

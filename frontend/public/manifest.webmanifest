@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "GeoLens",
+  "short_name": "GeoLens",
+  "description": "A local geographical workspace for places and spatial exploration.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef0ff",
+  "theme_color": "#141b4d",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

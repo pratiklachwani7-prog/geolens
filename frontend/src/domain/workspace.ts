@@ -1,4 +1,11 @@
-import type { Camera, Place, Settings, Workspace } from './types';
+import type {
+  Camera,
+  ExplorationSettings,
+  Place,
+  Settings,
+  Workspace,
+  WorkspaceGroup,
+} from './types';
 
 export const STORAGE_KEY = 'geolens.workspace.v1';
 export const defaultSettings = (): Settings => ({
@@ -7,9 +14,9 @@ export const defaultSettings = (): Settings => ({
   labels: true,
   boundaries: true,
   fill: true,
-  markerColor: '#147d70',
-  lineColor: '#147d70',
-  lineWidth: 3,
+  markerColor: '#141b4d',
+  lineColor: '#2b3a9e',
+  lineWidth: 5,
   theme: 'standard',
 });
 export const initialWorkspace = (): Workspace => ({
@@ -20,6 +27,7 @@ export const initialWorkspace = (): Workspace => ({
   camera: { lat: 22.5, lon: 79, zoom: 5 },
 });
 export type Action =
+  | { type: 'replace'; workspace: Workspace }
   | { type: 'add'; place: Place }
   | { type: 'remove'; id: string }
   | { type: 'select'; id: string }
@@ -46,6 +54,10 @@ export function isDuplicate(places: Place[], candidate: Place): boolean {
 
 export function transition(w: Workspace, action: Action): Workspace {
   switch (action.type) {
+    case 'replace': {
+      const restored = restoreWorkspace(JSON.stringify(action.workspace));
+      return restored.warning ? w : restored.workspace;
+    }
     case 'add': {
       if (!validPlace(action.place) || isDuplicate(w.places, action.place))
         return w;
@@ -138,7 +150,8 @@ export function validPlace(p: unknown): p is Place {
     finite(p.lat, -90, 90) &&
     finite(p.lon, -180, 180) &&
     finite(p.sequence, 0, Number.MAX_SAFE_INTEGER) &&
-    Number.isInteger(p.sequence)
+    Number.isInteger(p.sequence) &&
+    (p.groupId === undefined || (text(p.groupId, 200) && p.groupId.length > 0))
   );
 }
 
@@ -190,6 +203,84 @@ export function restoreWorkspace(raw: string | null): {
       !finite(c.zoom, 2, 19)
     )
       throw new Error('Invalid camera');
+    let groups: WorkspaceGroup[] | undefined;
+    if (w.groups !== undefined) {
+      if (!Array.isArray(w.groups) || w.groups.length > 200)
+        throw new Error('Invalid groups');
+      groups = w.groups.map((value: unknown) => {
+        if (
+          !object(value) ||
+          !text(value.id, 200) ||
+          !value.id ||
+          !text(value.name, 80) ||
+          !value.name.trim() ||
+          typeof value.color !== 'string' ||
+          !/^#[0-9a-f]{6}$/i.test(value.color) ||
+          typeof value.visible !== 'boolean'
+        )
+          throw new Error('Invalid group');
+        return {
+          id: value.id,
+          name: value.name,
+          color: value.color,
+          visible: value.visible,
+        };
+      });
+      if (new Set(groups.map((g) => g.id)).size !== groups.length)
+        throw new Error('Duplicate group IDs');
+    }
+    const groupIds = new Set(groups?.map((g) => g.id) ?? []);
+    if (
+      w.places.some((p) => p.groupId !== undefined && !groupIds.has(p.groupId))
+    )
+      throw new Error('Unknown location group');
+    let exploration: ExplorationSettings | undefined;
+    if (w.exploration !== undefined) {
+      const e = w.exploration;
+      if (
+        !object(e) ||
+        !Array.isArray(e.boundaryIds) ||
+        e.boundaryIds.length > 100 ||
+        !e.boundaryIds.every((id) => text(id, 200) && id.length > 0) ||
+        new Set(e.boundaryIds).size !== e.boundaryIds.length ||
+        !object(e.boundaryStyle) ||
+        !object(e.radius)
+      )
+        throw new Error('Invalid exploration settings');
+      const b = e.boundaryStyle,
+        r = e.radius;
+      if (
+        ![b.fillColor, b.outlineColor, r.color].every(
+          (c) => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c),
+        ) ||
+        !finite(b.opacity, 0, 1) ||
+        !finite(b.weight, 1, 8) ||
+        (b.visible !== undefined && typeof b.visible !== 'boolean') ||
+        !finite(r.km, 0.1, 20000) ||
+        typeof r.visible !== 'boolean' ||
+        !(
+          r.centerId === null ||
+          (text(r.centerId, 200) && r.centerId.length > 0)
+        )
+      )
+        throw new Error('Invalid exploration styling/radius');
+      exploration = {
+        boundaryIds: e.boundaryIds as string[],
+        boundaryStyle: {
+          ...(b.visible !== undefined ? { visible: b.visible as boolean } : {}),
+          fillColor: b.fillColor as string,
+          outlineColor: b.outlineColor as string,
+          opacity: b.opacity,
+          weight: b.weight,
+        },
+        radius: {
+          centerId: r.centerId as string | null,
+          km: r.km,
+          visible: r.visible,
+          color: r.color as string,
+        },
+      };
+    }
     // Reconstruct known fields; ignore untrusted extra keys instead of propagating them.
     return {
       workspace: {
@@ -204,6 +295,7 @@ export function restoreWorkspace(raw: string | null): {
           countryCode: p.countryCode,
           custom: p.custom,
           sequence: p.sequence,
+          ...(p.groupId !== undefined ? { groupId: p.groupId } : {}),
         })),
         selectedId: w.selectedId as string | null,
         settings: {
@@ -218,6 +310,8 @@ export function restoreWorkspace(raw: string | null): {
           lineWidth: s.lineWidth,
         },
         camera: { lat: c.lat, lon: c.lon, zoom: c.zoom },
+        ...(groups !== undefined ? { groups } : {}),
+        ...(exploration !== undefined ? { exploration } : {}),
       },
       warning: '',
     };

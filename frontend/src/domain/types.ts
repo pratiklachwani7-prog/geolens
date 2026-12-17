@@ -7,6 +7,7 @@ export type Place = Point & {
   countryCode: string;
   custom: boolean;
   sequence: number;
+  groupId?: string;
 };
 export type Mode = 'markers' | 'path' | 'shape' | 'all' | 'hull';
 export type SortOrder =
@@ -23,10 +24,34 @@ export type Settings = {
   theme: 'standard' | 'grid';
 };
 export type Camera = { lat: number; lon: number; zoom: number };
+export type WorkspaceGroup = {
+  id: string;
+  name: string;
+  color: string;
+  visible: boolean;
+};
+export type ExplorationSettings = {
+  boundaryIds: string[];
+  boundaryStyle: {
+    visible?: boolean;
+    fillColor: string;
+    outlineColor: string;
+    opacity: number;
+    weight: number;
+  };
+  radius: {
+    centerId: string | null;
+    km: number;
+    visible: boolean;
+    color: string;
+  };
+};
 export type Workspace = {
   version: 1;
   places: Place[];
   selectedId: string | null;
   settings: Settings;
   camera: Camera;
+  groups?: WorkspaceGroup[];
+  exploration?: ExplorationSettings;
 };

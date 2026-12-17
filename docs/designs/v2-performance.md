@@ -1,5 +1,11 @@
 # V2 performance design and internal review
 
+## Final V2.2 integration profile
+
+2026-12-17: dense-map RED observed1000permanent tooltips; GREEN samples at most100plus selected label above200points, preserves all markers and keyboard focus, explicit notice. Final desktop14scenarios and390pxmobile6scenarios: `../evidence/v2-performance-v22-final-desktop.json`, `../evidence/v2-performance-v22-final-mobile.json`. Integrated before sampling1000labeled restore2182ms/select128ms; after desktop530/84ms/hull218ms, phone575/102ms/hull183ms. Desktop reorder132/pan35/zoom460/remove248ms; phone133/32/332/253ms. Labels-off restore438msdesktop/446msphone. First cold context costs~1.5s even at smaller counts; these are one-sample automation/paint measurements, not monotonic scaling guarantees or field Core Web Vitals.
+
+Local1000labeled budgets satisfied: desktop restore<=1500/select<=250/hull<=500ms; phone restore<=2000/select<=500/hull<=700ms. Shared pan<=250/zoom<=750/reorder+remove<=500ms,100DOMcards and<=101permanent dense labels. Production JS470.47KB (~143.79KB gzip), CSS42.13KB, local fonts97,992bytes; JS below500KiB budget and worker512KiB response limit. No clustering/WebGL/framework migration was justified after this measured improvement. Provider requests blocked, one browser, no test/profile concurrency in final matrices.
+
 Owner-approved,2026-12-15. Migration commit2f998de verified before behavior changes. Reproducible production profile: frontend/scripts/profile-workspaces.mjs,7counts10/25/50/100/250/500/1000 ×labels on/off, external services blocked, local grid, one Chromium context/worker at a time. Timings include automation/DOM/paint overhead; browser long-task observer and optional heap metrics are approximate, not universal benchmarks.
 
 Baseline evidence: docs/evidence/v2-performance-before.json. At1000: labels off restores~595ms/select303ms; labels on restores3242ms/select3547ms. At500 with labels select970ms. Smaller counts are mostly tens/hundreds of ms. Long tasks grow16at1000labels. This identifies DOM/layer work rather than pure hull math as the immediate bottleneck.

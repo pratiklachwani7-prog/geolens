@@ -3,6 +3,13 @@ import AxeBuilder from '@axe-core/playwright';
 
 const tile =
   '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#e7ede1"/></svg>';
+
+async function navigate(page: Page, name: 'New pin' | 'Maps' | 'Layers') {
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name, exact: true })
+    .click();
+}
 test.beforeEach(async ({ page }) => {
   await page.route('https://tile.openstreetmap.org/**', (r) =>
     r.fulfill({ contentType: 'image/svg+xml', body: tile }),
@@ -12,6 +19,7 @@ test.beforeEach(async ({ page }) => {
   );
 });
 async function point(page: Page, name: string, lat: string, lon: string) {
+  await navigate(page, 'New pin');
   await page.getByRole('button', { name: 'Coordinates', exact: true }).click();
   await page.getByLabel('Point name').fill(name);
   await page.getByLabel('Latitude', { exact: true }).fill(lat);
@@ -23,6 +31,7 @@ test('custom coordinates reject invalid input, edit, reorder, drop and clear thr
   page,
 }) => {
   await page.goto('/');
+  await navigate(page, 'New pin');
   await point(page, 'Invalid', '91', '0');
   await expect(page.getByRole('alert')).toContainText('decimal latitude');
   await expect(page.getByTestId('location-card')).toHaveCount(0);
@@ -72,6 +81,7 @@ test('search failures, empty results, ambiguity and stale responses remain visib
     return r.fulfill({ json: { type: 'FeatureCollection', features: [] } });
   });
   await page.goto('/');
+  await navigate(page, 'New pin');
   await page.getByLabel('Search for a place').fill('Not found');
   await page
     .locator('form')
@@ -140,6 +150,7 @@ test('pasted list never searches automatically and confirms every ambiguous matc
     });
   });
   await page.goto('/');
+  await navigate(page, 'New pin');
   await page.getByRole('button', { name: 'Paste list', exact: true }).click();
   await page.getByLabel('Paste your places').fill('Springfield\nMumbai');
   await page.getByRole('button', { name: 'Prepare list', exact: true }).click();
@@ -162,7 +173,7 @@ test('pasted list never searches automatically and confirms every ambiguous matc
   ).toBeVisible();
 });
 
-test('country boundary toggles independently and missing state geometry falls back explicitly', async ({
+test('country boundaries toggle independently, Gujarat is available and unsupported foreign states fall back explicitly', async ({
   page,
 }) => {
   await page.route('https://photon.komoot.io/**', (r) =>
@@ -194,28 +205,54 @@ test('country boundary toggles independently and missing state geometry falls ba
               countrycode: 'in',
             },
           },
+          {
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: [145, -22] },
+            properties: {
+              osm_type: 'R',
+              osm_id: 102,
+              name: 'Queensland',
+              osm_value: 'state',
+              country: 'Australia',
+              countrycode: 'au',
+            },
+          },
         ],
       },
     }),
   );
   await page.goto('/');
+  await navigate(page, 'New pin');
   await page.getByLabel('Search for a place').fill('India');
   await page
     .locator('form')
     .getByRole('button', { name: 'Search', exact: true })
     .click();
   await page.getByRole('button', { name: 'Add India, ', exact: true }).click();
-  await expect(page.locator('.leaflet-overlay-pane canvas')).toHaveCount(1);
+  await expect(
+    page.locator('.leaflet-country-context-pane canvas'),
+  ).toHaveCount(1);
   await page
     .locator('form')
     .getByRole('button', { name: 'Search', exact: true })
     .click();
+  const indianGeometry = page.waitForResponse('**/data/india-adm1.geojson');
   await page.getByRole('button', { name: /Add Gujarat/ }).click();
-  await expect(page.getByText(/No bundled boundary: Gujarat/)).toBeVisible();
+  expect((await indianGeometry).ok()).toBe(true);
+  await expect(page.getByText(/No bundled boundary: Gujarat/)).toHaveCount(0);
+  await page
+    .locator('form')
+    .getByRole('button', { name: 'Search', exact: true })
+    .click();
+  await page.getByRole('button', { name: /Add Queensland/ }).click();
+  await expect(page.getByText(/No bundled boundary: Queensland/)).toBeVisible();
+  await navigate(page, 'Layers');
   await page.getByText('Map appearance', { exact: true }).click();
   await page.getByLabel('Show country boundaries').uncheck();
-  await expect(page.getByText(/No bundled boundary: Gujarat/)).toHaveCount(0);
-  await expect(page.locator('.geolens-marker')).toHaveCount(2);
+  await expect(page.getByText(/No bundled boundary: Queensland/)).toHaveCount(
+    0,
+  );
+  await expect(page.locator('.geolens-marker')).toHaveCount(3);
 });
 
 test('tile failure and corrupt persisted data recover with explicit warnings', async ({
@@ -226,6 +263,7 @@ test('tile failure and corrupt persisted data recover with explicit warnings', a
   );
   await page.route('https://tile.openstreetmap.org/**', (r) => r.abort());
   await page.goto('/');
+  await navigate(page, 'New pin');
   await expect(page.getByText(/Saved workspace is invalid/)).toBeVisible();
   await expect(page.getByText(/Some map tiles could not load/)).toBeVisible();
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
@@ -237,32 +275,50 @@ test('mobile controls, expanded view and populated desktop meet automated access
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/');
+  await navigate(page, 'New pin');
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
+  await page.getByRole('button', { name: 'Dismiss notification' }).click();
   await page.getByRole('button', { name: 'Convex hull', exact: true }).click();
+  await navigate(page, 'Layers');
   await page.getByText('Map appearance', { exact: true }).click();
   await page
     .getByRole('combobox', { name: 'Basemap', exact: true })
     .selectOption('grid');
   await expect(page.locator('.geolens-marker')).toHaveCount(5);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page.getByRole('button', { name: 'Dismiss notification' }).click();
+  await navigate(page, 'New pin');
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await navigate(page, 'Maps');
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page
-    .getByRole('heading', { name: 'Every place has a relationship.' })
+    .getByRole('heading', { name: 'Your places.', exact: true })
     .click();
   await page.screenshot({
-    path: '../docs/evidence/desktop.png',
+    path: '../docs/evidence/v21-desktop.png',
     fullPage: true,
   });
+  await page.getByRole('button', { name: 'Hide panel', exact: true }).click();
+  await expect(
+    page.getByRole('button', { name: 'Show panel', exact: true }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Show panel', exact: true }).click();
   await page.getByRole('button', { name: 'Expand map', exact: true }).click();
   await expect(
-    page.getByRole('button', { name: 'Exit expanded', exact: true }),
+    page
+      .getByRole('region', { name: 'Map exploration', exact: true })
+      .getByRole('button', { name: 'Exit expanded', exact: true }),
   ).toBeVisible();
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 375, height: 900 });
-  await expect(
-    page.getByRole('button', { name: 'Hide panel', exact: true }),
-  ).toBeVisible();
-  await page.getByRole('button', { name: 'Hide panel', exact: true }).click();
+  const sheet = page.getByRole('complementary', { name: 'Location workspace' });
+  await page
+    .getByRole('button', { name: 'Expand details sheet', exact: true })
+    .click();
+  await expect(sheet).toHaveAttribute('data-sheet', 'expanded');
+  await page
+    .getByRole('button', { name: 'Minimize details sheet', exact: true })
+    .click();
+  await expect(sheet).toHaveAttribute('data-sheet', 'peek');
   await page.getByRole('button', { name: 'Fit places', exact: true }).click();
   expect(
     await page.evaluate(
@@ -271,10 +327,10 @@ test('mobile controls, expanded view and populated desktop meet automated access
   ).toBe(true);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page
-    .getByRole('heading', { name: 'Every place has a relationship.' })
+    .getByRole('heading', { name: 'Your places.', exact: true })
     .click();
   await page.screenshot({
-    path: '../docs/evidence/mobile.png',
+    path: '../docs/evidence/v21-mobile.png',
     fullPage: true,
   });
 });
@@ -290,6 +346,7 @@ test('initialization errors preserve the usable location controls', async ({
     } as unknown as typeof ResizeObserver;
   });
   await page.goto('/');
+  await navigate(page, 'New pin');
   await expect(
     page.getByText(/interactive map could not initialize/),
   ).toBeVisible();
@@ -301,6 +358,7 @@ test('dateline fit keeps markers together and camera restoration preserves an ex
   page,
 }) => {
   await page.goto('/');
+  await navigate(page, 'New pin');
   await point(page, 'Fiji', '-17', '179');
   await point(page, 'Samoa', '-14', '-171');
   await page.getByRole('button', { name: 'Fit places', exact: true }).click();
@@ -358,6 +416,7 @@ test('untrusted place names remain text and unavailable storage is reported', as
     }),
   );
   await page.goto('/');
+  await navigate(page, 'New pin');
   await expect(page.getByText(/Workspace could not be saved/)).toBeVisible();
   await page.getByLabel('Search for a place').fill('Unsafe');
   await page
@@ -376,6 +435,7 @@ test('all modes and appearance toggles synchronize with markers and persist; res
   page,
 }) => {
   await page.goto('/');
+  await navigate(page, 'New pin');
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
   for (const name of [
     'Connected path',
@@ -388,6 +448,7 @@ test('all modes and appearance toggles synchronize with markers and persist; res
     await control.click();
     await expect(control).toHaveAttribute('aria-pressed', 'true');
   }
+  await navigate(page, 'Layers');
   await page.getByText('Map appearance', { exact: true }).click();
   await page.getByLabel('Show place labels').uncheck();
   await expect(page.locator('.place-label')).toHaveCount(0);
@@ -417,8 +478,9 @@ test('all modes and appearance toggles synchronize with markers and persist; res
     .toBe('#446688');
   await page.reload();
   await expect(page.locator('.geolens-marker')).toHaveCount(0);
+  await navigate(page, 'Layers');
   await page.getByText('Map appearance', { exact: true }).click();
-  await expect(page.getByLabel('Line width', { exact: true })).toHaveValue('4');
+  await expect(page.getByLabel('Line width', { exact: true })).toHaveValue('6');
   await page
     .getByRole('button', { name: 'Reset visualization settings', exact: true })
     .click();
@@ -430,6 +492,7 @@ test('all modes and appearance toggles synchronize with markers and persist; res
   await page
     .getByRole('button', { name: 'Confirm reset', exact: true })
     .click();
+  await navigate(page, 'Maps');
   await expect(page.getByTestId('location-card')).toHaveCount(0);
 });
 
@@ -442,6 +505,7 @@ test('switching entry panels preserves the query cache and request safeguards', 
     return r.fulfill({ json: { type: 'FeatureCollection', features: [] } });
   });
   await page.goto('/');
+  await navigate(page, 'New pin');
   await page.getByLabel('Search for a place').fill('Ahmedabad');
   await page
     .locator('form')
@@ -484,6 +548,7 @@ test('provider configuration is resolved before any default tile or search reque
     return r.fulfill({ contentType: 'image/svg+xml', body: tile });
   });
   await page.goto('/');
+  await navigate(page, 'New pin');
   await expect(
     page.getByText('Loading search provider…', { exact: true }),
   ).toBeVisible();

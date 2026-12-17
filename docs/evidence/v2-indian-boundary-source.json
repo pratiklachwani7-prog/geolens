@@ -1,0 +1,25 @@
+{
+  "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_admin_1_states_provinces.geojson",
+  "revision": "ca96624a56bd078437bca8184e78163e5039ad19",
+  "sourceBytes": 2325694,
+  "sourceSha256": "69a0e06e640b2d505858ae1cb63034e4677f3000b35a98e16312932b98c426b9",
+  "assetSha256": "6b06f45221ae0f7fef7edb2d054652b6bc1652c131dc0749a7bc03c9b1b81824",
+  "catalogSha256": "1551c0921e9805f1160d010ed47c5db84f2c63293aa895d8333e8d3ef2795e2c",
+  "assetBytes": 109158,
+  "features": 36,
+  "vertices": 4645,
+  "geometryTypes": [
+    "MultiPolygon",
+    "Polygon"
+  ],
+  "license": "Natural Earth public domain",
+  "scale": "1:50m generalized",
+  "coordinateChanges": "None; filter to India and reduce properties only",
+  "metadataCorrections": [
+    "Himachal Pradesh classified as state; upstream type_en says Union Territory",
+    "Gujarat classified as state; upstream type_en is null"
+  ],
+  "classificationReference": "https://www.mha.gov.in/sites/default/files/AREnglish_24032026.pdf",
+  "view": "Natural Earth source/de facto view; Survey of India political-map conformity not certified",
+  "retrievedOn": "2026-12-15"
+}

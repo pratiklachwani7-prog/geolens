@@ -10,10 +10,19 @@ import {
   wrapLongitude,
 } from '../domain/spatial';
 import { selectBoundaries } from '../domain/boundaries';
+import {
+  createIndianBoundaryLoader,
+  selectIndianBoundaries,
+} from '../features/boundaries/indianBoundaries';
+import type { IndianBoundaryData } from '../features/boundaries/indianBoundaries';
+import { matchIndianPlace } from '../features/boundaries/indianRegions';
+import { radiusCircle } from '../features/spatial/measurements';
+import { groupColor } from '../features/groups/groups';
 import 'leaflet/dist/leaflet.css';
 
 export type MapRequest = {
-  type: 'fit' | 'focus' | 'reset';
+  type: 'fit' | 'focus' | 'reset' | 'bounds';
+  bounds?: [number, number, number, number];
   id?: string;
   token: number;
 };
@@ -25,6 +34,10 @@ type Props = {
   onSelect: (id: string) => void;
   onDrop: (point: Point) => void;
   onCamera: (camera: Camera) => void;
+  measuring?: boolean;
+  creationToken?: number;
+  measured?: Point[];
+  onMeasure?: (point: Point) => void;
 };
 
 export function MapView(props: Props) {
@@ -38,6 +51,34 @@ export function MapView(props: Props) {
   const [countries, setCountries] = useState<FeatureCollection | null>(null),
     [boundaryError, setBoundaryError] = useState(false),
     [retry, setRetry] = useState(0);
+  const [indian, setIndian] = useState<IndianBoundaryData | null>(null),
+    [indianError, setIndianError] = useState(false);
+  const indianLoader = useRef(
+    createIndianBoundaryLoader(
+      fetch,
+      `${import.meta.env.BASE_URL}data/india-adm1.geojson`,
+    ),
+  );
+  const exploration = props.workspace.exploration;
+  const lastCreation = useRef(0);
+  const needsIndian =
+    !!exploration?.boundaryIds.length ||
+    places.some((p) => !!matchIndianPlace(p));
+  useEffect(() => {
+    if (!needsIndian) return;
+    let cancelled = false;
+    indianLoader
+      .current()
+      .then((data) => {
+        if (!cancelled) setIndian(data);
+      })
+      .catch(() => {
+        if (!cancelled) setIndianError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [needsIndian]);
   useEffect(() => {
     current.current = props;
   }, [props]);
@@ -57,11 +98,20 @@ export function MapView(props: Props) {
         fadeAnimation: false,
       });
       map.current = instance;
+      instance.createPane('country-context').style.zIndex = '210';
+      instance.createPane('region-outlines').style.zIndex = '350';
       L.control.zoom({ position: 'bottomright' }).addTo(instance);
       L.control
         .scale({ position: 'bottomleft', imperial: false })
         .addTo(instance);
       instance.on('click', (e: L.LeafletMouseEvent) => {
+        if (current.current.measuring) {
+          current.current.onMeasure?.({
+            lat: e.latlng.lat,
+            lon: wrapLongitude(e.latlng.lng),
+          });
+          return;
+        }
         if (current.current.pinMode)
           current.current.onDrop({
             lat: e.latlng.lat,
@@ -161,11 +211,23 @@ export function MapView(props: Props) {
       frame.unwrap(p.lon) + offset,
     ];
     const shape = visualization(places, settings.mode);
+    const animate =
+      (props.creationToken ?? 0) !== lastCreation.current &&
+      places.length >= 2 &&
+      places.length <= 50 &&
+      (settings.mode === 'path' ||
+        settings.mode === 'shape' ||
+        settings.mode === 'hull') &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    lastCreation.current = props.creationToken ?? 0;
+    const renderer = animate ? L.svg() : undefined;
     for (const [a, b] of shape.edges) {
       const points = geodesicLine({ ...a, lon: position(a)[1] }, b);
       L.polyline(points, {
+        renderer: renderer ?? undefined,
+        className: animate ? 'connection-draw' : '',
         color: settings.lineColor,
-        weight: settings.lineWidth,
+        weight: settings.mode === 'hull' ? 2 : settings.lineWidth,
         opacity: 0.85,
         interactive: false,
       }).addTo(group);
@@ -173,15 +235,21 @@ export function MapView(props: Props) {
     if (settings.fill && shape.canFill) {
       // Outline is sampled geodesically; fill remains a visual planar approximation.
       L.polygon(shape.polygon.map(position), {
+        renderer: renderer ?? undefined,
+        className: animate ? 'connection-area' : '',
         stroke: false,
-        fillColor: settings.lineColor,
-        fillOpacity: 0.12,
+        fillColor:
+          settings.lineColor.toLowerCase() === '#2b3a9e'
+            ? '#4f63d8'
+            : settings.lineColor,
+        fillOpacity: 0.18,
         interactive: false,
       }).addTo(group);
     }
     return () => {
       group.clearLayers();
       group.remove();
+      renderer?.remove();
     };
   }, [
     ready,
@@ -190,6 +258,7 @@ export function MapView(props: Props) {
     settings.lineColor,
     settings.lineWidth,
     settings.fill,
+    props.creationToken,
     camera.lon,
   ]);
 
@@ -199,10 +268,11 @@ export function MapView(props: Props) {
     const group = L.layerGroup().addTo(m);
     if (settings.theme === 'grid' && countries)
       L.geoJSON(countries, {
+        pane: 'country-context',
         style: {
-          color: '#b7c9ab',
+          color: '#bcc7e1',
           weight: 1,
-          fillColor: '#edf2e2',
+          fillColor: '#e6ebfd',
           fillOpacity: 0.8,
         },
         interactive: false,
@@ -214,6 +284,7 @@ export function MapView(props: Props) {
         features: selected.features,
       };
       L.geoJSON(collection, {
+        pane: 'country-context',
         style: {
           color: '#8a6c36',
           weight: 2,
@@ -247,6 +318,10 @@ export function MapView(props: Props) {
       markers: settings.markers,
       labels: settings.labels,
       color: settings.markerColor,
+      ordered: settings.mode === 'path' || settings.mode === 'shape',
+      colors: new Map(
+        places.map((p) => [p.id, groupColor(props.workspace, p)]),
+      ),
     });
   }, [
     ready,
@@ -255,6 +330,9 @@ export function MapView(props: Props) {
     settings.markers,
     settings.labels,
     settings.markerColor,
+    settings.mode,
+    props.workspace.groups,
+    props.workspace,
     camera.lon,
   ]);
 
@@ -268,6 +346,17 @@ export function MapView(props: Props) {
     if (request.token === 0) return; // Restored camera is authoritative until a user asks to move it.
     if (request.type === 'reset') {
       m.setView([22.5, 79], 5, { animate: false });
+      return;
+    }
+    if (request.type === 'bounds' && request.bounds) {
+      const [w, s, e, n] = request.bounds;
+      m.fitBounds(
+        [
+          [s, w],
+          [n, e],
+        ],
+        { padding: [40, 50], animate: false },
+      );
       return;
     }
     if (request.type === 'focus') {
@@ -297,8 +386,85 @@ export function MapView(props: Props) {
     ['country', 'state', 'administrative'].includes(p.kind),
   );
   const missing = countries
-    ? selectBoundaries(countries, administrative).missing
+    ? selectBoundaries(
+        countries,
+        administrative.filter((p) => !matchIndianPlace(p)),
+      ).missing
     : [];
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !ready) return;
+    const group = L.layerGroup().addTo(m);
+    if (indian && (exploration?.boundaryStyle.visible ?? true)) {
+      const selected = selectIndianBoundaries(
+        indian,
+        exploration?.boundaryIds ?? [],
+        settings.boundaries ? places : [],
+      );
+      L.geoJSON(
+        {
+          type: 'FeatureCollection',
+          features: selected.features,
+        } as FeatureCollection,
+        {
+          pane: 'region-outlines',
+          style: {
+            color: exploration?.boundaryStyle.outlineColor ?? '#2b3a9e',
+            fillColor: exploration?.boundaryStyle.fillColor ?? '#4f63d8',
+            fillOpacity: exploration?.boundaryStyle.opacity ?? 0.18,
+            weight: exploration?.boundaryStyle.weight ?? 2,
+          },
+          interactive: false,
+        },
+      ).addTo(group);
+    }
+    const radius = exploration?.radius,
+      center = places.find((p) => p.id === radius?.centerId);
+    if (radius?.visible && center) {
+      const polygon = radiusCircle(center, radius.km);
+      const frame = longitudeFrame(polygon);
+      L.polygon(
+        polygon.map((p) => [p.lat, frame.unwrap(p.lon)]),
+        {
+          color: radius.color,
+          weight: 2,
+          fillOpacity:
+            radius.km > 10000 || Math.abs(center.lat) + radius.km / 111 > 85
+              ? 0
+              : 0.12,
+          interactive: false,
+        },
+      ).addTo(group);
+      const label = document.createElement('span');
+      label.textContent = `${radius.km} km radius`;
+      L.tooltip({ permanent: true, direction: 'center' })
+        .setLatLng([center.lat, center.lon])
+        .setContent(label)
+        .addTo(group);
+    }
+    const points = props.measured ?? [];
+    points.forEach((p, i) => {
+      L.circleMarker([p.lat, p.lon], {
+        radius: 5,
+        color: '#141b4d',
+        fillColor: '#f2745f',
+        fillOpacity: 1,
+        weight: 2,
+        interactive: false,
+      }).addTo(group);
+      if (i > 0)
+        L.polyline(geodesicLine(points[i - 1], p), {
+          color: '#2b3a9e',
+          weight: 3,
+          dashArray: '6 6',
+          interactive: false,
+        }).addTo(group);
+    });
+    return () => {
+      group.clearLayers();
+      group.remove();
+    };
+  }, [ready, indian, exploration, places, settings.boundaries, props.measured]);
   return (
     <>
       <div
@@ -311,6 +477,17 @@ export function MapView(props: Props) {
       {failure && (
         <div className="map-notice error" role="alert">
           {failure}
+        </div>
+      )}
+      {indianError && (
+        <div className="boundary-notice" role="status">
+          Indian region outlines could not load. Places and other layers remain
+          available.
+        </div>
+      )}
+      {settings.labels && places.length > 200 && (
+        <div className="label-density" role="status">
+          Labels are sampled for this dense map. Select a pin to see its name.
         </div>
       )}
       {!failure &&

@@ -1,5 +1,12 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { initialWorkspace } from '../../src/domain/workspace';
+
+async function maps(page: Page) {
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Maps', exact: true })
+    .click();
+}
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://tile.openstreetmap.org/**', (r) =>
@@ -33,6 +40,7 @@ test('large location lists keep global ordering across bounded pages and reveal 
     w,
   );
   await page.goto('/');
+  await maps(page);
   await expect(page.getByTestId('location-card')).toHaveCount(100);
   await page.getByRole('button', { name: 'Next locations page' }).click();
   await expect(page.getByTestId('location-card').first()).toContainText(
@@ -58,6 +66,7 @@ test('keyboard selection keeps focus on the activated marker while updating the 
 }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
+  await maps(page);
   const marker = page.getByRole('button', {
     name: '1. Ahmedabad',
     exact: true,
@@ -75,6 +84,7 @@ test('measurement tables render only when requested and close without retaining 
 }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
+  await maps(page);
   await expect(page.getByRole('table', { includeHidden: true })).toHaveCount(0);
   await page
     .getByText('Consecutive distances & initial bearings', { exact: false })

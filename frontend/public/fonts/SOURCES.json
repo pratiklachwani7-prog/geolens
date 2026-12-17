@@ -1,0 +1,41 @@
+{
+  "retrievedOn": "2026-12-16",
+  "stylesheetUrl": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Figtree:wght@300..900&display=swap",
+  "assets": [
+    {
+      "family": "Bricolage Grotesque",
+      "file": "bricolage-grotesque-latin-variable.woff2",
+      "sourceUrl": "https://fonts.gstatic.com/s/bricolagegrotesque/v10/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2",
+      "cdnRevision": "v10",
+      "cssWeightRange": "200 800",
+      "style": "normal",
+      "subset": "latin",
+      "bytes": 77836,
+      "sha256": "c85c2f55d133d94342abacbf91eaff0c57422b626e2f62c34bdd45b3c19c16a5",
+      "woffHeaderMajorVersion": 1,
+      "woffHeaderMinorVersion": 0,
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "bricolage-grotesque-OFL.txt",
+      "licenseSourceUrl": "https://raw.githubusercontent.com/google/fonts/f2b2c93db528b83e98aba39a5d17ca0decd5ca63/ofl/bricolagegrotesque/OFL.txt",
+      "licenseSha256": "4b5a7d8f37f5602621c8a8d7358a6a2e71317e6c231c661e15aef0275d3e07ba"
+    },
+    {
+      "family": "Figtree",
+      "file": "figtree-latin-variable.woff2",
+      "sourceUrl": "https://fonts.gstatic.com/s/figtree/v9/_Xms-HUzqDCFdgfMm4S9DQ.woff2",
+      "cdnRevision": "v9",
+      "cssWeightRange": "300 900",
+      "style": "normal",
+      "subset": "latin",
+      "bytes": 20156,
+      "sha256": "4ba7d3d096695818fe0686be4f1e82c6b05134e18a22260336130335027462dd",
+      "woffHeaderMajorVersion": 1,
+      "woffHeaderMinorVersion": 0,
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "figtree-OFL.txt",
+      "licenseSourceUrl": "https://raw.githubusercontent.com/google/fonts/979fa3c1cbe8271f2e435dc57a78d35e46944159/ofl/figtree/OFL.txt",
+      "licenseSha256": "140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268"
+    }
+  ],
+  "note": "Exact official Latin WOFF2 responses, self-hosted without editing binaries. CDN revision is not asserted as semantic family version. Full individual OFL notices retained."
+}

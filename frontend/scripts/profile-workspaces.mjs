@@ -1,11 +1,20 @@
 import { spawn } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
 import { cpus, freemem } from 'node:os';
 import { chromium } from '@playwright/test';
 import { initialWorkspace } from '../src/domain/workspace.ts';
 
-const phase = process.argv[2] ?? 'before';
+const phase = process.argv[2] ?? 'v21-current';
+const mobile = process.argv[3] === 'mobile';
+const viewport = mobile
+  ? { width: 390, height: 844 }
+  : { width: 1440, height: 1000 };
 if (!/^[a-z0-9-]+$/.test(phase)) throw new Error('Safe phase label required');
+const outputPath = `../docs/evidence/v2-performance-${phase}.json`;
+if (existsSync(outputPath))
+  throw new Error(
+    `Evidence already exists at ${outputPath}; choose a new phase label to preserve prior runs.`,
+  );
 const port = 4175,
   url = `http://127.0.0.1:${port}`;
 const server = spawn(
@@ -28,13 +37,19 @@ const paint = (page) =>
     () =>
       new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
   );
+const navigate = (page, name) =>
+  page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name, exact: true })
+    .click();
 const result = {
+  viewport,
   phase,
   node: process.version,
   cpu: cpus()[0].model,
   freeMemoryMB: Math.round(freemem() / 1048576),
   method:
-    'Single production Chromium worker; local grid/country data; external tile/search requests blocked. Wall timings include automation/DOM/UI/paint overhead. One run/scenario; no universal speed guarantee.',
+    'Single production Chromium worker; local grid/country data; external tile/search requests blocked. V2.1 Maps destination at restoration; navigation to Layers and back is outside individual action timings. Wall timings include automation/DOM/UI/paint overhead. One run/scenario; no universal speed guarantee. Existing phase records are never replaced.',
   scenarios: [],
 };
 try {
@@ -51,10 +66,12 @@ try {
   if (!live) throw new Error('Profiling preview failed to start');
   browser = await chromium.launch();
   result.browser = browser.version();
-  for (const count of [10, 25, 50, 100, 250, 500, 1000])
+  for (const count of mobile
+    ? [100, 250, 1000]
+    : [10, 25, 50, 100, 250, 500, 1000])
     for (const labels of [false, true]) {
       const context = await browser.newContext({
-          viewport: { width: 1440, height: 1000 },
+          viewport,
         }),
         page = await context.newPage();
       await page.route('https://tile.openstreetmap.org/**', (r) => r.abort());
@@ -92,7 +109,7 @@ try {
       );
       const row = { count, labels, timings: {} };
       let start = performance.now();
-      await page.goto(url);
+      await page.goto(`${url}/#map`);
       await page.locator('.geolens-marker').last().waitFor();
       await paint(page);
       row.timings.restoreAndMarkersMs = performance.now() - start;
@@ -131,6 +148,7 @@ try {
       await timed('zoomMs', () =>
         page.getByRole('button', { name: 'Zoom in', exact: true }).click(),
       );
+      await navigate(page, 'Layers');
       await page.getByText('Map appearance', { exact: true }).click();
       await timed('labelToggleMs', () =>
         page.getByLabel('Show place labels').setChecked(!labels),
@@ -138,6 +156,7 @@ try {
       await timed('boundaryToggleMs', () =>
         page.getByLabel('Show country boundaries').uncheck(),
       );
+      await navigate(page, 'Maps');
       await timed('removeMs', () =>
         page
           .getByRole('button', { name: 'Remove Synthetic 0', exact: true })
@@ -157,10 +176,7 @@ try {
         })),
       );
       result.scenarios.push(row);
-      writeFileSync(
-        `../docs/evidence/v2-performance-${phase}.json`,
-        JSON.stringify(result, null, 2) + '\n',
-      );
+      writeFileSync(outputPath, JSON.stringify(result, null, 2) + '\n');
       console.log(
         JSON.stringify({
           count,

@@ -1,5 +1,7 @@
 # GL-LEARN-027 — Measure and preserve map identity
 
+V2.2 continuation: `dense-labels.spec.ts` observed1000tooltips before bounded sampling. Registry now keeps all markers but samples100permanent labels plus selected pin above200places, with visible policy text. Final1000labeled desktop restore530ms/select84ms versus integrated-before2182/128ms;390pxphone575/102ms. Same profiling method, one sample, no field INP claim. Explain why DOM tooltip creation can dominate spherical geometry and why selecting a suppressed label must reveal it without replacing focused marker DOM.
+
 ## Problem and evidence
 
 At1000 labeled points, the original production fixture selected a place in~3547ms and replaced focused marker DOM. Geometry itself was not the primary bottleneck. Profile10/25/50/100/250/500/1000 with labels on/off before choosing architecture changes; keep fixtures, browser/CPU and method in evidence.

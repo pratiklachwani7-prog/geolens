@@ -12,6 +12,8 @@ type Entry = {
   color: string;
 };
 type View = {
+  ordered?: boolean;
+  colors?: Map<string, string>;
   places: Place[];
   selectedId: string | null;
   markers: boolean;
@@ -24,7 +26,15 @@ export function createMarkerLayer(map: L.Map, onSelect: (id: string) => void) {
   const group = L.layerGroup().addTo(map),
     entries = new Map<string, Entry>();
   return {
-    update({ places, selectedId, markers, labels, color }: View) {
+    update({
+      places,
+      selectedId,
+      markers,
+      labels,
+      color,
+      ordered = true,
+      colors,
+    }: View) {
       const ids = new Set(markers ? places.map((p) => p.id) : []);
       for (const [id, entry] of entries)
         if (!ids.has(id)) {
@@ -38,6 +48,8 @@ export function createMarkerLayer(map: L.Map, onSelect: (id: string) => void) {
         ? (Math.min(...xs) + Math.max(...xs)) / 2
         : 0;
       const offset = 360 * Math.round((map.getCenter().lng - middle) / 360);
+      const labelStep =
+        places.length > 200 ? Math.ceil(places.length / 100) : 1;
       places.forEach((p, i) => {
         const position: L.LatLngTuple = [p.lat, frame.unwrap(p.lon) + offset];
         let entry = entries.get(p.id);
@@ -87,9 +99,11 @@ export function createMarkerLayer(map: L.Map, onSelect: (id: string) => void) {
           element?.setAttribute('title', `${i + 1}. ${p.name}`);
           entry.index = i;
         }
-        if (entry.color !== color) {
-          entry.dot.style.backgroundColor = color;
-          entry.color = color;
+        entry.dot.dataset.ordered = String(ordered);
+        const placeColor = colors?.get(p.id) ?? color;
+        if (entry.color !== placeColor) {
+          entry.dot.style.setProperty('--pin-color', placeColor);
+          entry.color = placeColor;
         }
         const selected = selectedId === p.id;
         if (entry.selected !== selected) {
@@ -97,7 +111,7 @@ export function createMarkerLayer(map: L.Map, onSelect: (id: string) => void) {
           entry.marker.setZIndexOffset(selected ? 1000 : 0);
           entry.selected = selected;
         }
-        if (labels) {
+        if (labels && (labelStep === 1 || i % labelStep === 0 || selected)) {
           if (!entry.label) {
             entry.label = document.createElement('span');
             entry.marker.bindTooltip(entry.label, {

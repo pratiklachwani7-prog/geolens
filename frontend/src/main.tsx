@@ -3,6 +3,7 @@ import { Component } from 'react';
 import type { ReactNode } from 'react';
 import App from './App';
 import './styles.css';
+import { registerPwa } from './pwa';
 
 class AppBoundary extends Component<
   { children: ReactNode },
@@ -32,3 +33,4 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </AppBoundary>,
 );
+void registerPwa();

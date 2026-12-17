@@ -28,6 +28,10 @@ test('measures 1000 real markers and prevents quadratic connections beyond the b
   await page.goto('/');
   await expect(page.locator('.geolens-marker')).toHaveCount(1000);
   const markersMs = performance.now() - start;
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Maps', exact: true })
+    .click();
   await page.getByRole('button', { name: 'All-to-all', exact: true }).click();
   await expect(
     page.getByText(/All-to-all supports up to 50 points/),
@@ -40,7 +44,7 @@ test('measures 1000 real markers and prevents quadratic connections beyond the b
   await expect(page.locator('.geolens-marker')).toHaveCount(1000);
   const hullUpdateMs = performance.now() - hullStart;
   writeFileSync(
-    '../docs/evidence/browser-performance.json',
+    '../docs/evidence/v21-browser-performance.json',
     JSON.stringify(
       {
         environment: process.platform,

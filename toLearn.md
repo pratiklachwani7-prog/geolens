@@ -1,5 +1,19 @@
 # GeoLens learning handbook
 
+## V2/V2.2 learning continuation
+
+All topics below are **used, not yet studied by owner**. Stable prior IDs001–027 are preserved.
+
+| ID | Concept and actual module | Study/action evidence |
+|---|---|---|
+| GL-LEARN-028 | [Boundary source, geometry and layers](docs/learning/028-boundary-data.md) | Pinned36region data, independent layers/fit/hide/reload |
+| GL-LEARN-029 | [Advanced spherical geometry](docs/learning/v2-spatial.md) |12independent reference/edge cases; radius/measurement browser journey |
+| GL-LEARN-030 | [Local collections, groups and interchange](docs/learning/v2-workspaces.md) | Versioned backup/recovery, actual uploads/downloads, async race/storage denial |
+| GL-LEARN-031 | [Adaptive explorer, tokens and input](docs/learning/031-responsive-explorer.md) | Hash navigation, sheets, drag/keyboard, fonts, motion, sampled labels |
+| GL-LEARN-032 | [Browser evidence and limits](docs/learning/032-browser-verification.md) | Engine projects, responsive/axe matrix, physical-device distinctions |
+| GL-LEARN-033 | [Railway schedule/graph foundations](docs/learning/v2-railway.md) |17synthetic tests; real data/provenance remains blocked |
+| GL-LEARN-034 | [PWA and service workers](docs/learning/v21-pwa.md) |7worker tests; warmed Chromium offline-shell/cache-exclusion journey |
+
 ## GL-LEARN-027 — Map performance and stable identity
 
 Used, not yet studied. [Measured map performance](docs/learning/027-map-performance.md): incremental Leaflet marker identity, keyboard activation/focus, effect separation, paged lists, lazy disclosure tables and honest before/after long-task measurement. Actual code and RED→GREEN browser seams are linked in the module.

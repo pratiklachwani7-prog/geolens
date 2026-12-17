@@ -28,7 +28,11 @@ export const PlaceCard = memo(function PlaceCard({
   onRemove,
 }: Props) {
   return (
-    <li data-testid="location-card" className={selected ? 'active' : ''}>
+    <li
+      data-testid="location-card"
+      data-location-id={p.id}
+      className={selected ? 'active' : ''}
+    >
       <div className="place-main">
         <span className="place-number" style={{ backgroundColor: color }}>
           {i + 1}
@@ -48,6 +52,14 @@ export const PlaceCard = memo(function PlaceCard({
         </button>
       </div>
       <div className="place-actions">
+        <button
+          className="drag-place"
+          data-drag-id={p.id}
+          aria-label={`Drag ${p.name} to reorder`}
+          title="Drag within this page. Move buttons also work with a keyboard."
+        >
+          ⠿
+        </button>
         <button
           aria-label={`Move ${p.name} up`}
           disabled={i === 0}

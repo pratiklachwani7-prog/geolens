@@ -70,7 +70,8 @@ export function Appearance({
           </select>
         </label>
         <p className="hint">
-          Country outlines are generalized. States and districts fall back to
+          Country outlines are generalized. Indian states and union territories
+          have a separate local layer below. Other unavailable regions retain
           markers.
         </p>
         <button
