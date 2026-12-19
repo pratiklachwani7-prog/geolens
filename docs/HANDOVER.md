@@ -1,5 +1,13 @@
 # GeoLens handover
 
+## Current V2.3 handover — 2026-12-19
+
+Read [current checkpoint](AUTONOMOUS_SESSION_STATUS.md), [report](V23_READINESS.md), [acceptance](release/V23_RELEASE_ACCEPTANCE.md), [publication](evidence/v23-publication.md) and [milestones](MILESTONES.md). The owner resumed after Escape; regression completed95pass/4expected skips. Git main includes owner ce670ea and all ancestors; existing public origin is `https://github.com/pratiklachwani7-prog/geolens.git`. Never create another repository or follow the old private-creation instructions below. No force push/history rewrite/visibility change/release/public app deployment.
+
+Inspect status/log/remotes before any continuation. Run npm commands in frontend, one worker, fixtures only. Local manual production command: `rtk proxy npm run build`, then `rtk proxy node scripts/serve-static.mjs` and open127.0.0.1:4176. [Manual-device guide](release/V23_MANUAL_ACCEPTANCE.md) documents safe private LAN and HTTPS limitations. No need to rerun unchanged matrices/features; diagnose a new failure before modifying runtime code. Source publication requires matching remote SHA and hosted Actions for the exact pushed head; no authentication recovery needed while current push access works.
+
+Next gated work: permitted current railway source(M12), SOI political acceptance, permitted provider aggregate capacity, physical-device/zoom records and separately approved HTTPS host verification. Do not mark those complete from static local tests. Owner study checkboxes remain unchecked. Historical V1/V2.2 handover below is retained for provenance only; its auth/private-create commands are superseded.
+
 **V2.2 final handover:**14/16completed,0in progress,2external blockers; source d8a0a65,rail foundation c1c15f9. Clean final docs checkpoint follows. Read [checkpoint](AUTONOMOUS_SESSION_STATUS.md), [milestones](MILESTONES.md), [report](V22_READINESS.md). Run npm in frontend; resume only external GitHub/railway blockers when access/data change. No app deployment/visibility changes. V1 content below is historical.
 
 V2 supersedes this V1 handover: current task/approvals/checks are in [AUTONOMOUS_SESSION_STATUS](AUTONOMOUS_SESSION_STATUS.md). Source/package/config/tests/assets/helpers are under frontend; npm runs there. Existing modules/key/schema/history preserved. The V2 feature backlog and internal design progression are approved; public source creation is authorized for a new repo only, without changing an existing visibility. V1-only design gates below are historical, not new approval requirements.

@@ -19,6 +19,8 @@ for path in paths:
     except UnicodeError:
         continue
     text_files += 1
+    if path.suffix.lower() == '.md' and '\0' in content:
+        issues.append({'file': str(path.relative_to(root)), 'issue': 'NUL in Markdown; possible mixed text encoding'})
     if secret.search(content):
         issues.append({'file': str(path.relative_to(root)), 'issue': 'secret pattern; value omitted'})
     if path.suffix.lower() != '.md':

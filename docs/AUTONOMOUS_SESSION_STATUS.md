@@ -1,6 +1,22 @@
-# GeoLens V2.2 continuation checkpoint
+# GeoLens continuation checkpoint
+
+## Current V2.3 recovery — 2026-12-19
+
+The owner explicitly resumed the mission after Escape. Read [V23 report](V23_READINESS.md), [release ledger](release/V23_RELEASE_ACCEPTANCE.md), [milestones](MILESTONES.md) and [publication evidence](evidence/v23-publication.md). Interrupted regression collected:95passed/4expected skips, exit0. All work preserved, including owner commit ce670ea and origin/main history. Intended public repository now exists and API confirms push access; no further login or repository creation is needed. Normal verified main push/CI is the remaining publication step at this checkpoint. Original14/16 remains until observed publication closes M15; M12 remains blocked.
+
+Geometry7fixtures/actual36features, root+nested static6cases and installed Chrome/Edge4cases pass. Final checks and verified commit/push follow; exact evidence is in the linked records. Runtime source/dataset unchanged; generated nested-build lint exclusion, header/cache tooling, encoding guard and documentation are the scoped changes. No public app deployment authorized/performed. Physical devices, toolbar zoom, SOI conformity, provider capacity and actual HTTPS host remain explicitly pending/blocked. Resume those gates only as evidence/approval changes.
+
+Everything below is the retained interrupted/V2.2 historical checkpoint. Its no-origin/authentication/creation instructions are superseded by the current section and must not be executed.
 
 ## V2.3 active recovery — 2026-12-19
+
+### Interrupted by native Computer Use stop
+
+Owner pressed physical Escape during the optional GitHub native-browser session check. All Computer Use stopped immediately; no further native UI action, GitHub creation/push, credential replacement or deployment was performed. An owned new task tab had been opened; do not close or manipulate unrelated browser tabs on resume. No browser-session GitHub identity was established.
+
+Preserved V2.3 uncommitted work: release/provider/railway/boundary decisions in docs/release; read-only geometry checker +7passing Python cases and zero issues for actual36features/47polygons/4645vertices; static-only _headers template; root/nested static verification harness and tests; installed-browser config; V23 functional config and scoped CI additions. Baseline eea30bf/d8a0a65 preserved. Production build/root+nested builds pass,6static browser cases pass,4installed Chrome/Edge cases pass. Full V23 functional regression was launched (99scheduled,4expected PWA skips); collect docs/evidence/v23-regression.json for final observed result. No claim of fresh final lint/format/audit or clean Git yet. Native toolbar zoom remains unverified; isolated automation window was not retained/targetable.
+
+Exact resume: inspect Git diff and saved regression stats; finish release acceptance ledger, manual-device/host/rollback guide and learning references; verify source/header changes with type/lint/format/unit/audit/docs and affected tests; commit verified work and update original16tracker without converting blocked M12/M15 into completed. Do not repeat the old visual matrix or already bounded provider investigation unnecessarily. Respect the owner's stop before any renewed native Computer Use.
 
 New mission read in full. Recovered clean main at eea30bf, integration d8a0a65 preserved. Original14/16status remains; core release acceptance will be tracked separately. [Current plan](plans/V23_RELEASE_PLAN.md). Parallel bounded railway/boundary/provider primary-source reviews in disjoint release docs; root handles actual geometry/static build/installed browser checks, RC/manual acceptance and final verification. No identical expensive matrix replay planned without affected changes.
 

@@ -28,10 +28,14 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm test
+      - run: python3 -m unittest tests/boundary_quality_test.py
+      - run: python3 scripts/check-boundaries.py
       - run: npm run build
+      - run: npx vite build --base=/GeoLens/ --outDir=.release-check/nested
       - run: npm audit
       - run: npx playwright install --with-deps chromium --only-shell
       - run: npm run test:e2e
+      - run: npm run test:static -- --project=chromium
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
@@ -40,5 +44,6 @@ jobs:
             frontend/playwright-report/
             frontend/test-results/
             docs/evidence/*.png
-            docs/evidence/browser-performance.json
+            docs/evidence/*.json
+            docs/evidence/v21/
           retention-days: 7

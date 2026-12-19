@@ -2,6 +2,8 @@
 
 ## V2/V2.2 learning continuation
 
+V2.3 adds [GL-LEARN-035 static serving/cache/rollback,036 bounded geometry/authority and037 release/provider/publication gates](docs/learning/035-release-verification.md). All are used, not yet studied; owner checkboxes remain unchecked.
+
 All topics below are **used, not yet studied by owner**. Stable prior IDs001–027 are preserved.
 
 | ID | Concept and actual module | Study/action evidence |

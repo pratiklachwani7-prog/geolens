@@ -12,3 +12,4 @@ test-results/
 .vscode/
 __pycache__/
 *.pyc
+.release-check/

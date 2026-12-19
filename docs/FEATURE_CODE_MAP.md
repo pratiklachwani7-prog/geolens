@@ -2,6 +2,8 @@
 
 ## V2.2 current implementation
 
+V2.3 verification adds `frontend/scripts/check-boundaries.py` with seven `boundary_quality_test.py` fixtures; `public/_headers` and `scripts/serve-static.mjs` with `tests/release/static-build.spec.ts`; installed/release/v23 Playwright configurations; generated-build ESLint exclusion and Markdown encoding hygiene. [Acceptance](release/V23_RELEASE_ACCEPTANCE.md), [learning035–037](learning/035-release-verification.md). Root/nested three-engine6pass, installed Chrome/Edge4pass, functional95pass/4expected skips. Runtime application features and dataset bytes remain unchanged.
+
 Rows supersede historical V1-only statements below. Actual final evidence: [readiness](V22_READINESS.md). Source paths relative to frontend/src; tests in frontend/tests. Implementation is distinct from milestone completion.
 
 | Feature | Source / action-to-output | Tests / learning |

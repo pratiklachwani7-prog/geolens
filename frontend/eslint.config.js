@@ -7,6 +7,7 @@ export default ts.config(
   {
     ignores: [
       'dist/**',
+      '.release-check/**',
       'node_modules/**',
       'playwright-report/**',
       'test-results/**',

@@ -1,5 +1,9 @@
 # Data responsibilities and policy review
 
+## V2.3 final acceptance review
+
+Read the [provider capacity model](release/V23_PROVIDER_READINESS.md), [boundary authority acceptance](release/V23_BOUNDARY_ACCEPTANCE.md) and [final railway source decision](release/V23_RAILWAY_DECISION.md). These supersede earlier broad copyright/railway-source assumptions. Public-domain geometry and zero reported geometry defects do not establish SOI conformity. No production railway rights/current feed or recurring public tile/search capacity has been established. Research is bounded and concluded; resume only when its documented prerequisites change.
+
 ## V2.2 additions (supersede V1-only state descriptions)
 
 Indian states/UTs: local Natural Earth50m admin1 revision `ca96624a56bd078437bca8184e78163e5039ad19`,36units/109,158bytes/4,645vertices. Public domain, upstream geometry retained, curated types/aliases separate. [Source/hash](evidence/v2-indian-boundary-source.json), [research/accuracy limitations](designs/v2-indian-boundaries.md), [asset notice](../frontend/public/data/README.md). Generalized/de-facto; SOI political conformance not certified. Districts/non-Indian states retain marker fallback.

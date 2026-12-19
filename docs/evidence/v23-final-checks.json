@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-19",
+  "scope": "V2.3 local verification; npm commands executed in frontend; one browser worker; public map/search requests intercepted",
+  "checks": [
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "vitest": 52,
+      "nativeNode": 6
+    },
+    {
+      "command": "python -m unittest tests/boundary_quality_test.py",
+      "exitCode": 0,
+      "passed": 7
+    },
+    {
+      "command": "python scripts/check-boundaries.py",
+      "exitCode": 0,
+      "actualFeatures": 36,
+      "issues": 0
+    },
+    {
+      "command": "npm run typecheck",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "note": "Initial generated nested-build lint failure resolved with generated-output exclusion; final command passes"
+    },
+    {
+      "command": "npm run format:check",
+      "exitCode": 0,
+      "note": "Initial test formatting warning corrected"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "jsBytesRoundedKB": 470.47,
+      "jsGzipRoundedKB": 143.79
+    },
+    {
+      "command": "npx vite build --base=/GeoLens/ --outDir=.release-check/nested",
+      "exitCode": 0
+    },
+    {
+      "command": "npm audit --json",
+      "exitCode": 0,
+      "advisories": 0
+    },
+    {
+      "command": "npm run test:v23",
+      "exitCode": 0,
+      "passed": 95,
+      "skipped": 4,
+      "failed": 0,
+      "flaky": 0,
+      "note": "Interrupted process collected successfully; three unchanged visual-matrix cases excluded"
+    },
+    {
+      "command": "npm run test:static",
+      "exitCode": 0,
+      "passed": 6,
+      "note": "Fresh final root/nested three-engine run after test formatting"
+    },
+    {
+      "command": "npm run test:installed",
+      "exitCode": 0,
+      "passed": 4,
+      "note": "Actual installed Chrome159.0.8154.112 and Edge159.0.4402.55 root/nested static journeys"
+    },
+    {
+      "command": "python frontend/scripts/verify-repository.py",
+      "exitCode": 0,
+      "issues": 0,
+      "markdownFiles": 68,
+      "note": "Bounded text/token/links/encoding/600line scan, not comprehensive secret certification"
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "pending": [
+    "actual physical-device and toolbar zoom records",
+    "SOI political conformance acceptance",
+    "recurring/public provider capacity",
+    "separately authorized actual HTTPS deployment verification"
+  ],
+  "review": "Direct internal review; no independent reviewer claim"
+}
