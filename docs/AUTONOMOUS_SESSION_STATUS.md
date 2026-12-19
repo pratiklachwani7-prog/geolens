@@ -1,5 +1,11 @@
 # GeoLens V2.2 continuation checkpoint
 
+## V2.3 active recovery — 2026-12-19
+
+New mission read in full. Recovered clean main at eea30bf, integration d8a0a65 preserved. Original14/16status remains; core release acceptance will be tracked separately. [Current plan](plans/V23_RELEASE_PLAN.md). Parallel bounded railway/boundary/provider primary-source reviews in disjoint release docs; root handles actual geometry/static build/installed browser checks, RC/manual acceptance and final verification. No identical expensive matrix replay planned without affected changes.
+
+Fresh auth diagnosis: same pratiklachwani7-prog/keyring fine-grained PAT, no session credential overrides; manager helpers present. Canonical GeoLens GET404 and first100visible-owned list has no matching identity; neither proves absence under uncertain access. No origin; creation not retried unchanged. All other release work continues. Next: check root/nested static production behavior and installed Edge/Chrome availability with local fixtures, then record actual blockers/evidence and scoped commits. V2.2 sections below remain dated historical evidence.
+
 2026-12-17 Asia/Calcutta. All feasible approved local development and verification completed. Current phase V2-M15: external publication blocker. **14/16milestones completed,0in progress,2blocked** (M12real railway source, M15GitHub publication). Authoritative detail: [MILESTONES](MILESTONES.md), [readiness/report](V22_READINESS.md).
 
 ## Commits and working state
