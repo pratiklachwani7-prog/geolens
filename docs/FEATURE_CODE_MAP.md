@@ -1,5 +1,7 @@
 # GeoLens feature traceability
 
+V2.4 adds documentation-only [owner acceptance rows](UAT_ACCEPTANCE.md) mapped to actual Home/Maps/New pin/Layers/Saved labels and existing ExplorerShell/App/CoordinatesForm/WorkspacePanel seams. The [single manual guide](release/V23_MANUAL_ACCEPTANCE.md) defines owner workflows; [learning038](learning/038-owner-acceptance.md) explains acceptance/triage. No runtime feature change. Original implementation status is separate from personal visual/physical acceptance.
+
 ## V2.2 current implementation
 
 V2.3 verification adds `frontend/scripts/check-boundaries.py` with seven `boundary_quality_test.py` fixtures; `public/_headers` and `scripts/serve-static.mjs` with `tests/release/static-build.spec.ts`; installed/release/v23 Playwright configurations; generated-build ESLint exclusion and Markdown encoding hygiene. [Acceptance](release/V23_RELEASE_ACCEPTANCE.md), [learning035–037](learning/035-release-verification.md). Root/nested three-engine6pass, installed Chrome/Edge4pass, functional95pass/4expected skips. Runtime application features and dataset bytes remain unchanged.

@@ -1,0 +1,19 @@
+# GL-LEARN-038 — Owner acceptance, evidence and defect triage
+
+Used for V2.4 UAT preparation; **not yet studied by owner**. Priority: High. Difficulty: Beginner–Intermediate. Prerequisites:031 responsive shell,032 browser evidence,035 static hosting and037 release gates. No new package or runtime dependency.
+
+User Acceptance Testing asks whether the owner can perform intended tasks and approves the result in the environment they actually use. Unit/browser tests check specified behavior; a passing fixture cannot establish personal visual approval, physical keyboard comfort or real-device safe areas. GeoLens therefore keeps [UAT acceptance](../UAT_ACCEPTANCE.md) separate from the sixteen implementation milestones and from legal/provider/deployment gates. Missing hardware remains pending, not passed.
+
+The [single manual guide](../release/V23_MANUAL_ACCEPTANCE.md) maps actual labels to five hashes in `frontend/src/ui/ExplorerShell.tsx`; point entry runs through `frontend/src/ui/CoordinatesForm.tsx`, `App.tsx` and workspace validation; saved/file workflows use `frontend/src/features/workspaces/WorkspacePanel.tsx` and `interchange.ts`. The owner inspects light/dark, touch, page zoom, text size, orientation and virtual keyboards, records exact device/revision and reports expected versus actual results. Browser-menu zoom changes the page layout scale; map pinch changes the map view; CSS text emulation does not prove either physical interaction.
+
+`frontend/package.json` starts Vite on loopback for desktop; deliberate private-interface binding permits temporary same-Wi-Fi inspection. The phone must use the PC's private address, not its own localhost. Origins include host/port, so switching ports can make saved data appear absent without data loss. Export/import moves test data deliberately. LAN HTTP and development mode cannot establish PWA acceptance: `frontend/src/pwa.ts` requires production plus a secure context. Never solve that by exposing a tunnel, disabling security or changing the firewall automatically.
+
+Existing `frontend/tests/e2e/navigation-v21.spec.ts`, `visual-v21.spec.ts`, `viewport-flow.spec.ts` and `frontend/tests/release/static-build.spec.ts` cover navigation, sheet controls, emulated layouts and static workflows with public services intercepted. They supplement owner reports, not replace them. An actual-device screenshot is owner-provided; generated fixture images retain their separate labels. No native desktop screen/input automation is used in this cycle.
+
+Defect triage separates an observable functional failure, visual preference and environment limitation. Reproduce a report using a stable source revision and small synthetic dataset, decide a targeted plan, add a meaningful failing regression at the existing public seam where appropriate, fix minimally, inspect affected screenshots and request owner retest. Reopen materially affected accepted rows; never turn an untested row green by fixing another screen. No owner feedback means no speculative redesign.
+
+Official resources: [Playwright emulation](https://playwright.dev/docs/emulation), [Chrome zoom](https://support.google.com/chrome/answer/96810), [Edge accessibility](https://support.microsoft.com/en-gb/accessibility/edge/accessibility-features-in-microsoft-edge), [MDN secure contexts](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts). Tools are already installed; no cloud device farm or paid service introduced.
+
+Interview: why can a15/16implementation tracker coexist with zero owner-approved screens? Why can a workspace exist at5173but not4176? Exercise: fill the guide's feedback template for a real test, distinguish page zoom from map zoom, and classify a LAN PWA limitation without calling it a passed installation or a layout bug.
+
+- [ ] Explain implementation versus owner/release acceptance; perform one device workflow and produce a reproducible, sanitized defect or explicit scoped approval.

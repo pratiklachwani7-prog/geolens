@@ -1,5 +1,9 @@
 # GeoLens handover
 
+## V2.4 — stop for owner UAT
+
+[Tracker](UAT_ACCEPTANCE.md) separates owner approval from original15/16implementation status. [Guide](release/V23_MANUAL_ACCEPTANCE.md) has exact desktop/LAN commands, actual navigation labels, expected workflows, device/zoom/theme checks and screenshot/defect format. Five screen approvals and physical acceptance remain pending. Baseline b7fa170remote/hosted CI verified; fresh local2static Chromium cases and dev startup passed, test server stopped. No speculative frontend changes. No native screen/input control permitted. The owner must inspect and provide available devices, screenshots and scoped approvals/issues; only then plan targeted fixes, verify affected regressions and return materially changed screens for retest. Keep remaining release gates and M12blocked; source publication is not deployment.
+
 ## Current V2.3 handover — 2026-12-19
 
 Final original tracker: **15/16complete,1blocked(M12),0in progress**. Source f524cfd pushed/matches remote SHA; hosted CI50479952256success closes M15. Documentation checkpoint follows; get own SHA/status/upstream from Git and inspect exact-head Actions. No GitHub sign-in action or app deployment. Continue pending release gates/M12 only when prerequisites change.

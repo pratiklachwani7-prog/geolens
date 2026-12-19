@@ -1,5 +1,7 @@
 # GeoLens
 
+**Owner review:** [V2.4 UAT guide](docs/release/V23_MANUAL_ACCEPTANCE.md) and [acceptance tracker](docs/UAT_ACCEPTANCE.md). Start desktop inspection from frontend with `npm run dev -- --port 5173 --strictPort`, then open http://127.0.0.1:5173/#home. Frontend approval and physical-device checks are pending owner feedback; no speculative redesign or public deployment.
+
 Source: [pratiklachwani7-prog/geolens](https://github.com/pratiklachwani7-prog/geolens). V2.3 [engineering acceptance](docs/release/V23_RELEASE_ACCEPTANCE.md), [milestones](docs/MILESTONES.md), [manual-device guide](docs/release/V23_MANUAL_ACCEPTANCE.md), [static hosting/rollback](docs/release/V23_STATIC_HOSTING.md). Public application deployment has not been performed.
 
 A local geographic workspace for collecting places, exploring their arrangement and keeping maps on your device. React/Leaflet frontend; no account or running backend.

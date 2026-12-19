@@ -1,0 +1,66 @@
+# GeoLens V2.4 authoritative owner UAT tracker
+
+Phase: **PREPARED — AWAITING OWNER FEEDBACK**. Original implementation milestones remain **15/16complete, M12blocked**. This tracker does not add or rename milestones. No owner visual approval, physical-device pass, final release approval or owner study completion has been supplied. Agent automation cannot set those statuses.
+
+Baseline inspected: b7fa170e6597e6ee81af1054f36826f650e22206, clean main matching origin/main; [hosted CI50480413498](https://github.com/pratiklachwani7-prog/geolens/actions/runs/50480413498) success. Runtime frontend is unchanged during UAT preparation; the documentation commit follows this baseline. Record actual `git log -1 --format=%H` with each owner submission. [Single owner guide](release/V23_MANUAL_ACCEPTANCE.md), [preparation evidence](evidence/v24-uat-preparation.json), [release gates](release/V23_RELEASE_ACCEPTANCE.md).
+
+## Recording rules
+
+**PENDING_OWNER** means no owner result. **CHANGES_REQUESTED** requires the reported issue/evidence. **ACCEPTED_OWNER** requires explicit owner acceptance for the named screen/device/theme/revision. **PENDING_HARDWARE** or **PENDING_HTTPS** is not a pass or product failure. No device availability has been assumed; owner should identify actual available devices first. Scope a pass to the tested environment; do not inherit it across browsers/devices. Preserve feedback and defect history; materially affected accepted rows reopen after a change.
+
+## Visual acceptance — all five destinations
+
+Every row covers typography, palette, alignment, hierarchy, map balance, button placement, navigation, clarity, light/dark, empty/loading/error states where observed and responsive behavior, as detailed in the guide. Unknown transient states stay not observed rather than silently passed.
+
+| ID | Actual label / URL hash | Implementation evidence | Owner status | Owner evidence / defects / accepted revision |
+|---|---|---|---|---|
+| VIS-HOME | Home / #home | ExplorerShell/App; existing navigation/visual fixtures | PENDING_OWNER | None supplied |
+| VIS-MAP | Maps / #map | MapView/ExplorerShell; modes, sheet and viewport fixtures | PENDING_OWNER | None supplied |
+| VIS-NEW | New pin / #new | CoordinatesForm/SearchPanel/PlaceCard; validation/editor fixtures | PENDING_OWNER | None supplied |
+| VIS-LAYERS | Layers / #layers | App/Appearance/IndianBoundaryPanel/GroupPanel; layers/theme fixtures | PENDING_OWNER | None supplied |
+| VIS-SAVED | Saved / #saved | WorkspacePanel/library/interchange; file/recovery fixtures | PENDING_OWNER | None supplied |
+
+Overall design identity (navy/blue/periwinkle/coral), typography, hierarchy and ease of use: **PENDING_OWNER**. Implementation was internally reviewed; that is not personal owner approval.
+
+## Functional acceptance
+
+| ID | Owner journey defined in guide | Owner status | Evidence / defect IDs |
+|---|---|---|---|
+| FLOW-01 | Five destinations, Back/Forward and retained map state | PENDING_OWNER | None supplied |
+| FLOW-02 | City comparison, focus, ordering and five modes | PENDING_OWNER | None supplied |
+| FLOW-03 | Multiple Indian states/UTs, style/hide/fit/reload | PENDING_OWNER | None supplied |
+| FLOW-04 | Three shops, point edit, duplicate and invalid coordinates | PENDING_OWNER | None supplied |
+| FLOW-05 | Closed shape, area/perimeter, radius and distance | PENDING_OWNER | None supplied |
+| FLOW-06 | Save/name/create/reopen/reload | PENDING_OWNER | None supplied |
+| FLOW-07 | JSON round trip, point exports, invalid-file recovery | PENDING_OWNER | None supplied |
+| FLOW-08 | Narrow physical screen, sheets, touch, keyboard and scrolling | PENDING_OWNER | None supplied |
+
+## Actual browser/device matrix
+
+Each applicable row includes both themes, orientation/resize, touch/map pinch where supported, browser/page zoom, large text, keyboard, navigation, saved restoration and files. Record model/OS/browser/version, actual input method and screenshots. The owner controls the device; the agent is prohibited from native desktop/screen/input control.
+
+| ID | Target | Automated evidence, separate from owner acceptance | Owner status / availability |
+|---|---|---|---|
+| DEVICE-WIN-CHROME | Windows desktop Chrome | V23 installed Chrome static4-case matrix shared with Edge; exact versions in JSON | PENDING_OWNER; availability to confirm |
+| DEVICE-WIN-EDGE | Windows desktop Edge | V23 installed Edge static matrix; no toolbar zoom claimed | PENDING_OWNER; availability to confirm |
+| DEVICE-WIN-LAPTOP | Windows laptop/trackpad/short window | Emulated widths/resize only | PENDING_OWNER; availability to confirm |
+| DEVICE-ANDROID-PHONE | Physical Android phone/Chrome | Chromium viewport emulation only | PENDING_OWNER; availability to confirm |
+| DEVICE-ANDROID-TABLET | Physical Android tablet/Chrome | Tablet viewport emulation only | PENDING_OWNER; availability to confirm |
+| DEVICE-IPHONE | Physical iPhone/Safari | Windows WebKit emulation only | PENDING_OWNER; availability to confirm |
+| DEVICE-IPAD | Physical iPad/Safari/split view | Windows WebKit emulation only | PENDING_OWNER; availability to confirm |
+| DEVICE-MAC-SAFARI | Actual macOS Safari | Windows WebKit is not this browser/device | PENDING_OWNER; availability to confirm |
+| DEVICE-PWA | Physical install/standalone/update/offline shell | V23 production Chromium lifecycle and root/nested scope only | PENDING_HTTPS and owner/device availability |
+
+## Defects and feedback
+
+No owner defect report or screenshot received at preparation time. Do not invent defects, screenshot evidence, severity assignments or sign-off. Follow the guide's feedback template. On receipt assign a stable `UAT-DEF-001` onward, classify visual/functional/environment, record steps/impact/source/evidence, reproduce before changing code, record the targeted plan and fix/test commit, then ask the owner to retest affected rows. Unavailable environments stay pending; visual preferences do not justify an unsolicited redesign.
+
+| Defect ID | Related acceptance IDs | Owner report / expected vs actual | Classification / impact | State / reproducibility / fix / retest |
+|---|---|---|---|---|
+| — | — | No feedback received | Unassigned | Awaiting owner |
+
+## Separate release limitations
+
+SOI conformity **BLOCKED**, recurring public provider capacity **BLOCKED**, production railway M12 **BLOCKED**, physical acceptance **PENDING_OWNER**, actual HTTPS-host acceptance **NOT PERFORMED**, public deployment **NOT AUTHORIZED**. No documentation entry resolves these. [Detailed ledger](release/V23_RELEASE_ACCEPTANCE.md). No new feature cycle, package, tag, deployment or paid service is part of UAT preparation.
+
+Exit from preparation: verified local startup and scoped fixture smoke; guide/tracker/learning/checkpoint published. **Stop owner-dependent work here.** Next step is owner inspection and evidence; only that feedback determines any frontend polish. Original milestone count remains15/16.

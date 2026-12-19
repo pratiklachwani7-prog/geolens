@@ -1,0 +1,79 @@
+{
+  "phase": "V2.4 owner UAT preparation",
+  "baseline": "b7fa170e6597e6ee81af1054f36826f650e22206",
+  "repository": "https://github.com/pratiklachwani7-prog/geolens",
+  "baselineObserved": {
+    "workingTree": "clean",
+    "localRemoteMain": "match, fetch and left/right 0/0",
+    "hostedRun": 50480413498,
+    "hostedConclusion": "success"
+  },
+  "scope": "Documentation and learning only; no runtime, package, dataset, local production rebuild or native desktop/screen/input automation",
+  "freshChecks": [
+    {
+      "command": "npm run test:static -- --project=chromium --reporter=line",
+      "cwd": "frontend",
+      "exitCode": 0,
+      "passed": 2,
+      "workers": 1,
+      "note": "Existing root/nested production artifacts; external requests blocked; historical JSON evidence not overwritten"
+    },
+    {
+      "command": "node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5173 --strictPort",
+      "cwd": "frontend",
+      "exitCode": 0,
+      "observed": "Owned Vite process stayed running while index and transformed src/main.tsx returned HTTP200; terminated after check",
+      "note": "Same Vite entrypoint/flags as npm dev script. No server left running"
+    },
+    {
+      "command": "python frontend/scripts/verify-repository.py",
+      "exitCode": 0,
+      "textFiles": 201,
+      "markdownFiles": 70,
+      "issues": 0,
+      "note": "Bounded token/encoding/local-link/600line scan, not security certification"
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    {
+      "command": "Literal frontend source/test references in UAT docs",
+      "exitCode": 0,
+      "missing": 0
+    }
+  ],
+  "historicalResponsiveEvidence": {
+    "file": "v22-cross-browser.json",
+    "passed": 98,
+    "skipped": 4,
+    "widths": [
+      320,
+      360,
+      375,
+      390,
+      414,
+      430,
+      600,
+      768,
+      820,
+      1024,
+      1280,
+      1366,
+      1440,
+      1920
+    ],
+    "destinations": 5,
+    "note": "Dated Dec17 engine/emulation evidence only, not fresh matrix execution or owner approval"
+  },
+  "ownerApproval": "PENDING_OWNER for all five screens and physical devices; device availability not assumed",
+  "milestones": {
+    "total": 16,
+    "completed": 15,
+    "blocked": [
+      "V2-M12"
+    ]
+  },
+  "next": "Owner runs guide and supplies available devices, screenshots, scoped approval or reproducible defects; no redesign before feedback",
+  "checkedAtUtc": "2026-12-19T11:33:20.175495+00:00"
+}

@@ -1,5 +1,11 @@
 # GeoLens continuation checkpoint
 
+## Current V2.4 owner-involvement checkpoint
+
+Mission is UAT preparation only. [Authoritative tracker](UAT_ACCEPTANCE.md), [single expanded guide](release/V23_MANUAL_ACCEPTANCE.md), [preparation evidence](evidence/v24-uat-preparation.json). Original15/16unchanged; M12blocked. All five screen approvals, design identity and actual-device results remain pending owner feedback; no availability or screenshot invented. The next action is the owner starting the documented server, inspecting Home/Maps/New pin/Layers/Saved and returning screenshots plus scoped approval/defects/device list. Do not redesign before that feedback. No native desktop/screen/mouse/keyboard automation allowed.
+
+Recovered clean b7fa170 with matching origin/main and hosted CI50480413498success. Fresh local fixture Chromium root/nested static smoke2pass; dev entrypoint/module HTTP200 on loopback, owned server stopped. No frontend runtime/package/dataset change or local production rebuild in preparation. Documentation/learning checkpoint follows with normal source push/CI; own SHA from Git, exact final run in the engineering response. Do not rerun unchanged expensive visual/performance matrices. SOI/provider/railway/physical/HTTPS/deployment gates remain explicit. Owner-study checkboxes unchanged. V2.3 sections below are dated historical evidence, not authorization to restart development.
+
 ## Current V2.3 recovery — 2026-12-19
 
 **Final checkpoint:15/16complete,0in progress,1blocked(M12).** Source f524cfd normally pushed/matches remote; [hosted run50479952256](https://github.com/pratiklachwani7-prog/geolens/actions/runs/50479952256) succeeded, closing M15. Final documentation-only checkpoint follows; inspect own SHA/status/upstream and exact-head Actions before continuing. No authentication action needed. Next original development milestone remains M12, gated on permitted/current source. Core release gates still need physical-device/SOI/provider acceptance and separate deployment approval. Do not restart features or retry old authentication failures. Recovery notes below describing publication as pending are historical to the interrupted session and superseded by this final checkpoint.

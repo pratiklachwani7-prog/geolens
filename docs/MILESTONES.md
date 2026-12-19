@@ -1,5 +1,7 @@
 # GeoLens authoritative V2.3 milestone record
 
+V2.4 UAT preparation preserves every status below:15/16complete, M12blocked. Owner visual approval and physical-device acceptance are tracked separately in [UAT_ACCEPTANCE](UAT_ACCEPTANCE.md); **no owner acceptance is implied by implementation completion or automated tests**. No new implementation milestone or redesign was introduced.
+
 Verified2026-12-19 Asia/Calcutta. **15/16 COMPLETED,0in progress,1BLOCKED,0other pending/deferred.** Only M15 changed status, from actual source push, exact remote SHA and hosted CI success. M12 stays blocked. Completion means bounded milestone acceptance, not public application/device certification. [Separate release ledger](release/V23_RELEASE_ACCEPTANCE.md), [current report](V23_READINESS.md), [publication evidence](evidence/v23-publication.md).
 
 All source paths below relative to frontend/src, tests relative to frontend/tests. Every feature's exact paths/flow/limitations: [FEATURE_CODE_MAP](FEATURE_CODE_MAP.md). Final verification: [V22_READINESS](V22_READINESS.md), raw [browser JSON](evidence/v22-cross-browser.json), [checks](evidence/v22-final-checks.json). Runtime integration commit **d8a0a65**; documentation-only checkpoint follows, exact own hash via git log.
