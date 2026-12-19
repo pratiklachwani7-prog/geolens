@@ -2,6 +2,8 @@
 
 ## Current V2.3 handover — 2026-12-19
 
+Final original tracker: **15/16complete,1blocked(M12),0in progress**. Source f524cfd pushed/matches remote SHA; hosted CI50479952256success closes M15. Documentation checkpoint follows; get own SHA/status/upstream from Git and inspect exact-head Actions. No GitHub sign-in action or app deployment. Continue pending release gates/M12 only when prerequisites change.
+
 Read [current checkpoint](AUTONOMOUS_SESSION_STATUS.md), [report](V23_READINESS.md), [acceptance](release/V23_RELEASE_ACCEPTANCE.md), [publication](evidence/v23-publication.md) and [milestones](MILESTONES.md). The owner resumed after Escape; regression completed95pass/4expected skips. Git main includes owner ce670ea and all ancestors; existing public origin is `https://github.com/pratiklachwani7-prog/geolens.git`. Never create another repository or follow the old private-creation instructions below. No force push/history rewrite/visibility change/release/public app deployment.
 
 Inspect status/log/remotes before any continuation. Run npm commands in frontend, one worker, fixtures only. Local manual production command: `rtk proxy npm run build`, then `rtk proxy node scripts/serve-static.mjs` and open127.0.0.1:4176. [Manual-device guide](release/V23_MANUAL_ACCEPTANCE.md) documents safe private LAN and HTTPS limitations. No need to rerun unchanged matrices/features; diagnose a new failure before modifying runtime code. Source publication requires matching remote SHA and hosted Actions for the exact pushed head; no authentication recovery needed while current push access works.

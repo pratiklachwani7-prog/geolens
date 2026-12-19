@@ -1,5 +1,7 @@
 # GeoLens agent entry point
 
+V2.3 current evidence: docs/V23_READINESS.md and docs/release/V23_RELEASE_ACCEPTANCE.md. Existing intended public source repository is https://github.com/pratiklachwani7-prog/geolens with origin configured; inspect actual refs/CI, never create a duplicate or follow historical private-creation instructions. Read docs/evidence/v23-publication.md for observed commit/run evidence. Keep original railway milestone blocked until actual permitted production-source acceptance; source publication does not establish public application readiness.
+
 V2 mission and architecture addendum (2026-12-15) supersede prior V1-only design gates: performance, licensed Indian state/UT boundaries, spatial/radius tools, local workspaces/groups/import-export, UX and bounded lawful railway exploration are approved. New public source repository creation/push is authorized; never change an existing visibility. Preserve all history, no release/package/public app deployment or paid resources. Read docs/AUTONOMOUS_SESSION_STATUS.md and docs/plans/V2_EXECUTION_PLAN.md first. Application/package/assets/tests/scripts live in frontend; run npm commands there. Backend is reserved documentation only. Keep structural refactor and behavioral features in separate verified commits.
 
 Read the host's `RTK.md` when available; prefix shell commands with `rtk` (PowerShell builtins via `rtk proxy powershell -NoProfile -Command ...`).

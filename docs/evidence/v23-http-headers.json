@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-19",
+  "scope": "Local template simulation only, not actual CDN",
+  "checks": [
+    {
+      "path": "/",
+      "method": "HEAD",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "etag": "\"ca51fac6163132c8c5624e42375695821987ff29e13e78af8c6a617bae6bbd34\"",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "geolocation=(self), camera=(), microphone=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://photon.komoot.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cache-control": "no-cache",
+        "date": "Sat, 19 Dec 2026 11:10:21 GMT",
+        "connection": "close"
+      }
+    },
+    {
+      "path": "/index.html",
+      "method": "HEAD",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "etag": "\"ca51fac6163132c8c5624e42375695821987ff29e13e78af8c6a617bae6bbd34\"",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "geolocation=(self), camera=(), microphone=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://photon.komoot.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cache-control": "no-cache",
+        "date": "Sat, 19 Dec 2026 11:10:21 GMT",
+        "connection": "close"
+      }
+    },
+    {
+      "path": "/sw.js",
+      "method": "HEAD",
+      "status": 200,
+      "headers": {
+        "content-type": "text/javascript; charset=utf-8",
+        "etag": "\"5bf46b5b6102415cb640b4c97c0c6882d20f251c1abb7e8404ed5ec65af5756e\"",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "geolocation=(self), camera=(), microphone=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://photon.komoot.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cache-control": "no-cache",
+        "date": "Sat, 19 Dec 2026 11:10:21 GMT",
+        "connection": "close"
+      }
+    },
+    {
+      "path": "/config.json",
+      "method": "HEAD",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "etag": "\"890f2883e36c2a1f6204077186b565249d0146d90f787722ad4d6f9839f4cfc4\"",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "geolocation=(self), camera=(), microphone=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://photon.komoot.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cache-control": "no-store",
+        "date": "Sat, 19 Dec 2026 11:10:21 GMT",
+        "connection": "close"
+      }
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "method": "HEAD",
+      "status": 200,
+      "headers": {
+        "content-type": "application/manifest+json",
+        "etag": "\"601d46891af32e5a2e7100a8d678ea9476596359867b80ff55b69c16d2a73f0d\"",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "geolocation=(self), camera=(), microphone=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://photon.komoot.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cache-control": "no-cache",
+        "date": "Sat, 19 Dec 2026 11:10:21 GMT",
+        "connection": "close"
+      }
+    },
+    {
+      "path": "/data/india-adm1.geojson",
+      "method": "HEAD",
+      "status": 200,
+      "headers": {
+        "content-type": "application/geo+json",
+        "etag": "\"6b06f45221ae0f7fef7edb2d054652b6bc1652c131dc0749a7bc03c9b1b81824\"",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "geolocation=(self), camera=(), microphone=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://photon.komoot.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cache-control": "no-cache",
+        "date": "Sat, 19 Dec 2026 11:10:21 GMT",
+        "connection": "close"
+      }
+    },
+    {
+      "path": "/GeoLens/",
+      "method": "HEAD",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "etag": "\"885fc4ff671d12cfbacc7a31446a374edf2fa8cf04bf5c028a4845b3241bd2f6\"",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "geolocation=(self), camera=(), microphone=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://photon.komoot.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cache-control": "no-cache",
+        "date": "Sat, 19 Dec 2026 11:10:21 GMT",
+        "connection": "close"
+      }
+    },
+    {
+      "path": "/GeoLens/index.html",
+      "method": "HEAD",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "etag": "\"885fc4ff671d12cfbacc7a31446a374edf2fa8cf04bf5c028a4845b3241bd2f6\"",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "geolocation=(self), camera=(), microphone=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://photon.komoot.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cache-control": "no-cache",
+        "date": "Sat, 19 Dec 2026 11:10:21 GMT",
+        "connection": "close"
+      }
+    },
+    {
+      "path": "/GeoLens/sw.js",
+      "method": "HEAD",
+      "status": 200,
+      "headers": {
+        "content-type": "text/javascript; charset=utf-8",
+        "etag": "\"5bf46b5b6102415cb640b4c97c0c6882d20f251c1abb7e8404ed5ec65af5756e\"",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "geolocation=(self), camera=(), microphone=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://photon.komoot.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cache-control": "no-cache",
+        "date": "Sat, 19 Dec 2026 11:10:21 GMT",
+        "connection": "close"
+      }
+    },
+    {
+      "path": "/GeoLens/config.json",
+      "method": "HEAD",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "etag": "\"890f2883e36c2a1f6204077186b565249d0146d90f787722ad4d6f9839f4cfc4\"",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "geolocation=(self), camera=(), microphone=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://photon.komoot.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cache-control": "no-store",
+        "date": "Sat, 19 Dec 2026 11:10:21 GMT",
+        "connection": "close"
+      }
+    },
+    {
+      "path": "/GeoLens/manifest.webmanifest",
+      "method": "HEAD",
+      "status": 200,
+      "headers": {
+        "content-type": "application/manifest+json",
+        "etag": "\"601d46891af32e5a2e7100a8d678ea9476596359867b80ff55b69c16d2a73f0d\"",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "geolocation=(self), camera=(), microphone=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://photon.komoot.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cache-control": "no-cache",
+        "date": "Sat, 19 Dec 2026 11:10:21 GMT",
+        "connection": "close"
+      }
+    },
+    {
+      "path": "/GeoLens/data/india-adm1.geojson",
+      "method": "HEAD",
+      "status": 200,
+      "headers": {
+        "content-type": "application/geo+json",
+        "etag": "\"6b06f45221ae0f7fef7edb2d054652b6bc1652c131dc0749a7bc03c9b1b81824\"",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "x-frame-options": "DENY",
+        "permissions-policy": "geolocation=(self), camera=(), microphone=()",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://photon.komoot.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "cache-control": "no-cache",
+        "date": "Sat, 19 Dec 2026 11:10:21 GMT",
+        "connection": "close"
+      }
+    }
+  ]
+}

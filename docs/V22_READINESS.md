@@ -1,5 +1,7 @@
 # GeoLens V2.2 final engineering report
 
+Historical Dec17 snapshot. Current release/publication status is in [V23_READINESS](V23_READINESS.md) and [publication evidence](evidence/v23-publication.md); no-origin/auth blocker statements below are no longer current. Preserve the dated measurements and original acceptance meaning.
+
 Verified2026-12-17 Asia/Calcutta. **14of16milestones complete,0in progress,2blocked,0other pending/deferred.** Bounded local development is complete; public production release is not certified or performed. [Authoritative milestone ledger](MILESTONES.md), [persistent next action](AUTONOMOUS_SESSION_STATUS.md).
 
 ## Git and architecture

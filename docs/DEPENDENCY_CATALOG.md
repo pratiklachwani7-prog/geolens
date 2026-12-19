@@ -1,5 +1,7 @@
 # Direct dependency catalog
 
+V2.3 adds no npm dependencies or lockfile changes. Geometry maintenance uses Python standard-library argparse/json/math/hashlib/unittest; static verification uses Node built-in HTTP/filesystem/path/crypto modules. Existing Playwright drives root/nested static and installed Windows browser tests. Header policies are host configuration, not an application backend. Actual installed browser versions and verification limits are in [V23 readiness](V23_READINESS.md).
+
 Generated from installed package metadata and package.json; package-lock.json pins transitive resolutions and integrity. Registry/official docs were used for discovery, stability, engines and license review. Install all with `npm ci`; no global packages are required. Node/Git/GitHub CLI were preinstalled; browser engine installed project-locally by Playwright into its standard cache.
 
 | Package | Version | License | Purpose / actual import or use | Selection / alternative |

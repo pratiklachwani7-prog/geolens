@@ -79,6 +79,19 @@
     {
       "command": "git diff --check",
       "exitCode": 0
+    },
+    {
+      "command": "Loopback static HEAD response verification",
+      "exitCode": 0,
+      "passed": 12,
+      "evidence": "v23-http-headers.json",
+      "note": "Root/nested HTML, worker, config, manifest and dataset cache plus nosniff/frame/referrer/permissions/CSP/bodyless HEAD"
+    },
+    {
+      "command": "Literal frontend path references in learning handbook/modules",
+      "exitCode": 0,
+      "uniquePaths": 50,
+      "missing": 0
     }
   ],
   "pending": [

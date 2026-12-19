@@ -2,6 +2,8 @@
 
 Accepted 2026-12-14 after internal design review.
 
+V2.3 continuation,2026-12-19: the frontend-only decision is retained; the loopback static verification harness is tooling, not a production backend. V2 subsequently added licensed36Indian regions/local workspaces/spatial tools; V1-only state-coverage descriptions below are historical. Current [provider acceptance](../release/V23_PROVIDER_READINESS.md), [SOI gate](../release/V23_BOUNDARY_ACCEPTANCE.md) and [host/cache/rollback assessment](../release/V23_STATIC_HOSTING.md) constrain any public release. Photon demo use is very occasional, not recurring-public entitlement. No host provisioned.
+
 Context: map exploration and a small local workspace do not require a server or database. The Windows machine has constrained free RAM.
 
 Alternatives: MapLibre vector/WebGL provides GPU rendering and rich style layers but needs a compatible vector service and more setup; Leaflet raster/SVG supports all Phase 1 interactions with lower complexity. Choose stable Leaflet 1.9.4 (2.0 is prerelease). Raster map style cannot arbitrarily recolor labels; offer standard tiles and a local grid rather than misrepresenting recolored imagery as another provider.
