@@ -16,8 +16,9 @@
 | python -m unittest tests/boundary_quality_test.py |7passed |
 | python scripts/check-boundaries.py |36features/47polygons/4645vertices; zero issues, unchanged asset SHA2566b06f45221ae0f7fef7edb2d054652b6bc1652c131dc0749a7bc03c9b1b81824 |
 | npm audit --json | Zero advisories,213total dependencies |
-| python scripts/verify-repository.py | 84Markdown/254text files; zero local-link/size/common-token-pattern issues |
+| python scripts/verify-repository.py | 85Markdown/255text files at final documentation checkpoint; zero local-link/size/common-token-pattern issues |
 | git diff --check (root) | Exit0 after removing a trailing blank line and normalizing modified Markdown line endings |
+| gh run view50622712947 / hosted logs | Exact1c7b187source success;82unit+6native,50Chromium regression,4static, full geometry/build/audit gates |
 
 ## RED → GREEN and retained coverage
 

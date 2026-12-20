@@ -1,0 +1,11 @@
+# Multi-layer source publication evidence
+
+2026-12-20, Asia/Calcutta. Existing intended repository [pratiklachwani7-prog/geolens](https://github.com/pratiklachwani7-prog/geolens) is public, default branch main; authenticated CLI viewer permission ADMIN. Origin remains `https://github.com/pratiklachwani7-prog/geolens.git`. No repository creation/visibility change, release/tag/package/public application deployment or history rewrite.
+
+Baseline `a01a68ff2f84ff563fa1c3b1c00ba161674c854d` was clean/matching remote. Group commit **cac7fe2a6d15f3312bf793e5b54894b3a332e142** normally pushed, exact [hosted run50617298418](https://github.com/pratiklachwani7-prog/geolens/actions/runs/50617298418) succeeded.
+
+Railway commit **1c7b187a336aa3618ea1a0516397d52f8e012fd7**, `feat(railway): add fictional service search and independent train layers`, normally pushed main→main after final local verification/review. Actual `git ls-remote origin refs/heads/main` returned that same SHA. Pre-commit fetch showed0/0divergence. `git merge-base --is-ancestor` confirmed ba41c5c and owner ce670ea remain ancestors. No user data/history discarded; generated historical evidence refreshes were retained before restoring historical artifact filenames.
+
+Exact railway [run50622712947](https://github.com/pratiklachwani7-prog/geolens/actions/runs/50622712947) completed **success**, verify job2m22s. Actual hosted logs confirm82Vitest/15files+6native,50complete default Chromium regression cases including the new migration/old visual matrix, and4root/nested static cases. Lockfile install/types/lint/format,7Python/actual geometry, root+nested builds, audit0 and artifact upload also passed. These are observed hosted outcomes, not inferred from local success.
+
+Local evidence: [verification ledger](multilayer-verification.md), [engineering report](../MULTILAYER_READINESS.md). Original15/16/M12blocked unchanged; new railway milestones complete only in documented synthetic scope. Final documentation checkpoint follows source verification; its own SHA cannot be embedded within itself. The engineering response must verify its exact current remote main and corresponding Actions run after the normal push. No old login/duplicate-repository retry required.

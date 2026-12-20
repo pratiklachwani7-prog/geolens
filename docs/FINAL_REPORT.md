@@ -1,5 +1,7 @@
 # GeoLens Phase 1 engineering report
 
+Current2026-12-20 multi-group/fictional railway [engineering report](MULTILAYER_READINESS.md), [usage](MULTILAYER_USAGE.md), [milestones](MULTILAYER_MILESTONES.md) and [publication/CI evidence](evidence/multilayer-publication.md) supersede the historical Phase1 scope/auth statements below. Independent group and synthetic railway capabilities are verified/pushed; original15/16/M12blocked and owner frontend CHANGES_REQUESTED remain. No real railway/public deployment claim.
+
 GeoLens is a working **local** geospatial explorer for understanding places together rather than navigating roads. React/TypeScript/Vite + Leaflet run in the browser; localStorage persists the workspace. No backend/database/accounts/paid infrastructure.
 
 V1 continuation (2026-12-15): source publication targets a **private GeoLens repository**, superseding the initial public-repository plan. The CLI identity is valid but private repository creation still returned GraphQL denial and REST HTTP 403. A supported owner browser/device sign-in was started; current outcome is in PROJECT_STATUS. No repository, push, hosted CI or deployment is claimed without remote evidence. Releases/tags/packages/external deployment are explicitly outside authorization. Branch main and commit a41c5c with all prior history are preserved. See V1_RELEASE_READINESS and HANDOVER for current gates and exact next actions.

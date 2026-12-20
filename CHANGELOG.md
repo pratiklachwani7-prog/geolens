@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — multi-group and fictional railway extension (2026-12-20)
+
+- Added independent ordered shared group memberships, five modes/styles, bulk/direct assignment, recovery, detached saved groups and complete collection interchange.
+- Added bounded group centers/distances/extent/valid areas and lazy regional polygon intersection/union with explicit numerical limits.
+- Added clearly fictional number/name/ordered canonical station search, independent train layers/shared stations, overnight stop details, L1/L2 gap-safe connections and multi-train comparison on the existing map.
+- Persist exact train source/version/range/style references with stale-data handling; preserve pre-extension raw workspace even when trains are added before groups.
+- Verified final local cross-engine/static/installed-browser workflows and hosted source CI. Original15/16/M12blocked, owner-rejected frontend, physical/production-source/public-release gates unchanged; no deployment. See [current report](docs/MULTILAYER_READINESS.md).
+
 ## Unreleased — V2.2 verified local continuation (2026-12-17)
 
 - Completed the five-destination responsive cartographic redesign, local licensed fonts, themes, units and accessible sheets/navigation.

@@ -1,6 +1,6 @@
 # Multi-group and railway engineering report
 
-2026-12-20. **All feasible functional implementation and local verification complete; railway source publication pending.** This is a synthetic railway demonstration, not production railway readiness. [Feature tracker](MULTILAYER_MILESTONES.md), [usage](MULTILAYER_USAGE.md), [continuation](AUTONOMOUS_SESSION_STATUS.md), [verification ledger](evidence/multilayer-verification.md). Exact-head publication/CI will be recorded after observation.
+2026-12-20. **All feasible functional implementation and verification complete; group/railway source pushed and hosted CI passed.** This is a synthetic railway demonstration, not production railway readiness. [Feature tracker](MULTILAYER_MILESTONES.md), [usage](MULTILAYER_USAGE.md), [continuation](AUTONOMOUS_SESSION_STATUS.md), [verification ledger](evidence/multilayer-verification.md), [exact publication evidence](evidence/multilayer-publication.md). Final documentation checkpoint follows; its exact tip/CI is verified in the engineering response.
 
 ## 1. Baseline and authorization
 
@@ -54,7 +54,7 @@ All npm commands run in frontend; one test/browser worker, intercepted external 
 | Installed Windows Chrome/Edge |8pass/0skips/0failures; Chrome159.0.8154.112, Edge159.0.4402.72; automated isolated sessions, no native control |
 | Python geometry |7fixtures pass; actual36features/47polygons/4645vertices, zero issues; source bytes unchanged |
 | Lint/format/audit/repository hygiene | Lint/format pass; audit zero advisories; bounded Markdown/local-link/token scan and diff check recorded in final ledger |
-| Hosted CI | Group commit success; railway exact-head pending |
+| Hosted CI | Exact group and railway commits successful; railway run50622712947 observed82unit+6native/50Chromium regression/4static passes plus full build/geometry/audit gates |
 
 The full functional config excludes only three pre-existing expensive responsive visual-matrix cases. The group checkpoint already reran the Chromium14width/five-destination matrix, retaining generated captures. New group390px and railway320/768/1440px dark/axe plus preserved continuous resize/text/keyboard checks run across all three engines. Four existing Firefox/WebKit PWA lifecycle skips are expected, not passing tests. Actual phones/tablets, native toolbar zoom/virtual keyboards, SOI/provider capacity and HTTPS deployment remain unverified.
 
@@ -64,7 +64,7 @@ Machine reports: [full functional](evidence/multilayer-browser.json), [static](e
 
 Backend remains README-only. No protected source contract/key, service-wide aggregation, account/share requirement or large graph processing justifies a server now. Browser-local references/JSON and existing React/Leaflet/Fetch suffice. Only new dependency is the already verified group checkpoint's polygon-clipping0.15.7MIT plus pinned transitives; verbatim upstream notices ship under public/licenses. Railway adds no npm dependency.
 
-Group commit `cac7fe2a6d15f3312bf793e5b54894b3a332e142` normally pushed to existing origin/main. [Hosted run50617298418](https://github.com/pratiklachwani7-prog/geolens/actions/runs/50617298418) succeeded for that exact SHA. Railway commit, remote identity and final exact-head CI are pending verification/publication; no repeated historical authentication workaround is needed. Never create a duplicate repo or alter visibility.
+Group commit `cac7fe2a6d15f3312bf793e5b54894b3a332e142` normally pushed to existing origin/main. [Hosted run50617298418](https://github.com/pratiklachwani7-prog/geolens/actions/runs/50617298418) succeeded for that exact SHA. Railway commit **1c7b187a336aa3618ea1a0516397d52f8e012fd7** normally pushed and matched actual remote main; [exact hosted run50622712947](https://github.com/pratiklachwani7-prog/geolens/actions/runs/50622712947) completed success, verify job2m22s. Hosted logs confirm82Vitest+6native,50complete default Chromium cases including the old visual matrix/new migration case, and4static cases. Final documentation-only checkpoint follows; own hash from Git/latest exact-head Actions, verified in final response. No repeated historical authentication workaround needed. Never create a duplicate repo or alter visibility.
 
 Updated ADR003, feature-to-code map, dependency catalog, usage/source decision, feature tracker, README, UAT context, project status/handover and engineering checkpoint. GL-LEARN-039/040 document independent layers/geometry/snapshots; **041** documents scheduled services/canonical occurrences/nullable coordinates/accuracy/provider/persistence, **042** bounded build chunks/cache verification. Graph adjacency/weighted edges/Dijkstra/A* distinctions remain in033. All owner study boxes stay unchecked; Markdown≤600lines; generated fixture screenshots are labeled and no independent reviewer is claimed.
 
