@@ -1,0 +1,15 @@
+{
+  "method": "One production-browser fixture run; includes automation, local dataset loading and paint; not real-device/field metrics",
+  "browser": "162.0",
+  "platform": "win32",
+  "node": "v26.13.0",
+  "locations": 1000,
+  "groups": 20,
+  "trains": 3,
+  "sharedTrainStationMarkers": 3,
+  "restoreMs": 933.9417999999987,
+  "colorMs": 536.4850999999999,
+  "unrelatedGroupGeometryRetained": true,
+  "unrelatedTrainGeometryRetained": true,
+  "geographicalMarkerIdentityRetained": true
+}

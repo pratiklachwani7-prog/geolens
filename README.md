@@ -1,6 +1,6 @@
 # GeoLens
 
-**Owner review:** [V2.4 UAT guide](docs/release/V23_MANUAL_ACCEPTANCE.md) and [acceptance tracker](docs/UAT_ACCEPTANCE.md). Start desktop inspection from frontend with `npm run dev -- --port 5173 --strictPort`, then open http://127.0.0.1:5173/#home. Frontend approval and physical-device checks are pending owner feedback; no speculative redesign or public deployment.
+**Current functional extension:** independent groups, saved snapshots/collections, bounded spatial comparisons and a clearly fictional multi-train explorer share the existing map. [Usage](docs/MULTILAYER_USAGE.md), [engineering report](docs/MULTILAYER_READINESS.md), [feature tracker](docs/MULTILAYER_MILESTONES.md). Owner rejected the current frontend; comprehensive redesign awaits Antigravity analysis. [UAT guide](docs/release/V23_MANUAL_ACCEPTANCE.md) and [acceptance tracker](docs/UAT_ACCEPTANCE.md) retain actual device/visual gates. Start locally from frontend with `npm run dev -- --port 5173 --strictPort`, then open http://127.0.0.1:5173/#home. No public app deployment.
 
 Source: [pratiklachwani7-prog/geolens](https://github.com/pratiklachwani7-prog/geolens). V2.3 [engineering acceptance](docs/release/V23_RELEASE_ACCEPTANCE.md), [milestones](docs/MILESTONES.md), [manual-device guide](docs/release/V23_MANUAL_ACCEPTANCE.md), [static hosting/rollback](docs/release/V23_STATIC_HOSTING.md). Public application deployment has not been performed.
 
@@ -22,9 +22,9 @@ Open the local URL printed by Vite. Built-in examples and **Local grid** work wi
 
 - **Home:** find a place, custom pin, path, area, import and continue current map.
 - **Maps:** select/focus/reorder places, five visualization modes, distance/bearing/perimeter/pairs, advanced spatial tools, radius and temporary click measurements. Phone details sheet supports buttons, keyboard and dragging.
-- **New pin:** deliberate worldwide search, pasted local queue, coordinates and custom-point editing. Map drop has coordinate-entry alternative.
-- **Layers:** basemap, markers/labels/countries,36Indian states/UTs independently styled/fitted, local groups, app theme and km/mi display.
-- **Saved:** actual named local maps with save/open/rename/duplicate/delete recovery, previous save, JSON/CSV/GeoJSON imports and exports. Keep exported backups: browser storage is local, unencrypted and can be cleared or evicted.
+- **New pin:** Places/Trains search selector, deliberate worldwide place search, pasted local queue, coordinates and custom-point editing. Train search is explicitly fictional number/name/ordered station data; no real timetable lookup. Map drop has coordinate-entry alternative.
+- **Layers:** basemap, markers/labels/countries,36Indian states/UTs independently styled/fitted, independently styled ordered groups with shared membership/bulk assignment/comparison, app theme and km/mi display.
+- **Saved:** named local maps/collections and detached reusable groups with save/open/rename/duplicate/delete recovery, previous save, JSON/CSV/GeoJSON and complete-library interchange. Train references/styles coexist with geography. Keep exported backups: browser storage is local, unencrypted and can be cleared or evicted.
 
 Connected path stays open; closed shape follows order; convex hull ignores interior/order; all-to-all is limited50points. Lines are geographic connections, never road/rail travel routes. Spherical calculations/generalized fills are not surveying tools. Dense maps keep all points but sample permanent labels; select any pin for its name. Lists show100rows/page; move buttons remain alternatives to dragging.
 
@@ -56,11 +56,11 @@ Natural Earth country/state outlines are pinned, public domain, generalized/de-f
 
 PWA manifest/icons and bounded local shell cache are implemented. Warmed controlled visits can reload the shell offline; no full offline maps, tiles, geocoder/config/dataset/user-data caching. Updates wait for app tabs to close, without forced reload. [Mobile/PWA limits and future Capacitor plan](docs/designs/v21-mobile-readiness.md). No native SDK/store publishing or app deployment performed.
 
-Railway research and17synthetic schedule/graph tests exist. Real timetable search is blocked by source rights/provenance/freshness; no fictional schedules/live tracking/verified track geometry. [Research](docs/designs/v2-railway-feasibility.md).
+The fictional railway explorer supports number/name/canonical ordered station search, multiple independent train layers, shared station details, overnight schedules and comparisons. L1station markers/L2straight connections only; gaps at missing coordinates, no real trains/live tracking/verified tracks. Exact catalog references restore through collections; stale references stay unavailable. Production railway integration remains blocked by source rights/currentness. [Source decision](docs/release/MULTILAYER_RAILWAY_SOURCE.md).
 
 ## Repository and learning
 
-`frontend/` contains app/package/assets/tests/scripts. `backend/README.md` reserves future architecture only; no server/database/authentication is needed. Root holds docs/policies/GitHub workflow. History is preserved. New public source-repository creation/push is authorized; unchanged CLI creation permissions still block publication. No existing visibility changes, force push, release/package/public app deployment or paid service.
+`frontend/` contains app/package/assets/tests/scripts. `backend/README.md` reserves future architecture only; no server/database/authentication is needed. Root holds docs/policies/GitHub workflow. History is preserved and source publication to the existing public repository is authorized. Inspect the current engineering report for exact commits/CI. No existing visibility changes, force push, release/package/public app deployment or paid service.
 
 [Feature-to-code map](docs/FEATURE_CODE_MAP.md) · [Dependency catalog](docs/DEPENDENCY_CATALOG.md) · [Learning handbook](toLearn.md) · [ADRs](docs/adr/001-lightweight-spatial-workspace.md) · [Handover](docs/HANDOVER.md) · [Documentation index](docs/README.md).
 

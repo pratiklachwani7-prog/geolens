@@ -1,5 +1,7 @@
 # Engineering documentation index
 
+Current multi-group/railway continuation: [engineering report](MULTILAYER_READINESS.md), [functional usage](MULTILAYER_USAGE.md), [feature tracker](MULTILAYER_MILESTONES.md), [ADR003](adr/003-independent-geographical-layers.md), [source decision](release/MULTILAYER_RAILWAY_SOURCE.md), [learning041](learning/041-synthetic-railway-explorer.md)/[042](learning/042-bounded-build-chunks.md). Original15/16/M12blocked and owner-rejected frontend remain distinct. The historical V24UAT-only stop is superseded for authorized functional work; final redesign waits for Antigravity material.
+
 Current V2.2 entry points: [16-milestone ledger](MILESTONES.md), [final engineering report](V22_READINESS.md), [exact continuation checkpoint](AUTONOMOUS_SESSION_STATUS.md), [feature map](FEATURE_CODE_MAP.md) and [learning index](../toLearn.md). These supersede V1-only scope/publication gates in dated documents below. No public application deployment/release has occurred.
 
 GeoLens consolidates related responsibilities rather than generating empty duplicate documents.

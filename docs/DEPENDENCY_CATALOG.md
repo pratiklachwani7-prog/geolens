@@ -1,5 +1,7 @@
 # Direct dependency catalog
 
+Railway continuation adds **no dependencies**: React/Leaflet/Fetch/AbortController/Map/Set, existing validation/library/map modules and original same-origin fictional JSON suffice. Installed Vite8/Rolldown codeSplitting.groups separates map/react vendors with strictExecutionOrder; lazy RailwayPanel and geometry chunks remain within unchanged PWA per-response limits. This reduces the largest asset, not claimed total initial JS. [Official Rolldown reference](https://rolldown.rs/reference/OutputOptions.codeSplitting), [learning042](learning/042-bounded-build-chunks.md). Backend remains reserved.
+
 Multi-group addition: **polygon-clipping0.15.7 (MIT)**, exact project dependency discovered via npm/upstream API/license and verified registry metadata. Runtime Boolean intersection/union in frontend/src/features/groups/comparison.ts is lazy; its production chunk is27.27KB/8.68KBgzip at the group checkpoint. Transitive robust-predicates and splaytree are lockfile-pinned. [Upstream](https://github.com/mfogel/polygon-clipping). No Turf bundle, backend, global installation or paid service. Projection/validity safeguards are application responsibilities, not supplied geographical/legal certification.
 
 Installed geometry package notices (including Unlicense robust-predicates and MIT splaytree) are copied without alteration to [public licenses](../frontend/public/licenses/README.md) and ship in static output; application/data/font licensing remains separate.

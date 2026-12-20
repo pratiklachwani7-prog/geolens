@@ -1,0 +1,9 @@
+{
+  "environment": "win32",
+  "browser": "27.2",
+  "points": 1000,
+  "labels": true,
+  "markersMs": 708.8335000000006,
+  "hullUpdateMs": 651.9205000000002,
+  "note": "One local fixture run; timings include UI/DOM/test overhead, not a browser-independent guarantee. External tiles/search blocked."
+}

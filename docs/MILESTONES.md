@@ -1,5 +1,7 @@
 # GeoLens authoritative V2.3 milestone record
 
+Multi-group/railway functional continuation is tracked separately in [MULTILAYER_MILESTONES](MULTILAYER_MILESTONES.md) and [current report](MULTILAYER_READINESS.md). Original15/16and blocked M12 remain unchanged; synthetic functionality does not establish permitted/current production railway acceptance. Owner design approval remains CHANGES_REQUESTED. Dated V24statements below describe the earlier preparation checkpoint.
+
 V2.4 UAT preparation preserves every status below:15/16complete, M12blocked. Owner visual approval and physical-device acceptance are tracked separately in [UAT_ACCEPTANCE](UAT_ACCEPTANCE.md); **no owner acceptance is implied by implementation completion or automated tests**. No new implementation milestone or redesign was introduced.
 
 Verified2026-12-19 Asia/Calcutta. **15/16 COMPLETED,0in progress,1BLOCKED,0other pending/deferred.** Only M15 changed status, from actual source push, exact remote SHA and hosted CI success. M12 stays blocked. Completion means bounded milestone acceptance, not public application/device certification. [Separate release ledger](release/V23_RELEASE_ACCEPTANCE.md), [current report](V23_READINESS.md), [publication evidence](evidence/v23-publication.md).

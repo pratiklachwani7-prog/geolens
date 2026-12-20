@@ -18,6 +18,8 @@ Railway UI uses an injected bounded provider with explicit synthetic catalog sel
 
 Backend remains README-only. No protected-key adapter or nationwide graph processing is authorized by an actual source contract; do not provision infrastructure speculatively.
 
+Implemented railway persistence refinement: store only exact provider/catalog/service/range references plus validated user styles, not duplicated service payloads. The matching app-owned local catalog reconstructs details; unknown/stale refs remain preserved/unavailable without replacement. Existing workspace/library keys remain unchanged, with railwaySchemaVersion1. New source/version validation, missing-coordinate route breaks and comparison completeness guards are mandatory. Railway and geography reuse one keyed geometry interface and MapView; railway has a separate pane for visibility above group fills. No runtime L3/L4 geometry. [Source delta](../release/MULTILAYER_RAILWAY_SOURCE.md), [implementation/report](../MULTILAYER_READINESS.md).
+
 ## Verification and migration review
 
 Approved seams: group transitions/measurements, workspace/library/import validation, railway provider/search/selection and real fixture-driven browser UI/map. Meaningful RED→GREEN per vertical slice. Existing tests/history retained. One worker, no automated public service requests. Preserve raw pre-extension workspace once before writing a migrated current snapshot; library parser reconstructs known fields. Corrupt extension is rejected without silently deleting group/train state. Resource limits, stale/missing values and owner acceptance remain explicit. Direct internal review only, no independent-review claim.

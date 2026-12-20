@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useMemo } from 'react';
 import { createMarkerLayer } from './markers';
 import L from 'leaflet';
 import type { FeatureCollection } from 'geojson';
@@ -14,10 +14,11 @@ import { matchIndianPlace } from '../features/boundaries/indianRegions';
 import { radiusCircle } from '../features/spatial/measurements';
 import { geographicalLayers, markerGroupView } from '../features/groups/groups';
 import { createGroupLayers } from './groupLayers';
-import 'leaflet/dist/leaflet.css';
+import { railwayMap } from '../features/railway/layers';
+import type { RailwayService } from '../features/railway/railway';
 
 export type MapRequest = {
-  type: 'fit' | 'focus' | 'reset' | 'bounds';
+  type: 'fit' | 'focus' | 'reset' | 'bounds' | 'layers';
   bounds?: [number, number, number, number];
   id?: string;
   token: number;
@@ -34,6 +35,10 @@ type Props = {
   creationToken?: number;
   measured?: Point[];
   onMeasure?: (point: Point) => void;
+  railwayServices?: RailwayService[];
+  railwayStatus?: string;
+  selectedRailStationId?: string | null;
+  onRailStationSelect?: (id: string) => void;
 };
 
 export function MapView(props: Props) {
@@ -56,6 +61,59 @@ export function MapView(props: Props) {
     ),
   );
   const exploration = props.workspace.exploration;
+  const railView = useMemo(
+    () =>
+      railwayMap(
+        props.workspace.railwayLayers ?? [],
+        props.railwayServices ?? [],
+      ),
+    [props.workspace.railwayLayers, props.railwayServices],
+  );
+  const fitData = useRef({ countries, indian, stations: railView.stations });
+  useEffect(() => {
+    fitData.current = { countries, indian, stations: railView.stations };
+  }, [countries, indian, railView.stations]);
+  const railLayers = useRef<{
+    markers: ReturnType<typeof createMarkerLayer>;
+    geometry: ReturnType<typeof createGroupLayers>;
+  } | null>(null);
+  useEffect(() => {
+    if (!map.current || !ready) return;
+    const geometry = createGroupLayers(map.current, 'railway-connections'),
+      markers = createMarkerLayer(
+        map.current,
+        (id) => current.current.onRailStationSelect?.(id),
+        'geolens-marker railway-marker',
+      );
+    railLayers.current = { geometry, markers };
+    return () => {
+      geometry.remove();
+      markers.remove();
+      railLayers.current = null;
+    };
+  }, [ready]);
+  useEffect(() => {
+    railLayers.current?.geometry.update(railView.layers);
+    railLayers.current?.markers.update({
+      places: railView.stations,
+      selectedId: props.selectedRailStationId ?? null,
+      markers: settings.markers,
+      labels: settings.labels,
+      color: '#147d70',
+      ordered: false,
+      hoverLabels: true,
+      colors: railView.colors,
+      identities: railView.identities,
+      sharedColors: railView.sharedColors,
+    });
+  }, [
+    ready,
+    railView,
+    props.selectedRailStationId,
+    settings.markers,
+    settings.labels,
+    camera.lon,
+  ]);
   const needsIndian =
     !!exploration?.boundaryIds.length ||
     places.some((p) => !!matchIndianPlace(p));
@@ -95,6 +153,7 @@ export function MapView(props: Props) {
       map.current = instance;
       instance.createPane('country-context').style.zIndex = '210';
       instance.createPane('region-outlines').style.zIndex = '350';
+      instance.createPane('railway-connections').style.zIndex = '450';
       L.control.zoom({ position: 'bottomright' }).addTo(instance);
       L.control
         .scale({ position: 'bottomleft', imperial: false })
@@ -311,6 +370,42 @@ export function MapView(props: Props) {
       );
       return;
     }
+    if (request.type === 'layers') {
+      const { countries, indian, stations } = fitData.current,
+        { settings, exploration } = current.current.workspace;
+      const points: Point[] = [...places, ...stations];
+      const collect = (raw: unknown) => {
+        if (!Array.isArray(raw)) return;
+        if (typeof raw[0] === 'number' && typeof raw[1] === 'number') {
+          points.push({ lon: raw[0], lat: raw[1] });
+          return;
+        }
+        raw.forEach(collect);
+      };
+      if (settings.boundaries && countries)
+        selectBoundaries(countries, places).features.forEach((f) => {
+          if (f.geometry && 'coordinates' in f.geometry)
+            collect(f.geometry.coordinates);
+        });
+      if (indian && (exploration?.boundaryStyle.visible ?? true))
+        selectIndianBoundaries(
+          indian,
+          exploration?.boundaryIds ?? [],
+          settings.boundaries ? places : [],
+        ).features.forEach((f) => {
+          if (f.geometry && 'coordinates' in f.geometry)
+            collect(f.geometry.coordinates);
+        });
+      if (points.length) {
+        const { unwrap } = longitudeFrame(points);
+        m.fitBounds(L.latLngBounds(points.map((p) => [p.lat, unwrap(p.lon)])), {
+          padding: [45, 70],
+          maxZoom: 12,
+          animate: false,
+        });
+      }
+      return;
+    }
     if (request.type === 'focus') {
       const p = places.find((p) => p.id === request.id);
       if (p)
@@ -426,6 +521,19 @@ export function MapView(props: Props) {
         aria-label="Interactive geographical map"
         tabIndex={0}
       />
+      {!!props.workspace.railwayLayers?.length && (
+        <div className="railway-map-notice" role="note">
+          SYNTHETIC railway demonstration. L1stations / L2straight connections,
+          never actual tracks.{' '}
+          {railView.missing > 0
+            ? `${railView.missing}stop occurrences lack coordinates; gaps are not connected. `
+            : ''}
+          {railView.unavailable.length > 0
+            ? `${railView.unavailable.length}layer references are unavailable or awaiting their exact catalog version. `
+            : ''}
+          {props.railwayStatus}
+        </div>
+      )}
       {geometryWarnings.length > 0 && (
         <div className={'boundary-notice'} role={'status'}>
           {geometryWarnings.join(' ')}

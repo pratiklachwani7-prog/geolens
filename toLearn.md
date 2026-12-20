@@ -1,5 +1,7 @@
 # GeoLens learning handbook
 
+Railway continuation adds [GL-LEARN-041 scheduled services/canonical station occurrences/shared synthetic layers](docs/learning/041-synthetic-railway-explorer.md) and [GL-LEARN-042 bounded build chunks/cache verification](docs/learning/042-bounded-build-chunks.md). Used, not owner-studied. Exact provider/search/geometry/persistence functions, tests, complexity, limitations, official resources, interview prompts and exercises are in those modules. Preserve all prior IDs and unchecked study status.
+
 Multi-group mission adds [GL-LEARN-039 independent layers, many-to-many membership and bounded comparisons](docs/learning/039-independent-groups.md) and [GL-LEARN-040 saved snapshots/collections](docs/learning/040-group-snapshots-collections.md). Used, not owner-studied; preserve001–038and all checkboxes. Railway continuation learning follows actual implementation, not proposed references.
 
 V2.4 adds [GL-LEARN-038 owner acceptance, local-network/zoom evidence and defect triage](docs/learning/038-owner-acceptance.md). Used for preparation, not yet studied by owner. Existing001–037and all study checkboxes remain unchanged.

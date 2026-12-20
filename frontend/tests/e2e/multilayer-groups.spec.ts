@@ -2,6 +2,12 @@ import { test, expect } from '@playwright/test';
 import { initialWorkspace } from '../../src/domain/workspace';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
+function artifact(name: string) {
+  const project = test.info().project.name;
+  const folder = `../docs/evidence/multilayer${['firefox', 'webkit'].includes(project) ? '/' + project : ''}`;
+  mkdirSync(folder, { recursive: true });
+  return `${folder}/${name}`;
+}
 
 test.beforeEach(async ({ context }) => {
   await context.route('**/*', (r) =>
@@ -107,7 +113,7 @@ test('independent shapes/colors, shared markers, updates, ordering, hide and rec
   await expect(page.locator('.map-canvas')).toHaveCount(1);
   mkdirSync('../docs/evidence/multilayer', { recursive: true });
   await page.screenshot({
-    path: '../docs/evidence/multilayer/groups-desktop.png',
+    path: artifact('groups-desktop.png'),
   });
 });
 test('bulk assignment, direct-add group, saved snapshots and collection downloads work through controls', async ({
@@ -279,7 +285,7 @@ test('functional group controls fit a narrow screen and provide contextual compa
   ).toBe(true);
   mkdirSync('../docs/evidence/multilayer', { recursive: true });
   await page.screenshot({
-    path: '../docs/evidence/multilayer/groups-phone-dark.png',
+    path: artifact('groups-phone-dark.png'),
   });
 });
 test('representative1000point20group workload keeps unrelated geometry and markers stable', async ({
@@ -350,7 +356,7 @@ test('representative1000point20group workload keeps unrelated geometry and marke
   await expect(page.locator('.geolens-marker')).toHaveCount(1000);
   mkdirSync('../docs/evidence/multilayer', { recursive: true });
   writeFileSync(
-    '../docs/evidence/multilayer/group-performance.json',
+    artifact('group-performance.json'),
     JSON.stringify(
       {
         method:

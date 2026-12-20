@@ -5,6 +5,7 @@ import type {
   Settings,
   Workspace,
   WorkspaceGroup,
+  RailwayLayer,
 } from './types';
 
 export const STORAGE_KEY = 'geolens.workspace.v1';
@@ -264,6 +265,12 @@ export function restoreWorkspace(raw: string | null): {
     )
       throw new Error('Invalid camera');
     let groups: WorkspaceGroup[] | undefined;
+    if (w.railwaySchemaVersion !== undefined && w.railwaySchemaVersion !== 1)
+      throw new Error('Unsupported railway state schema');
+    const railwayLayers =
+      w.railwayLayers !== undefined
+        ? parseRailwayLayers(w.railwayLayers)
+        : undefined;
     if (w.groupSchemaVersion !== undefined && w.groupSchemaVersion !== 2)
       throw new Error('Unsupported group schema');
     if (w.groups !== undefined) {
@@ -432,6 +439,9 @@ export function restoreWorkspace(raw: string | null): {
           ? { groupSchemaVersion: 2 as const }
           : {}),
         ...(groupRecovery ? { groupRecovery } : {}),
+        ...(railwayLayers
+          ? { railwaySchemaVersion: 1 as const, railwayLayers }
+          : {}),
         ...(exploration !== undefined ? { exploration } : {}),
       },
       warning: '',
@@ -443,6 +453,52 @@ export function restoreWorkspace(raw: string | null): {
         'Saved workspace is invalid or incompatible. A fresh workspace was opened.',
     };
   }
+}
+
+export function parseRailwayLayers(value: unknown): RailwayLayer[] {
+  if (!Array.isArray(value) || value.length > 100)
+    throw new Error('Railway layer budget is100layers.');
+  const ids = new Set<string>();
+  let stops = 0;
+  return value.map((raw) => {
+    if (
+      !object(raw) ||
+      !text(raw.id, 200) ||
+      !raw.id ||
+      ids.has(raw.id) ||
+      !text(raw.providerId, 200) ||
+      !raw.providerId ||
+      !text(raw.catalogVersion, 200) ||
+      !raw.catalogVersion ||
+      !text(raw.serviceId, 200) ||
+      !raw.serviceId ||
+      !finite(raw.fromSequence, 1, 1000) ||
+      !finite(raw.toSequence, 1, 1000) ||
+      !Number.isInteger(raw.fromSequence) ||
+      !Number.isInteger(raw.toSequence) ||
+      raw.toSequence <= raw.fromSequence ||
+      typeof raw.color !== 'string' ||
+      !/^#[0-9a-f]{6}$/i.test(raw.color) ||
+      typeof raw.visible !== 'boolean' ||
+      (raw.accuracyLevel !== 1 && raw.accuracyLevel !== 2)
+    )
+      throw new Error('Invalid railway layer reference/style.');
+    ids.add(raw.id);
+    stops += raw.toSequence - raw.fromSequence + 1;
+    if (stops > 10000)
+      throw new Error('Railway selections exceed10,000stop budget.');
+    return {
+      id: raw.id,
+      providerId: raw.providerId,
+      catalogVersion: raw.catalogVersion,
+      serviceId: raw.serviceId,
+      fromSequence: raw.fromSequence,
+      toSequence: raw.toSequence,
+      color: raw.color,
+      visible: raw.visible,
+      accuracyLevel: raw.accuracyLevel,
+    };
+  });
 }
 
 /** Newlines preserve address commas unless the user explicitly chooses comma splitting. */

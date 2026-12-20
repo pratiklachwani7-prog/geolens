@@ -1,6 +1,10 @@
 # GeoLens handover
 
-## V2.4 — stop for owner UAT
+## Current multi-group/railway continuation
+
+Read [current report](MULTILAYER_READINESS.md), [feature tracker](MULTILAYER_MILESTONES.md), [usage](MULTILAYER_USAGE.md), [source decision](release/MULTILAYER_RAILWAY_SOURCE.md) and [checkpoint](AUTONOMOUS_SESSION_STATUS.md). Groups complete at cac7fe2, pushed/exact CI50617298418success. Synthetic railway architecture/local checks complete:82Vitest+6native,140functional passes/4expected skips,48final affected passes after raw railway-only backup guard,12static/8installed browser passes; geometry/types/build/lint/format/audit0 pass. No active browser process. Finish final hygiene, reviewed commit/push/exact CI and publication evidence. All current changes are intentional and must be preserved. No real timetable source, L3/L4 track claim, backend or public deployment. Original15/16/M12blocked and owner frontend CHANGES_REQUESTED remain. Next owner checkpoint is Antigravity analysis/scoped redesign instructions or accepted permitted current railway source package. Do not restart completed features or historical auth/repository creation; existing intended public origin is configured.
+
+## Historical V2.4 — stop for owner UAT
 
 [Tracker](UAT_ACCEPTANCE.md) separates owner approval from original15/16implementation status. [Guide](release/V23_MANUAL_ACCEPTANCE.md) has exact desktop/LAN commands, actual navigation labels, expected workflows, device/zoom/theme checks and screenshot/defect format. Five screen approvals and physical acceptance remain pending. Baseline b7fa170remote/hosted CI verified; fresh local2static Chromium cases and dev startup passed, test server stopped. No speculative frontend changes. No native screen/input control permitted. The owner must inspect and provide available devices, screenshots and scoped approvals/issues; only then plan targeted fixes, verify affected regressions and return materially changed screens for retest. Keep remaining release gates and M12blocked; source publication is not deployment.
 

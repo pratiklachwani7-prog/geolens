@@ -7,3 +7,5 @@ Future responsibilities may include protected timetable providers, service-wide 
 Moving frontend files does not make client credentials private. Never put private API keys in frontend environment variables or public runtime config. Browser local persistence remains browser-local and needs no server.
 
 Decision and tradeoffs: ../docs/adr/002-frontend-isolation.md. V2 approved work continues without filling this directory with speculative infrastructure.
+
+Multi-group/railway continuation: independent groups, local collections and the fictional train explorer still need no server. The adapter fetches app-owned same-origin synthetic JSON and stores source/version selection references in the established browser workspace. No accepted protected timetable contract/key or nationwide graph computation exists. See [ADR003](../docs/adr/003-independent-geographical-layers.md) and [source prerequisites](../docs/release/MULTILAYER_RAILWAY_SOURCE.md); revisit the backend only when a genuine requirement is established.

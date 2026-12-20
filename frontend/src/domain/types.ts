@@ -61,5 +61,19 @@ export type Workspace = {
   groups?: WorkspaceGroup[];
   groupSchemaVersion?: 2;
   groupRecovery?: WorkspaceGroup;
+  railwaySchemaVersion?: 1;
+  railwayLayers?: RailwayLayer[];
   exploration?: ExplorationSettings;
+};
+/** References only: no protected timetable, credential or arbitrary geometry payload. */
+export type RailwayLayer = {
+  id: string;
+  providerId: string;
+  catalogVersion: string;
+  serviceId: string;
+  fromSequence: number;
+  toSequence: number;
+  color: string;
+  visible: boolean;
+  accuracyLevel: 1 | 2;
 };

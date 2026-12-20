@@ -12,6 +12,7 @@ type Entry = {
   color: string;
 };
 type View = {
+  hoverLabels?: boolean;
   identities?: Map<string, string>;
   sharedColors?: Map<string, string[]>;
   ordered?: boolean;
@@ -24,7 +25,11 @@ type View = {
 };
 
 /** Keep stable Leaflet/DOM identity; updates never replace a focused marker. */
-export function createMarkerLayer(map: L.Map, onSelect: (id: string) => void) {
+export function createMarkerLayer(
+  map: L.Map,
+  onSelect: (id: string) => void,
+  className = 'geolens-marker',
+) {
   const group = L.layerGroup().addTo(map),
     entries = new Map<string, Entry>();
   return {
@@ -38,6 +43,7 @@ export function createMarkerLayer(map: L.Map, onSelect: (id: string) => void) {
       colors,
       identities,
       sharedColors,
+      hoverLabels = false,
     }: View) {
       const ids = new Set(markers ? places.map((p) => p.id) : []);
       for (const [id, entry] of entries)
@@ -63,7 +69,7 @@ export function createMarkerLayer(map: L.Map, onSelect: (id: string) => void) {
           dot.className = 'marker-number';
           const icon = L.divIcon({
             html: dot,
-            className: 'geolens-marker',
+            className,
             iconSize: [32, 38],
             iconAnchor: [16, 36],
           });
@@ -125,14 +131,20 @@ export function createMarkerLayer(map: L.Map, onSelect: (id: string) => void) {
           if (!entry.label) {
             entry.label = document.createElement('span');
             entry.marker.bindTooltip(entry.label, {
-              permanent: true,
+              permanent: !hoverLabels,
               direction: 'top',
               offset: [0, -35],
-              className: 'place-label',
+              className: hoverLabels
+                ? 'place-label railway-label'
+                : 'place-label',
             });
           }
           if (entry.name !== displayName || !entry.label.textContent)
             entry.label.textContent = displayName;
+          if (hoverLabels) {
+            if (selected) entry.marker.openTooltip();
+            else entry.marker.closeTooltip();
+          }
         } else if (entry.label) {
           entry.marker.unbindTooltip();
           entry.label = null;

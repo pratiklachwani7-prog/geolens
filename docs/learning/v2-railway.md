@@ -1,5 +1,7 @@
 # V2 railway engineering learning module
 
+Continuation note2026-12-20: [GL-LEARN-041](041-synthetic-railway-explorer.md) now implements the **fictional** provider/search/multi-train explorer and reference-only collections. This module retains the original normalization/graph slice and its dated evidence below; real production providers, A* and actual tracks remain unavailable. No owner study completion implied.
+
 Status: pure synthetic normalization and bounded Dijkstra are implemented; provider/API/A* and actual railway integration remain researched/design only. **Not yet studied by owner.** No current timetable provider or live tracking feature is implemented. The parent learning index assigns a stable learning ID. Review [the feasibility design](../designs/v2-railway-feasibility.md) first.
 
 ## Scheduled service versus live movement

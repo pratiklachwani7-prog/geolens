@@ -10,8 +10,8 @@ export type RailwayStation = {
   id: string;
   code: string;
   name: string;
-  lat: number;
-  lon: number;
+  lat: number | null;
+  lon: number | null;
 };
 export type ScheduledStop = {
   sequence: number;
@@ -119,12 +119,16 @@ export function normalizeService(input: unknown): RailwayService {
     throw new Error('Real railway data requires a source URL');
   const stations = boundedArray(raw.stations, 1).map((value) => {
     const station = object(value);
+    if ((station.lat === null) !== (station.lon === null))
+      throw new Error(
+        'Both unavailable station coordinates must be explicit null.',
+      );
     return {
       id: text(station.id),
       code: text(station.code, 16),
       name: text(station.name),
-      lat: number(station.lat, -90, 90),
-      lon: number(station.lon, -180, 180),
+      lat: station.lat === null ? null : number(station.lat, -90, 90),
+      lon: station.lon === null ? null : number(station.lon, -180, 180),
     };
   });
   const stops = boundedArray(raw.stops, 2).map((value) => {

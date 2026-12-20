@@ -132,7 +132,7 @@ button:hover:not(:disabled) {
   box-shadow: 0 3px 10px #141b4d14;
 }
 .secondary:hover:not(:disabled) {
-  background: var(--mist);
+  background: var(--secondary-hover, var(--mist));
   border-color: var(--periwinkle);
 }
 .primary {
@@ -375,6 +375,7 @@ hr {
   --border: #414b7e;
   --paper: #1e2854;
   --surface: #182047;
+  --secondary-hover: #2b396b;
   --teal: #b8c5ff;
   --focus: #b7c1ff;
   --danger: #ffb4b7;
@@ -1773,4 +1774,39 @@ th {
   height: 12px;
   border: 1px solid currentColor;
   flex-shrink: 0;
+}
+.railway-map-notice {
+  position: absolute;
+  z-index: 459;
+  top: 8px;
+  left: 12px;
+  right: 70px;
+  max-height: 28%;
+  overflow: auto;
+  padding: 6px 8px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.rail-search-results,
+.rail-layer-list {
+  padding-inline-start: 18px;
+}
+.rail-search-results li,
+.rail-layer-list li {
+  margin-block: 8px;
+  overflow-wrap: anywhere;
+}
+.rail-search-results button,
+.rail-layer-list button {
+  white-space: normal;
+  max-width: 100%;
+}
+.railway-label {
+  max-width: min(280px, 70vw);
+  white-space: normal;
+  overflow-wrap: anywhere;
 }

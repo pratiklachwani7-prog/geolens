@@ -1,0 +1,299 @@
+import type { Workspace, RailwayLayer, Place, Point } from '../../domain/types';
+import { parseRailwayLayers } from '../../domain/workspace';
+import type { RailwayService, RailwayStation } from './railway';
+import type { RailwayMatch } from './provider';
+import type { GeographicalLayer } from '../groups/groups';
+import { SYNTHETIC_PROVIDER_ID } from './catalog';
+import { groupExtent } from '../groups/comparison';
+import { distanceKm } from '../../domain/spatial';
+
+export const TRAIN_COLORS = ['#147d70', '#7755bb', '#a56413', '#2677a6'];
+export function addTrainLayer(
+  w: Workspace,
+  match: RailwayMatch,
+  id: string = crypto.randomUUID(),
+): Workspace {
+  const service = match.service;
+  if (
+    service.provenance.kind !== 'synthetic' ||
+    service.provenance.sourceId !== SYNTHETIC_PROVIDER_ID
+  )
+    throw new Error(
+      'Only the app-owned synthetic railway provider is approved.',
+    );
+  const indices = service.stops.map((s) => s.sequence),
+    from = indices.indexOf(match.fromSequence),
+    to = indices.indexOf(match.toSequence);
+  if (from < 0 || to <= from)
+    throw new Error('Invalid ordered railway selection.');
+  const layers = w.railwayLayers ?? [];
+  if (
+    layers.some(
+      (l) =>
+        l.providerId === service.provenance.sourceId &&
+        l.catalogVersion === service.provenance.datasetVersion &&
+        l.serviceId === service.serviceId &&
+        l.fromSequence === match.fromSequence &&
+        l.toSequence === match.toSequence,
+    )
+  )
+    throw new Error('This service and stop selection is already on the map.');
+  const layer: RailwayLayer = {
+    id,
+    providerId: service.provenance.sourceId,
+    catalogVersion: service.provenance.datasetVersion,
+    serviceId: service.serviceId,
+    fromSequence: match.fromSequence,
+    toSequence: match.toSequence,
+    color: TRAIN_COLORS[layers.length % TRAIN_COLORS.length],
+    visible: true,
+    accuracyLevel: 2,
+  };
+  return {
+    ...w,
+    railwaySchemaVersion: 1,
+    railwayLayers: parseRailwayLayers([...layers, layer]),
+  };
+}
+export function updateTrainLayer(
+  w: Workspace,
+  id: string,
+  changes: Partial<Pick<RailwayLayer, 'color' | 'visible' | 'accuracyLevel'>>,
+): Workspace {
+  return {
+    ...w,
+    railwaySchemaVersion: 1,
+    railwayLayers: parseRailwayLayers(
+      (w.railwayLayers ?? []).map((l) =>
+        l.id === id ? { ...l, ...changes } : l,
+      ),
+    ),
+  };
+}
+export function removeTrainLayer(w: Workspace, id: string): Workspace {
+  return { ...w, railwayLayers: w.railwayLayers?.filter((l) => l.id !== id) };
+}
+export function resolveTrain(
+  layer: RailwayLayer,
+  services: readonly RailwayService[],
+) {
+  const service = services.find(
+    (s) =>
+      s.serviceId === layer.serviceId &&
+      s.provenance.sourceId === layer.providerId &&
+      s.provenance.datasetVersion === layer.catalogVersion &&
+      s.provenance.kind === 'synthetic',
+  );
+  if (!service) return null;
+  const from = service.stops.findIndex(
+      (s) => s.sequence === layer.fromSequence,
+    ),
+    to = service.stops.findIndex((s) => s.sequence === layer.toSequence);
+  return from < 0 || to <= from
+    ? null
+    : { service, stops: service.stops.slice(from, to + 1) };
+}
+function point(station: RailwayStation): station is RailwayStation & Point {
+  return station.lat !== null && station.lon !== null;
+}
+function place(station: RailwayStation & Point, index: number): Place {
+  return {
+    id: `rail:${station.id}`,
+    name: station.name,
+    lat: station.lat,
+    lon: station.lon,
+    kind: 'synthetic railway station',
+    admin: station.code,
+    countryCode: '',
+    custom: false,
+    sequence: index,
+  };
+}
+export function routePattern(id: string) {
+  const patterns = [
+    '10 6',
+    '3 5',
+    '14 4 3 4',
+    '6 3',
+    '2 3 10 3',
+    '12 3 2 3',
+    '8 5 2 5',
+  ];
+  return patterns[
+    [...id].reduce((n, c) => n + c.charCodeAt(0), 0) % patterns.length
+  ];
+}
+export function railwayMap(
+  layers: readonly RailwayLayer[],
+  services: readonly RailwayService[],
+) {
+  const routes: GeographicalLayer[] = [],
+    stations = new Map<string, Place>(),
+    membership = new Map<string, { names: string[]; colors: string[] }>(),
+    unavailable: string[] = [];
+  let missing = 0;
+  for (const layer of layers) {
+    if (!layer.visible) continue;
+    const selected = resolveTrain(layer, services);
+    if (!selected) {
+      unavailable.push(layer.id);
+      continue;
+    }
+    const { service, stops } = selected,
+      index = new Map(service.stations.map((s) => [s.id, s]));
+    let segment: Place[] = [],
+      part = 0;
+    const seen = new Set<string>();
+    const occurrences = new Map<string, number[]>();
+    for (const stop of stops) {
+      const sequences = occurrences.get(stop.stationId) ?? [];
+      sequences.push(stop.sequence);
+      occurrences.set(stop.stationId, sequences);
+    }
+    const flush = () => {
+      if (layer.accuracyLevel === 2 && segment.length >= 2)
+        routes.push({
+          id: `railway:${layer.id}:${part++}`,
+          name: `Synthetic ${service.train.number} ${service.train.name} L2`,
+          points: segment,
+          color: layer.color,
+          mode: 'path',
+          width: 3,
+          opacity: 0,
+          fill: false,
+          dashed: true,
+          dashPattern: routePattern(layer.serviceId),
+        });
+      segment = [];
+    };
+    for (const stop of stops) {
+      const station = index.get(stop.stationId)!;
+      if (!point(station)) {
+        missing++;
+        flush();
+        continue;
+      }
+      const p = place(station, stop.sequence);
+      segment.push(p);
+      stations.set(p.id, p);
+      if (!seen.has(p.id)) {
+        const info = membership.get(p.id) ?? { names: [], colors: [] };
+        const sequences = occurrences.get(stop.stationId)!;
+        info.names.push(
+          `${service.train.number} ${service.train.name} [${layer.fromSequence}–${layer.toSequence}; stops ${sequences.slice(0, 6).join(',')}${sequences.length > 6 ? '…' : ''}]`,
+        );
+        info.colors.push(layer.color);
+        membership.set(p.id, info);
+        seen.add(p.id);
+      }
+    }
+    flush();
+  }
+  return {
+    layers: routes,
+    stations: [...stations.values()],
+    colors: new Map(
+      [...membership].map(([id, value]) => [id, value.colors[0]]),
+    ),
+    identities: new Map(
+      [...stations].map(([id, p]) => [
+        id,
+        `${p.name} (${p.admin}) — SYNTHETIC; ${membership.get(id)!.names.join('; ')}`,
+      ]),
+    ),
+    sharedColors: new Map(
+      [...membership].map(([id, value]) => [id, value.colors]),
+    ),
+    missing,
+    unavailable,
+  };
+}
+export function trainMetrics(
+  layer: RailwayLayer,
+  services: readonly RailwayService[],
+) {
+  const selected = resolveTrain(layer, services);
+  if (!selected) return null;
+  const { service, stops } = selected,
+    index = new Map(service.stations.map((s) => [s.id, s])),
+    first = stops[0],
+    last = stops.at(-1)!;
+  const start = first.departureMinutes ?? first.arrivalMinutes,
+    end = last.arrivalMinutes ?? last.departureMinutes;
+  let knownStraightLineKm = 0,
+    missingCoordinates = 0;
+  const positions: Point[] = [];
+  stops.forEach((stop, i) => {
+    const station = index.get(stop.stationId)!;
+    if (!point(station)) {
+      missingCoordinates++;
+      return;
+    }
+    positions.push(station);
+    if (i) {
+      const previous = index.get(stops[i - 1].stationId)!;
+      if (point(previous)) knownStraightLineKm += distanceKm(previous, station);
+    }
+  });
+  return {
+    service,
+    stops,
+    stationIndex: index,
+    stopCount: stops.length,
+    uniqueStations: new Set(stops.map((s) => s.stationId)).size,
+    durationMinutes: start !== null && end !== null ? end - start : null,
+    scheduledDistanceKm:
+      first.distanceKm !== null && last.distanceKm !== null
+        ? last.distanceKm - first.distanceKm
+        : null,
+    knownStraightLineKm,
+    missingCoordinates,
+    extent: groupExtent(positions),
+  };
+}
+export function compareTrains(
+  layers: readonly RailwayLayer[],
+  catalog: readonly RailwayService[],
+) {
+  const metrics = layers.map((l) => trainMetrics(l, catalog));
+  const unavailableLayerIds = layers
+    .filter((_, i) => !metrics[i])
+    .map((l) => l.id);
+  const complete = layers.length >= 2 && unavailableLayerIds.length === 0;
+  const services = metrics.filter(
+    (m): m is NonNullable<typeof m> => m !== null,
+  );
+  const sets = services.map(
+      (s) => new Set(s.stops.map((stop) => stop.stationId)),
+    ),
+    all = new Set(sets.flatMap((set) => [...set]));
+  const commonStationIds = [...all]
+    .filter((id) => complete && sets.every((set) => set.has(id)))
+    .sort();
+  return {
+    services,
+    complete,
+    unavailableLayerIds,
+    combinedExtent: groupExtent(
+      services.flatMap((m) =>
+        m.stops.flatMap((stop) => {
+          const station = m.stationIndex.get(stop.stationId)!;
+          return point(station) ? [station] : [];
+        }),
+      ),
+    ),
+    commonStationIds,
+    differentStationIds: [...all]
+      .filter((id) => complete && !commonStationIds.includes(id))
+      .sort(),
+    sharedTrackSegments: null,
+    trackReason:
+      'No verified track geometry; shared scheduled stations do not prove shared tracks.',
+  };
+}
+export function scheduledClock(minutes: number | null) {
+  if (minutes === null) return '—';
+  const day = Math.floor(minutes / 1440),
+    clock = minutes % 1440;
+  return `D+${day} ${String(Math.floor(clock / 60)).padStart(2, '0')}:${String(clock % 60).padStart(2, '0')}`;
+}

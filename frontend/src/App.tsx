@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useState,
+  lazy,
+  Suspense,
+} from 'react';
 import type { Place, Point, SortOrder, Mode, Camera } from './domain/types';
 import {
   defaultSettings,
@@ -29,6 +37,8 @@ import {
 } from './features/groups/groups';
 import { groupExtent } from './features/groups/comparison';
 import { GroupAssignment } from './features/groups/GroupAssignment';
+import { useRailwayCatalog } from './features/railway/useRailwayCatalog';
+const RailwayPanel = lazy(() => import('./features/railway/RailwayPanel'));
 import { IndianBoundaryPanel } from './features/boundaries/IndianBoundaryPanel';
 import { findIndianRegion } from './features/boundaries/indianRegions';
 import type { ExplorationSettings, Workspace } from './domain/types';
@@ -109,6 +119,12 @@ export default function App() {
     [locating, setLocating] = useState(false);
   const [snapshot] = useState(readLocal);
   const [workspace, dispatch] = useReducer(transition, snapshot.workspace);
+  const [searchFor, setSearchFor] = useState<'places' | 'trains'>('places'),
+    [railDemoEnabled, setRailDemoEnabled] = useState(false),
+    [railStationId, setRailStationId] = useState<string | null>(null);
+  const railData = useRailwayCatalog(
+    railDemoEnabled || !!workspace.railwayLayers?.length,
+  );
   const [newGroupId, setNewGroupId] = useState(''),
     [bulkIds, setBulkIds] = useState<string[]>([]),
     [bulkEnabled, setBulkEnabled] = useState(false);
@@ -121,6 +137,17 @@ export default function App() {
   );
   const [storageWarning, setStorageWarning] = useState(snapshot.warning),
     [message, setMessage] = useState('');
+  const selectRailStation = useCallback(
+    (id: string) => {
+      setRailStationId(id);
+      setSearchFor('trains');
+      navigate('new');
+      setMessage(
+        'Synthetic station selected. Details are available in New pin → Trains.',
+      );
+    },
+    [navigate],
+  );
   const [config, setConfig] = useState(defaults),
     [configReady, setConfigReady] = useState(false),
     [tab, setTab] = useState<'search' | 'bulk' | 'coordinates'>('search');
@@ -149,6 +176,7 @@ export default function App() {
   );
   const editPlace = useCallback(
     (place: Place) => {
+      setSearchFor('places');
       navigate('new');
       setTab('coordinates');
       setEditing(place);
@@ -214,9 +242,11 @@ export default function App() {
           snapshot.original,
         );
       if (
-        workspace.groupSchemaVersion === 2 &&
         previous &&
-        JSON.parse(previous).groupSchemaVersion !== 2 &&
+        ((workspace.groupSchemaVersion === 2 &&
+          JSON.parse(previous).groupSchemaVersion !== 2) ||
+          (workspace.railwaySchemaVersion === 1 &&
+            JSON.parse(previous).railwaySchemaVersion !== 1)) &&
         localStorage.getItem(`${STORAGE_KEY}.pre-layers-backup`) === null
       )
         localStorage.setItem(
@@ -397,6 +427,7 @@ export default function App() {
       (position) => {
         setLocating(false);
         setTab('coordinates');
+        setSearchFor('places');
         navigate('new');
         addCustom(
           { lat: position.coords.latitude, lon: position.coords.longitude },
@@ -415,66 +446,104 @@ export default function App() {
   const editor = (
     <>
       <label>
-        New locations group
+        Search for
         <select
-          value={
-            workspace.groups?.some((g) => g.id === newGroupId) ? newGroupId : ''
-          }
-          onChange={(e) => setNewGroupId(e.target.value)}
+          value={searchFor}
+          onChange={(e) => setSearchFor(e.target.value as 'places' | 'trains')}
         >
-          <option value="">Ungrouped</option>
-          {workspace.groups?.map((g) => (
-            <option key={g.id} value={g.id}>
-              {g.name}
-              {g.visible ? '' : ' (hidden)'}
-            </option>
-          ))}
+          <option value="places">Places</option>
+          <option value="trains">Trains — fictional demonstration</option>
         </select>
       </label>
-      <div className="entry-tabs" role="group" aria-label="Add locations">
-        {(
-          [
-            { id: 'search', label: 'Search' },
-            { id: 'bulk', label: 'Paste list' },
-            { id: 'coordinates', label: 'Coordinates' },
-          ] as const
-        ).map((t) => (
-          <button
-            key={t.id}
-            aria-pressed={tab === t.id}
-            onClick={() => {
-              setTab(t.id);
-              setEditing(null);
-              setPinMode(false);
-            }}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-      {tab === 'coordinates' ? (
-        <CoordinatesForm
-          key={editing?.id ?? 'new'}
-          editing={editing}
-          onSubmit={addCustom}
-          onCancel={() => setEditing(null)}
-          pinMode={pinMode}
-          onDrop={() => {
-            setEditing(null);
-            setMeasuring(false);
-            setPinMode((v) => !v);
-            navigate('map');
-          }}
-        />
-      ) : configReady ? (
-        <SearchPanel
-          key={config.photonUrl}
-          search={geocoder}
-          bulk={tab === 'bulk'}
-          onAdd={add}
-        />
+      {searchFor === 'trains' ? (
+        <Suspense fallback={<p role="status">Loading railway controls…</p>}>
+          <RailwayPanel
+            workspace={workspace}
+            onChange={replace}
+            services={railData.services}
+            loading={railData.loading}
+            error={railData.error}
+            retry={railData.retry}
+            enabled={railDemoEnabled}
+            onEnabled={setRailDemoEnabled}
+            onFit={(bounds) =>
+              setRequest((r) => ({
+                type: 'bounds',
+                bounds,
+                token: r.token + 1,
+              }))
+            }
+            selectedStationId={railStationId}
+            onStation={selectRailStation}
+          />
+        </Suspense>
       ) : (
-        <p role="status">Loading search provider…</p>
+        <>
+          <label>
+            New locations group
+            <select
+              value={
+                workspace.groups?.some((g) => g.id === newGroupId)
+                  ? newGroupId
+                  : ''
+              }
+              onChange={(e) => setNewGroupId(e.target.value)}
+            >
+              <option value="">Ungrouped</option>
+              {workspace.groups?.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.name}
+                  {g.visible ? '' : ' (hidden)'}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="entry-tabs" role="group" aria-label="Add locations">
+            {(
+              [
+                { id: 'search', label: 'Search' },
+                { id: 'bulk', label: 'Paste list' },
+                { id: 'coordinates', label: 'Coordinates' },
+              ] as const
+            ).map((t) => (
+              <button
+                key={t.id}
+                aria-pressed={tab === t.id}
+                onClick={() => {
+                  setTab(t.id);
+                  setEditing(null);
+                  setPinMode(false);
+                }}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          {tab === 'coordinates' ? (
+            <CoordinatesForm
+              key={editing?.id ?? 'new'}
+              editing={editing}
+              onSubmit={addCustom}
+              onCancel={() => setEditing(null)}
+              pinMode={pinMode}
+              onDrop={() => {
+                setEditing(null);
+                setMeasuring(false);
+                setPinMode((v) => !v);
+                navigate('map');
+              }}
+            />
+          ) : configReady ? (
+            <SearchPanel
+              key={config.photonUrl}
+              search={geocoder}
+              bulk={tab === 'bulk'}
+              onAdd={add}
+            />
+          ) : (
+            <p role="status">Loading search provider…</p>
+          )}
+        </>
       )}
     </>
   );
@@ -560,7 +629,13 @@ export default function App() {
           >
             Try five Indian cities
           </button>
-          <button className="text-button" onClick={() => navigate('new')}>
+          <button
+            className="text-button"
+            onClick={() => {
+              setSearchFor('places');
+              navigate('new');
+            }}
+          >
             Add your first place
           </button>
         </div>
@@ -593,6 +668,7 @@ export default function App() {
                 <button
                   className="secondary"
                   onClick={() => {
+                    setSearchFor('places');
                     navigate('new');
                     setCollapsed(false);
                   }}
@@ -609,6 +685,15 @@ export default function App() {
                 >
                   Fit places
                 </button>
+                {workspace.groups?.length || workspace.railwayLayers?.length ? (
+                  <button
+                    className="secondary"
+                    onClick={() => askMap('layers')}
+                    disabled={railData.loading}
+                  >
+                    Fit all visible layers
+                  </button>
+                ) : null}
                 <button
                   className="secondary"
                   onClick={locate}
@@ -650,6 +735,14 @@ export default function App() {
               {configReady ? (
                 <MapView
                   workspace={mapWorkspace}
+                  railwayServices={railData.services}
+                  railwayStatus={
+                    railData.loading
+                      ? 'Loading local fictional railway data…'
+                      : railData.error
+                  }
+                  selectedRailStationId={railStationId}
+                  onRailStationSelect={selectRailStation}
                   creationToken={creationToken}
                   tileUrl={config.tileUrl}
                   pinMode={pinMode}
@@ -728,7 +821,13 @@ export default function App() {
               </svg>
               <span>Every place has a relationship.</span>
             </div>
-            <button className="primary wide" onClick={() => navigate('new')}>
+            <button
+              className="primary wide"
+              onClick={() => {
+                setSearchFor('places');
+                navigate('new');
+              }}
+            >
               Find a place <span aria-hidden="true">↗</span>
             </button>
             <div className="quick-actions">
@@ -736,6 +835,7 @@ export default function App() {
                 className="secondary"
                 onClick={() => {
                   setTab('coordinates');
+                  setSearchFor('places');
                   navigate('new');
                 }}
               >
@@ -792,7 +892,7 @@ export default function App() {
         {destination === 'new' && (
           <>
             {editor}
-            {placeList}
+            {searchFor === 'places' && placeList}
           </>
         )}
         {destination === 'map' && (
@@ -899,9 +999,18 @@ export default function App() {
         {destination === 'saved' && (
           <WorkspacePanel
             workspace={workspace}
-            onChange={replace}
+            onChange={(next) => {
+              replace(next);
+              setBulkIds([]);
+              setBulkEnabled(false);
+              setRailStationId(null);
+            }}
             onOpen={(next) => {
               replace(next);
+              setBulkIds([]);
+              setBulkEnabled(false);
+              setNewGroupId('');
+              setRailStationId(null);
               setEditing(null);
               setPinMode(false);
               setMeasuring(false);

@@ -331,6 +331,7 @@ export type GeographicalLayer = {
   width: number;
   opacity: number;
   dashed: boolean;
+  dashPattern?: string;
   fill: boolean;
 };
 export function geographicalLayers(

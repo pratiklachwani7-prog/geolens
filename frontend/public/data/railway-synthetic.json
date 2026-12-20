@@ -1,0 +1,240 @@
+[
+  {
+    "serviceId": "synthetic:loop",
+    "train": {
+      "id": "synthetic:train-loop",
+      "number": "90001",
+      "name": "Synthetic Loop Demonstration"
+    },
+    "timezone": "Asia/Kolkata",
+    "provenance": {
+      "sourceId": "geolens-synthetic",
+      "sourceUrl": null,
+      "license": "MIT - app-owned fictional fixtures only",
+      "datasetVersion": "fixture-2026-12-20-v2",
+      "observedAt": "2026-12-20",
+      "kind": "synthetic"
+    },
+    "stations": [
+      {
+        "id": "SYN:A",
+        "code": "SYN_A",
+        "name": "Synthetic Alpha",
+        "lat": 23.0,
+        "lon": 72.0
+      },
+      {
+        "id": "SYN:B",
+        "code": "SYN_B",
+        "name": "Synthetic Beta",
+        "lat": 23.1,
+        "lon": 72.1
+      },
+      {
+        "id": "SYN:C",
+        "code": "SYN_C",
+        "name": "Synthetic Alpha Junction",
+        "lat": null,
+        "lon": null
+      }
+    ],
+    "stops": [
+      {
+        "sequence": 1,
+        "stationId": "SYN:A",
+        "arrival": null,
+        "departure": {
+          "dayOffset": 0,
+          "time": "23:50"
+        },
+        "distanceKm": 0
+      },
+      {
+        "sequence": 2,
+        "stationId": "SYN:B",
+        "arrival": {
+          "dayOffset": 1,
+          "time": "00:10"
+        },
+        "departure": {
+          "dayOffset": 1,
+          "time": "00:15"
+        },
+        "distanceKm": 12
+      },
+      {
+        "sequence": 3,
+        "stationId": "SYN:A",
+        "arrival": {
+          "dayOffset": 1,
+          "time": "00:40"
+        },
+        "departure": {
+          "dayOffset": 1,
+          "time": "00:45"
+        },
+        "distanceKm": 25
+      },
+      {
+        "sequence": 4,
+        "stationId": "SYN:C",
+        "arrival": {
+          "dayOffset": 1,
+          "time": "01:00"
+        },
+        "departure": null,
+        "distanceKm": 35
+      }
+    ]
+  },
+  {
+    "serviceId": "synthetic:coast",
+    "train": {
+      "id": "synthetic:train-coast",
+      "number": "90001",
+      "name": "Synthetic Coast Demonstration"
+    },
+    "timezone": "Asia/Kolkata",
+    "provenance": {
+      "sourceId": "geolens-synthetic",
+      "sourceUrl": null,
+      "license": "MIT - app-owned fictional fixtures only",
+      "datasetVersion": "fixture-2026-12-20-v2",
+      "observedAt": "2026-12-20",
+      "kind": "synthetic"
+    },
+    "stations": [
+      {
+        "id": "SYN:A",
+        "code": "SYN_A",
+        "name": "Synthetic Alpha",
+        "lat": 23.0,
+        "lon": 72.0
+      },
+      {
+        "id": "SYN:B",
+        "code": "SYN_B",
+        "name": "Synthetic Beta",
+        "lat": 23.1,
+        "lon": 72.1
+      },
+      {
+        "id": "SYN:D",
+        "code": "SYN_D",
+        "name": "Synthetic Delta",
+        "lat": 23.3,
+        "lon": 72.4
+      }
+    ],
+    "stops": [
+      {
+        "sequence": 1,
+        "stationId": "SYN:A",
+        "arrival": null,
+        "departure": {
+          "dayOffset": 0,
+          "time": "08:00"
+        },
+        "distanceKm": 0
+      },
+      {
+        "sequence": 2,
+        "stationId": "SYN:B",
+        "arrival": {
+          "dayOffset": 0,
+          "time": "08:20"
+        },
+        "departure": {
+          "dayOffset": 0,
+          "time": "08:25"
+        },
+        "distanceKm": 18
+      },
+      {
+        "sequence": 3,
+        "stationId": "SYN:D",
+        "arrival": {
+          "dayOffset": 0,
+          "time": "09:00"
+        },
+        "departure": null,
+        "distanceKm": 45
+      }
+    ]
+  },
+  {
+    "serviceId": "synthetic:return",
+    "train": {
+      "id": "synthetic:train-return",
+      "number": "90002",
+      "name": "Synthetic Return Demonstration"
+    },
+    "timezone": "Asia/Kolkata",
+    "provenance": {
+      "sourceId": "geolens-synthetic",
+      "sourceUrl": null,
+      "license": "MIT - app-owned fictional fixtures only",
+      "datasetVersion": "fixture-2026-12-20-v2",
+      "observedAt": "2026-12-20",
+      "kind": "synthetic"
+    },
+    "stations": [
+      {
+        "id": "SYN:D",
+        "code": "SYN_D",
+        "name": "Synthetic Delta",
+        "lat": 23.3,
+        "lon": 72.4
+      },
+      {
+        "id": "SYN:B",
+        "code": "SYN_B",
+        "name": "Synthetic Beta",
+        "lat": 23.1,
+        "lon": 72.1
+      },
+      {
+        "id": "SYN:A",
+        "code": "SYN_A",
+        "name": "Synthetic Alpha",
+        "lat": 23.0,
+        "lon": 72.0
+      }
+    ],
+    "stops": [
+      {
+        "sequence": 1,
+        "stationId": "SYN:D",
+        "arrival": null,
+        "departure": {
+          "dayOffset": 0,
+          "time": "18:00"
+        },
+        "distanceKm": 0
+      },
+      {
+        "sequence": 2,
+        "stationId": "SYN:B",
+        "arrival": {
+          "dayOffset": 0,
+          "time": "18:30"
+        },
+        "departure": {
+          "dayOffset": 0,
+          "time": "18:35"
+        },
+        "distanceKm": 21
+      },
+      {
+        "sequence": 3,
+        "stationId": "SYN:A",
+        "arrival": {
+          "dayOffset": 0,
+          "time": "19:00"
+        },
+        "departure": null,
+        "distanceKm": 45
+      }
+    ]
+  }
+]

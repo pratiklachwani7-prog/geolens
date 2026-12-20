@@ -4,7 +4,7 @@ import { geodesicLine, longitudeFrame, visualization } from '../domain/spatial';
 
 export const TOTAL_LAYER_EDGE_BUDGET = 9000;
 /** Stable keyed layers: a changed color/visibility never rebuilds unrelated geometry. */
-export function createGroupLayers(map: L.Map) {
+export function createGroupLayers(map: L.Map, pane = 'overlayPane') {
   let lastCreationToken = 0;
   const entries = new Map<
     string,
@@ -44,6 +44,7 @@ export function createGroupLayers(map: L.Map) {
           layer.opacity,
           layer.fill,
           layer.dashed,
+          layer.dashPattern,
           offset,
           layer.id === '__ungrouped__' ? creationToken : 0,
         ]);
@@ -84,7 +85,7 @@ export function createGroupLayers(map: L.Map) {
           ['path', 'shape', 'hull'].includes(layer.mode) &&
           !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const renderer =
-          layer.id !== '__ungrouped__' || animate ? L.svg() : undefined;
+          layer.id !== '__ungrouped__' || animate ? L.svg({ pane }) : undefined;
         for (const [a, b] of shape.edges)
           L.polyline(
             geodesicLine({ ...a, lon: frame.unwrap(a.lon) + offset }, b),
@@ -96,7 +97,8 @@ export function createGroupLayers(map: L.Map) {
                   ? 2
                   : layer.width,
               opacity: 0.85,
-              dashArray: layer.dashed ? '8 6' : undefined,
+              dashArray:
+                layer.dashPattern ?? (layer.dashed ? '8 6' : undefined),
               interactive: false,
               className: animate ? 'connection-draw' : '',
             },
