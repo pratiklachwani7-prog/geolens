@@ -1,5 +1,7 @@
 # GeoLens feature traceability
 
+Multi-group extension: features/groups/groups.ts normalizes references/transitions/layer descriptors; comparison.ts computes bounded summaries/pairs/Boolean geometry; GroupAssignment/GroupPanel/GroupComparison and SavedGroups provide functional controls. map/groupLayers.ts caches independent geometry; markers.ts renders shared identities incrementally. domain/types.ts/workspace.ts validates extensions; workspaces/library.ts/WorkspacePanel.ts snapshots/collection interchange uses existing storage. Tests: group-layers, group-comparison, saved-groups and e2e/multilayer-groups. [ADR003](adr/003-independent-geographical-layers.md), [tracker](MULTILAYER_MILESTONES.md), learning039–040. No owner aesthetics/device approval implied.
+
 V2.4 adds documentation-only [owner acceptance rows](UAT_ACCEPTANCE.md) mapped to actual Home/Maps/New pin/Layers/Saved labels and existing ExplorerShell/App/CoordinatesForm/WorkspacePanel seams. The [single manual guide](release/V23_MANUAL_ACCEPTANCE.md) defines owner workflows; [learning038](learning/038-owner-acceptance.md) explains acceptance/triage. No runtime feature change. Original implementation status is separate from personal visual/physical acceptance.
 
 ## V2.2 current implementation

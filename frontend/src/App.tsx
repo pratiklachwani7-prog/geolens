@@ -22,7 +22,13 @@ import { ModeIcon } from './ui/ModeIcon';
 import { ExplorerShell, useDestination } from './ui/ExplorerShell';
 import { WorkspacePanel } from './features/workspaces/WorkspacePanel';
 import { GroupPanel } from './features/groups/GroupPanel';
-import { visiblePlaces } from './features/groups/groups';
+import {
+  visiblePlaces,
+  groupPoints,
+  geographicalLayers,
+} from './features/groups/groups';
+import { groupExtent } from './features/groups/comparison';
+import { GroupAssignment } from './features/groups/GroupAssignment';
 import { IndianBoundaryPanel } from './features/boundaries/IndianBoundaryPanel';
 import { findIndianRegion } from './features/boundaries/indianRegions';
 import type { ExplorationSettings, Workspace } from './domain/types';
@@ -65,10 +71,12 @@ const modes: {
 
 function readLocal() {
   try {
-    return restoreWorkspace(localStorage.getItem(STORAGE_KEY));
+    const original = localStorage.getItem(STORAGE_KEY);
+    return { ...restoreWorkspace(original), original };
   } catch {
     return {
       workspace: initialWorkspace(),
+      original: null,
       warning:
         'Browser storage is unavailable. Changes will only last for this session.',
     };
@@ -101,6 +109,16 @@ export default function App() {
     [locating, setLocating] = useState(false);
   const [snapshot] = useState(readLocal);
   const [workspace, dispatch] = useReducer(transition, snapshot.workspace);
+  const [newGroupId, setNewGroupId] = useState(''),
+    [bulkIds, setBulkIds] = useState<string[]>([]),
+    [bulkEnabled, setBulkEnabled] = useState(false);
+  const toggleBulk = useCallback(
+    (id: string) =>
+      setBulkIds((old) =>
+        old.includes(id) ? old.filter((item) => item !== id) : [...old, id],
+      ),
+    [],
+  );
   const [storageWarning, setStorageWarning] = useState(snapshot.warning),
     [message, setMessage] = useState('');
   const [config, setConfig] = useState(defaults),
@@ -185,6 +203,26 @@ export default function App() {
     try {
       const raw = JSON.stringify(workspace);
       if (raw.length > 8_000_000) throw new Error('Storage size');
+      const previous = localStorage.getItem(STORAGE_KEY);
+      if (
+        snapshot.warning &&
+        snapshot.original &&
+        localStorage.getItem(`${STORAGE_KEY}.invalid-backup`) === null
+      )
+        localStorage.setItem(
+          `${STORAGE_KEY}.invalid-backup`,
+          snapshot.original,
+        );
+      if (
+        workspace.groupSchemaVersion === 2 &&
+        previous &&
+        JSON.parse(previous).groupSchemaVersion !== 2 &&
+        localStorage.getItem(`${STORAGE_KEY}.pre-layers-backup`) === null
+      )
+        localStorage.setItem(
+          `${STORAGE_KEY}.pre-layers-backup`,
+          snapshot.original ?? previous,
+        );
       localStorage.setItem(STORAGE_KEY, raw);
     } catch {
       queueMicrotask(() =>
@@ -193,7 +231,7 @@ export default function App() {
         ),
       );
     }
-  }, [workspace]);
+  }, [workspace, snapshot]);
   useEffect(() => {
     const escape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -216,7 +254,13 @@ export default function App() {
       setMessage('This location is already in your workspace.');
       return false;
     }
-    dispatch({ type: 'add', place });
+    dispatch({
+      type: 'add',
+      place,
+      ...(workspace.groups?.some((g) => g.id === newGroupId)
+        ? { groupId: newGroupId }
+        : {}),
+    });
     setSort('custom');
     setMessage(`${place.name} added to the map.`);
     askMap('fit');
@@ -302,9 +346,22 @@ export default function App() {
     dispatch({ type: 'replace', workspace: next });
   const updateExploration = (changes: Partial<ExplorationSettings>) =>
     replace({ ...workspace, exploration: { ...exploration, ...changes } });
+  const shownPlaces = useMemo(
+    () => visiblePlaces({ places: workspace.places, groups: workspace.groups }),
+    [workspace.places, workspace.groups],
+  );
+  const ungroupedPlaces = useMemo(
+    () =>
+      geographicalLayers({
+        places: workspace.places,
+        groups: workspace.groups,
+        settings: workspace.settings,
+      })[0].points,
+    [workspace.places, workspace.groups, workspace.settings],
+  );
   const mapWorkspace = useMemo(
-    () => ({ ...workspace, places: visiblePlaces(workspace) }),
-    [workspace],
+    () => ({ ...workspace, places: shownPlaces }),
+    [workspace, shownPlaces],
   );
   useEffect(() => {
     try {
@@ -357,6 +414,23 @@ export default function App() {
   }
   const editor = (
     <>
+      <label>
+        New locations group
+        <select
+          value={
+            workspace.groups?.some((g) => g.id === newGroupId) ? newGroupId : ''
+          }
+          onChange={(e) => setNewGroupId(e.target.value)}
+        >
+          <option value="">Ungrouped</option>
+          {workspace.groups?.map((g) => (
+            <option key={g.id} value={g.id}>
+              {g.name}
+              {g.visible ? '' : ' (hidden)'}
+            </option>
+          ))}
+        </select>
+      </label>
       <div className="entry-tabs" role="group" aria-label="Add locations">
         {(
           [
@@ -446,6 +520,8 @@ export default function App() {
             places={workspace.places}
             selectedId={workspace.selectedId}
             color={workspace.settings.markerColor}
+            bulkIds={bulkIds}
+            onToggleBulk={bulkEnabled ? toggleBulk : undefined}
             onSelect={select}
             onFocus={focusPlace}
             onMove={movePlace}
@@ -455,6 +531,20 @@ export default function App() {
               setSort('custom');
               dispatch({ type: 'order', places });
             }}
+          />
+          <GroupAssignment
+            workspace={workspace}
+            selectedIds={bulkIds.filter((id) =>
+              workspace.places.some((p) => p.id === id),
+            )}
+            enabled={bulkEnabled}
+            onEnabled={() => setBulkEnabled((v) => !v)}
+            onSelectAll={() => {
+              setBulkEnabled(true);
+              setBulkIds(workspace.places.map((p) => p.id));
+            }}
+            onClear={() => setBulkIds([])}
+            onChange={replace}
           />
         </>
       ) : (
@@ -590,14 +680,18 @@ export default function App() {
                       ? 'Click the map to place your pin'
                       : measuring
                         ? 'Measurement mode'
-                        : activeMode.label}
+                        : workspace.groups?.length
+                          ? `Ungrouped: ${activeMode.label}`
+                          : activeMode.label}
                   </strong>
                   <p>
                     {pinMode
                       ? 'One click adds a custom point.'
                       : measuring
                         ? 'Click points on the map. Distance is geographical, not a travel route.'
-                        : activeMode.description}
+                        : workspace.groups?.length
+                          ? 'Global modes apply to ungrouped places. Each group keeps its own visualization mode.'
+                          : activeMode.description}
                   </p>
                   {(pinMode || measuring) && (
                     <button
@@ -705,7 +799,7 @@ export default function App() {
           <>
             {placeList}
             <SpatialInfo
-              places={mapWorkspace.places}
+              places={ungroupedPlaces}
               mode={workspace.settings.mode}
               units={preferences.units}
             />
@@ -781,8 +875,14 @@ export default function App() {
               workspace={workspace}
               onChange={replace}
               onSelectGroup={(id) => {
-                const selected = workspace.places.find((p) => p.groupId === id);
-                if (selected) focusPlace(selected.id);
+                setNewGroupId(id);
+                const extent = groupExtent(groupPoints(workspace, id));
+                if (extent)
+                  setRequest((r) => ({
+                    type: 'bounds',
+                    bounds: extent.bounds,
+                    token: r.token + 1,
+                  }));
               }}
             />
             <div className="sidebar-footer">

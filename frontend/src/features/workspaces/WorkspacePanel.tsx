@@ -15,6 +15,8 @@ import {
   saveActive,
 } from './library';
 import type { WorkspaceLibrary } from './library';
+import { exportCollection, importCollection } from './library';
+import { SavedGroups } from '../groups/SavedGroups';
 import {
   exportLocations,
   exportWorkspace,
@@ -66,9 +68,11 @@ export function WorkspacePanel({
     [status, setStatus] = useState(loaded.warning),
     [needsRecovery, setNeedsRecovery] = useState(loaded.needsRecovery),
     [pendingDelete, setPendingDelete] = useState(false),
-    [format, setFormat] = useState<'workspace' | 'csv' | 'geojson'>(
-      'workspace',
-    );
+    [format, setFormat] = useState<
+      'workspace' | 'csv' | 'geojson' | 'collection'
+    >('workspace');
+  const [pendingCollection, setPendingCollection] =
+    useState<WorkspaceLibrary | null>(null);
   const current = useRef({ workspace, library }),
     mounted = useRef(true),
     importRequest = useRef(0);
@@ -138,6 +142,17 @@ export function WorkspacePanel({
         throw new Error(
           'Workspace changed while reading the file. Import cancelled; current work is unchanged.',
         );
+      if (format === 'collection') {
+        if (needsRecovery)
+          throw new Error(
+            'Recover the current collection before replacing it.',
+          );
+        setPendingCollection(importCollection(text));
+        setStatus(
+          'Collection validated. Confirm replacement below; current data is unchanged.',
+        );
+        return;
+      }
       let next: Workspace,
         duplicates = 0;
       if (format === 'workspace') next = importWorkspace(text);
@@ -174,6 +189,7 @@ export function WorkspacePanel({
     <details className="appearance" open>
       <summary>Saved workspaces & files</summary>
       <div className="appearance-body">
+        <SavedGroups workspace={workspace} library={library} onApply={apply} />
         <p className="hint">
           Named workspaces stay on this device. Save records a previous
           revision; switching also saves current work. No cloud account or
@@ -337,8 +353,101 @@ export function WorkspacePanel({
             </option>
             <option value="csv">CSV locations (merge)</option>
             <option value="geojson">GeoJSON Points (merge)</option>
+            <option value="collection">
+              GeoLens complete collection JSON (replace collection)
+            </option>
           </select>
         </label>
+        <button
+          className="secondary"
+          onClick={() => {
+            try {
+              download(
+                exportCollection(saveActive(library, workspace)),
+                'geolens-collection.json',
+                'application/json',
+              );
+              setStatus('Complete collection export prepared.');
+            } catch (error) {
+              setStatus(
+                error instanceof Error
+                  ? error.message
+                  : 'Collection export failed.',
+              );
+            }
+          }}
+        >
+          Export complete collection
+        </button>
+        {pendingCollection && (
+          <div role="group" aria-label="Confirm collection replacement">
+            <p>
+              Replace the complete local collection from this file? Current
+              collection is backed up first.
+            </p>
+            <button
+              className="secondary"
+              onClick={() => setPendingCollection(null)}
+            >
+              Keep current collection
+            </button>
+            <button
+              className="secondary"
+              onClick={() => {
+                try {
+                  const previous = exportCollection(
+                    saveActive(library, workspace),
+                  );
+                  localStorage.setItem(
+                    'geolens.library.v1.previous-import',
+                    previous,
+                  );
+                  persistLibrary(localStorage, pendingCollection);
+                  setLibrary(pendingCollection);
+                  setChosen(pendingCollection.activeId);
+                  setPendingCollection(null);
+                  onOpen(
+                    pendingCollection.entries.find(
+                      (e) => e.id === pendingCollection.activeId,
+                    )!.workspace,
+                  );
+                } catch (error) {
+                  setStatus(
+                    error instanceof Error
+                      ? error.message
+                      : 'Collection replacement failed.',
+                  );
+                }
+              }}
+            >
+              Confirm collection replacement
+            </button>
+          </div>
+        )}
+        <button
+          className="text-button"
+          onClick={() => {
+            try {
+              const raw = localStorage.getItem(
+                'geolens.library.v1.previous-import',
+              );
+              if (!raw)
+                throw new Error(
+                  'No previous imported collection backup exists.',
+                );
+              setPendingCollection(importCollection(raw));
+              setStatus(
+                'Previous collection ready for explicit restore confirmation.',
+              );
+            } catch (error) {
+              setStatus(
+                error instanceof Error ? error.message : 'Restore failed.',
+              );
+            }
+          }}
+        >
+          Restore previous collection import
+        </button>
         <label>
           Import workspace or locations
           <input

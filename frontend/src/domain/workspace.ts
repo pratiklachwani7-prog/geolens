@@ -28,7 +28,7 @@ export const initialWorkspace = (): Workspace => ({
 });
 export type Action =
   | { type: 'replace'; workspace: Workspace }
-  | { type: 'add'; place: Place }
+  | { type: 'add'; place: Place; groupId?: string }
   | { type: 'remove'; id: string }
   | { type: 'select'; id: string }
   | { type: 'move'; id: string; delta: number }
@@ -61,14 +61,42 @@ export function transition(w: Workspace, action: Action): Workspace {
     case 'add': {
       if (!validPlace(action.place) || isDuplicate(w.places, action.place))
         return w;
+      if (action.groupId && !w.groups?.some((g) => g.id === action.groupId))
+        return w;
       const sequence = w.places.reduce(
         (n, p) => Math.max(n, p.sequence + 1),
         0,
       );
       return {
         ...w,
-        places: [...w.places, { ...action.place, sequence }],
+        places: [
+          ...w.places,
+          {
+            ...action.place,
+            sequence,
+            ...(action.groupId ? { groupId: action.groupId } : {}),
+          },
+        ],
         selectedId: action.place.id,
+        ...(action.groupId
+          ? {
+              groupSchemaVersion: 2 as const,
+              groups: w.groups?.map((g) =>
+                g.id === action.groupId
+                  ? {
+                      ...g,
+                      pointIds: [
+                        ...(g.pointIds ??
+                          w.places
+                            .filter((p) => p.groupId === g.id)
+                            .map((p) => p.id)),
+                        action.place.id,
+                      ],
+                    }
+                  : g,
+              ),
+            }
+          : {}),
       };
     }
     case 'remove': {
@@ -76,6 +104,28 @@ export function transition(w: Workspace, action: Action): Workspace {
       return {
         ...w,
         places,
+        ...(w.groups
+          ? {
+              groups: w.groups.map((g) =>
+                g.pointIds
+                  ? {
+                      ...g,
+                      pointIds: g.pointIds.filter((id) => id !== action.id),
+                    }
+                  : g,
+              ),
+            }
+          : {}),
+        ...(w.groupRecovery
+          ? {
+              groupRecovery: {
+                ...w.groupRecovery,
+                pointIds: w.groupRecovery.pointIds?.filter(
+                  (id) => id !== action.id,
+                ),
+              },
+            }
+          : {}),
         selectedId:
           w.selectedId === action.id ? (places[0]?.id ?? null) : w.selectedId,
       };
@@ -121,7 +171,17 @@ export function transition(w: Workspace, action: Action): Workspace {
     case 'camera':
       return { ...w, camera: action.camera };
     case 'clear':
-      return { ...w, places: [], selectedId: null };
+      return {
+        ...w,
+        places: [],
+        selectedId: null,
+        ...(w.groups
+          ? { groups: w.groups.map((g) => ({ ...g, pointIds: [] })) }
+          : {}),
+        ...(w.groupRecovery
+          ? { groupRecovery: { ...w.groupRecovery, pointIds: [] } }
+          : {}),
+      };
     case 'reset':
       return initialWorkspace();
   }
@@ -204,8 +264,10 @@ export function restoreWorkspace(raw: string | null): {
     )
       throw new Error('Invalid camera');
     let groups: WorkspaceGroup[] | undefined;
+    if (w.groupSchemaVersion !== undefined && w.groupSchemaVersion !== 2)
+      throw new Error('Unsupported group schema');
     if (w.groups !== undefined) {
-      if (!Array.isArray(w.groups) || w.groups.length > 200)
+      if (!Array.isArray(w.groups) || w.groups.length > 2000)
         throw new Error('Invalid groups');
       groups = w.groups.map((value: unknown) => {
         if (
@@ -219,17 +281,72 @@ export function restoreWorkspace(raw: string | null): {
           typeof value.visible !== 'boolean'
         )
           throw new Error('Invalid group');
+        if (
+          value.pointIds !== undefined &&
+          (!Array.isArray(value.pointIds) ||
+            value.pointIds.length > ids.size ||
+            !value.pointIds.every(
+              (id) => typeof id === 'string' && ids.has(id),
+            ) ||
+            new Set(value.pointIds).size !== value.pointIds.length)
+        )
+          throw new Error('Invalid ordered group membership');
+        if (
+          value.mode !== undefined &&
+          !['markers', 'path', 'shape', 'all', 'hull'].includes(
+            String(value.mode),
+          )
+        )
+          throw new Error('Invalid group mode');
+        if (
+          value.lineStyle !== undefined &&
+          !['solid', 'dashed'].includes(String(value.lineStyle))
+        )
+          throw new Error('Invalid group line style');
+        if (value.lineWidth !== undefined && !finite(value.lineWidth, 1, 8))
+          throw new Error('Invalid group line width');
+        if (value.fillOpacity !== undefined && !finite(value.fillOpacity, 0, 1))
+          throw new Error('Invalid group opacity');
         return {
           id: value.id,
           name: value.name,
           color: value.color,
           visible: value.visible,
+          ...(value.pointIds !== undefined
+            ? { pointIds: [...(value.pointIds as string[])] }
+            : {}),
+          ...(value.mode !== undefined
+            ? { mode: value.mode as Settings['mode'] }
+            : {}),
+          ...(value.lineStyle !== undefined
+            ? { lineStyle: value.lineStyle as 'solid' | 'dashed' }
+            : {}),
+          ...(value.lineWidth !== undefined
+            ? { lineWidth: value.lineWidth as number }
+            : {}),
+          ...(value.fillOpacity !== undefined
+            ? { fillOpacity: value.fillOpacity as number }
+            : {}),
         };
       });
       if (new Set(groups.map((g) => g.id)).size !== groups.length)
         throw new Error('Duplicate group IDs');
     }
     const groupIds = new Set(groups?.map((g) => g.id) ?? []);
+    let groupRecovery: WorkspaceGroup | undefined;
+    if (w.groupRecovery !== undefined) {
+      const { groupRecovery: ignored, ...rest } = w;
+      void ignored;
+      const recovery = restoreWorkspace(
+        JSON.stringify({
+          ...rest,
+          groups: [w.groupRecovery],
+          places: w.places.map((p) => ({ ...p, groupId: undefined })),
+        }),
+      );
+      if (recovery.warning) throw new Error('Invalid group recovery');
+      groupRecovery = recovery.workspace.groups![0];
+    }
     if (
       w.places.some((p) => p.groupId !== undefined && !groupIds.has(p.groupId))
     )
@@ -311,6 +428,10 @@ export function restoreWorkspace(raw: string | null): {
         },
         camera: { lat: c.lat, lon: c.lon, zoom: c.zoom },
         ...(groups !== undefined ? { groups } : {}),
+        ...(w.groupSchemaVersion === 2
+          ? { groupSchemaVersion: 2 as const }
+          : {}),
+        ...(groupRecovery ? { groupRecovery } : {}),
         ...(exploration !== undefined ? { exploration } : {}),
       },
       warning: '',

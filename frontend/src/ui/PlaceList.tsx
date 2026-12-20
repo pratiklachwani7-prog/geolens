@@ -10,9 +10,16 @@ type Props = Omit<
   places: Place[];
   selectedId: string | null;
   onReorder?: (places: Place[]) => void;
+  bulkIds?: string[];
 };
 const PAGE_SIZE = 100;
-export function PlaceList({ places, selectedId, onReorder, ...card }: Props) {
+export function PlaceList({
+  places,
+  selectedId,
+  onReorder,
+  bulkIds,
+  ...card
+}: Props) {
   const dragging = useRef<string | null>(null);
   const [cursor, setCursor] = useState({ page: 0, selection: selectedId });
   const pages = Math.max(1, Math.ceil(places.length / PAGE_SIZE));
@@ -60,6 +67,7 @@ export function PlaceList({ places, selectedId, onReorder, ...card }: Props) {
           <PlaceCard
             key={place.id}
             {...card}
+            checked={bulkIds?.includes(place.id)}
             place={place}
             index={start + index}
             last={start + index === places.length - 1}

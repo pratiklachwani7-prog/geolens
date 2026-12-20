@@ -1,5 +1,7 @@
 # GeoLens V2.4 authoritative owner UAT tracker
 
+2026-12-20 owner feedback: **overall frontend design and responsive experience REJECTED / CHANGES_REQUESTED** in the new multi-group/railway mission. No individual-screen or physical-device acceptance was granted. Comprehensive redesign awaits Antigravity research; approved functional implementation proceeds per [feature tracker](MULTILAYER_MILESTONES.md). This supersedes the former UAT-only execution stop; existing row evidence is preserved, no invented screenshot or specific visual defect.
+
 Phase: **PREPARED — AWAITING OWNER FEEDBACK**. Original implementation milestones remain **15/16complete, M12blocked**. This tracker does not add or rename milestones. No owner visual approval, physical-device pass, final release approval or owner study completion has been supplied. Agent automation cannot set those statuses.
 
 Baseline inspected: b7fa170e6597e6ee81af1054f36826f650e22206, clean main matching origin/main; [hosted CI50480413498](https://github.com/pratiklachwani7-prog/geolens/actions/runs/50480413498) success. Runtime frontend is unchanged during UAT preparation; the documentation commit follows this baseline. Record actual `git log -1 --format=%H` with each owner submission. [Single owner guide](release/V23_MANUAL_ACCEPTANCE.md), [preparation evidence](evidence/v24-uat-preparation.json), [release gates](release/V23_RELEASE_ACCEPTANCE.md).
@@ -20,7 +22,7 @@ Every row covers typography, palette, alignment, hierarchy, map balance, button 
 | VIS-LAYERS | Layers / #layers | App/Appearance/IndianBoundaryPanel/GroupPanel; layers/theme fixtures | PENDING_OWNER | None supplied |
 | VIS-SAVED | Saved / #saved | WorkspacePanel/library/interchange; file/recovery fixtures | PENDING_OWNER | None supplied |
 
-Overall design identity (navy/blue/periwinkle/coral), typography, hierarchy and ease of use: **PENDING_OWNER**. Implementation was internally reviewed; that is not personal owner approval.
+Overall design identity, typography, hierarchy and responsive ease of use: **CHANGES_REQUESTED — owner rejects current frontend**. Individual screen scope remains unaccepted; implementation/internal review is not approval. Await supplied design analysis before redesign.
 
 ## Functional acceptance
 

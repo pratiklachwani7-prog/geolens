@@ -1,5 +1,9 @@
 # Direct dependency catalog
 
+Multi-group addition: **polygon-clipping0.15.7 (MIT)**, exact project dependency discovered via npm/upstream API/license and verified registry metadata. Runtime Boolean intersection/union in frontend/src/features/groups/comparison.ts is lazy; its production chunk is27.27KB/8.68KBgzip at the group checkpoint. Transitive robust-predicates and splaytree are lockfile-pinned. [Upstream](https://github.com/mfogel/polygon-clipping). No Turf bundle, backend, global installation or paid service. Projection/validity safeguards are application responsibilities, not supplied geographical/legal certification.
+
+Installed geometry package notices (including Unlicense robust-predicates and MIT splaytree) are copied without alteration to [public licenses](../frontend/public/licenses/README.md) and ship in static output; application/data/font licensing remains separate.
+
 V2.3 adds no npm dependencies or lockfile changes. Geometry maintenance uses Python standard-library argparse/json/math/hashlib/unittest; static verification uses Node built-in HTTP/filesystem/path/crypto modules. Existing Playwright drives root/nested static and installed Windows browser tests. Header policies are host configuration, not an application backend. Actual installed browser versions and verification limits are in [V23 readiness](V23_READINESS.md).
 
 Generated from installed package metadata and package.json; package-lock.json pins transitive resolutions and integrity. Registry/official docs were used for discovery, stability, engines and license review. Install all with `npm ci`; no global packages are required. Node/Git/GitHub CLI were preinstalled; browser engine installed project-locally by Playwright into its standard cache.

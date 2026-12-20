@@ -12,6 +12,8 @@ type Props = {
   onMove: (id: string, delta: number) => void;
   onEdit: (place: Place) => void;
   onRemove: (id: string) => void;
+  onToggleBulk?: (id: string) => void;
+  checked?: boolean;
 };
 
 /** Stable callbacks keep large lists from rebuilding every card on map/style updates. */
@@ -26,6 +28,8 @@ export const PlaceCard = memo(function PlaceCard({
   onMove,
   onEdit,
   onRemove,
+  onToggleBulk,
+  checked,
 }: Props) {
   return (
     <li
@@ -34,6 +38,17 @@ export const PlaceCard = memo(function PlaceCard({
       className={selected ? 'active' : ''}
     >
       <div className="place-main">
+        {onToggleBulk && (
+          <label className="check">
+            <input
+              type="checkbox"
+              aria-label={`Select ${p.name} for grouping`}
+              checked={checked ?? false}
+              onChange={() => onToggleBulk(p.id)}
+            />
+            <span className="sr-only">Group selection</span>
+          </label>
+        )}
         <span className="place-number" style={{ backgroundColor: color }}>
           {i + 1}
         </span>

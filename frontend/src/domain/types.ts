@@ -29,6 +29,12 @@ export type WorkspaceGroup = {
   name: string;
   color: string;
   visible: boolean;
+  /** Canonical ordered references. Absent only for legacy single-group snapshots. */
+  pointIds?: string[];
+  mode?: Mode;
+  lineStyle?: 'solid' | 'dashed';
+  lineWidth?: number;
+  fillOpacity?: number;
 };
 export type ExplorationSettings = {
   boundaryIds: string[];
@@ -53,5 +59,7 @@ export type Workspace = {
   settings: Settings;
   camera: Camera;
   groups?: WorkspaceGroup[];
+  groupSchemaVersion?: 2;
+  groupRecovery?: WorkspaceGroup;
   exploration?: ExplorationSettings;
 };

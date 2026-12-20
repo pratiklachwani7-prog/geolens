@@ -1,0 +1,12 @@
+{
+  "method": "Single local production-browser fixture run, includes automation/layout overhead; not physical-device or field metrics",
+  "browser": "160.0.8195.19",
+  "locations": 1000,
+  "groups": 20,
+  "memberships": 1020,
+  "restoreMs": 542.1871999999994,
+  "colorMs": 181.54920000000038,
+  "hideMs": 322.9557999999997,
+  "unrelatedGeometryRetained": true,
+  "markerIdentityRetained": true
+}

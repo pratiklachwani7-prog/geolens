@@ -12,6 +12,8 @@ type Entry = {
   color: string;
 };
 type View = {
+  identities?: Map<string, string>;
+  sharedColors?: Map<string, string[]>;
   ordered?: boolean;
   colors?: Map<string, string>;
   places: Place[];
@@ -34,6 +36,8 @@ export function createMarkerLayer(map: L.Map, onSelect: (id: string) => void) {
       color,
       ordered = true,
       colors,
+      identities,
+      sharedColors,
     }: View) {
       const ids = new Set(markers ? places.map((p) => p.id) : []);
       for (const [id, entry] of entries)
@@ -51,6 +55,7 @@ export function createMarkerLayer(map: L.Map, onSelect: (id: string) => void) {
       const labelStep =
         places.length > 200 ? Math.ceil(places.length / 100) : 1;
       places.forEach((p, i) => {
+        const displayName = identities?.get(p.id) ?? p.name;
         const position: L.LatLngTuple = [p.lat, frame.unwrap(p.lon) + offset];
         let entry = entries.get(p.id);
         if (!entry) {
@@ -92,15 +97,20 @@ export function createMarkerLayer(map: L.Map, onSelect: (id: string) => void) {
         const c = entry.marker.getLatLng();
         if (c.lat !== position[0] || c.lng !== position[1])
           entry.marker.setLatLng(position);
-        if (entry.index !== i || entry.name !== p.name) {
+        if (entry.index !== i || entry.name !== displayName) {
           entry.dot.textContent = String(i + 1);
           const element = entry.marker.getElement();
-          element?.setAttribute('aria-label', `${i + 1}. ${p.name}`);
-          element?.setAttribute('title', `${i + 1}. ${p.name}`);
+          element?.setAttribute('aria-label', `${i + 1}. ${displayName}`);
+          element?.setAttribute('title', `${i + 1}. ${displayName}`);
           entry.index = i;
         }
         entry.dot.dataset.ordered = String(ordered);
         const placeColor = colors?.get(p.id) ?? color;
+        const membershipColors = sharedColors?.get(p.id) ?? [];
+        entry.dot.style.background =
+          membershipColors.length > 1
+            ? `conic-gradient(${membershipColors.map((c, i) => `${c} ${(i * 100) / membershipColors.length}% ${((i + 1) * 100) / membershipColors.length}%`).join(',')})`
+            : '';
         if (entry.color !== placeColor) {
           entry.dot.style.setProperty('--pin-color', placeColor);
           entry.color = placeColor;
@@ -121,13 +131,13 @@ export function createMarkerLayer(map: L.Map, onSelect: (id: string) => void) {
               className: 'place-label',
             });
           }
-          if (entry.name !== p.name || !entry.label.textContent)
-            entry.label.textContent = p.name;
+          if (entry.name !== displayName || !entry.label.textContent)
+            entry.label.textContent = displayName;
         } else if (entry.label) {
           entry.marker.unbindTooltip();
           entry.label = null;
         }
-        entry.name = p.name;
+        entry.name = displayName;
       });
     },
     remove() {

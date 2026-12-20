@@ -1,0 +1,41 @@
+{
+  "scope": "group checkpoint, original railway M12 still blocked; no final frontend approval",
+  "baseline": "a01a68ff2f84ff563fa1c3b1c00ba161674c854d",
+  "unit": {
+    "vitest": 68,
+    "nativeNode": 6,
+    "failed": 0
+  },
+  "browser": {
+    "fullChromium": 39,
+    "failed": 0,
+    "finalAffectedChromium": 6,
+    "note": "Five new group cases plus preserved animation; all public requests intercepted; one worker"
+  },
+  "checks": [
+    "typecheck/build passed",
+    "ESLint zero warnings passed",
+    "format check passed",
+    "npm audit zero advisories",
+    "bounded text/links/secret/Markdown scan passed",
+    "git diff check passed"
+  ],
+  "redGreen": [
+    "ordered/shared membership previously stripped from restore; now preserved",
+    "group transition/public operations missing; now implemented",
+    "narrow comparison preformatted text clipped; now wraps",
+    "cached creation classes persisted after pan; preserved regression now passes"
+  ],
+  "limits": {
+    "allPairsPoints": 50,
+    "fillVertices": 300,
+    "aggregateEstimatedEdges": 9000,
+    "crossGroupPairs": 250000,
+    "overlapTotalVertices": 300,
+    "overlapMaxLongitudeDegrees": 20,
+    "overlapMaxAbsLatitude": 70
+  },
+  "performanceEvidence": "multilayer/group-performance.json",
+  "screenshots": "multilayer/*.png are generated fixtures; refreshed historical files retained under multilayer/refreshed",
+  "next": "Railway synthetic provider/search/render/persistence and combined verification; no production provider rights inferred"
+}

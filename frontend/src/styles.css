@@ -1760,3 +1760,17 @@ th {
 .path-build-b .marker-number {
   animation: waypoint-b 0.2s 0.12s backwards;
 }
+/* Long contextual measurements must remain readable inside narrow panels. */
+.comparison-result {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font: inherit;
+}
+.group-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid currentColor;
+  flex-shrink: 0;
+}

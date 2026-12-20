@@ -3,12 +3,7 @@ import { createMarkerLayer } from './markers';
 import L from 'leaflet';
 import type { FeatureCollection } from 'geojson';
 import type { Camera, Point, Workspace } from '../domain/types';
-import {
-  geodesicLine,
-  longitudeFrame,
-  visualization,
-  wrapLongitude,
-} from '../domain/spatial';
+import { geodesicLine, longitudeFrame, wrapLongitude } from '../domain/spatial';
 import { selectBoundaries } from '../domain/boundaries';
 import {
   createIndianBoundaryLoader,
@@ -17,7 +12,8 @@ import {
 import type { IndianBoundaryData } from '../features/boundaries/indianBoundaries';
 import { matchIndianPlace } from '../features/boundaries/indianRegions';
 import { radiusCircle } from '../features/spatial/measurements';
-import { groupColor } from '../features/groups/groups';
+import { geographicalLayers, markerGroupView } from '../features/groups/groups';
+import { createGroupLayers } from './groupLayers';
 import 'leaflet/dist/leaflet.css';
 
 export type MapRequest = {
@@ -60,7 +56,6 @@ export function MapView(props: Props) {
     ),
   );
   const exploration = props.workspace.exploration;
-  const lastCreation = useRef(0);
   const needsIndian =
     !!exploration?.boundaryIds.length ||
     places.some((p) => !!matchIndianPlace(p));
@@ -195,72 +190,31 @@ export function MapView(props: Props) {
     };
   }, [ready, props.tileUrl, props.workspace.settings.theme, retry]);
 
+  const geometryLayers = useRef<ReturnType<typeof createGroupLayers> | null>(
+    null,
+  );
+  const [geometryWarnings, setGeometryWarnings] = useState<string[]>([]);
   useEffect(() => {
-    const m = map.current;
-    if (!m || !ready) return;
-    const group = L.layerGroup().addTo(m);
-    const frame = longitudeFrame(places);
-    const middle = places.length
-      ? (Math.min(...places.map((p) => frame.unwrap(p.lon))) +
-          Math.max(...places.map((p) => frame.unwrap(p.lon)))) /
-        2
-      : 0;
-    const offset = 360 * Math.round((m.getCenter().lng - middle) / 360);
-    const position = (p: Point): L.LatLngTuple => [
-      p.lat,
-      frame.unwrap(p.lon) + offset,
-    ];
-    const shape = visualization(places, settings.mode);
-    const animate =
-      (props.creationToken ?? 0) !== lastCreation.current &&
-      places.length >= 2 &&
-      places.length <= 50 &&
-      (settings.mode === 'path' ||
-        settings.mode === 'shape' ||
-        settings.mode === 'hull') &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    lastCreation.current = props.creationToken ?? 0;
-    const renderer = animate ? L.svg() : undefined;
-    for (const [a, b] of shape.edges) {
-      const points = geodesicLine({ ...a, lon: position(a)[1] }, b);
-      L.polyline(points, {
-        renderer: renderer ?? undefined,
-        className: animate ? 'connection-draw' : '',
-        color: settings.lineColor,
-        weight: settings.mode === 'hull' ? 2 : settings.lineWidth,
-        opacity: 0.85,
-        interactive: false,
-      }).addTo(group);
-    }
-    if (settings.fill && shape.canFill) {
-      // Outline is sampled geodesically; fill remains a visual planar approximation.
-      L.polygon(shape.polygon.map(position), {
-        renderer: renderer ?? undefined,
-        className: animate ? 'connection-area' : '',
-        stroke: false,
-        fillColor:
-          settings.lineColor.toLowerCase() === '#2b3a9e'
-            ? '#4f63d8'
-            : settings.lineColor,
-        fillOpacity: 0.18,
-        interactive: false,
-      }).addTo(group);
-    }
+    if (!map.current || !ready) return;
+    const layer = createGroupLayers(map.current);
+    geometryLayers.current = layer;
     return () => {
-      group.clearLayers();
-      group.remove();
-      renderer?.remove();
+      layer.remove();
+      geometryLayers.current = null;
     };
-  }, [
-    ready,
-    places,
-    settings.mode,
-    settings.lineColor,
-    settings.lineWidth,
-    settings.fill,
-    props.creationToken,
-    camera.lon,
-  ]);
+  }, [ready]);
+  useEffect(() => {
+    const warnings =
+      geometryLayers.current?.update(
+        geographicalLayers(props.workspace),
+        props.creationToken ?? 0,
+      ) ?? [];
+    setGeometryWarnings((previous) =>
+      JSON.stringify(previous) === JSON.stringify(warnings)
+        ? previous
+        : warnings,
+    );
+  }, [ready, props.workspace, props.creationToken]);
 
   useEffect(() => {
     const m = map.current;
@@ -319,9 +273,7 @@ export function MapView(props: Props) {
       labels: settings.labels,
       color: settings.markerColor,
       ordered: settings.mode === 'path' || settings.mode === 'shape',
-      colors: new Map(
-        places.map((p) => [p.id, groupColor(props.workspace, p)]),
-      ),
+      ...markerGroupView(props.workspace),
     });
   }, [
     ready,
@@ -474,6 +426,11 @@ export function MapView(props: Props) {
         aria-label="Interactive geographical map"
         tabIndex={0}
       />
+      {geometryWarnings.length > 0 && (
+        <div className={'boundary-notice'} role={'status'}>
+          {geometryWarnings.join(' ')}
+        </div>
+      )}
       {failure && (
         <div className="map-notice error" role="alert">
           {failure}

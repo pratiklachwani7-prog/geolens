@@ -1,4 +1,6 @@
 import type { Workspace } from '../../domain/types';
+import { addGroup, groupPoints, updateGroup } from '../groups/groups';
+import { isDuplicate } from '../../domain/workspace';
 import {
   initialWorkspace,
   restoreWorkspace,
@@ -19,7 +21,10 @@ export type WorkspaceLibrary = {
   activeId: string;
   entries: StoredWorkspace[];
   deleted?: StoredWorkspace;
+  savedGroups?: SavedGroup[];
+  deletedGroup?: SavedGroup;
 };
+export type SavedGroup = { id: string; name: string; workspace: Workspace };
 export type StorageAdapter = Pick<Storage, 'getItem' | 'setItem'>;
 const id = () => crypto.randomUUID();
 function cleanName(value: string) {
@@ -231,12 +236,207 @@ function parseLibrary(raw: string): WorkspaceLibrary {
     ids = new Set(entries.map((e) => e.id));
   if (ids.size !== entries.length || !ids.has(v.activeId))
     throw new Error('Invalid collection identity.');
+  const parseGroup = (raw: unknown): SavedGroup => {
+    if (!raw || typeof raw !== 'object')
+      throw new Error('Invalid saved group.');
+    const item = raw as Record<string, unknown>;
+    if (typeof item.id !== 'string' || typeof item.name !== 'string')
+      throw new Error('Invalid saved group.');
+    const workspace = snapshot(item.workspace as Workspace);
+    const members = new Set(
+      workspace.groups?.length === 1
+        ? groupPoints(workspace, workspace.groups[0].id).map((p) => p.id)
+        : [],
+    );
+    if (
+      workspace.groups?.length !== 1 ||
+      workspace.places.some((p) => !members.has(p.id))
+    )
+      throw new Error('Saved group must be one detached group snapshot.');
+    return { id: entryId(item.id), name: cleanName(item.name), workspace };
+  };
+  let savedGroups: SavedGroup[] | undefined;
+  if (v.savedGroups !== undefined) {
+    if (!Array.isArray(v.savedGroups) || v.savedGroups.length > 2000)
+      throw new Error('Saved group collection budget exceeded.');
+    savedGroups = v.savedGroups.map(parseGroup);
+    if (new Set(savedGroups.map((g) => g.id)).size !== savedGroups.length)
+      throw new Error('Duplicate saved group IDs.');
+  }
   return {
     version: 1,
     activeId: v.activeId,
     entries,
     ...(v.deleted !== undefined ? { deleted: parseEntry(v.deleted) } : {}),
+    ...(savedGroups ? { savedGroups } : {}),
+    ...(v.deletedGroup !== undefined
+      ? { deletedGroup: parseGroup(v.deletedGroup) }
+      : {}),
   };
+}
+
+export function saveGroup(
+  library: WorkspaceLibrary,
+  w: Workspace,
+  groupId: string,
+  identifier: string = id(),
+): WorkspaceLibrary {
+  const g = w.groups?.find((g) => g.id === groupId);
+  if (!g) throw new Error('Select a group to save.');
+  if (library.savedGroups?.some((g) => g.id === identifier))
+    throw new Error('Saved group identifier already exists.');
+  const places = groupPoints(w, groupId).map((p) => {
+    const { groupId: legacy, ...rest } = p;
+    void legacy;
+    return rest;
+  });
+  const groupWorkspace = snapshot({
+    ...initialWorkspace(),
+    groupSchemaVersion: 2,
+    places,
+    groups: [{ ...g, pointIds: places.map((p) => p.id) }],
+  });
+  return {
+    ...library,
+    savedGroups: [
+      ...(library.savedGroups ?? []),
+      { id: entryId(identifier), name: g.name, workspace: groupWorkspace },
+    ],
+  };
+}
+export function addSavedGroup(
+  w: Workspace,
+  saved: SavedGroup,
+  identifier: string = id(),
+): Workspace {
+  const source = snapshot(saved.workspace),
+    g = source.groups?.[0];
+  if (!g || source.groups?.length !== 1)
+    throw new Error('Invalid saved group.');
+  const points = [...w.places],
+    ids: string[] = [];
+  let sequence = points.reduce((n, p) => Math.max(n, p.sequence + 1), 0);
+  for (const p of groupPoints(source, g.id)) {
+    const existing = points.find((other) =>
+      isDuplicate([{ ...other, id: 'coordinate-old' }], {
+        ...p,
+        id: 'coordinate-new',
+      }),
+    );
+    if (existing) {
+      ids.push(existing.id);
+      continue;
+    }
+    const point = {
+      ...p,
+      id: points.some((other) => other.id === p.id) ? id() : p.id,
+      sequence: sequence++,
+    };
+    points.push(point);
+    ids.push(point.id);
+  }
+  const next = addGroup(
+    { ...w, places: points },
+    saved.name,
+    g.color,
+    identifier,
+  );
+  return {
+    ...next,
+    groups: next.groups!.map((item) =>
+      item.id === identifier
+        ? { ...g, id: identifier, name: saved.name, pointIds: ids }
+        : item,
+    ),
+  };
+}
+export function renameSavedGroup(
+  library: WorkspaceLibrary,
+  identifier: string,
+  name: string,
+  color?: string,
+): WorkspaceLibrary {
+  const cleaned = cleanName(name);
+  return {
+    ...library,
+    savedGroups: library.savedGroups?.map((saved) =>
+      saved.id === identifier
+        ? {
+            ...saved,
+            name: cleaned,
+            workspace: updateGroup(
+              saved.workspace,
+              saved.workspace.groups![0].id,
+              { name: cleaned, ...(color ? { color } : {}) },
+            ),
+          }
+        : saved,
+    ),
+  };
+}
+export function duplicateSavedGroup(
+  library: WorkspaceLibrary,
+  identifier: string,
+  nextId: string = id(),
+): WorkspaceLibrary {
+  const source = library.savedGroups?.find((g) => g.id === identifier);
+  if (!source || library.savedGroups?.some((g) => g.id === nextId))
+    throw new Error('Invalid saved group duplication.');
+  return {
+    ...library,
+    savedGroups: [
+      ...(library.savedGroups ?? []),
+      {
+        ...source,
+        id: entryId(nextId),
+        name: `${source.name.slice(0, 70)} copy`,
+        workspace: snapshot(source.workspace),
+      },
+    ],
+  };
+}
+export function deleteSavedGroup(
+  library: WorkspaceLibrary,
+  identifier: string,
+): WorkspaceLibrary {
+  const saved = library.savedGroups?.find((g) => g.id === identifier);
+  if (!saved) throw new Error('Saved group no longer exists.');
+  return {
+    ...library,
+    savedGroups: library.savedGroups?.filter((g) => g.id !== identifier),
+    deletedGroup: saved,
+  };
+}
+export function recoverSavedGroup(library: WorkspaceLibrary): WorkspaceLibrary {
+  if (
+    !library.deletedGroup ||
+    library.savedGroups?.some((g) => g.id === library.deletedGroup!.id)
+  )
+    throw new Error('Saved group cannot be recovered.');
+  const { deletedGroup, ...rest } = library;
+  return {
+    ...rest,
+    savedGroups: [...(library.savedGroups ?? []), deletedGroup],
+  };
+}
+export function exportCollection(library: WorkspaceLibrary): string {
+  return JSON.stringify(
+    {
+      format: 'geolens-collection',
+      version: 1,
+      library: parseLibrary(JSON.stringify(library)),
+    },
+    null,
+    2,
+  );
+}
+export function importCollection(raw: string): WorkspaceLibrary {
+  if (raw.length > 2_000_000)
+    throw new Error('Collection file exceeds2MBimport budget.');
+  const value = JSON.parse(raw);
+  if (!value || value.format !== 'geolens-collection' || value.version !== 1)
+    throw new Error('Unsupported collection file.');
+  return parseLibrary(JSON.stringify(value.library));
 }
 export function readLibrary(
   storage: StorageAdapter,
