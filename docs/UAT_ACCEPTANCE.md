@@ -1,5 +1,7 @@
 # GeoLens V2.4 authoritative owner UAT tracker
 
+V2.6 supplied actual owner report details UF01–UF14, consolidated in [UX preparation](UX_REDESIGN_PREPARATION.md). Reports cover feature arrangement/complexity/hierarchy, search results/direct-add discoverability, card/spacing/margins/decorative content/appearance, phone/tablet/other-device experience and Saved organization. They are untriaged owner reports, not invented captures or fixed defects. All acceptance rows below remain unchanged/unaccepted.
+
 2026-12-20 owner feedback: **overall frontend design and responsive experience REJECTED / CHANGES_REQUESTED** in the new multi-group/railway mission. No individual-screen or physical-device acceptance was granted. Comprehensive redesign awaits Antigravity research; approved functional implementation proceeds per [feature tracker](MULTILAYER_MILESTONES.md). This supersedes the former UAT-only execution stop; existing row evidence is preserved, no invented screenshot or specific visual defect.
 
 Phase: **CHANGES_REQUESTED — AWAITING ANTIGRAVITY ANALYSIS AND SCOPED UX INSTRUCTIONS**. Approved functional extension and verification are documented in [current readiness](MULTILAYER_READINESS.md)/[usage](MULTILAYER_USAGE.md); this does not grant owner visual/device acceptance. Original implementation milestones remain **15/16complete, M12blocked**. This tracker does not add or rename original milestones. No owner visual approval, physical-device pass, final release approval or owner study completion has been supplied. Agent automation cannot set those statuses.

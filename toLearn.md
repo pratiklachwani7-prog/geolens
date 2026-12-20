@@ -1,5 +1,7 @@
 # GeoLens learning handbook
 
+V2.6 preparation adds [GL-LEARN-043 UX architecture, task journeys, discoverability and design-to-code boundaries](docs/learning/043-ux-architecture-preparation.md). Used for documentation/inventory only; no new frontend design implemented or approved. Antigravity research is awaited. Existing001–042and all owner study checkboxes remain unchanged.
+
 Railway continuation adds [GL-LEARN-041 scheduled services/canonical station occurrences/shared synthetic layers](docs/learning/041-synthetic-railway-explorer.md) and [GL-LEARN-042 bounded build chunks/cache verification](docs/learning/042-bounded-build-chunks.md). Used, not owner-studied. Exact provider/search/geometry/persistence functions, tests, complexity, limitations, official resources, interview prompts and exercises are in those modules. Preserve all prior IDs and unchecked study status.
 
 Multi-group mission adds [GL-LEARN-039 independent layers, many-to-many membership and bounded comparisons](docs/learning/039-independent-groups.md) and [GL-LEARN-040 saved snapshots/collections](docs/learning/040-group-snapshots-collections.md). Used, not owner-studied; preserve001–038and all checkboxes. Railway continuation learning follows actual implementation, not proposed references.

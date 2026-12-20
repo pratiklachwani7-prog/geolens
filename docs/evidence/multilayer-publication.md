@@ -1,5 +1,7 @@
 # Multi-layer source publication evidence
 
+V2.5 confirmation: documentation commit **61b4e6c13874e35b5408dae321ad71663e03d76e** matched actual local/remote main with a clean tree. Exact [run50623200482](https://github.com/pratiklachwani7-prog/geolens/actions/runs/50623200482) completed **success**, verify job2026-12-20T12:09:37Z–12:11:56Z; every required step passed. See [V2.5 record](../V25_CHECKPOINT.md). The later confirmation/UX-preparation documentation commit is separately verified at its own exact head in the final response; no runtime feature changes.
+
 2026-12-20, Asia/Calcutta. Existing intended repository [pratiklachwani7-prog/geolens](https://github.com/pratiklachwani7-prog/geolens) is public, default branch main; authenticated CLI viewer permission ADMIN. Origin remains `https://github.com/pratiklachwani7-prog/geolens.git`. No repository creation/visibility change, release/tag/package/public application deployment or history rewrite.
 
 Baseline `a01a68ff2f84ff563fa1c3b1c00ba161674c854d` was clean/matching remote. Group commit **cac7fe2a6d15f3312bf793e5b54894b3a332e142** normally pushed, exact [hosted run50617298418](https://github.com/pratiklachwani7-prog/geolens/actions/runs/50617298418) succeeded.

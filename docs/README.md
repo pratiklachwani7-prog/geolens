@@ -1,5 +1,7 @@
 # Engineering documentation index
 
+[GeoLens V2.5 — Multi-Layer Geospatial Intelligence & Railway Explorer Foundation](V25_CHECKPOINT.md) confirms61b4e6c/remote/exact hosted CI success and unchanged milestones. [V2.6 UX preparation](UX_REDESIGN_PREPARATION.md), [29feature inventory](ux/FEATURE_INVENTORY.md), [reuse map](ux/REUSE_MAP.md) and [learning043](learning/043-ux-architecture-preparation.md) prepare the next owner/research checkpoint without frontend implementation. Completed Antigravity research remains missing.
+
 Current multi-group/railway continuation: [engineering report](MULTILAYER_READINESS.md), [functional usage](MULTILAYER_USAGE.md), [feature tracker](MULTILAYER_MILESTONES.md), [ADR003](adr/003-independent-geographical-layers.md), [source decision](release/MULTILAYER_RAILWAY_SOURCE.md), [learning041](learning/041-synthetic-railway-explorer.md)/[042](learning/042-bounded-build-chunks.md). Original15/16/M12blocked and owner-rejected frontend remain distinct. The historical V24UAT-only stop is superseded for authorized functional work; final redesign waits for Antigravity material.
 
 Current V2.2 entry points: [16-milestone ledger](MILESTONES.md), [final engineering report](V22_READINESS.md), [exact continuation checkpoint](AUTONOMOUS_SESSION_STATUS.md), [feature map](FEATURE_CODE_MAP.md) and [learning index](../toLearn.md). These supersede V1-only scope/publication gates in dated documents below. No public application deployment/release has occurred.

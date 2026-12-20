@@ -1,5 +1,13 @@
 # GeoLens continuation checkpoint
 
+## V2.5 confirmed / V2.6 preparation checkpoint
+
+[GeoLens V2.5 — Multi-Layer Geospatial Intelligence & Railway Explorer Foundation](V25_CHECKPOINT.md) confirmed from clean61b4e6c matching remote main, exact hosted run50623200482success. Original15/16(M12blocked), group7/7, railway7/8scoped completions(M0audit+six synthetic-only implementations),0separate conditional rows,1blocked(RAIL-M1). Production railway integration and owner frontend/device approval remain unestablished. Existing code/tests/benchmarks preserved; no new runtime defect reproduced.
+
+Attached V2.6 mission authorized documentation-only [UX preparation](UX_REDESIGN_PREPARATION.md):29feature inventory, reusable architecture boundaries,14actual owner reports, separate12milestone UX tracker, GL-LEARN-043. UX-M0completed; UX-M1blocked on missing completed Antigravity analysis,10other UX milestones pending/not started/owner dependent. No IA/navigation/style/prototype decision or frontend implementation. Source remains functionally identical to1c7b187. This confirmation/preparation documentation commit follows; exact own SHA/remote/CI in final response and Git, never infer it from an older green run.
+
+**Next action: stop for the owner to provide the completed Antigravity research files/reference links and scoped UX priorities.** Then assess applicability before proposed IA/journeys/wireframes/design standards/prototypes; major frontend implementation requires explicit owner approval after prototype review. Device evidence and permitted/current railway source terms/sample are separate inputs. No native control, deployment, paid resource, duplicate repository, feature restart or unchanged local performance/regression replay. Dated records below are historical verification/context.
+
 ## Final multi-group/railway checkpoint - 2026-12-20
 
 All feasible approved functional work complete. GRP-M0-M6 and RAIL-M0/M2-M7 completed in documented synthetic scope; RAIL-M1 and original M12 remain BLOCKED. Original15/16 status unchanged. Owner frontend CHANGES_REQUESTED; comprehensive redesign awaits Antigravity analysis and scoped instructions. No backend, real timetable/actual tracks, public app deployment, paid resource, native screen/input control or history rewrite.
