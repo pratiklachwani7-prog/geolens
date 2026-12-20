@@ -1,9 +1,9 @@
 import type { Workspace, RailwayLayer, Place, Point } from '../../domain/types';
 import { parseRailwayLayers } from '../../domain/workspace';
 import type { RailwayService, RailwayStation } from './railway';
+import { approvedRailwayService } from './railway';
 import type { RailwayMatch } from './provider';
 import type { GeographicalLayer } from '../groups/groups';
-import { SYNTHETIC_PROVIDER_ID } from './catalog';
 import { groupExtent } from '../groups/comparison';
 import { distanceKm } from '../../domain/spatial';
 
@@ -14,13 +14,8 @@ export function addTrainLayer(
   id: string = crypto.randomUUID(),
 ): Workspace {
   const service = match.service;
-  if (
-    service.provenance.kind !== 'synthetic' ||
-    service.provenance.sourceId !== SYNTHETIC_PROVIDER_ID
-  )
-    throw new Error(
-      'Only the app-owned synthetic railway provider is approved.',
-    );
+  if (!approvedRailwayService(service))
+    throw new Error('Railway provider is not approved.');
   const indices = service.stops.map((s) => s.sequence),
     from = indices.indexOf(match.fromSequence),
     to = indices.indexOf(match.toSequence);
@@ -34,7 +29,8 @@ export function addTrainLayer(
         l.catalogVersion === service.provenance.datasetVersion &&
         l.serviceId === service.serviceId &&
         l.fromSequence === match.fromSequence &&
-        l.toSequence === match.toSequence,
+        l.toSequence === match.toSequence &&
+        l.journeyDate === match.journeyDate,
     )
   )
     throw new Error('This service and stop selection is already on the map.');
@@ -48,6 +44,10 @@ export function addTrainLayer(
     color: TRAIN_COLORS[layers.length % TRAIN_COLORS.length],
     visible: true,
     accuracyLevel: 2,
+    ...(match.journeyDate ? { journeyDate: match.journeyDate } : {}),
+    ...(service.provenance.retrievedAt
+      ? { retrievedAt: service.provenance.retrievedAt }
+      : {}),
   };
   return {
     ...w,
@@ -82,7 +82,7 @@ export function resolveTrain(
       s.serviceId === layer.serviceId &&
       s.provenance.sourceId === layer.providerId &&
       s.provenance.datasetVersion === layer.catalogVersion &&
-      s.provenance.kind === 'synthetic',
+      approvedRailwayService(s),
   );
   if (!service) return null;
   const from = service.stops.findIndex(
@@ -102,7 +102,7 @@ function place(station: RailwayStation & Point, index: number): Place {
     name: station.name,
     lat: station.lat,
     lon: station.lon,
-    kind: 'synthetic railway station',
+    kind: 'railway station',
     admin: station.code,
     countryCode: '',
     custom: false,
@@ -154,7 +154,7 @@ export function railwayMap(
       if (layer.accuracyLevel === 2 && segment.length >= 2)
         routes.push({
           id: `railway:${layer.id}:${part++}`,
-          name: `Synthetic ${service.train.number} ${service.train.name} L2`,
+          name: `${service.provenance.kind === 'synthetic' ? 'Synthetic' : 'Loko schedule'} ${service.train.number} ${service.train.name} L2`,
           points: segment,
           color: layer.color,
           mode: 'path',
@@ -180,7 +180,7 @@ export function railwayMap(
         const info = membership.get(p.id) ?? { names: [], colors: [] };
         const sequences = occurrences.get(stop.stationId)!;
         info.names.push(
-          `${service.train.number} ${service.train.name} [${layer.fromSequence}–${layer.toSequence}; stops ${sequences.slice(0, 6).join(',')}${sequences.length > 6 ? '…' : ''}]`,
+          `${service.provenance.kind === 'synthetic' ? 'SYNTHETIC' : 'Loko schedule'} ${service.train.number} ${service.train.name} [${layer.fromSequence}–${layer.toSequence}; stops ${sequences.slice(0, 6).join(',')}${sequences.length > 6 ? '…' : ''}]`,
         );
         info.colors.push(layer.color);
         membership.set(p.id, info);
@@ -198,7 +198,7 @@ export function railwayMap(
     identities: new Map(
       [...stations].map(([id, p]) => [
         id,
-        `${p.name} (${p.admin}) — SYNTHETIC; ${membership.get(id)!.names.join('; ')}`,
+        `${p.name} (${p.admin}) — ${membership.get(id)!.names.join('; ')}`,
       ]),
     ),
     sharedColors: new Map(

@@ -1,5 +1,7 @@
 # Multi-group and railway feature tracker
 
+Real railway update2026-12-21: [working real enquiry/visualization evidence](REAL_RAILWAY_READINESS.md) extends M2–M7through the same engine. Loko client permission is established, but M1full production-source provenance/refresh/validity acceptance remains blocked. No source/API success automatically changes original15/16/M12. Foundation count remains7/8; group7/7 unchanged.
+
 Original [sixteen milestones](MILESTONES.md):15complete, M12production railway BLOCKED. New feature milestones below are additional engineering scope, never a changed denominator. Owner rejects current aesthetics; [UAT tracker](UAT_ACCEPTANCE.md) retains personal/device acceptance separately. Antigravity redesign deferred until supplied. [Plan](plans/MULTILAYER_EXECUTION.md), [ADR](adr/003-independent-geographical-layers.md).
 
 | ID | Acceptance | Current status / evidence |
@@ -12,12 +14,12 @@ Original [sixteen milestones](MILESTONES.md):15complete, M12production railway B
 | GRP-M5 | Summaries, bounded multi-group metrics/overlap/union | COMPLETED for documented supported regional geometry: reference math and real lazy production comparison |
 | GRP-M6 | Domain/import/browser/keyboard/responsive/performance verification | COMPLETED scoped group checkpoint:68Vitest+6native,39Chromium incl5new cases, dark390px+14width existing matrix,1000points/20groups; final combined140functional/48affected/12static/8installed checks pass; exact scope in report |
 | RAIL-M0 | Audit normalization/graph/research | COMPLETED: ADR003; existing17synthetic cases, source decision |
-| RAIL-M1 | Lawful current no-cost production provider | BLOCKED: existing rights/access/freshness prerequisites; synthetic provider may proceed |
-| RAIL-M2 | Number/name/ordered station search and disambiguation | COMPLETED synthetic scope: exact number/name/canonical ordered station search, disambiguated service/range selections, loops/reverse/empty/capped/error/abort tests |
-| RAIL-M3 | Service selection/ordered stops/times/station visualization | COMPLETED synthetic scope: paged ordered stops, day-offset times, nullable coordinates, keyboard shared station details |
-| RAIL-M4 | Explicit L1/L2 routes; honest higher-level limitations | COMPLETED supported synthetic L1/L2 scope: gap-safe straight paths; L3/L4 and actual tracks unavailable |
-| RAIL-M5 | Independent trains/shared stations/comparison/fit | COMPLETED synthetic scope: independent colors/visibility/removal, canonical shared markers, scheduled/straight metrics, incomplete-reference guard, wrapped fitting |
-| RAIL-M6 | Validated railway workspace/collection snapshots | COMPLETED synthetic scope: exact source/version/range/style references, no timetable copies/fallback; collection roundtrip/invalid-L4 rejection and stale references verified |
-| RAIL-M7 | Integrated map/persistence/provider failures/browser/performance | COMPLETED local synthetic scope:82Vitest+6native,140functional passes/4expected PWA skips,48final affected three-engine passes,12static and8installed Chrome/Edge passes, measured mixed1000point/20group/3train workload. Source publication/CI recorded separately in current report |
+| RAIL-M1 | Lawful current no-cost production provider | BLOCKED final production-source acceptance: direct Loko third-party client permission/real operation verified; upstream provenance/refresh/validity criteria still unspecified. Exact owner clarification in provider comparison; no key/payment needed |
+| RAIL-M2 | Number/name/ordered station search and disambiguation | COMPLETED foundation plus real Loko enquiry: four actual number queries/name/invalid, explicit canonical station/date selection and nearby alternatives; fixture loop/reverse/error/abort coverage retained |
+| RAIL-M3 | Service selection/ordered stops/times/station visualization | COMPLETED foundation plus real schedules: explicit selection,8stops/8coordinates observed in each Rajdhani direction, day offsets and retrieval/unknown-validity labels; paged/keyboard/missing-value support |
+| RAIL-M4 | Explicit L1/L2 routes; honest higher-level limitations | COMPLETED supported L1/L2for real scheduled stops and explicit demo: gap-safe straight paths. GeoJSON endpoint investigated; provenance/authority not established, no L3/L4/actual-track claim |
+| RAIL-M5 | Independent trains/shared stations/comparison/fit | COMPLETED foundation plus two real services on one map:8shared canonical markers/stations, comparison, independent saved colors and group coexistence. Existing visibility/removal/fit/metrics/incomplete-reference guards reused |
+| RAIL-M6 | Validated railway workspace/collection snapshots | COMPLETED foundation plus real named-save/ref-reload: exact source/content-version/range/style/date/retrieval metadata, no timetable/key payload, no automatic polling/version substitution; older workspaces retained |
+| RAIL-M7 | Integrated map/persistence/provider failures/browser/performance | COMPLETED foundation; real extension verification in current report:91unit+6native, bounded live app checks, new three-engine provider/keyboard/dark responsive/error/recovery cases; no unchanged heavy benchmark replay. Final static/hosted results recorded after observation |
 
 No production-data completion implied by fixture architecture. SOI/provider-capacity/physical/HTTPS/public-deployment gates remain unresolved. Learning owner checkboxes unchanged.

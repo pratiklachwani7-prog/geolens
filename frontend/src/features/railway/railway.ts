@@ -5,6 +5,7 @@ export type RailwayProvenance = {
   datasetVersion: string;
   observedAt: string;
   kind: 'synthetic' | 'historical' | 'current';
+  retrievedAt?: string;
 };
 export type RailwayStation = {
   id: string;
@@ -27,12 +28,24 @@ export type RailwayService = {
   provenance: RailwayProvenance;
   stations: RailwayStation[];
   stops: ScheduledStop[];
+  runningDays?: string;
 };
 /** Preserve unique marker stations AND ordered occurrences; ordinary Place[] loses loops. */
 export type RailwayJourneySelection = {
   service: RailwayService;
   accuracyLevel: 1 | 2;
 };
+export function approvedRailwayService(service: RailwayService): boolean {
+  const p = service.provenance;
+  return (
+    (p.kind === 'synthetic' && p.sourceId === 'geolens-synthetic') ||
+    (p.kind === 'current' &&
+      p.sourceId === 'loko' &&
+      p.sourceUrl === 'https://loko.devh.in/docs' &&
+      !!p.retrievedAt &&
+      /^loko-sha256:[0-9a-f]{64}$/.test(p.datasetVersion))
+  );
+}
 
 function object(value: unknown): Record<string, unknown> {
   if (typeof value !== 'object' || value === null || Array.isArray(value))
@@ -90,7 +103,10 @@ function observedDate(value: unknown): string {
 }
 
 /** Normalize a bounded explicit-day schedule; this does not establish provider rights or currency. */
-export function normalizeService(input: unknown): RailwayService {
+export function normalizeService(
+  input: unknown,
+  approvedCurrentSource?: 'loko',
+): RailwayService {
   const raw = object(input),
     train = object(raw.train),
     provenance = object(raw.provenance);
@@ -100,7 +116,14 @@ export function normalizeService(input: unknown): RailwayService {
     !['synthetic', 'historical', 'current'].includes(kind)
   )
     throw new Error('Unknown railway provenance kind');
-  if (kind === 'current')
+  if (
+    kind === 'current' &&
+    !(
+      approvedCurrentSource === 'loko' &&
+      provenance.sourceId === 'loko' &&
+      provenance.sourceUrl === 'https://loko.devh.in/docs'
+    )
+  )
     throw new Error('Current timetable provider is not approved');
   if (raw.timezone !== 'Asia/Kolkata')
     throw new Error(
@@ -183,6 +206,10 @@ export function normalizeService(input: unknown): RailwayService {
       datasetVersion: text(provenance.datasetVersion),
       observedAt: observedDate(provenance.observedAt),
       kind: kind as RailwayProvenance['kind'],
+      ...(typeof provenance.retrievedAt === 'string' &&
+      Number.isFinite(Date.parse(provenance.retrievedAt))
+        ? { retrievedAt: new Date(provenance.retrievedAt).toISOString() }
+        : {}),
     },
     stations,
     stops,

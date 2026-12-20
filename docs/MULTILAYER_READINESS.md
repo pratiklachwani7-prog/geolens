@@ -1,5 +1,7 @@
 # Multi-group and railway engineering report
 
+Historical2026-12-20 foundation report. The later owner real-data mission implements normal Loko client search/schedules through the existing engine; see [current real integration evidence/limits](REAL_RAILWAY_READINESS.md). This does not retroactively turn the synthetic tests below into real data or close production provenance/validity gates.
+
 2026-12-20. **All feasible functional implementation and verification complete; group/railway source pushed and hosted CI passed.** This is a synthetic railway demonstration, not production railway readiness. [Feature tracker](MULTILAYER_MILESTONES.md), [usage](MULTILAYER_USAGE.md), [continuation](AUTONOMOUS_SESSION_STATUS.md), [verification ledger](evidence/multilayer-verification.md), [exact publication evidence](evidence/multilayer-publication.md). Final documentation checkpoint follows; its exact tip/CI is verified in the engineering response.
 
 ## 1. Baseline and authorization

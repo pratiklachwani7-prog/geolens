@@ -1,5 +1,7 @@
 # GeoLens authoritative V2.3 milestone record
 
+Real railway continuation2026-12-21: [actual client integration](REAL_RAILWAY_READINESS.md) works through Loko for real enquiries/scheduled station visualization. Original15/16and M12BLOCKED remain unchanged because upstream production-source provenance/refresh/effective validity criteria have not been established. Do not treat this as synthetic-only functionality, an authoritative track route or completed production-source acceptance. Earlier milestone evidence retains its dated scope.
+
 Multi-group/railway functional continuation is tracked separately in [MULTILAYER_MILESTONES](MULTILAYER_MILESTONES.md) and [current report](MULTILAYER_READINESS.md). Original15/16and blocked M12 remain unchanged; synthetic functionality does not establish permitted/current production railway acceptance. Owner design approval remains CHANGES_REQUESTED. Dated V24statements below describe the earlier preparation checkpoint.
 
 V2.4 UAT preparation preserves every status below:15/16complete, M12blocked. Owner visual approval and physical-device acceptance are tracked separately in [UAT_ACCEPTANCE](UAT_ACCEPTANCE.md); **no owner acceptance is implied by implementation completion or automated tests**. No new implementation milestone or redesign was introduced.

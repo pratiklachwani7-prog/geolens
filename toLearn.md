@@ -1,5 +1,7 @@
 # GeoLens learning handbook
 
+Real railway continuation adds [GL-LEARN-044 real API contracts, canonical enquiry, content-version references, throttling/cancellation and source evidence](docs/learning/044-real-railway-provider.md). Actual adapter/UI/model/test paths and limits are documented; no new package/backend or owner study completion. Preserve001–043and all checkboxes.
+
 V2.6 preparation adds [GL-LEARN-043 UX architecture, task journeys, discoverability and design-to-code boundaries](docs/learning/043-ux-architecture-preparation.md). Used for documentation/inventory only; no new frontend design implemented or approved. Antigravity research is awaited. Existing001–042and all owner study checkboxes remain unchanged.
 
 Railway continuation adds [GL-LEARN-041 scheduled services/canonical station occurrences/shared synthetic layers](docs/learning/041-synthetic-railway-explorer.md) and [GL-LEARN-042 bounded build chunks/cache verification](docs/learning/042-bounded-build-chunks.md). Used, not owner-studied. Exact provider/search/geometry/persistence functions, tests, complexity, limitations, official resources, interview prompts and exercises are in those modules. Preserve all prior IDs and unchecked study status.

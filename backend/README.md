@@ -1,5 +1,7 @@
 # Reserved GeoLens backend
 
+Real railway continuation: selected Loko documented client access requires no private key; browser requests use the fixed public API directly, with deliberate actions and no polling. No backend is introduced. A Qrail/protected-key alternative would require a separately justified minimal secret-bearing server and provider permission, never a proxy to evade restrictions. [Current provider decision](../docs/release/REAL_RAILWAY_PROVIDERS.md).
+
 No backend runtime is implemented or needed for current browser-local map exploration. The working application is in ../frontend; there is no backend install/start/test command and CI must not invent one.
 
 Future responsibilities may include protected timetable providers, service-wide geocoding coordination/caching, licensed railway network processing, shareable workspaces/accounts and persistent spatial queries. These require demonstrated need plus explicit interface/privacy/security/data-license design. A possible stack is Node.js/TypeScript/Express and PostgreSQL/PostGIS only when justified; no database/container/cache/authentication service is provisioned now.

@@ -523,8 +523,12 @@ export function MapView(props: Props) {
       />
       {!!props.workspace.railwayLayers?.length && (
         <div className="railway-map-notice" role="note">
-          SYNTHETIC railway demonstration. L1stations / L2straight connections,
-          never actual tracks.{' '}
+          {props.workspace.railwayLayers.some(
+            (l) => l.providerId === 'geolens-synthetic',
+          )
+            ? 'Includes saved SYNTHETIC railway demonstration layers.'
+            : 'Loko scheduled railway layers.'}{' '}
+          L1stations / L2straight connections, never actual tracks.{' '}
           {railView.missing > 0
             ? `${railView.missing}stop occurrences lack coordinates; gaps are not connected. `
             : ''}

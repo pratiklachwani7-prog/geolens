@@ -1,5 +1,7 @@
 # Data responsibilities and policy review
 
+Real railway continuation2026-12-21: [current provider acceptance](release/REAL_RAILWAY_PROVIDERS.md) and [integration report](REAL_RAILWAY_READINESS.md) supersede old synthetic-only/no-client-source conclusions. Loko's current terms permit direct third-party clients; normal deliberate enquiry is implemented, no secret/backend or synthetic fallback. Upstream provenance/refresh/validity and track authority remain unspecified, so original production-source milestone sign-off remains blocked. No polling, persisted timetable database, live running/PNR or new public application capacity/deployment claim.
+
 ## V2.3 final acceptance review
 
 Read the [provider capacity model](release/V23_PROVIDER_READINESS.md), [boundary authority acceptance](release/V23_BOUNDARY_ACCEPTANCE.md) and [final railway source decision](release/V23_RAILWAY_DECISION.md). These supersede earlier broad copyright/railway-source assumptions. Public-domain geometry and zero reported geometry defects do not establish SOI conformity. No production railway rights/current feed or recurring public tile/search capacity has been established. Research is bounded and concluded; resume only when its documented prerequisites change.

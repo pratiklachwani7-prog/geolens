@@ -1,0 +1,101 @@
+{
+  "observedAt": "2026-12-20T20:13:40.904Z",
+  "method": "Isolated ordinary client-browser UI actions requested by owner; no public map/geocoder calls, no server API loop or synthetic rail fallback",
+  "searches": [
+    {
+      "query": "12951",
+      "results": [
+        "Load schedule Mumbai Ctrl - New Delhi Tejas Rajdhani Express 12951"
+      ]
+    },
+    {
+      "query": "12952",
+      "results": [
+        "Load schedule New Delhi - Mumbai Ctrl Tejas Rajdhani Express 12952"
+      ]
+    },
+    {
+      "query": "12009",
+      "results": [
+        "Load schedule Ahmedabad Shatabdi Express 12009"
+      ]
+    },
+    {
+      "query": "12010",
+      "results": [
+        "Load schedule Ahmedabad - Mumbai Ctrl Shatabdi Express 12010"
+      ]
+    },
+    {
+      "query": "Rajdhani",
+      "results": [
+        "Load schedule Howrah - New Delhi Rajdhani Express (Via Gaya) 12301",
+        "Load schedule New Delhi - Howrah Rajdhani Express (Via Gaya) 12302",
+        "Load schedule Howrah - New Delhi Rajdhani Express (Via Patna) 12305",
+        "Load schedule New Delhi - Howrah Rajdhani Express (Via Patna) 12306",
+        "Load schedule Rajendra Nagar Terminal - New Delhi Tejas Rajdhani Express 12309",
+        "Load schedule New Delhi - Rajendra Nagar Terminal Tejas Rajdhani Express 12310",
+        "Load schedule Sealdah - New Delhi Rajdhani Express 12313",
+        "Load schedule New Delhi - Sealdah Rajdhani Express 12314",
+        "Load schedule Dibrugarh - New Delhi Rajdhani Express (via New Tinsukia) 12423",
+        "Load schedule New Delhi - Dibrugarh Rajdhani Express (via New Tinsukia) 12424"
+      ]
+    },
+    {
+      "query": "99999999",
+      "results": []
+    }
+  ],
+  "pairs": [],
+  "requests": [
+    {
+      "path": "/api/v1/search/train",
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/train/schedule",
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/search/train",
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/train/schedule",
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/search/train",
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/search/train",
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/search/train",
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/search/train",
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/search/station",
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/search/station",
+      "method": "GET"
+    }
+  ],
+  "checks": {
+    "12951ScheduleSummary": "Mumbai Ctrl - New Delhi Tejas Rajdhani Express; 8 scheduled stopping occurrences; 8/8 canonical station coordinates. Retrieved 2026-12-20T20:13:45.945Z. Validity not supplied. Operating-days value: 1111111 (provider encoding; no daily-operation assumption).\n\nAdd real journey 12951 stops 1–8",
+    "12952ScheduleSummary": "New Delhi - Mumbai Ctrl Tejas Rajdhani Express; 8 scheduled stopping occurrences; 8/8 canonical station coordinates. Retrieved 2026-12-20T20:13:47.356Z. Validity not supplied. Operating-days value: 1111111 (provider encoding; no daily-operation assumption).\n\nAdd real journey 12952 stops 1–8",
+    "twoRealLayers": true,
+    "stationMarkers": 8,
+    "comparison": "Common scheduled station IDs: IR:BRC, IR:BVI, IR:KOTA, IR:MMCT, IR:NAD, IR:NDLS, IR:RTM, IR:ST. Different station IDs: none. No verified track geometry; shared scheduled stations do not prove shared tracks."
+  },
+  "outcome": "failed",
+  "error": "Error: expect(locator).toBeAttached() failed\n\nLocator: getByRole('combobox', { name: 'Canonical destination station', exact: true }).locator('option[value=\"MMCT\"]')\nExpected: attached\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeAttached\" getByRole('combobox', { name: 'Canonical destination station', exact: true }).locator('option[value=\"MMCT\"]') with timeout 5000ms\n  - waiting for getByRole('combobox', { name: 'Canonical destination station', exact: true }).locator('option[value=\"MMCT\"]')\n"
+}

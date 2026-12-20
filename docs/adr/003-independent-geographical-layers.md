@@ -1,5 +1,7 @@
 # ADR003 — Independent groups and bounded synthetic railway layers
 
+Real-data amendment2026-12-21: owner's actual-train brief supersedes synthetic-only normal runtime. [Accepted client architecture/source limits](../release/REAL_RAILWAY_PROVIDERS.md), [plan](../plans/REAL_RAILWAY_INTEGRATION.md), [report](../REAL_RAILWAY_READINESS.md). Keep the bounded catalog loader for demo/tests; the live adapter instead searches summaries/stations/pairs and loads only a selected schedule. Its explicit approved normalization path feeds the same service/layer/map/comparison/library seams. One browser map, no server/key/dependency, no timetable snapshots; refs add optional date/retrieval metadata and content version. Direct user-triggered reload never substitutes changed versions. No arbitrary current provider acceptance, inferred validity, fictional fallback or L3/L4track claim. Earlier paragraphs retain the original design/audit meaning.
+
 2026-12-20. Accepted internally under the owner's multi-group/railway mission. This supersedes V2.4's stop-for-UAT scope for functional work only. Owner rejects the existing frontend; final design awaits Antigravity research. No native screen/input control, public deployment, paid service or history rewrite.
 
 ## Audit and decisions

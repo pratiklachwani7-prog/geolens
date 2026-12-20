@@ -4,6 +4,7 @@ import type { RailwayService } from './railway';
 import { searchRailway, stationChoices } from './provider';
 import type { RailwaySearchResult, RailwayMatch } from './provider';
 import { syntheticProvider } from './syntheticProvider';
+import { RealRailwaySearch } from './RealRailwaySearch';
 import {
   addTrainLayer,
   updateTrainLayer,
@@ -26,6 +27,7 @@ type Props = {
   onFit: (bounds: [number, number, number, number]) => void;
   selectedStationId: string | null;
   onStation: (id: string) => void;
+  onRealService: (service: RailwayService) => void;
 };
 export default function RailwayPanel(props: Props) {
   const { workspace, services } = props;
@@ -79,7 +81,7 @@ export default function RailwayPanel(props: Props) {
   function change(operation: () => Workspace) {
     try {
       props.onChange(operation());
-      setStatus('Railway layer updated. Fictional demonstration only.');
+      setStatus('Railway layer updated.');
     } catch (error) {
       setStatus(
         error instanceof Error ? error.message : 'Railway change failed.',
@@ -111,12 +113,14 @@ export default function RailwayPanel(props: Props) {
   return (
     <section aria-label="Railway explorer">
       <h2>Railway explorer</h2>
-      <p className="notice" role="note">
-        <strong>SYNTHETIC — FICTIONAL DATA ONLY.</strong> No current trains,
-        booking, live tracking or actual railway tracks. Production data
-        rights/freshness remain blocked. These controls are functional
-        demonstrations.
-      </p>
+      {props.enabled && (
+        <p className="notice" role="note">
+          <strong>SYNTHETIC — FICTIONAL DATA ONLY.</strong> No current trains,
+          booking, live tracking or actual railway tracks in this demo. Uncheck
+          demo search to use the real Loko provider. Fiction is never a
+          provider-error fallback.
+        </p>
+      )}
       <label className="check">
         <input
           type="checkbox"
@@ -128,6 +132,13 @@ export default function RailwayPanel(props: Props) {
         />
         Use fictional train data for search
       </label>
+      {!props.enabled && (
+        <RealRailwaySearch
+          workspace={workspace}
+          onService={props.onRealService}
+          onAdd={add}
+        />
+      )}
       {props.loading && <p role="status">Loading synthetic railway catalog…</p>}
       {props.error && (
         <p role="alert">
@@ -279,7 +290,7 @@ export default function RailwayPanel(props: Props) {
       )}
       {layers.length > 0 && (
         <>
-          <h3>Selected synthetic railway layers</h3>
+          <h3>Selected railway layers</h3>
           <button
             className="secondary"
             onClick={() => {
@@ -419,11 +430,15 @@ export default function RailwayPanel(props: Props) {
             {selectedStation.name} ({selectedStation.code})
           </h3>
           <p>
-            Canonical ID: {selectedStation.id}. SYNTHETIC station; coordinates{' '}
+            Canonical ID: {selectedStation.id}.{' '}
+            {selectedStation.id.startsWith('IR:')
+              ? 'Loko scheduled'
+              : 'SYNTHETIC'}{' '}
+            station; coordinates{' '}
             {selectedStation.lat === null
               ? 'unavailable'
               : `${selectedStation.lat}, ${selectedStation.lon}`}
-            . No real station or live service claim.
+            . No live service claim.
           </p>
         </div>
       )}
@@ -497,8 +512,10 @@ function TrainDetails({
         <>
           <p>
             <strong>
-              SYNTHETIC {metrics.service.train.name}{' '}
-              {metrics.service.train.number}
+              {metrics.service.provenance.kind === 'synthetic'
+                ? 'SYNTHETIC'
+                : 'Loko schedule'}{' '}
+              {metrics.service.train.name} {metrics.service.train.number}
             </strong>
             .{' '}
             {layer.accuracyLevel === 2 && metrics.knownStraightLineKm > 0
@@ -508,19 +525,48 @@ function TrainDetails({
             gaps are not bridged. L3 estimated network paths and L4 verified
             train routes are unavailable.
           </p>
-          <p>
-            Fictional source {metrics.service.provenance.sourceId}; fixture
-            version {metrics.service.provenance.datasetVersion}; fixture
-            observation {metrics.service.provenance.observedAt}, not an
-            operational timetable validity date. License{' '}
-            {metrics.service.provenance.license}. {metrics.stopCount} stop
-            occurrences; scheduled duration{' '}
-            {metrics.durationMinutes ?? 'unknown'}min; scheduled distance{' '}
-            {metrics.scheduledDistanceKm ?? 'unknown'}km. Extent W/S/E/N{' '}
-            {metrics.extent?.bounds.map((n) => n.toFixed(4)).join(', ') ??
-              'unavailable'}
-            .
-          </p>
+          {metrics.service.provenance.kind === 'synthetic' ? (
+            <p>
+              Fictional source {metrics.service.provenance.sourceId}; fixture
+              version {metrics.service.provenance.datasetVersion}; fixture
+              observation {metrics.service.provenance.observedAt}, not an
+              operational timetable validity date. License{' '}
+              {metrics.service.provenance.license}. {metrics.stopCount} stop
+              occurrences; scheduled duration{' '}
+              {metrics.durationMinutes ?? 'unknown'}min; scheduled distance{' '}
+              {metrics.scheduledDistanceKm ?? 'unknown'}km. Extent W/S/E/N{' '}
+              {metrics.extent?.bounds.map((n) => n.toFixed(4)).join(', ') ??
+                'unavailable'}
+              .
+            </p>
+          ) : (
+            <p>
+              Saved retrieval {layer.retrievedAt ?? 'not recorded'}. Source Loko
+              client API; last fetched {metrics.service.provenance.retrievedAt}.
+              Schedule validity/refresh cadence and upstream sources are not
+              supplied.{' '}
+              {layer.journeyDate
+                ? `Selected station-pair date ${layer.journeyDate}. `
+                : ''}
+              Running-days value {metrics.service.runningDays ?? 'unavailable'}{' '}
+              (provider encoding; not a daily-operation guarantee).{' '}
+              {metrics.stopCount} scheduled stopping occurrences; scheduled
+              duration {metrics.durationMinutes ?? 'unknown'}min; provider
+              distance {metrics.scheduledDistanceKm ?? 'unknown'}km.{' '}
+              {
+                metrics.service.stations.find(
+                  (s) => s.id === metrics.stops[0].stationId,
+                )?.name
+              }{' '}
+              →{' '}
+              {
+                metrics.service.stations.find(
+                  (s) => s.id === metrics.stops.at(-1)!.stationId,
+                )?.name
+              }
+              . Verify operation before travel.
+            </p>
+          )}
           <details>
             <summary>Stops and station timetable details</summary>
             <ol start={start + 1}>
@@ -542,7 +588,10 @@ function TrainDetails({
                       {station.lat === null
                         ? 'coordinates unavailable'
                         : `${station.lat.toFixed(4)}, ${station.lon!.toFixed(4)}`}
-                      . Fictional schedule.
+                      .{' '}
+                      {metrics.service.provenance.kind === 'synthetic'
+                        ? 'Fictional schedule.'
+                        : 'Provider scheduled stop; no live/validity guarantee.'}
                     </p>
                   </li>
                 );

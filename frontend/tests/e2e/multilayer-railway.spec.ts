@@ -204,9 +204,6 @@ test('number/name search adds independent trains alongside groups, with shared s
   }, workspace());
   await page.goto('/#new');
   await trains(page);
-  await expect(
-    page.getByText('SYNTHETIC — FICTIONAL DATA ONLY.', { exact: true }),
-  ).toBeVisible();
   expect(requests).toBe(0);
   await page
     .getByRole('checkbox', {
@@ -214,6 +211,9 @@ test('number/name search adds independent trains alongside groups, with shared s
       exact: true,
     })
     .check();
+  await expect(
+    page.getByText('SYNTHETIC — FICTIONAL DATA ONLY.', { exact: true }),
+  ).toBeVisible();
   await page
     .getByRole('textbox', { name: 'Train number or name', exact: true })
     .fill('90001');

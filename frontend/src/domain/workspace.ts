@@ -484,6 +484,23 @@ export function parseRailwayLayers(value: unknown): RailwayLayer[] {
     )
       throw new Error('Invalid railway layer reference/style.');
     ids.add(raw.id);
+    if (
+      raw.retrievedAt !== undefined &&
+      (typeof raw.retrievedAt !== 'string' ||
+        raw.retrievedAt.length > 40 ||
+        !Number.isFinite(Date.parse(raw.retrievedAt)) ||
+        new Date(raw.retrievedAt).toISOString() !== raw.retrievedAt)
+    )
+      throw new Error('Invalid railway retrieval timestamp.');
+    if (
+      raw.journeyDate !== undefined &&
+      (typeof raw.journeyDate !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(raw.journeyDate) ||
+        !Number.isFinite(Date.parse(raw.journeyDate + 'T00:00:00Z')) ||
+        new Date(raw.journeyDate + 'T00:00:00Z').toISOString().slice(0, 10) !==
+          raw.journeyDate)
+    )
+      throw new Error('Invalid railway journey date.');
     stops += raw.toSequence - raw.fromSequence + 1;
     if (stops > 10000)
       throw new Error('Railway selections exceed10,000stop budget.');
@@ -497,6 +514,12 @@ export function parseRailwayLayers(value: unknown): RailwayLayer[] {
       color: raw.color,
       visible: raw.visible,
       accuracyLevel: raw.accuracyLevel,
+      ...(typeof raw.journeyDate === 'string'
+        ? { journeyDate: raw.journeyDate }
+        : {}),
+      ...(typeof raw.retrievedAt === 'string'
+        ? { retrievedAt: raw.retrievedAt }
+        : {}),
     };
   });
 }

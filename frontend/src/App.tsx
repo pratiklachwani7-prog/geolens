@@ -38,6 +38,7 @@ import {
 import { groupExtent } from './features/groups/comparison';
 import { GroupAssignment } from './features/groups/GroupAssignment';
 import { useRailwayCatalog } from './features/railway/useRailwayCatalog';
+import { stationChoices } from './features/railway/provider';
 const RailwayPanel = lazy(() => import('./features/railway/RailwayPanel'));
 import { IndianBoundaryPanel } from './features/boundaries/IndianBoundaryPanel';
 import { findIndianRegion } from './features/boundaries/indianRegions';
@@ -123,8 +124,39 @@ export default function App() {
     [railDemoEnabled, setRailDemoEnabled] = useState(false),
     [railStationId, setRailStationId] = useState<string | null>(null);
   const railData = useRailwayCatalog(
-    railDemoEnabled || !!workspace.railwayLayers?.length,
+    railDemoEnabled ||
+      !!workspace.railwayLayers?.some(
+        (l) => l.providerId === 'geolens-synthetic',
+      ),
   );
+  const [realServices, setRealServices] = useState<
+    import('./features/railway/railway').RailwayService[]
+  >([]);
+  const railwayServices = useMemo(
+    () => [...railData.services, ...realServices],
+    [railData.services, realServices],
+  );
+  const acceptRealService = (
+    service: import('./features/railway/railway').RailwayService,
+  ) => {
+    const next = [
+      ...realServices.filter(
+        (s) =>
+          s.serviceId !== service.serviceId ||
+          s.provenance.datasetVersion !== service.provenance.datasetVersion,
+      ),
+      service,
+    ];
+    if (
+      next.length > 100 ||
+      next.reduce((n, s) => n + s.stops.length, 0) > 10000
+    )
+      throw new Error(
+        'Session railway catalog budget reached. Export current references before opening a fresh session.',
+      );
+    stationChoices([...railData.services, ...next]);
+    setRealServices(next);
+  };
   const [newGroupId, setNewGroupId] = useState(''),
     [bulkIds, setBulkIds] = useState<string[]>([]),
     [bulkEnabled, setBulkEnabled] = useState(false);
@@ -452,7 +484,7 @@ export default function App() {
           onChange={(e) => setSearchFor(e.target.value as 'places' | 'trains')}
         >
           <option value="places">Places</option>
-          <option value="trains">Trains — fictional demonstration</option>
+          <option value="trains">Trains</option>
         </select>
       </label>
       {searchFor === 'trains' ? (
@@ -460,7 +492,8 @@ export default function App() {
           <RailwayPanel
             workspace={workspace}
             onChange={replace}
-            services={railData.services}
+            services={railwayServices}
+            onRealService={acceptRealService}
             loading={railData.loading}
             error={railData.error}
             retry={railData.retry}
@@ -735,7 +768,7 @@ export default function App() {
               {configReady ? (
                 <MapView
                   workspace={mapWorkspace}
-                  railwayServices={railData.services}
+                  railwayServices={railwayServices}
                   railwayStatus={
                     railData.loading
                       ? 'Loading local fictional railway data…'

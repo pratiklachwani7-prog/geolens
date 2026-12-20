@@ -1,0 +1,56 @@
+/** Invented values in the observed Loko wire shape, never a real expected timetable. */
+export function lokoSchedule(number = '00007') {
+  return {
+    train_number: number,
+    train_name: `Contract fixture ${number}`,
+    from_stn: 'AAA',
+    to_stn: 'CCC',
+    running_days: '1010101',
+    stations: [
+      {
+        code: 'AAA',
+        name: 'Contract Alpha',
+        arr_time: '',
+        dep_time: '23:50',
+        distance_km: 0,
+        day: 1,
+        lat: 23,
+        lng: 72,
+        is_stop: true,
+      },
+      {
+        code: 'BBB',
+        name: 'Contract Beta',
+        arr_time: '00:10',
+        dep_time: '00:15',
+        distance_km: 12,
+        day: 2,
+        lat: 23.1,
+        lng: 72.1,
+        is_stop: true,
+      },
+      {
+        code: 'AAA',
+        name: 'Contract Alpha',
+        arr_time: '00:40',
+        dep_time: '00:45',
+        distance_km: 25,
+        day: 2,
+        lat: 23,
+        lng: 72,
+        is_stop: true,
+      },
+      {
+        code: 'CCC',
+        name: 'Contract Gamma',
+        arr_time: '01:00',
+        dep_time: '',
+        distance_km: 35,
+        day: 2,
+        lat: 23.2,
+        lng: 72.2,
+        is_stop: true,
+      },
+    ],
+  };
+}

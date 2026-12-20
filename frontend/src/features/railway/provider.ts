@@ -8,6 +8,7 @@ export type RailwayMatch = {
   service: RailwayService;
   fromSequence: number;
   toSequence: number;
+  journeyDate?: string;
 };
 export type RailwaySearchResult = {
   matches: RailwayMatch[];
@@ -133,7 +134,7 @@ export async function loadRailwayServices(
     JSON.stringify(raw).length > 2_000_000
   )
     throw new Error('Railway provider response exceeds2MB/200service budget.');
-  const services = raw.map(normalizeService);
+  const services = raw.map((value) => normalizeService(value));
   stationChoices(services);
   return services;
 }

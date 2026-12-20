@@ -1,5 +1,7 @@
 # Authoritative pre-redesign feature inventory
 
+Real-data continuation: F17now defaults to RealRailwaySearch/lokoProvider number/name/canonical-station/date enquiries with explicit schedule load/add; F18–20reuse existing real-service stops/layers/comparisons; F22–24preserve optional journeyDate/retrievedAt with content-version refs. Explicit demo remains separate. See [current source/tests/limits](../REAL_RAILWAY_READINESS.md) and [updated feature map](../FEATURE_CODE_MAP.md). This is a functional extension, not a new approved UX organization; the dated61b4e6caudit below is preserved.
+
 Audited2026-12-20 against61b4e6c/current source. Documentation only; no future navigation/visual design is approved. Existing entry points are Home/#home, Maps/#map, New pin/#new, Layers/#layers and Saved/#saved. [Owner reports and UX gates](../UX_REDESIGN_PREPARATION.md), [reuse boundaries](REUSE_MAP.md), [detailed feature-to-code map](../FEATURE_CODE_MAP.md).
 
 Paths below are relative to frontend/src; test stems refer to frontend/tests, with browser cases under e2e. All rows depend on App's validated workspace/reducer and existing shell; additional dependencies are listed. Common/advanced describes actual actions and current flow, not usage-frequency analytics. Usability references UF01–UF14 are owner reports recorded in the preparation document; placement/discoverability hypotheses are not reproduced functional defects.

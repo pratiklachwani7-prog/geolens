@@ -1,0 +1,183 @@
+{
+  "observedAt": "2026-12-20T20:15:43.532Z",
+  "method": "Isolated ordinary client-browser UI actions requested by owner; no public map/geocoder calls, no server API loop or synthetic rail fallback",
+  "searches": [
+    {
+      "query": "12951",
+      "results": [
+        "Load schedule Mumbai Ctrl - New Delhi Tejas Rajdhani Express 12951"
+      ]
+    },
+    {
+      "query": "12952",
+      "results": [
+        "Load schedule New Delhi - Mumbai Ctrl Tejas Rajdhani Express 12952"
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "from": "ADI",
+      "to": "MMCT",
+      "date": "2026-12-22",
+      "stationChoices": [
+        "Choose station",
+        "Mumbai Ctrl (MMCT)",
+        "Martyr Captain Sunil Kumar Choudhary Kathua (MSKT)",
+        "Pt DD Upadhyaya Jn (DDU)",
+        "MGR Chennai Ctrl (MAS)",
+        "Mangaluru Ctrl (MAQ)",
+        "Marwar Jn (MJ)",
+        "Mokama (MKA)",
+        "Malkapur (MKU)",
+        "Chennai Egmore (MS)",
+        "Mahesana Jn (MSH)",
+        "Mysuru Jn (MYS)",
+        "Chennai Ctrl Suburban (MASS)",
+        "Manchiryal (MCI)",
+        "Mancheswar (MCS)",
+        "MCTM Udhampur (MCTM)",
+        "Maksi Jn (MKC)",
+        "Muniguda (MNGD)",
+        "Muzaffarnagar (MOZ)",
+        "Mudkhed Jn (MUE)",
+        "Chhotaki Masaudhi Halt (CKMI)"
+      ],
+      "displayed": 23,
+      "nearbyLabels": [
+        "Nearby-station alternative: ADI → BDTS; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: ADI → DDR; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: ADI → BDTS; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: ADI → BDTS; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: ADI → DDR; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: ADI → DDR; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: ADI → BDTS; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: ADI → BDTS; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: ADI → BDTS; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: ADI → BDTS; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: ADI → BDTS; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: ADI → DDR; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: ADI → DDR; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: ADI → DDR; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: ADI → BDTS; 2026-12-22. Provider reports operation for requested date."
+      ]
+    },
+    {
+      "from": "BRC",
+      "to": "NDLS",
+      "date": "2026-12-22",
+      "stationChoices": [
+        "Choose station",
+        "New Delhi (NDLS)",
+        "Nandyal Jn (NDL)",
+        "Nandlalee Halt (NDLH)",
+        "Nadaul (NDU)",
+        "New Dhule (NDHLE)",
+        "Nandihalli (NDHLI)",
+        "Nayatola (NYT)"
+      ],
+      "displayed": 13,
+      "nearbyLabels": [
+        "Nearby-station alternative: BRC → NZM; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: CYI → NDLS; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: BRC → DEE; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: BRC → NZM; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: BRC → NZM; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: BRC → NZM; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: BRC → NZM; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: BRC → NZM; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: BRC → NZM; 2026-12-22. Provider reports operation for requested date.",
+        "Nearby-station alternative: BRC → NZM; 2026-12-22. Provider reports operation for requested date."
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "path": "/api/v1/search/train",
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/train/schedule",
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/search/train",
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/train/schedule",
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/search/station",
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/search/station",
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/search/route",
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/search/station",
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/search/station",
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/search/route",
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/train/schedule",
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/train/schedule",
+      "method": "POST"
+    }
+  ],
+  "checks": {
+    "12951ScheduleSummary": "Mumbai Ctrl - New Delhi Tejas Rajdhani Express; 8 scheduled stopping occurrences; 8/8 canonical station coordinates. Retrieved 2026-12-20T20:15:45.498Z. Validity not supplied. Operating-days value: 1111111 (provider encoding; no daily-operation assumption).\n\nAdd real journey 12951 stops 1–8",
+    "12952ScheduleSummary": "New Delhi - Mumbai Ctrl Tejas Rajdhani Express; 8 scheduled stopping occurrences; 8/8 canonical station coordinates. Retrieved 2026-12-20T20:15:46.389Z. Validity not supplied. Operating-days value: 1111111 (provider encoding; no daily-operation assumption).\n\nAdd real journey 12952 stops 1–8",
+    "twoRealLayers": true,
+    "stationMarkers": 8,
+    "comparison": "Common scheduled station IDs: IR:BRC, IR:BVI, IR:KOTA, IR:MMCT, IR:NAD, IR:NDLS, IR:RTM, IR:ST. Different station IDs: none. No verified track geometry; shared scheduled stations do not prove shared tracks.",
+    "geographicalGroupRendered": true,
+    "savedReferences": [
+      {
+        "id": "4bdebf5a-a601-4d83-99be-750c9d7a6bd8",
+        "providerId": "loko",
+        "catalogVersion": "loko-sha256:e2e0996be0d5fc32ad8e52af87c3486a5f9bbaa2a016c8a63a533831d8db9060",
+        "serviceId": "loko:12951",
+        "fromSequence": 1,
+        "toSequence": 8,
+        "color": "#147d70",
+        "visible": true,
+        "accuracyLevel": 2,
+        "retrievedAt": "2026-12-20T20:15:45.498Z"
+      },
+      {
+        "id": "837b1c1d-3b36-4b36-ae1e-c5cc25d0d746",
+        "providerId": "loko",
+        "catalogVersion": "loko-sha256:8758ee31dedafed4cb8e5a9a0f9481c638a7b43baaa2d8abdc47879114229fbc",
+        "serviceId": "loko:12952",
+        "fromSequence": 1,
+        "toSequence": 8,
+        "color": "#b84b33",
+        "visible": true,
+        "accuracyLevel": 2,
+        "retrievedAt": "2026-12-20T20:15:46.389Z"
+      }
+    ],
+    "noAutomaticRealReload": true,
+    "exactVersionsRestored": true,
+    "oneMap": true
+  },
+  "outcome": "passed",
+  "automation": "Playwright headless client UI in an isolated context; not manual owner or physical-device acceptance"
+}

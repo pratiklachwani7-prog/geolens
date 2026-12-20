@@ -76,4 +76,6 @@ export type RailwayLayer = {
   color: string;
   visible: boolean;
   accuracyLevel: 1 | 2;
+  journeyDate?: string;
+  retrievedAt?: string;
 };
