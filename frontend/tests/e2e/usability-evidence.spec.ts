@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
+import AxeBuilder from '@axe-core/playwright';
 import { initialWorkspace } from '../../src/domain/workspace';
 import { lokoSchedule } from '../fixtures/loko';
 
@@ -142,6 +143,11 @@ test('capture implemented workspace domains with deterministic data', async ({
     .getByRole('button', { name: 'Search real trains', exact: true })
     .click();
   await expect(page.locator('.rail-search-results li')).toHaveCount(2);
+  if (!process.env.UI_BASELINE)
+    expect(
+      (await new AxeBuilder({ page }).include('.rail-search-results').analyze())
+        .violations,
+    ).toEqual([]);
   await page.locator('.rail-search-results').scrollIntoViewIfNeeded();
   await capture('trains');
   for (const [number, name] of [

@@ -213,14 +213,16 @@ test('search rows separate metadata and actions; add repeatedly inside the map',
     .locator('form')
     .getByRole('button', { name: 'Search', exact: true })
     .click();
-  const adds = page
-    .locator('.results')
-    .getByRole('button', { name: 'Add Dahod, Gujarat, India' });
+  const adds = page.locator('.results .result-action');
   await adds.nth(0).click();
   await expect(page.locator('.geolens-marker')).toHaveCount(1);
   await expect(adds.nth(0)).toBeDisabled();
   await adds.nth(1).click();
   await expect(page.locator('.geolens-marker')).toHaveCount(2);
+  expect(
+    (await new AxeBuilder({ page }).include('.search-panel').analyze())
+      .violations,
+  ).toEqual([]);
   await expect(page).toHaveURL(/#map$/);
   for (const width of [
     320, 360, 390, 430, 600, 768, 820, 1024, 1280, 1440, 1920, 677,

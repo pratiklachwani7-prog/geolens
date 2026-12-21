@@ -76,7 +76,7 @@ export const PlaceCard = memo(function PlaceCard({
         </button>
       </div>
       <details className="place-more">
-        <summary aria-label={`Actions for ${p.name}`}>
+        <summary aria-label={`Actions and coordinates for ${p.name}`}>
           Actions and coordinates
         </summary>
         <small className="place-coordinates">

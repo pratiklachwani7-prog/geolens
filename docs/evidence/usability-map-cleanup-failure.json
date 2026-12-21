@@ -1,0 +1,24 @@
+{
+  "method": "Existing three-engine responsive accessibility journey after label fix; original cleanup order; fixture traffic only",
+  "cases": [
+    {
+      "trace": "frontend\\test-results\\resilience-mobile-controls-fccf1-omated-accessibility-checks-chromium\\trace.zip",
+      "errors": [
+        "TypeError: Cannot read properties of null (reading 'getCenter')\n    at t._resetView (http://127.0.0.1:4173/assets/map-vendor-bYgSuBBk.js:1:112473)\n    at t.fire (http://127.0.0.1:4173/assets/map-vendor-bYgSuBBk.js:1:5521)\n    at t._move (http://127.0.0.1:4173/assets/map-vendor-bYgSuBBk.js:1:40788)\n    at t._resetView (http://127.0.0.1:4173/assets/map-vendor-bYgSuBBk.js:1:40417)\n    at t.setView (http://127.0.0.1:4173/assets/map-vendor-bYgSuBBk.js:1:28512)\n    at t.fitBounds (http://127.0.0.1:4173/assets/map-vendor-bYgSuBBk.js:1:29702)\n    at http://127.0.0.1:4173/assets/frontend-B4CKWT16.js:2:63587\n    at El (http://127.0.0.1:4173/assets/react-vendor-B9Gntf0G.js:8:94611)\n    at Uu (http://127.0.0.1:4173/assets/react-vendor-B9Gntf0G.js:8:117742)\n    at Hu (http://127.0.0.1:4173/assets/react-vendor-B9Gntf0G.js:8:117515)"
+      ]
+    },
+    {
+      "trace": "frontend\\test-results\\resilience-mobile-controls-fccf1-omated-accessibility-checks-firefox\\trace.zip",
+      "errors": [
+        "JSHandle@object"
+      ]
+    },
+    {
+      "trace": "frontend\\test-results\\resilience-mobile-controls-fccf1-omated-accessibility-checks-webkit\\trace.zip",
+      "errors": [
+        "Viewport argument key \"interactive-widget\" not recognized and ignored.",
+        "TypeError: null is not an object (evaluating 'this._map.getCenter')"
+      ]
+    }
+  ]
+}

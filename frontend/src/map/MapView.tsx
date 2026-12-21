@@ -244,8 +244,10 @@ export function MapView(props: Props) {
     tile.on('load', () => setTileState(errored ? 'error' : 'ready'));
     tile.addTo(m);
     return () => {
-      tile.off();
+      // Leaflet's internal remove listener detaches map-level view events.
+      // Removing all layer listeners first leaves stale tile handlers on zoom.
       tile.remove();
+      tile.off();
     };
   }, [ready, props.tileUrl, props.workspace.settings.theme, retry]);
 

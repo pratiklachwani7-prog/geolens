@@ -36,3 +36,7 @@ Exercise: continuously resize from 320px through tablet and desktop widths, use 
 - [ ] Trace the inline search and group-assignment workflow in actual source.
 - [ ] Review before/after captures and test long text, keyboard and touch alternatives.
 - [ ] Explain automated viewport evidence versus owner physical-device acceptance.
+
+Hosted CI caught a WCAG2.5.3 visible-label mismatch: Actions and coordinates was overridden by Actions for Ahmedabad. Include the complete visible phrase in the accessible name so voice-control users can name the control they see. The same principle applies to disabled Added result actions and Load schedule train actions. Existing full-page axe reproduced RED locally; corrected tests retain the original assertions and add populated-result axe coverage.
+
+Leaflet cleanup order matters: MapView tile.remove() must run before tile.off(). Leaflet registers its own once-remove callback to unsubscribe map-level zoom/view events. Clearing listeners first suppressed that callback; a later Fit places used a removed tile with a null map and crashed the boundary. The existing expanded/resized/mobile axe journey reproduced this after its earlier label issue was fixed. Remove the resource through its lifecycle before clearing remaining callbacks; no formula or provider behavior changes.

@@ -39,7 +39,9 @@ test('custom coordinates reject invalid input, edit, reorder, drop and clear thr
   await point(page, 'South', '20', '73');
   await point(page, 'Same coordinate', '25', '72');
   await expect(page.getByRole('alert')).toContainText('already exists');
-  await page.getByLabel('Actions for South', { exact: true }).click();
+  await page
+    .getByLabel('Actions and coordinates for South', { exact: true })
+    .click();
   await page.getByRole('button', { name: 'Edit South', exact: true }).click();
   await page.getByLabel('Point name').fill('Southern point');
   await page.getByLabel('Latitude', { exact: true }).fill('19');
@@ -59,7 +61,9 @@ test('custom coordinates reject invalid input, edit, reorder, drop and clear thr
     .getByRole('region', { name: 'Interactive geographical map' })
     .click({ position: { x: 230, y: 200 } });
   await expect(page.getByTestId('location-card')).toHaveCount(3);
-  await page.getByLabel('Actions for North', { exact: true }).click();
+  await page
+    .getByLabel('Actions and coordinates for North', { exact: true })
+    .click();
   await page.getByRole('button', { name: 'Remove North', exact: true }).click();
   await expect(page.locator('.geolens-marker')).toHaveCount(2);
   await page.getByRole('button', { name: 'Clear all', exact: true }).click();

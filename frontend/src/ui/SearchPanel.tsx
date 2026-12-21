@@ -212,7 +212,7 @@ export function SearchPanel({
                   else setStatus(`${p.name} added.`);
                 } else setStatus('This location is already in your workspace.');
               }}
-              aria-label={`Add ${p.name}, ${p.admin}`}
+              aria-label={`${addedIds.includes(p.id) ? 'Added' : 'Add'} ${p.name}, ${p.admin}`}
             >
               {addedIds.includes(p.id) ? 'Added' : 'Add'}
             </button>

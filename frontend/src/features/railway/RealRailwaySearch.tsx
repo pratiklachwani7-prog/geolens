@@ -289,7 +289,7 @@ export function RealRailwaySearch({
               disabled={busy || option.runsOnDate === false}
               onClick={() => load(option)}
             >
-              Select
+              Load schedule
             </button>
             {option.fromCode && (
               <p>
