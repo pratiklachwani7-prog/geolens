@@ -173,12 +173,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4103,
+                  "duration": 4448,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T05:11:44.247Z",
+                  "startTime": "2026-12-21T05:28:29.806Z",
                   "annotations": [
                     {
                       "type": "browser-version",
@@ -206,12 +206,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4426,
+                  "duration": 4105,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T05:12:01.841Z",
+                  "startTime": "2026-12-21T05:28:46.837Z",
                   "annotations": [
                     {
                       "type": "browser-version",
@@ -250,12 +250,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3269,
+                  "duration": 2925,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T05:11:48.912Z",
+                  "startTime": "2026-12-21T05:28:34.739Z",
                   "annotations": [
                     {
                       "type": "browser-version",
@@ -283,12 +283,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3241,
+                  "duration": 3295,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T05:12:06.989Z",
+                  "startTime": "2026-12-21T05:28:51.624Z",
                   "annotations": [
                     {
                       "type": "browser-version",
@@ -335,12 +335,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4438,
+                  "duration": 3996,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T05:11:52.215Z",
+                  "startTime": "2026-12-21T05:28:37.700Z",
                   "annotations": [
                     {
                       "type": "browser-version",
@@ -368,12 +368,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5740,
+                  "duration": 4851,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T05:12:10.257Z",
+                  "startTime": "2026-12-21T05:28:54.939Z",
                   "annotations": [
                     {
                       "type": "browser-version",
@@ -412,12 +412,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4244,
+                  "duration": 4010,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T05:11:56.661Z",
+                  "startTime": "2026-12-21T05:28:41.704Z",
                   "annotations": [
                     {
                       "type": "browser-version",
@@ -445,12 +445,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5449,
+                  "duration": 4296,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-21T05:12:16.012Z",
+                  "startTime": "2026-12-21T05:28:59.797Z",
                   "annotations": [
                     {
                       "type": "browser-version",
@@ -473,8 +473,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-21T05:11:43.251Z",
-    "duration": 39406.833999999995,
+    "startTime": "2026-12-21T05:28:28.784Z",
+    "duration": 36465.871999999996,
     "expected": 8,
     "skipped": 0,
     "unexpected": 0,

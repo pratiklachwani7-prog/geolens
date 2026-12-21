@@ -30,14 +30,14 @@ All rows have pending owner acceptance. Source paths relative to frontend/src. C
 |---|---|---|---|
 | UX-001 feature arrangement | Editor and map split; inline search and named domain actions | App, ExplorerShell / usability, navigation | W / implemented; local behavioral checks passed |
 | UX-002 malformed results | Entire result was generic button; inline metadata; separate copy/type/region/action | ui/SearchPanel, styles / usability | S / implemented; local behavioral checks passed |
-| UX-003 Add discoverability | Map search navigated away; Add in selected places and inline repeated search | App / usability | S/W / implemented; local behavioral checks passed |
+| UX-003 Add discoverability | Map search navigated away; Add in selected places and inline repeated search | App / usability | S/L / implemented; local behavioral checks passed |
 | UX-004 phone/tablet | Tall headings, cramped sheet; compact header and explicit search-sheet request | ExplorerShell, styles / viewport, usability | S/G/T / implemented; local behavioral checks passed |
 | UX-005 excessive spacing | Nested result container/button padding; compact row styles | styles / screenshots | S/G / implemented; local behavioral checks passed |
 | UX-006 alignment | Default centered button text and inline metadata | SearchPanel, styles / usability | S/T / implemented; local behavioral checks passed |
-| UX-007 oversized controls | Global primary look and permanent action rows; neutral base, explicit primary and contextual location disclosure | styles, SearchPanel / visual evidence | S/W / implemented; local behavioral checks passed |
+| UX-007 oversized controls | Global primary look and permanent action rows; neutral base, explicit primary and contextual location disclosure | styles, SearchPanel / visual evidence | S/L / implemented; local behavioral checks passed |
 | UX-008 decoration | Promotional destination headings and permanent kicker | ExplorerShell / navigation | W / implemented; local behavioral checks passed |
 | UX-009 saved organization | Saved entry distant from active workspace | App footer / usability, workspaces | V / implemented; local behavioral checks passed |
-| UX-010 groups | Controls in settings, membership not visible in location rows | App, PlaceList, PlaceCard / multilayer-groups | G/W / implemented; local behavioral checks passed |
+| UX-010 groups | Controls in settings, membership not visible in location rows | App, PlaceList, PlaceCard / multilayer-groups | G/L / implemented; local behavioral checks passed |
 | UX-011 railways | Search hidden in editor selector; result content was action label | App, RealRailwaySearch / real-railway | T/R / implemented; local behavioral checks passed |
 | UX-012 scrolling | Large result controls and headers; compact hierarchy/disclosure | styles / continuous resize and screenshots | S/G / implemented; local behavioral checks passed |
 | UX-013 hierarchy | Name/type/admin/actions visually merged | SearchPanel, RealRailwaySearch / usability | S/T / implemented; local behavioral checks passed |
@@ -55,7 +55,7 @@ Owner must review corrected search/add/group/rail/saved flows on actual devices.
 
 ## Paired capture index
 
-All keys refer to actual screenshots at390/820/1440px in [before](../evidence/usability/before/) and [after](../evidence/usability/after/). S=search, W=workspace-groups (map/location list and independent colors), G=groups, T=trains, R=two-trains, V=saved. For each key the same filename/width exists in both directories. Phone evidence is390px, tablet820px, desktop1440px. [Evidence description](../evidence/usability/README.md).
+All keys refer to actual screenshots at390/820/1440px in [before](../evidence/usability/before/) and [after](../evidence/usability/after/). S=search, W=workspace-groups (map and independent colors), L=locations (compact list), G=groups, T=trains, R=two-trains, V=saved. For each key the same filename/width exists in both directories. Phone evidence is390px, tablet820px, desktop1440px. [Evidence description](../evidence/usability/README.md).
 
 ## Verification ledger
 
@@ -84,3 +84,5 @@ Stop after verified source publication and hosted CI. Continue the comprehensive
 Initial source14eb419 hosted run50733980355 failed with62/63browser passes: existing full-page axe check reproduced a label-content-name-mismatch. The disclosure said Actions and coordinates while its aria-label said Actions for Ahmedabad. Local reproduction failed identically. The correction includes the visible phrase in its accessible name, updates corresponding interaction steps without removing assertions, makes Added result names match their visible state, and uses visible Load schedule text matching the train action name. Extra axe assertions cover added place results and populated train results. Corrective24case three-engine verification passed; corrected exact-head CI follows. This is a real regression fixed in this cycle, separate from the non-reproduced initial WebKit wait.
 
 The accessible-name fix allowed the existing test to reach its later resize/zoom sequence, exposing a deterministic map crash in Chromium/Firefox (and the same path under WebKit). Trace: removed tile layer _resetView accessed null.getCenter after Fit places. MapView cleanup called tile.off() before tile.remove(); Leaflet1.9.4 Layer._layerAdd registers a once-remove listener that performs map.off(events,this), so removing all listeners first suppressed its internal unsubscription. Cleanup now removes the tile before clearing remaining listeners. This is a lifecycle correction, not a map library or geometry replacement. Existing responsive/accessibility test assertions remain unchanged. Final24case three-engine verification passed after cleanup order correction; populated place/train result axe assertions and refreshed captures also pass.
+
+Corrected source77094315ca193aaaf8cc3188d710ae16a40ac33a is normally pushed/matches remote. Final source verification repeated the affected root/nested static12cases and installed Chrome/Edge8cases after the tile lifecycle correction; all pass. Accessible-name/lifecycle24case report is usability-accessible-names.json. Actual captures were refreshed and reviewed after the semantic correction. Exact hosted run50735257427completed SUCCESS for corrected source77094315. Final documentation-only own tip/CI is verified separately in Git/final response. Stop for owner review; all14defects retain pending owner acceptance.

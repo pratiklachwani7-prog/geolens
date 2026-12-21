@@ -1,6 +1,6 @@
 # GeoLens handover
 
-Current task: targeted usability corrections per owner2026-12-21. Read [UX tracker](ux/USABILITY_CORRECTIONS.md), paired [actual screenshots](evidence/usability/README.md) and learning045. Preserve map/domain/provider/library/history. Local verification passed:91unit+7native,111broad browser cases and final focused checks,12static/8installed. Source publication/exact CI follows; never infer acceptance from tests. Comprehensive redesign awaits Antigravity and owner approval.
+Current task: targeted usability corrections per owner2026-12-21. Read [UX tracker](ux/USABILITY_CORRECTIONS.md), paired [actual screenshots](evidence/usability/README.md) and learning045. Preserve map/domain/provider/library/history. Local verification passed:91unit+7native,111broad browser cases and final focused checks,12static/8installed. Source77094315ca193aaaf8cc3188d710ae16a40ac33a pushed/matched remote and exact hosted50735257427SUCCESS. Corrective24case three-engine suite and refreshed12static/8installed pass. Final documentation-only tip/CI is verified separately in final report; stop for owner review. Never infer acceptance from tests. Comprehensive redesign awaits Antigravity and owner approval.
 
 ## Current real railway client checkpoint
 
