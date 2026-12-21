@@ -11,6 +11,7 @@ type Props = Omit<
   selectedId: string | null;
   onReorder?: (places: Place[]) => void;
   bulkIds?: string[];
+  membershipNames?: Map<string, string>;
 };
 const PAGE_SIZE = 100;
 export function PlaceList({
@@ -18,6 +19,7 @@ export function PlaceList({
   selectedId,
   onReorder,
   bulkIds,
+  membershipNames,
   ...card
 }: Props) {
   const dragging = useRef<string | null>(null);
@@ -68,6 +70,7 @@ export function PlaceList({
             key={place.id}
             {...card}
             checked={bulkIds?.includes(place.id)}
+            memberships={membershipNames?.get(place.id)}
             place={place}
             index={start + index}
             last={start + index === places.length - 1}

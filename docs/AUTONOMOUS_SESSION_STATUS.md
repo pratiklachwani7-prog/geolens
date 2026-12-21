@@ -1,5 +1,7 @@
 # GeoLens continuation checkpoint
 
+Targeted usability cycle active2026-12-21. Owner-approved functional UI fixes supersede prior stop only within this scope. See [UX defect tracker](ux/USABILITY_CORRECTIONS.md). Baseline064ced40 clean/local matched remote. Search/group/navigation/category/compact-row RED loops reached GREEN. Local91Vitest+7native,111broad three-engine cases,18final disclosure cases,3edit/remove cases,3final CSS/theme cases,12static and8installed Chrome/Edge pass. Root/nested builds,lint,format,hygiene and diff checks pass. Publication/exact hosted CI follows; own tip from Git and final engineering report. Comprehensive redesign and owner physical-device/visual approval remain pending. Original15/16, groups7/7, railway7/8; production-source gates unchanged.
+
 ## Real railway verified local checkpoint - 2026-12-21
 
 Owner mandates actual trains; this supersedes the UX-only execution stop for functional railway work. Baseline cb563df clean. Direct no-key Loko adapter and normal real search implemented through existing models/layers/map/library. Live app queries12951/12952/12009/12010/name/invalid observed; canonical ADI→MMCT23matches and BRC→NDLS13matches for2026-12-22, two real schedules8coordinates each/shared8markers, group coexistence, colors/comparison/named-save/exact-ref-reload passed. [Report](REAL_RAILWAY_READINESS.md), [source comparison/owner draft](release/REAL_RAILWAY_PROVIDERS.md), [live evidence](evidence/real-railway-live.json).

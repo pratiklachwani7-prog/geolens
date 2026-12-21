@@ -75,7 +75,7 @@ export function GroupComparison({ workspace }: { workspace: Workspace }) {
     }
   }
   return (
-    <details>
+    <details data-group-comparison>
       <summary>Advanced group comparison</summary>
       <p className="hint">
         Extent-midpoint centers and spherical distances; polygon overlap/union

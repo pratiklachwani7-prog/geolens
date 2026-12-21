@@ -14,6 +14,7 @@ type Props = {
   onRemove: (id: string) => void;
   onToggleBulk?: (id: string) => void;
   checked?: boolean;
+  memberships?: string;
 };
 
 /** Stable callbacks keep large lists from rebuilding every card on map/style updates. */
@@ -30,6 +31,7 @@ export const PlaceCard = memo(function PlaceCard({
   onRemove,
   onToggleBulk,
   checked,
+  memberships,
 }: Props) {
   return (
     <li
@@ -61,50 +63,62 @@ export const PlaceCard = memo(function PlaceCard({
           <span>
             {p.kind} · {p.admin || 'Details unavailable'}
           </span>
-          <small>
-            {p.lat.toFixed(5)}°, {p.lon.toFixed(5)}°
-          </small>
-        </button>
-      </div>
-      <div className="place-actions">
-        <button
-          className="drag-place"
-          data-drag-id={p.id}
-          aria-label={`Drag ${p.name} to reorder`}
-          title="Drag within this page. Move buttons also work with a keyboard."
-        >
-          ⠿
+          {memberships && (
+            <span className="membership-label">Groups: {memberships}</span>
+          )}
         </button>
         <button
-          aria-label={`Move ${p.name} up`}
-          disabled={i === 0}
-          onClick={() => onMove(p.id, -1)}
+          className="secondary"
+          aria-label={`Focus ${p.name}`}
+          onClick={() => onFocus(p.id)}
         >
-          ↑
-        </button>
-        <button
-          aria-label={`Move ${p.name} down`}
-          disabled={last}
-          onClick={() => onMove(p.id, 1)}
-        >
-          ↓
-        </button>
-        <button aria-label={`Focus ${p.name}`} onClick={() => onFocus(p.id)}>
           Focus
         </button>
-        {p.custom && (
-          <button aria-label={`Edit ${p.name}`} onClick={() => onEdit(p)}>
-            Edit
-          </button>
-        )}
-        <button
-          className="remove"
-          aria-label={`Remove ${p.name}`}
-          onClick={() => onRemove(p.id)}
-        >
-          Remove
-        </button>
       </div>
+      <details className="place-more">
+        <summary aria-label={`Actions for ${p.name}`}>
+          Actions and coordinates
+        </summary>
+        <small className="place-coordinates">
+          {p.lat.toFixed(5)}°, {p.lon.toFixed(5)}°
+        </small>
+        <div className="place-actions">
+          <button
+            className="drag-place"
+            data-drag-id={p.id}
+            aria-label={`Drag ${p.name} to reorder`}
+            title="Drag within this page. Move buttons also work with a keyboard."
+          >
+            ⠿
+          </button>
+          <button
+            aria-label={`Move ${p.name} up`}
+            disabled={i === 0}
+            onClick={() => onMove(p.id, -1)}
+          >
+            ↑
+          </button>
+          <button
+            aria-label={`Move ${p.name} down`}
+            disabled={last}
+            onClick={() => onMove(p.id, 1)}
+          >
+            ↓
+          </button>
+          {p.custom && (
+            <button aria-label={`Edit ${p.name}`} onClick={() => onEdit(p)}>
+              Edit
+            </button>
+          )}
+          <button
+            className="remove"
+            aria-label={`Remove ${p.name}`}
+            onClick={() => onRemove(p.id)}
+          >
+            Remove
+          </button>
+        </div>
+      </details>
     </li>
   );
 });

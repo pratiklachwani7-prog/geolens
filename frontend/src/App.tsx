@@ -33,6 +33,7 @@ import { GroupPanel } from './features/groups/GroupPanel';
 import {
   visiblePlaces,
   groupPoints,
+  memberIds,
   geographicalLayers,
 } from './features/groups/groups';
 import { groupExtent } from './features/groups/comparison';
@@ -157,6 +158,11 @@ export default function App() {
     stationChoices([...railData.services, ...next]);
     setRealServices(next);
   };
+  const [inlineSearch, setInlineSearch] = useState(false);
+  const [panelRequest, setPanelRequest] = useState(0);
+  useEffect(() => {
+    if (panelRequest) document.getElementById('place-search')?.focus();
+  }, [panelRequest]);
   const [newGroupId, setNewGroupId] = useState(''),
     [bulkIds, setBulkIds] = useState<string[]>([]),
     [bulkEnabled, setBulkEnabled] = useState(false);
@@ -475,6 +481,16 @@ export default function App() {
       { timeout: 10000, maximumAge: 60000, enableHighAccuracy: false },
     );
   }
+  function openPlaceSearch() {
+    setInlineSearch(true);
+    setSearchFor('places');
+    setTab('search');
+    setEditing(null);
+    setPinMode(false);
+    setCollapsed(false);
+    setPanelRequest((n) => n + 1);
+    navigate('map');
+  }
   const editor = (
     <>
       <label>
@@ -572,6 +588,7 @@ export default function App() {
               search={geocoder}
               bulk={tab === 'bulk'}
               onAdd={add}
+              addedIds={workspace.places.map((p) => p.id)}
             />
           ) : (
             <p role="status">Loading search provider…</p>
@@ -580,12 +597,40 @@ export default function App() {
       )}
     </>
   );
+  const membershipNames = useMemo(() => {
+    const names = new Map<string, string>();
+    for (const group of workspace.groups ?? [])
+      for (const id of memberIds(workspace, group)) {
+        const old = names.get(id);
+        names.set(id, old ? `${old}, ${group.name}` : group.name);
+      }
+    return names;
+  }, [workspace]);
+  const groupControls = (
+    <GroupPanel
+      workspace={workspace}
+      onChange={replace}
+      onSelectGroup={(id) => {
+        setNewGroupId(id);
+        const extent = groupExtent(groupPoints(workspace, id));
+        if (extent)
+          setRequest((r) => ({
+            type: 'bounds',
+            bounds: extent.bounds,
+            token: r.token + 1,
+          }));
+      }}
+    />
+  );
   const placeList = (
     <section className="places-section" aria-labelledby="places-heading">
       <div className="section-heading">
         <h2 id="places-heading">
-          Your places <span className="count">{workspace.places.length}</span>
+          Locations <span className="count">{workspace.places.length}</span>
         </h2>
+        <button className="secondary" onClick={openPlaceSearch}>
+          Add location
+        </button>
         {workspace.places.length > 0 && (
           <button
             className="text-button"
@@ -618,22 +663,6 @@ export default function App() {
               <option value="west">West → East</option>
             </select>
           </label>
-          <PlaceList
-            places={workspace.places}
-            selectedId={workspace.selectedId}
-            color={workspace.settings.markerColor}
-            bulkIds={bulkIds}
-            onToggleBulk={bulkEnabled ? toggleBulk : undefined}
-            onSelect={select}
-            onFocus={focusPlace}
-            onMove={movePlace}
-            onEdit={editPlace}
-            onRemove={removePlace}
-            onReorder={(places) => {
-              setSort('custom');
-              dispatch({ type: 'order', places });
-            }}
-          />
           <GroupAssignment
             workspace={workspace}
             selectedIds={bulkIds.filter((id) =>
@@ -647,6 +676,23 @@ export default function App() {
             }}
             onClear={() => setBulkIds([])}
             onChange={replace}
+          />
+          <PlaceList
+            places={workspace.places}
+            selectedId={workspace.selectedId}
+            color={workspace.settings.markerColor}
+            bulkIds={bulkIds}
+            membershipNames={membershipNames}
+            onToggleBulk={bulkEnabled ? toggleBulk : undefined}
+            onSelect={select}
+            onFocus={focusPlace}
+            onMove={movePlace}
+            onEdit={editPlace}
+            onRemove={removePlace}
+            onReorder={(places) => {
+              setSort('custom');
+              dispatch({ type: 'order', places });
+            }}
           />
         </>
       ) : (
@@ -686,6 +732,7 @@ export default function App() {
         onCollapse={() => setCollapsed((v) => !v)}
         expanded={expanded}
         onExpand={() => setExpanded((v) => !v)}
+        panelRequest={panelRequest}
         map={
           <>
             <div className="map-topbar">
@@ -698,14 +745,7 @@ export default function App() {
                     : 'Your world, connected'}
               </div>
               <div className="map-actions">
-                <button
-                  className="secondary"
-                  onClick={() => {
-                    setSearchFor('places');
-                    navigate('new');
-                    setCollapsed(false);
-                  }}
-                >
+                <button className="secondary" onClick={openPlaceSearch}>
                   Search places
                 </button>
                 <button className="secondary" onClick={() => askMap('reset')}>
@@ -839,21 +879,11 @@ export default function App() {
         {destination === 'home' && (
           <div className="home-view">
             <p className="intro">
-              Collect places. Trace a path.
+              Search places and trains.
               <br />
-              Discover the shape of your world.
+              Manage geographical groups on one map.
             </p>
-            <div className="home-orbit" aria-hidden="true">
-              <svg viewBox="0 0 280 150">
-                <path d="m25 112 70-68 78 57 77-74" />
-                <path className="orbit-area" d="m25 112 70-68 155-17-77 74Z" />
-                <circle cx="25" cy="112" r="9" />
-                <circle cx="95" cy="44" r="9" />
-                <circle cx="173" cy="101" r="9" />
-                <circle className="orbit-selected" cx="250" cy="27" r="11" />
-              </svg>
-              <span>Every place has a relationship.</span>
-            </div>
+
             <button
               className="primary wide"
               onClick={() => {
@@ -899,7 +929,7 @@ export default function App() {
             <div className="overview-card">
               <span>Current workspace</span>
               <strong>
-                {workspace.places.length} places, countless perspectives.
+                {workspace.places.length} places in this workspace.
               </strong>
               <p>Saved locally on this device. No account needed.</p>
               <button className="text-button" onClick={() => navigate('map')}>
@@ -930,6 +960,44 @@ export default function App() {
         )}
         {destination === 'map' && (
           <>
+            <div
+              className="workspace-tools"
+              role="group"
+              aria-label="Workspace tools"
+            >
+              <button
+                className="secondary"
+                aria-expanded={inlineSearch && searchFor === 'places'}
+                onClick={() => {
+                  setInlineSearch((v) => (searchFor === 'places' ? !v : true));
+                  setSearchFor('places');
+                }}
+              >
+                Places search
+              </button>
+              <button
+                className="secondary"
+                aria-expanded={inlineSearch && searchFor === 'trains'}
+                onClick={() => {
+                  setInlineSearch((v) => (searchFor === 'trains' ? !v : true));
+                  setSearchFor('trains');
+                }}
+              >
+                Trains
+              </button>
+            </div>
+            {inlineSearch && (
+              <section className="inline-search" aria-label="Workspace search">
+                {editor}
+                <button
+                  className="text-button"
+                  onClick={() => setInlineSearch(false)}
+                >
+                  Close search
+                </button>
+              </section>
+            )}
+            {groupControls}
             {placeList}
             <SpatialInfo
               places={ungroupedPlaces}
@@ -949,6 +1017,12 @@ export default function App() {
               measured={measured}
               onClearMeasurements={() => setMeasured([])}
             />
+            <div className="sidebar-footer workspace-footer">
+              <button className="secondary" onClick={() => navigate('saved')}>
+                Save current workspace
+              </button>
+              <a href="#saved">View saved workspaces</a>
+            </div>
           </>
         )}
         {destination === 'layers' && (
@@ -1004,20 +1078,7 @@ export default function App() {
                 })
               }
             />
-            <GroupPanel
-              workspace={workspace}
-              onChange={replace}
-              onSelectGroup={(id) => {
-                setNewGroupId(id);
-                const extent = groupExtent(groupPoints(workspace, id));
-                if (extent)
-                  setRequest((r) => ({
-                    type: 'bounds',
-                    bounds: extent.bounds,
-                    token: r.token + 1,
-                  }));
-              }}
-            />
+            {groupControls}
             <div className="sidebar-footer">
               <span>Local preferences · no account</span>
               <button

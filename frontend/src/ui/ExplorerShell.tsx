@@ -55,6 +55,7 @@ export function ExplorerShell({
   onCollapse,
   expanded,
   onExpand,
+  panelRequest = 0,
 }: {
   destination: Destination;
   navigate: (d: Destination) => void;
@@ -66,8 +67,21 @@ export function ExplorerShell({
   onCollapse: () => void;
   expanded: boolean;
   onExpand: () => void;
+  panelRequest?: number;
 }) {
-  const [sheet, setSheet] = useState<'peek' | 'medium' | 'expanded'>('medium');
+  type Sheet = 'peek' | 'medium' | 'expanded';
+  const [sheetState, updateSheet] = useState<{ size: Sheet; request: number }>({
+    size: 'medium',
+    request: panelRequest,
+  });
+  const sheet: Sheet =
+    sheetState.request === panelRequest ? sheetState.size : 'medium';
+  function setSheet(next: Sheet | ((old: Sheet) => Sheet)) {
+    updateSheet({
+      size: typeof next === 'function' ? next(sheet) : next,
+      request: panelRequest,
+    });
+  }
   const drag = useRef<number | null>(null);
   return (
     <div
@@ -101,9 +115,6 @@ export function ExplorerShell({
             GeoLens<span className="brand-dot">.</span>
           </span>
         </a>
-        <span className="header-title">
-          A little perspective changes everything.
-        </span>
         <span className="local-status">
           <i aria-hidden="true" />
           On this device{' '}
@@ -206,11 +217,11 @@ export function ExplorerShell({
               <h1>
                 {
                   {
-                    home: 'A new point of view.',
+                    home: 'GeoLens workspace',
                     map: 'Your places.',
-                    new: 'Find your next place.',
-                    layers: 'Make it your map.',
-                    saved: 'Keep exploring.',
+                    new: 'Search and add',
+                    layers: 'Layers and settings',
+                    saved: 'Saved workspaces',
                   }[destination]
                 }
               </h1>

@@ -72,7 +72,11 @@ export function normalizePhoton(data: unknown): Place[] {
       name,
       lat,
       lon,
-      kind: string(p.osm_value, 100) || string(p.type, 100) || 'place',
+      kind:
+        p.osm_key === 'railway' &&
+        ['station', 'halt'].includes(String(p.osm_value))
+          ? `railway_${p.osm_value}`
+          : string(p.osm_value, 100) || string(p.type, 100) || 'place',
       admin: [p.street, p.city, p.district, p.state, p.country]
         .filter((v): v is string => typeof v === 'string' && v !== name)
         .map((v) => v.slice(0, 250))

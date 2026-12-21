@@ -1,5 +1,7 @@
 # Reusable architecture boundaries for UX redesign
 
+Targeted usability cycle reuses the existing editor, GroupPanel, RailwayPanel and WorkspacePanel without replacing domain mathematics, Leaflet or persistence. Photon station labels now require an explicit railway category before saying Railway station. CSS and presentation changes are temporary corrections; see [tracker](USABILITY_CORRECTIONS.md).
+
 Real-data continuation adds railway/lokoProvider.ts and RealRailwaySearch.tsx to the provider/presentation boundaries, feeding the same normalized service/map/library seams. Optional ref date/retrieval metadata and source/content-version matching are now compatibility contracts; external-provider fixtures block workers while separate PWA tests retain lifecycle coverage. No Leaflet/backend/model rebuild or broader redesign. [Current evidence](../REAL_RAILWAY_READINESS.md).
 
 2026-12-20, documentation audit of61b4e6c. Keep React/TypeScript/Vite/Leaflet and existing data/provider/library architecture. No refactor/migration is implemented here. [ADR001](../adr/001-lightweight-spatial-workspace.md), [ADR002](../adr/002-frontend-isolation.md), [ADR003](../adr/003-independent-geographical-layers.md), [feature inventory](FEATURE_INVENTORY.md).

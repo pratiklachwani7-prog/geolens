@@ -1,5 +1,7 @@
 # GeoLens V2.6 — UX architecture and frontend redesign preparation
 
+Targeted correction amendment2026-12-21: owner separately authorizes functional usability/responsive fixes in [UX-001–014 tracker](ux/USABILITY_CORRECTIONS.md). This does not complete future comprehensive redesign milestones, Antigravity review or owner acceptance. The temporary shared map editor and compact components preserve existing domain/provider/library architecture.
+
 Documentation-only preparation from the [verified V2.5 checkpoint](V25_CHECKPOINT.md). Runtime/business logic and previously verified data/models/tests are preserved. Current frontend is **REJECTED / CHANGES_REQUESTED**. This preparation approves no layout, palette, spacing system, navigation or frontend implementation.
 
 ## Deliverables and scope

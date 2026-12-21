@@ -1,5 +1,7 @@
 # GeoLens learning handbook
 
+Targeted usability corrections add [GL-LEARN-045 CSS cascade, component variants, information architecture, responsive sizing and actual browser visual evidence](docs/learning/045-usability-cascade-layout.md). Connected to the implemented search/workspace/group changes and deterministic regressions. Used, not owner-studied; all prior IDs and checkboxes preserved.
+
 Real railway continuation adds [GL-LEARN-044 real API contracts, canonical enquiry, content-version references, throttling/cancellation and source evidence](docs/learning/044-real-railway-provider.md). Actual adapter/UI/model/test paths and limits are documented; no new package/backend or owner study completion. Preserve001–043and all checkboxes.
 
 V2.6 preparation adds [GL-LEARN-043 UX architecture, task journeys, discoverability and design-to-code boundaries](docs/learning/043-ux-architecture-preparation.md). Used for documentation/inventory only; no new frontend design implemented or approved. Antigravity research is awaited. Existing001–042and all owner study checkboxes remain unchanged.

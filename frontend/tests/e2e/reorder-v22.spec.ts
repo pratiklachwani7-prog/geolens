@@ -7,6 +7,7 @@ test('pointer reordering and keyboard move buttons preserve original-order recov
   await page.route('https://photon.komoot.io/**', (r) => r.abort());
   await page.goto('/');
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
+  await page.getByLabel('Actions for Ahmedabad', { exact: true }).click();
   const handle = page.getByRole('button', {
     name: 'Drag Ahmedabad to reorder',
     exact: true,

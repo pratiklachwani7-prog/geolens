@@ -7,10 +7,12 @@ export function SearchPanel({
   search,
   bulk,
   onAdd,
+  addedIds = [],
 }: {
   search: ReturnType<typeof createGeocoder>;
   bulk: boolean;
   onAdd: (place: Place) => boolean;
+  addedIds?: string[];
 }) {
   const [query, setQuery] = useState(''),
     [results, setResults] = useState<Place[]>([]),
@@ -135,6 +137,19 @@ export function SearchPanel({
             autoComplete="off"
           />
           <button
+            className="secondary clear-search"
+            type="button"
+            aria-label="Clear place search"
+            disabled={!query}
+            onClick={() => {
+              invalidate();
+              setQuery('');
+              document.getElementById('place-search')?.focus();
+            }}
+          >
+            Clear
+          </button>
+          <button
             className="primary"
             disabled={loading || !query.trim()}
             type="submit"
@@ -177,24 +192,29 @@ export function SearchPanel({
       <ul className="results">
         {results.map((p) => (
           <li key={p.id}>
+            <div className="result-copy">
+              <strong>{p.name}</strong>
+              <span>{placeKind(p.kind)}</span>
+              <span>{p.admin || 'Administrative details unavailable'}</span>
+              <details>
+                <summary>Coordinates</summary>
+                <small>
+                  {p.lat.toFixed(4)}, {p.lon.toFixed(4)}
+                </small>
+              </details>
+            </div>
             <button
+              className="secondary result-action"
+              disabled={addedIds.includes(p.id)}
               onClick={() => {
                 if (onAdd(p)) {
-                  setResults([]);
                   if (bulk && queue.length) advance();
                   else setStatus(`${p.name} added.`);
                 } else setStatus('This location is already in your workspace.');
               }}
               aria-label={`Add ${p.name}, ${p.admin}`}
             >
-              <strong>{p.name}</strong>
-              <span>{p.admin || 'Administrative details unavailable'}</span>
-              <small>
-                {p.kind} · {p.lat.toFixed(4)}, {p.lon.toFixed(4)}
-              </small>
-              <span className="result-add" aria-hidden="true">
-                +
-              </span>
+              {addedIds.includes(p.id) ? 'Added' : 'Add'}
             </button>
           </li>
         ))}
@@ -205,5 +225,26 @@ export function SearchPanel({
         </button>
       )}
     </div>
+  );
+}
+
+/** Presentation labels preserve the provider entity and raw fallback category. */
+function placeKind(kind: string) {
+  const labels: Record<string, string> = {
+    administrative: 'Administrative area',
+    station: 'Station',
+    halt: 'Halt',
+    railway_station: 'Railway station',
+    railway_halt: 'Railway halt',
+    town: 'Town',
+    city: 'City',
+    village: 'Village',
+    country: 'Country',
+    state: 'State',
+    custom: 'Custom location',
+  };
+  return (
+    labels[kind] ??
+    kind.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase())
   );
 }

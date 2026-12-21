@@ -112,16 +112,21 @@ export function RealRailwaySearch({
   }
   return (
     <section aria-label="Real Indian railway search">
-      <p>
+      <p className="hint">
         Real schedules via{' '}
         <a href="https://loko.devh.in/docs" target="_blank" rel="noreferrer">
           Loko
         </a>
-        . Requests go directly to Loko only on your actions. No booking or live
-        tracking. Provider refresh/validity and upstream provenance are not
-        supplied; verify before travel. L1stations/L2straight connections are
-        not tracks.
+        . Requests go directly to Loko only on your actions. L1 station markers
+        / L2 straight connections are not tracks.
       </p>
+      <details className="provider-details">
+        <summary>Source information and travel limits</summary>
+        <p className="hint">
+          No booking or live tracking. Provider refresh, schedule validity and
+          upstream provenance are not supplied. Verify operation before travel.
+        </p>
+      </details>
       <label>
         Real train search method
         <select
@@ -273,12 +278,18 @@ export function RealRailwaySearch({
       <ul className="rail-search-results">
         {options.map((option, i) => (
           <li key={option.number + ':' + i}>
+            <div className="result-copy">
+              <strong>
+                {option.number} · {option.name}
+              </strong>
+            </div>
             <button
               className="secondary"
+              aria-label={`Load schedule ${option.name} ${option.number}`}
               disabled={busy || option.runsOnDate === false}
               onClick={() => load(option)}
             >
-              Load schedule {option.name} {option.number}
+              Select
             </button>
             {option.fromCode && (
               <p>

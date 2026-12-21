@@ -1,6 +1,30 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createGeocoder, readConfig } from '../src/providers/photon.ts';
+import {
+  createGeocoder,
+  readConfig,
+  normalizePhoton,
+} from '../src/providers/photon.ts';
+
+test('railway category requires explicit provider evidence rather than any station name', () => {
+  const data = {
+    type: 'FeatureCollection',
+    features: ['railway', 'aerialway'].map((key, i) => ({
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [74.25, 22.83] },
+      properties: {
+        osm_type: 'N',
+        osm_id: 900 + i,
+        name: 'Dahod',
+        osm_key: key,
+        osm_value: 'station',
+      },
+    })),
+  };
+  const places = normalizePhoton(data);
+  assert.equal(places[0].kind, 'railway_station');
+  assert.equal(places[1].kind, 'station');
+});
 
 test('Photon normalizes candidates, caches repeated queries and rejects malformed/rate-limited requests', async () => {
   let calls = 0,

@@ -51,9 +51,25 @@ export function GroupPanel({
     }
   }
   return (
-    <details className="appearance">
+    <details className="appearance group-controls">
       <summary>Location groups</summary>
       <div className="appearance-body">
+        <button
+          className="secondary"
+          disabled={(workspace.groups?.length ?? 0) < 2}
+          onClick={(e) => {
+            const comparison = e.currentTarget
+              .closest('.group-controls')
+              ?.querySelector<HTMLDetailsElement>('[data-group-comparison]');
+            if (comparison) {
+              comparison.open = true;
+              comparison.scrollIntoView({ block: 'start' });
+              comparison.querySelector('summary')?.focus();
+            }
+          }}
+        >
+          Compare groups
+        </button>
         <p className="hint">
           Groups have independent geometry. Additive memberships can share a
           place; the single-place selector moves it. Hidden groups stay saved;

@@ -1,5 +1,7 @@
 # Groups and fictional railway explorer — functional guide
 
+Targeted usability update: Maps offers Places search and Trains directly; Add location opens the shared editor without leaving the active map. Location actions and coordinates are available through each row disclosure, with Focus directly available. Group assignment and group controls precede long lists. Save/view actions at the workspace footer open the existing Saved library. New pin and Layers access remain compatible. [Correction report](ux/USABILITY_CORRECTIONS.md).
+
 Real railway update2026-12-21: New pin→Trains now defaults to real Loko enquiry. Search number/name or explicitly find/select station codes plus date, load the desired schedule, review actual range/nearby alternatives, then Add real journey. Saved references include optional date/retrieval metadata; reload each deliberately and review a changed version. The fictional workflow below now requires explicit demo opt-in. [Current evidence/source limits](REAL_RAILWAY_READINESS.md); no live running/booking/verified tracks or automatic fictional fallback.
 
 This documents the approved functional extension, not owner design acceptance. The current frontend was rejected; final redesign awaits Antigravity analysis. Use a disposable browser profile or exported backup for experiments. All workspaces are browser-local and unencrypted.

@@ -1,5 +1,7 @@
 # Multi-group and railway feature tracker
 
+Targeted usability correction cycle changes presentation/access only. Group7/7 and railway7/8 remain; RAIL-M1production source acceptance blocked. [Separate UX tracker](ux/USABILITY_CORRECTIONS.md).
+
 Real railway update2026-12-21: [working real enquiry/visualization evidence](REAL_RAILWAY_READINESS.md) extends M2–M7through the same engine. Loko client permission is established, but M1full production-source provenance/refresh/validity acceptance remains blocked. No source/API success automatically changes original15/16/M12. Foundation count remains7/8; group7/7 unchanged.
 
 Original [sixteen milestones](MILESTONES.md):15complete, M12production railway BLOCKED. New feature milestones below are additional engineering scope, never a changed denominator. Owner rejects current aesthetics; [UAT tracker](UAT_ACCEPTANCE.md) retains personal/device acceptance separately. Antigravity redesign deferred until supplied. [Plan](plans/MULTILAYER_EXECUTION.md), [ADR](adr/003-independent-geographical-layers.md).
