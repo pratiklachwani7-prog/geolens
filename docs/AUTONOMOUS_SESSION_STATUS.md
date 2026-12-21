@@ -6,7 +6,7 @@ Owner mandates actual trains; this supersedes the UX-only execution stop for fun
 
 Final159case functional run completed155pass/4expected PWA skips/0fail/0flaky.91Vitest+6native,12static/8installed Chrome-Edge,root/nested builds,lint/format/audit0and bounded docs checks pass. Prior21real-provider cases pass after isolated-worker fixture fix; initial WebKit fixture escape and malformed-station crash were reproduced/fixed, reports retained. No provider polling, API key/backend, dataset download or synthetic fallback. Source retrieval metadata is preserved separately from schedule validity. Original15/16/M12blocked and railway7/8/RAIL-M1blocked remain until production provenance/refresh criteria are resolved; real client works but those facts are not fabricated. Track geometryL3/L4not enabled.
 
-Next: reviewed normal feature commit/push/exact CI and publication checkpoint. Owned preview stopped; no test/browser process remains. No public deployment/native UI/redesign/paid resource. Then owner supplies source clarification response or the separately awaited Antigravity analysis. Dated V2.5/V2.6 status below is historical.
+Source419ce84normally pushed/matched remote; exact hosted run50676009037success,91unit+6native/57Chromium/4static plus required gates. Final documentation checkpoint follows; own SHA/latest exact CI verified in final response. Next: stop for provider production-source clarification or separately supplied UX research/prototype review. Owned preview stopped; no test/browser process remains. No public deployment/native UI/redesign/paid resource. Then owner supplies source clarification response or the separately awaited Antigravity analysis. Dated V2.5/V2.6 status below is historical.
 
 ## V2.5 confirmed / V2.6 preparation checkpoint
 

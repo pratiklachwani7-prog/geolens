@@ -1,0 +1,9 @@
+# Real railway source publication evidence
+
+2026-12-21Asia/Calcutta. Existing public [pratiklachwani7-prog/geolens](https://github.com/pratiklachwani7-prog/geolens), origin HTTPS/main unchanged. No repository creation/visibility change, history rewrite, forced push, release/package or public application deployment.
+
+Baseline cb563df11672674aa642da408ca9e539310833b7was clean and synchronized. Fetch before commit returned0/0divergence; ancestry checks preserved ba41c5c and owner ce670ea. Meaningful feature commit **419ce84ddfcef7b221422211c39793bfad5ce9a0**, `feat(railway): integrate real Loko enquiry with scheduled journey layers`, normally pushed main→main. Actual remote ref returned that exact SHA; working tree clean after source push.
+
+Exact hosted [run50676009037](https://github.com/pratiklachwani7-prog/geolens/actions/runs/50676009037) completed success for exact419ce84ddfcef7b221422211c39793bfad5ce9a0. Hosted logs confirm91Vitest/17files+6native,57complete default Chromium cases and4static cases; required install/types/lint/format/Python geometry/root+nested builds/audit0/artifact steps passed. Local evidence:91unit+6native,155functional passes/4expected PWA skips/0failures,12static/8installed, types/root+nested builds/lint/format/audit0and95Markdown/common-token/local-link/diff checks. Live real-client observations remain separate from deterministic hosted API fixtures.
+
+The final documentation checkpoint records source CI after actual completion; its own SHA cannot be embedded within itself. Final response verifies that documentation tip, actual remote main and exact corresponding hosted CI. Original15/16/M12 and RAIL-M1blocked status remains; actual real client operation does not fabricate missing provenance/validity evidence. See [report](../REAL_RAILWAY_READINESS.md) and [owner clarification](../release/REAL_RAILWAY_PROVIDERS.md).

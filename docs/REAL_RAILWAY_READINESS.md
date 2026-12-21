@@ -1,6 +1,6 @@
 # Real Indian railway integration — engineering report
 
-2026-12-21. Baseline cb563df11672674aa642da408ca9e539310833b7, clean main. **Real enquiry implemented and observed through the app; all local verification passed; source publication pending.** Normal Trains search no longer uses fictional services. This does not certify authoritative track geometry, timetable validity or public deployment. [Plan](plans/REAL_RAILWAY_INTEGRATION.md), [provider comparison/clarification draft](release/REAL_RAILWAY_PROVIDERS.md).
+2026-12-21. Baseline cb563df11672674aa642da408ca9e539310833b7, clean main. **Real enquiry implemented and observed through the app; all local verification passed; source pushed and exact hosted CI passed.** Normal Trains search no longer uses fictional services. This does not certify authoritative track geometry, timetable validity or public deployment. [Plan](plans/REAL_RAILWAY_INTEGRATION.md), [provider comparison/clarification draft](release/REAL_RAILWAY_PROVIDERS.md).
 
 ## 1–2. Selected provider and permission/provenance
 
@@ -47,13 +47,13 @@ The approved Loko normalization path is explicit; arbitrary current data remains
 |Root/nested builds | Both final source builds pass; app153.19KB, lazy railway22.88KB, largest vendor218.21KB; unchanged512KiB/80entry shell limits |
 |Static/installed browser | 12static cases pass across3engines;8installed Chrome/Edge cases pass for root/nested CSP and mixed real-adapter fixtures. Chrome159.0.8154.112, Edge159.0.4402.72 |
 |Lint/format/audit/docs | Lint/format pass; audit0; bounded Markdown/local-link/common-token checks pass; final diff review recorded before commit. No dependency/lockfile change |
-|Hosted CI/Git | Existing cb563dfbaseline verified; meaningful feature commit/push/exact-head run follows final checks |
+|Hosted CI/Git | Source419ce84ddfcef7b221422211c39793bfad5ce9a0normally pushed/matched remote; exact run50676009037success,91unit+6native/57Chromium/4static plus required gates. Final documentation checkpoint follows; own tip/remote/CI verified in final response |
 
 TDD seams: loko-provider/loko-layers cover exact IDs, overnight loops, identity/status/size/clock/date/metadata and throttled cancellation. Browser RED→GREEN exposed missing real controls, CSP exclusion and cross-service station acceptance failure. Old synthetic tests were preserved; only the explicit-demo notice assertion moved after demo opt-in to match the new normal mode.
 
 **Fixture-routing incident:** two local WebKit runs each escaped one post-reload fixture POST through service-worker routing and received404for invented train00007. No credentials/PNR/owner data. [Incident record](evidence/real-railway/fixture-routing-incident.json), [initial full report](evidence/real-railway/browser-before-worker-fixture-fix.json). External-provider fixture files now block service workers and assert no controller after reload; separate PWA tests preserve actual worker coverage. This changes the test harness, not production worker policy, and prevents live requests in normal CI. The corrected21case cross-engine run passed.
 
-No independent reviewer claimed. Final diff/history/secret-pattern/Markdown/local-link checks and exact publication evidence are recorded after observation. Prior generated fixture updates are retained separately before historical filenames are restored; no owner screenshot or unchanged benchmark improvement is invented.
+No independent reviewer claimed. Final diff/history/common-secret-pattern/Markdown/local-link checks passed; [actual source publication](evidence/real-railway-publication.md) records the exact observed commit/run. Prior generated fixture updates are retained separately before historical filenames are restored; no owner screenshot or unchanged benchmark improvement is invented.
 
 ## 12–15. Milestones, remaining blockers and owner action
 
