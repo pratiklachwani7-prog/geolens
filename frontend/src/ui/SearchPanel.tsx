@@ -2,26 +2,43 @@ import { useEffect, useRef, useState } from 'react';
 import type { Place } from '../domain/types';
 import { parseBulk } from '../domain/workspace';
 import type { createGeocoder } from '../providers/photon';
+export type SearchDraft = { query: string; paste: string; split: boolean };
 
 export function SearchPanel({
   search,
   bulk,
   onAdd,
   addedIds = [],
+  draft,
+  onDraftChange,
 }: {
   search: ReturnType<typeof createGeocoder>;
   bulk: boolean;
   onAdd: (place: Place) => boolean;
   addedIds?: string[];
+  draft?: SearchDraft;
+  onDraftChange?: (change: Partial<SearchDraft>) => void;
 }) {
-  const [query, setQuery] = useState(''),
+  const [query, updateQuery] = useState(draft?.query ?? ''),
     [results, setResults] = useState<Place[]>([]),
     [status, setStatus] = useState(''),
     [loading, setLoading] = useState(false);
-  const [paste, setPaste] = useState(''),
-    [split, setSplit] = useState(false),
+  const [paste, updatePaste] = useState(draft?.paste ?? ''),
+    [split, updateSplit] = useState(draft?.split ?? false),
     [queue, setQueue] = useState<string[]>([]),
     [index, setIndex] = useState(0);
+  function setQuery(value: string) {
+    updateQuery(value);
+    onDraftChange?.({ query: value });
+  }
+  function setPaste(value: string) {
+    updatePaste(value);
+    onDraftChange?.({ paste: value });
+  }
+  function setSplit(value: boolean) {
+    updateSplit(value);
+    onDraftChange?.({ split: value });
+  }
   const controller = useRef<AbortController | null>(null),
     version = useRef(0);
   useEffect(

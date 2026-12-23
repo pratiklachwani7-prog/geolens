@@ -1,3 +1,5 @@
+import { openMapActions } from '../task-navigation';
+import { openTask } from '../task-navigation';
 import { test, expect } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
@@ -15,11 +17,12 @@ test('map search reopens a minimized sheet in search mode after using coordinate
   await page.getByRole('button', { name: 'Coordinates', exact: true }).click();
   await page
     .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name: 'Maps', exact: true })
+    .getByRole('link', { name: 'Workspace', exact: true })
     .click();
   await page
     .getByRole('button', { name: 'Minimize details sheet', exact: true })
     .click();
+  await openMapActions(page);
   await page
     .getByRole('button', { name: 'Search places', exact: true })
     .click();
@@ -68,7 +71,9 @@ test('compact location rows reveal coordinates and management actions on request
   await expect(
     row.getByRole('button', { name: 'Remove Ahmedabad', exact: true }),
   ).not.toBeVisible();
-  await row.getByText('Actions and coordinates', { exact: true }).click();
+  await row
+    .getByLabel('Actions and coordinates for Ahmedabad', { exact: true })
+    .click();
   await expect(
     row.getByRole('button', { name: 'Remove Ahmedabad', exact: true }),
   ).toBeVisible();
@@ -104,11 +109,9 @@ test('long provider names wrap, clear returns focus and keyboard search works in
   await page.setViewportSize({ width: 320, height: 700 });
   for (const theme of ['light', 'dark']) {
     await page.goto('/#layers');
+    await openTask(page, 'Settings');
     await page.getByLabel('App theme').selectOption(theme);
-    await page
-      .getByRole('navigation', { name: 'Main navigation' })
-      .getByRole('link', { name: 'New pin', exact: true })
-      .click();
+    await openTask(page, 'Search');
     await page
       .getByLabel('Search for a place', { exact: true })
       .fill('Long place');
@@ -170,7 +173,7 @@ test('group assignment is reachable before a long location list', async ({
     .click();
   await expect(list.locator('.membership-label')).toHaveCount(5);
   await expect(
-    page.getByText('Location groups', { exact: true }),
+    page.getByRole('button', { name: 'Manage groups and layers', exact: true }),
   ).toBeVisible();
   await page
     .getByRole('button', { name: 'Save current workspace', exact: true })
@@ -188,7 +191,7 @@ test('search rows separate metadata and actions; add repeatedly inside the map',
     .getByRole('button', { name: 'Search', exact: true })
     .click();
   await expect(page.locator('.results li')).toHaveCount(3);
-  const folder = '../docs/evidence/usability';
+  const folder = '../docs/evidence/redesign/usability';
   mkdirSync(folder, { recursive: true });
   if (process.env.UI_BEFORE) {
     for (const width of [390, 820, 1440]) {
@@ -223,7 +226,7 @@ test('search rows separate metadata and actions; add repeatedly inside the map',
     (await new AxeBuilder({ page }).include('.search-panel').analyze())
       .violations,
   ).toEqual([]);
-  await expect(page).toHaveURL(/#map$/);
+  await expect(page).toHaveURL(/#new$/);
   for (const width of [
     320, 360, 390, 430, 600, 768, 820, 1024, 1280, 1440, 1920, 677,
   ]) {

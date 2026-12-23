@@ -4,7 +4,7 @@ import { initialWorkspace } from '../../src/domain/workspace';
 async function maps(page: Page) {
   await page
     .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name: 'Maps', exact: true })
+    .getByRole('link', { name: 'Workspace', exact: true })
     .click();
 }
 
@@ -96,3 +96,5 @@ test('measurement tables render only when requested and close without retaining 
     .click();
   await expect(page.getByRole('table', { includeHidden: true })).toHaveCount(0);
 });
+
+test.use({ serviceWorkers: 'block' });

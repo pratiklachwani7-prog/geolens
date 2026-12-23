@@ -47,4 +47,5 @@ jobs:
             docs/evidence/*.json
             docs/evidence/v21/
             docs/evidence/multilayer/
+            docs/evidence/redesign/
           retention-days: 7

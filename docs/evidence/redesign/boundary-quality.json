@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "counts": {
+    "features": 36,
+    "polygons": 47,
+    "rings": 47,
+    "holes": 0,
+    "vertices": 4645,
+    "maxRingVertices": 326,
+    "segmentPairs": 426921,
+    "catalogBoundsChecked": 36
+  },
+  "issues": [],
+  "limits": {
+    "vertices": 10000,
+    "ringVertices": 1000,
+    "rings": 200,
+    "features": 100,
+    "segmentPairs": 2000000,
+    "inputBytes": 2000000
+  },
+  "method": "Bounded planar lon/lat checks with 1e-10 degree-based orientation tolerance; catalog extrema tolerance 1e-6 degrees.",
+  "limitations": [
+    "Not full OGC validity, exact robust predicates, geodesic topology or legal/SOI conformity certification.",
+    "No cross-feature seam/overlap or authoritative territorial comparison; component point touches permitted.",
+    "No reprojection/repair/simplification; source and catalog are read only."
+  ],
+  "asset": "frontend/public/data/india-adm1.geojson",
+  "bytes": 109158,
+  "sha256": "6b06f45221ae0f7fef7edb2d054652b6bc1652c131dc0749a7bc03c9b1b81824"
+}

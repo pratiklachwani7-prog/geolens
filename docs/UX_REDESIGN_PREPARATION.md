@@ -1,5 +1,7 @@
 # GeoLens V2.6 — UX architecture and frontend redesign preparation
 
+Superseded preparation checkpoint2026-12-23: the owner supplied the required KB location and explicitly authorizes full creative redesign/internal selection/implementation. [Current UX-M0–M11 ledger](design/redesign/EXECUTION.md) supersedes the older milestone meanings and research/approval stops below. Current implementation and verification: [readiness](REDESIGN_READINESS.md). Owner CHANGES_REQUESTED and actual device acceptance are unchanged; do not reset the historical feedback rows.
+
 Targeted correction amendment2026-12-21: owner separately authorizes functional usability/responsive fixes in [UX-001–014 tracker](ux/USABILITY_CORRECTIONS.md). This does not complete future comprehensive redesign milestones, Antigravity review or owner acceptance. The temporary shared map editor and compact components preserve existing domain/provider/library architecture.
 
 Documentation-only preparation from the [verified V2.5 checkpoint](V25_CHECKPOINT.md). Runtime/business logic and previously verified data/models/tests are preserved. Current frontend is **REJECTED / CHANGES_REQUESTED**. This preparation approves no layout, palette, spacing system, navigation or frontend implementation.

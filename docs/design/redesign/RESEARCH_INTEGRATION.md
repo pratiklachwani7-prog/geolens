@@ -35,6 +35,20 @@ Source shorthand: IC=02_RESEARCH_SYNTHESIS/INSIGHT_CATALOG.md; PL=03_UI_UX_KNOWL
 - Full-screen mapping needs a bounded, resize-aware canvas and independently scrollable controls; dynamic viewport guidance is adapted to this task, with zoom/short-landscape reflow tests rather than claiming viewport units solve virtual keyboards (CT8).
 - Reference ratio/spacing suggestions are design heuristics, not physical-device or perceptual-performance certification. No gated prompt/item is invented.
 
-## Verification record
+## Implemented source mapping
+
+| Decision / source | Concrete implementation | Verification seam |
+|---|---|---|
+| INS-03/12/22/36, PAT-02/06/10/18 | ExplorerShell three destinations/global Search/Settings; App composition; workbench.css rails and responsive layouts; no marketing Home | redesign-shell, navigation-v21, actual visual-v21 task captures |
+| INS-04/05/21/23, PAT-03/10 | Separate phone map/pane rows; explicit sheet controls; dynamic viewport/safe-area styles; labelled phone Search | phone non-overlap, viewport-flow200%text/continuous resize, short landscape and static workflows |
+| INS-07/09, PAT-04/05 | styles.css semantic pine/mineral roles, MapView.appTheme local context, independent saved data colors, readable notification surface | dark full-page axe and actual phone/tablet/desktop captures; group color/identity tests |
+| INS-16/18/19/20, PAT-07/08/09 | PlaceCard direct Focus/ellipsis; unchanged explicit SearchPanel Add/errors/cancel; normal-flow storage alerts; Saved current/named/group/file sections | usability, resilience, real-railway, workspaces-v2, redesign-states; existing recovery confirmations retained |
+| INS-24/25/26, PAT-11/12/13 | ExplorerShell per-task scroll refs; App/SearchPanel session drafts; same map/reducer; RailwayPanel.managementOnly in Layers | meaningful lost-query/lost-scroll RED→GREEN, no automatic enquiry, independent train/group/marker identity checks |
+| INS-27/28/29, PAT-14/15 | Existing bounded explicit creation animation retained; frequent controls remain immediate; native details/select and reduced-motion rules | creation-motion, keyboard/non-drag actions, reduced motion and responsive captures |
+| INS-33/35, PAT-19/20 | New cycle-specific evidence folders, exact publication checks, owner guide and ADR004; fixture files block workers, isolated PWA tests exercise actual lifecycle | root/nested static, installed browsers, CI, hygiene and readiness gates; no physical/owner pass inferred |
+
+The spacing/color ratios are adapted heuristics. No unused reference effect, new animation/UI package, speculative backend or native wrapper is added. Exact evidence results are consolidated in [readiness](../../REDESIGN_READINESS.md); the older baseline record below retains its date/scope.
+
+## Baseline verification record
 
 Baseline dfcc4943da84d3b50dd5daff2eb9a982ed1bfe76 matches remote main, clean before branch creation; exact hosted50735845064SUCCESS verified2026-12-23. Fresh build and fixture-domain capture test pass;21screenshots in docs/evidence/redesign/before (7states ×390/820/1440), raw report docs/evidence/redesign-baseline.json. Actual phone search, tablet groups and desktop workspace captures were viewed. No live provider request or native control. Subsequent prototype/design/implementation findings must be added with observed outcomes.

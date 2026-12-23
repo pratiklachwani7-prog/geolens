@@ -1,6 +1,6 @@
 # GL-LEARN-046 — Research-driven product design
 
-Used in the comprehensive redesign preparation; not studied by the owner. Existing learning IDs and unchecked study boxes are preserved. Knowledge source: supplied AI Design Intelligence System V1.0.0, with exact file hashes in docs/design/redesign/knowledge-base-snapshot.json.
+Used in the comprehensive redesign and implementation; not studied by the owner. Existing learning IDs and unchecked study boxes are preserved. Knowledge source: supplied AI Design Intelligence System V1.0.0, with exact file hashes in docs/design/redesign/knowledge-base-snapshot.json.
 
 ## Context before style
 
@@ -30,3 +30,21 @@ Primary sources for implementation verification: [MDN VisualViewport](https://de
 - [ ] Compare the three rendered compositions and explain their task costs.
 - [ ] Inspect prototype iterations and identify the concrete corrections.
 - [ ] Distinguish internal design approval, working-app verification and owner/device acceptance.
+
+## Implementation lessons and debugging
+
+PAT-10/11 became concrete in ExplorerShell: three primary destinations, a labelled search task, secondary Settings and per-task inspector scroll memory. A new browser test first observed240px becoming0after returning from Layers; the ref plus layout-effect restoration made that test GREEN. Another RED showed an unsubmitted query becoming empty after navigation. App now retains a bounded SearchDraft in session memory; SearchPanel still aborts requests and clears result state on unmount. Restoring a draft is not permission to submit it again.
+
+PAT-03 became separate phone map/inspector grid rows. Expanding the inspector changes the map's available size; existing ResizeObserver invalidation keeps Leaflet accurate. The non-overlap browser test checks the map bottom against the pane top. Physical software keyboards remain a separate acceptance problem; CSS dynamic height is not proof of them.
+
+PAT-04/05/07 exposed a real token-alias problem: changing ink to pale text in dark mode also made an old notification background pale while its foreground stayed white. The full-page contrast check caught the1.1ratio. The notification now has a deliberate dark action surface. A fixed storage warning also covered the new header Search; moving it into normal inspector flow preserved its alert and recovery message without blocking navigation. Layout correctness includes failure states, not just the attractive happy path.
+
+Saved now separates actual current-map save, named workspaces, reusable groups and files/backups without changing library semantics. RailwayPanel.managementOnly reuses real layer controls in Layers without rendering an enquiry form. Existing tests retain cancellation, malformed/untrusted data, provider/version, reference-only persistence, quota, race, migration and recovery assertions while navigation steps legitimately change.
+
+The visual-state capture initially hit the provider's intentional1200ms request guard instead of its intended503fixture. The correction advances the fixture browser clock between deliberate queries; it does not weaken the production limit or replace the expected503with a generic assertion. Compare fixture setup failures with actual product failures before editing passing functionality.
+
+Code: frontend/src/ui/ExplorerShell.tsx, ui/SearchPanel.tsx, ui/PlaceCard.tsx, App.tsx, workbench.css, features/railway/RailwayPanel.tsx and features/workspaces/WorkspacePanel.tsx. Tests: e2e/redesign-shell, redesign-states, real-railway, workspaces-v2, visual-v21 and viewport-flow; static PWA lifecycle is isolated from provider-fixture files. [Readiness and limitations](../REDESIGN_READINESS.md).
+
+- [ ] Reproduce a lost draft or scroll position with a browser regression before adding state.
+- [ ] Explain why a display token alias can break a notification in dark mode.
+- [ ] Explain why virtual time belongs in this fixture test while the live request guard stays unchanged.

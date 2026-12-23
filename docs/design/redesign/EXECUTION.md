@@ -40,18 +40,20 @@ This is a presentation critique of actual rendered screenshots, not a claim the 
 | ID | Current deliverable | Status |
 |---|---|---|
 | UX-M0 | Fresh existing frontend audit | COMPLETE scoped baseline audit; owner/device evaluation remains separate |
-| UX-M1 | KB integration | COMPLETE design basis: actual source version,22analyses,IDs,skills,conflicts and hash snapshot; code/evidence mapping continues with implementation |
+| UX-M1 | KB integration | COMPLETE design basis: actual source version,22analyses,IDs,skills,conflicts and hash snapshot; actual code/evidence mapping recorded |
 | UX-M2 | Information architecture | COMPLETE: three alternatives rendered; map-first direction selected internally |
 | UX-M3 | User journeys/placement | COMPLETE design specification and feature-preservation map |
 | UX-M4 | Responsive wireframes | COMPLETE design scope: phone/tablet/desktop composition and input rules |
-| UX-M5 | Design system | COMPLETE candidate definitions; full working-app contrast/state verification follows |
+| UX-M5 | Design system | COMPLETE implemented tokens; working-app contrast/native-control/state verification recorded |
 | UX-M6 | High-fidelity prototypes/internal review | COMPLETE: actual local renders, two iterations, direct critique and internal implementation approval |
-| UX-M7 | Frontend implementation | IN_PROGRESS: first shell browser regression reproduces old five-link navigation (RED); no new owner approval required |
-| UX-M8 | Browser/responsive verification | PENDING |
-| UX-M9 | Visual/performance verification | PENDING |
+| UX-M7 | Frontend implementation | COMPLETE: selected workbench, preserved functional seams and actual regression-driven corrections |
+| UX-M8 | Browser/responsive verification | COMPLETE in automated/local scope; actual devices remain separate |
+| UX-M9 | Visual/performance verification | COMPLETE scoped internal critique, corrective iterations, bounded DOM and local frame/CLS probes; field/device gaps recorded |
 | UX-M10 | Physical-device acceptance | PENDING_OWNER/HARDWARE |
 | UX-M11 | Final owner approval/readiness handover | PENDING_OWNER; source publication is not deployment approval |
 
 ## Resource and publication constraints
 
 Measured about5.0GiB free RAM before fresh build/capture. One browser/test worker; no new heavyweight package. Browser captures intercept all external traffic and block workers, while separate PWA lifecycle tests retain real workers. Preserve all history and initial clean main. No force push, public host provisioning, paid service or native signing/store publishing.
+
+Current verification and source publication are consolidated in [REDESIGN_READINESS](../../REDESIGN_READINESS.md). UX-M0–M9are complete in their stated engineering/design scope; M10physical and M11final owner approval remain pending. No original/group/railway milestone is promoted by this ledger.

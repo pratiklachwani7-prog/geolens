@@ -1,5 +1,7 @@
 # GeoLens V2.4 owner UAT and physical-device guide
 
+Current redesign navigation and owner review are in [REDESIGN_OWNER_ACCEPTANCE.md](REDESIGN_OWNER_ACCEPTANCE.md). It supersedes historical Home/Maps/New pin and Layers-as-settings instructions below. Keep the existing source, host, physical-device and owner gates; current automation is recorded in [readiness](../REDESIGN_READINESS.md).
+
 This extends the existing V2.3 guide in place. The [UAT tracker](../UAT_ACCEPTANCE.md) is authoritative for owner acceptance; [MILESTONES](../MILESTONES.md) remains the separate implementation ledger. Automated tests passed within their scope; **no owner visual or physical-device acceptance has been granted**. Do not redesign before receiving feedback. No native desktop/screen/mouse/keyboard automation is permitted in this cycle.
 
 ## 1. Start on the Windows desktop

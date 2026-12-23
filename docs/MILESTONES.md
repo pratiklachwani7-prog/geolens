@@ -1,5 +1,7 @@
 # GeoLens authoritative V2.3 milestone record
 
+Redesign2026-12-23 changes presentation and its verification, not original milestone definitions/counts:15/16complete; original M12production railway acceptance stays blocked. [Separate UX ledger](design/redesign/EXECUTION.md) and [readiness](REDESIGN_READINESS.md) track the authorized redesign; source publication/automation cannot complete owner/device/provider/SOI gates.
+
 Targeted usability corrections are tracked separately in [UX-001 through UX-014](ux/USABILITY_CORRECTIONS.md). Original15/16 and M12blocked remain unchanged; no owner acceptance implied.
 
 Real railway continuation2026-12-21: [actual client integration](REAL_RAILWAY_READINESS.md) works through Loko for real enquiries/scheduled station visualization. Original15/16and M12BLOCKED remain unchanged because upstream production-source provenance/refresh/effective validity criteria have not been established. Do not treat this as synthetic-only functionality, an authoritative track route or completed production-source acceptance. Earlier milestone evidence retains its dated scope.

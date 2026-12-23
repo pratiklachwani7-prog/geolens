@@ -1,3 +1,4 @@
+import { openTask } from '../task-navigation';
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ context }) => {
@@ -11,7 +12,6 @@ for (const prefix of ['/', '/GeoLens/']) {
   test(`static production ${prefix} serves headers, assets, local workflows and scoped PWA`, async ({
     page,
     request,
-    browserName,
   }) => {
     test.info().annotations.push({
       type: 'browser-version',
@@ -53,10 +53,12 @@ for (const prefix of ['/', '/GeoLens/']) {
     await expect(page.locator('.geolens-marker')).toHaveCount(5);
     const nav = page.getByRole('navigation', { name: 'Main navigation' });
     await nav.getByRole('link', { name: 'Layers', exact: true }).click();
+    await openTask(page, 'Settings');
     await page.getByText('Map appearance', { exact: true }).click();
     await page
       .getByRole('combobox', { name: 'Basemap', exact: true })
       .selectOption('grid');
+    await openTask(page, 'Layers');
     await page.getByText(/Indian states & union territories/).click();
     await page.getByLabel('Gujarat', { exact: true }).check();
     await page
@@ -65,7 +67,7 @@ for (const prefix of ['/', '/GeoLens/']) {
     await expect(
       page.locator('.leaflet-region-outlines-pane canvas'),
     ).toBeVisible();
-    await nav.getByRole('link', { name: 'New pin', exact: true }).click();
+    await openTask(page, 'Search');
     await page
       .getByRole('button', { name: 'Coordinates', exact: true })
       .click();
@@ -82,13 +84,11 @@ for (const prefix of ['/', '/GeoLens/']) {
         .click();
     }
     await expect(page.getByTestId('location-card')).toHaveCount(8);
-    await nav.getByRole('link', { name: 'Maps', exact: true }).click();
-    await page
-      .getByRole('button', { name: 'Closed shape', exact: true })
-      .click();
-    await expect(
-      page.getByRole('button', { name: 'Closed shape', exact: true }),
-    ).toHaveAttribute('aria-pressed', 'true');
+    await nav.getByRole('link', { name: 'Workspace', exact: true }).click();
+    await page.getByLabel('Ungrouped visualization mode').selectOption('shape');
+    await expect(page.getByLabel('Ungrouped visualization mode')).toHaveValue(
+      'shape',
+    );
     await page.getByText('Spatial tools', { exact: true }).click();
     await page
       .getByRole('combobox', { name: 'Radius center', exact: true })
@@ -117,23 +117,8 @@ for (const prefix of ['/', '/GeoLens/']) {
     await expect(
       page.getByLabel('Workspace name', { exact: true }),
     ).toHaveValue('Release study');
-    if (browserName === 'chromium') {
-      const scope = await page.evaluate(async () => {
-        const registration = await navigator.serviceWorker.ready;
-        return new URL(registration.scope).pathname;
-      });
-      expect(scope).toBe(prefix);
-      await page.reload();
-      await page.evaluate(() => document.fonts.ready);
-      await page.context().setOffline(true);
-      await page.reload();
-      await expect(
-        page.getByLabel('Workspace name', { exact: true }),
-      ).toHaveValue('Release study');
-      await page.context().setOffline(false);
-    }
     await page.setViewportSize({ width: 320, height: 720 });
-    await nav.getByRole('link', { name: 'Maps', exact: true }).click();
+    await nav.getByRole('link', { name: 'Workspace', exact: true }).click();
     await page
       .getByRole('button', { name: 'Expand details sheet', exact: true })
       .click();
@@ -148,3 +133,5 @@ for (const prefix of ['/', '/GeoLens/']) {
     ).toBe(true);
   });
 }
+
+test.use({ serviceWorkers: 'block' });

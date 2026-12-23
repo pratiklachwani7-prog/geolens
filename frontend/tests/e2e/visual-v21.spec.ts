@@ -1,3 +1,5 @@
+import { openMapActions } from '../task-navigation';
+import { openTask } from '../task-navigation';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -39,63 +41,56 @@ test('responsive visual matrix exercises every destination with local fixtures',
       320, 360, 375, 390, 414, 430, 600, 768, 820, 1024, 1280, 1366, 1440, 1920,
     ],
     detailed = [320, 390, 430, 768, 1024, 1280, 1440, 1920];
-  mkdirSync('../docs/evidence/v21', { recursive: true });
+  mkdirSync('../docs/evidence/redesign/verification', { recursive: true });
   const results = [];
   for (const width of widths) {
-    await page.setViewportSize({ width, height: width < 760 ? 844 : 1000 });
+    await page.setViewportSize({ width, height: width < 720 ? 844 : 1000 });
     await page.goto('/#map');
+    await openMapActions(page);
     await page.getByRole('button', { name: 'Fit places', exact: true }).click();
     await page.evaluate(() => document.fonts.ready);
-    if (width < 760)
-      await page
-        .getByRole('button', { name: 'Minimize details sheet', exact: true })
-        .click();
-    for (const destination of ['home', 'map', 'new', 'layers', 'saved']) {
-      await page
-        .getByRole('navigation', { name: 'Main navigation' })
-        .getByRole('link', {
-          name: (
-            {
-              home: 'Home',
-              map: 'Maps',
-              new: 'New pin',
-              layers: 'Layers',
-              saved: 'Saved',
-            } as Record<string, string>
-          )[destination],
-          exact: true,
-        })
-        .click();
+    for (const destination of [
+      'Workspace',
+      'Search',
+      'Layers',
+      'Saved',
+      'Settings',
+    ]) {
+      await openTask(page, destination);
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
         `${width}/${destination} overflow`,
       ).toBe(true);
-      if (destination === 'map' && width < 760)
+      if (destination === 'Workspace' && width < 720)
         await expect(page.locator('.sidebar')).toBeVisible();
       else await expect(page.locator('.sidebar-content')).toBeVisible();
       if (detailed.includes(width))
         await page.screenshot({
-          path: `../docs/evidence/v21/${browserName}-${width}-${destination}-light.png`,
+          path: `../docs/evidence/redesign/verification/${browserName}-${width}-${destination}-light.png`,
         });
     }
     results.push({
       width,
-      height: width < 760 ? 844 : 1000,
+      height: width < 720 ? 844 : 1000,
       destinations: 5,
       horizontalOverflow: false,
     });
   }
   for (const width of [390, 768, 1440]) {
-    await page.setViewportSize({ width, height: width < 760 ? 844 : 1000 });
+    await page.setViewportSize({ width, height: width < 720 ? 844 : 1000 });
     await page.goto('/#layers');
+    await openTask(page, 'Settings');
     await page.getByLabel('App theme').selectOption('dark');
-    for (const destination of ['Home', 'Maps', 'New pin', 'Layers', 'Saved']) {
-      await page
-        .getByRole('navigation', { name: 'Main navigation' })
-        .getByRole('link', { name: destination, exact: true })
-        .click();
+    for (const destination of [
+      'Workspace',
+      'Search',
+      'Layers',
+      'Saved',
+      'Settings',
+    ]) {
+      await openTask(page, destination);
       const violations = (
         await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
@@ -103,7 +98,7 @@ test('responsive visual matrix exercises every destination with local fixtures',
       ).violations;
       expect(violations, `${width}/${destination}/dark`).toEqual([]);
       await page.screenshot({
-        path: `../docs/evidence/v21/${browserName}-${width}-${destination.toLowerCase().replace(' ', '-')}-dark.png`,
+        path: `../docs/evidence/redesign/verification/${browserName}-${width}-${destination.toLowerCase().replace(' ', '-')}-dark.png`,
       });
     }
   }
@@ -121,10 +116,10 @@ test('responsive visual matrix exercises every destination with local fixtures',
     ),
   ).toBe(true);
   await page.screenshot({
-    path: `../docs/evidence/v21/${browserName}-landscape.png`,
+    path: `../docs/evidence/redesign/verification/${browserName}-landscape.png`,
   });
   writeFileSync(
-    `../docs/evidence/v21/${browserName}-matrix.json`,
+    `../docs/evidence/redesign/verification/${browserName}-matrix.json`,
     JSON.stringify(
       {
         method:
@@ -138,3 +133,5 @@ test('responsive visual matrix exercises every destination with local fixtures',
     ),
   );
 });
+
+test.use({ serviceWorkers: 'block' });

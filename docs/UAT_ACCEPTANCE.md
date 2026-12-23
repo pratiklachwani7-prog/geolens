@@ -1,5 +1,7 @@
 # GeoLens V2.4 authoritative owner UAT tracker
 
+Current2026-12-23: the comprehensive redesign is implemented and undergoing final automated verification. Use [current owner acceptance guide](release/REDESIGN_OWNER_ACCEPTANCE.md) for exact Workspace/Layers/Saved/Search/Settings labels. Older five-destination instructions and awaiting-research phase below are historical. All owner visual/device acceptance rows remain pending or CHANGES_REQUESTED; no individual row is silently accepted.
+
 Targeted usability fixes authorized2026-12-21 and tracked in [UX corrections](ux/USABILITY_CORRECTIONS.md). Implementation and automated evidence do not change owner CHANGES_REQUESTED or physical-device acceptance. Owner must review corrected search/map/groups/railways/saved flows.
 
 V2.6 supplied actual owner report details UF01–UF14, consolidated in [UX preparation](UX_REDESIGN_PREPARATION.md). Reports cover feature arrangement/complexity/hierarchy, search results/direct-add discoverability, card/spacing/margins/decorative content/appearance, phone/tablet/other-device experience and Saved organization. They are untriaged owner reports, not invented captures or fixed defects. All acceptance rows below remain unchanged/unaccepted.

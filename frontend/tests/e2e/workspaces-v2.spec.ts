@@ -1,3 +1,4 @@
+import { openTask } from '../task-navigation';
 import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
@@ -6,10 +7,7 @@ async function destination(
   page: Page,
   name: 'Saved' | 'Maps' | 'New pin' | 'Layers',
 ) {
-  await page
-    .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name, exact: true })
-    .click();
+  await openTask(page, name);
   if (name === 'Saved') {
     const summary = page.getByText('Saved workspaces & files', { exact: true });
     if (
@@ -417,3 +415,5 @@ test('blocked local storage leaves saved tools usable for session exports', asyn
       .filter({ hasText: 'Recovery could not be stored.' }),
   ).toBeVisible();
 });
+
+test.use({ serviceWorkers: 'block' });

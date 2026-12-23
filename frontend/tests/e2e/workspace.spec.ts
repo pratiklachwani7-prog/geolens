@@ -1,10 +1,8 @@
+import { openTask } from '../task-navigation';
 import { test, expect, type Page } from '@playwright/test';
 
 async function navigate(page: Page, name: 'New pin' | 'Maps') {
-  await page
-    .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name, exact: true })
-    .click();
+  await openTask(page, name);
 }
 
 test.beforeEach(async ({ page }) => {
@@ -61,16 +59,14 @@ test('user confirms a place, adds coordinates, selects a mode and restores the w
   await page.getByRole('button', { name: 'Add point', exact: true }).click();
   await expect(page.getByTestId('location-card')).toHaveCount(2);
   await navigate(page, 'Maps');
-  await page
-    .getByRole('button', { name: 'Connected path', exact: true })
-    .click();
+  await page.getByLabel('Ungrouped visualization mode').selectOption('path');
   await expect(page.getByText('Total connected path')).toBeVisible();
   await expect(page.locator('.geolens-marker')).toHaveCount(2);
   await page.reload();
   await expect(page.getByTestId('location-card')).toHaveCount(2);
-  await expect(
-    page.getByRole('button', { name: 'Connected path', exact: true }),
-  ).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByLabel('Ungrouped visualization mode')).toHaveValue(
+    'path',
+  );
 });
 
 test('saves a new point before immediate navigation', async ({ page }) => {
@@ -88,3 +84,5 @@ test('saves a new point before immediate navigation', async ({ page }) => {
   await page.reload();
   await expect(page.getByTestId('location-card')).toHaveCount(1);
 });
+
+test.use({ serviceWorkers: 'block' });

@@ -1,3 +1,4 @@
+import { openTask } from '../task-navigation';
 import { test, expect } from '@playwright/test';
 
 test('continuous resizing, larger text and sheet keyboard controls keep primary actions reachable', async ({
@@ -46,10 +47,7 @@ test('continuous resizing, larger text and sheet keyboard controls keep primary 
   );
   await page.keyboard.press('ArrowDown');
   await expect(page.locator('.sidebar')).toHaveAttribute('data-sheet', 'peek');
-  await page
-    .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name: 'New pin', exact: true })
-    .click();
+  await openTask(page, 'Search');
   await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
   await page.getByRole('button', { name: 'Coordinates', exact: true }).click();
   await page.getByLabel('Point name').fill('Large text point');
@@ -80,3 +78,5 @@ test('continuous resizing, larger text and sheet keyboard controls keep primary 
     JSON.stringify(overflow),
   ).toBe(true);
 });
+
+test.use({ serviceWorkers: 'block' });

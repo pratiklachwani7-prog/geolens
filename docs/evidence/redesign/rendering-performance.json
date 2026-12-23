@@ -1,0 +1,29 @@
+{
+  "cls": 0,
+  "supported": true,
+  "feedback": [
+    {
+      "target": "Layers",
+      "ms": 35
+    },
+    {
+      "target": "Saved",
+      "ms": 22.899999998509884
+    },
+    {
+      "target": "Workspace",
+      "ms": 27.600000001490116
+    },
+    {
+      "target": "Map actions",
+      "ms": 27.200000001117587
+    }
+  ],
+  "shifts": [],
+  "browser": "160.0.8195.19",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "note": "One local fixture probe; click-to-second-animation-frame includes browser scheduling, not field INP or provider latency. CLS excludes recent-input shifts. Not physical-device certification."
+}

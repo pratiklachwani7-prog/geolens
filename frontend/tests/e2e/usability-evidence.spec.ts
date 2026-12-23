@@ -1,3 +1,4 @@
+import { openTask } from '../task-navigation';
 import { test, expect } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
@@ -98,7 +99,7 @@ test('capture implemented workspace domains with deterministic data', async ({
   }, w);
   const folder = process.env.REDESIGN_BASELINE
     ? '../docs/evidence/redesign/before'
-    : `../docs/evidence/usability/${process.env.UI_BASELINE ? 'before' : 'after'}`;
+    : `../docs/evidence/redesign/usability/${process.env.UI_BASELINE ? 'before' : 'after'}`;
   mkdirSync(folder, { recursive: true });
   async function capture(name: string) {
     for (const width of [390, 820, 1440]) {
@@ -126,7 +127,7 @@ test('capture implemented workspace domains with deterministic data', async ({
       page.getByText('Advanced group comparison', { exact: true }),
     ).toBeFocused();
   }
-  await nav.getByRole('link', { name: 'New pin', exact: true }).click();
+  await openTask(page, 'Search');
   await page.getByLabel('Search for a place', { exact: true }).fill('Dahod');
   await page
     .locator('form')
@@ -169,7 +170,7 @@ test('capture implemented workspace domains with deterministic data', async ({
       .first()
       .click();
   }
-  await nav.getByRole('link', { name: 'Maps', exact: true }).click();
+  await nav.getByRole('link', { name: 'Workspace', exact: true }).click();
   await expect(page.locator('.railway-marker')).toHaveCount(3);
   await capture('two-trains');
   await nav.getByRole('link', { name: 'Saved', exact: true }).click();

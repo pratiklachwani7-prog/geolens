@@ -1,3 +1,4 @@
+import { openTask } from '../task-navigation';
 import { test, expect } from '@playwright/test';
 import { initialWorkspace } from '../../src/domain/workspace';
 import { lokoSchedule } from '../fixtures/loko';
@@ -98,10 +99,7 @@ for (const prefix of ['/', '/GeoLens/'])
     ).toHaveCount(3);
     await expect(page.locator('path[stroke="#147d70"]')).toHaveCount(2);
     await expect(page.locator('path[stroke="#2255aa"]')).toHaveCount(3);
-    await page
-      .getByRole('navigation', { name: 'Main navigation' })
-      .getByRole('link', { name: 'New pin', exact: true })
-      .click();
+    await openTask(page, 'Search');
     await page
       .getByRole('combobox', { name: 'Search for', exact: true })
       .selectOption('trains');

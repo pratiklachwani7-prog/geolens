@@ -1,3 +1,5 @@
+import { openMapActions } from '../task-navigation';
+import { openTask } from '../task-navigation';
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -5,10 +7,7 @@ const tile =
   '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#e7ede1"/></svg>';
 
 async function navigate(page: Page, name: 'New pin' | 'Maps' | 'Layers') {
-  await page
-    .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name, exact: true })
-    .click();
+  await openTask(page, name);
 }
 test.beforeEach(async ({ page }) => {
   await page.route('https://tile.openstreetmap.org/**', (r) =>
@@ -252,7 +251,7 @@ test('country boundaries toggle independently, Gujarat is available and unsuppor
     .click();
   await page.getByRole('button', { name: /Add Queensland/ }).click();
   await expect(page.getByText(/No bundled boundary: Queensland/)).toBeVisible();
-  await navigate(page, 'Layers');
+  await openTask(page, 'Settings');
   await page.getByText('Map appearance', { exact: true }).click();
   await page.getByLabel('Show country boundaries').uncheck();
   await expect(page.getByText(/No bundled boundary: Queensland/)).toHaveCount(
@@ -284,8 +283,8 @@ test('mobile controls, expanded view and populated desktop meet automated access
   await navigate(page, 'New pin');
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
   await page.getByRole('button', { name: 'Dismiss notification' }).click();
-  await page.getByRole('button', { name: 'Convex hull', exact: true }).click();
-  await navigate(page, 'Layers');
+  await page.getByLabel('Ungrouped visualization mode').selectOption('hull');
+  await openTask(page, 'Settings');
   await page.getByText('Map appearance', { exact: true }).click();
   await page
     .getByRole('combobox', { name: 'Basemap', exact: true })
@@ -296,11 +295,9 @@ test('mobile controls, expanded view and populated desktop meet automated access
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await navigate(page, 'Maps');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page
-    .getByRole('heading', { name: 'Your places.', exact: true })
-    .click();
+  await page.getByRole('heading', { name: 'Workspace', exact: true }).click();
   await page.screenshot({
-    path: '../docs/evidence/v21-desktop.png',
+    path: '../docs/evidence/redesign/desktop.png',
     fullPage: true,
   });
   await page.getByRole('button', { name: 'Hide panel', exact: true }).click();
@@ -308,6 +305,7 @@ test('mobile controls, expanded view and populated desktop meet automated access
     page.getByRole('button', { name: 'Show panel', exact: true }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Show panel', exact: true }).click();
+  await openMapActions(page);
   await page.getByRole('button', { name: 'Expand map', exact: true }).click();
   await expect(
     page
@@ -325,6 +323,7 @@ test('mobile controls, expanded view and populated desktop meet automated access
     .getByRole('button', { name: 'Minimize details sheet', exact: true })
     .click();
   await expect(sheet).toHaveAttribute('data-sheet', 'peek');
+  await openMapActions(page);
   await page.getByRole('button', { name: 'Fit places', exact: true }).click();
   expect(
     await page.evaluate(
@@ -332,11 +331,9 @@ test('mobile controls, expanded view and populated desktop meet automated access
     ),
   ).toBe(true);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page
-    .getByRole('heading', { name: 'Your places.', exact: true })
-    .click();
+  await page.getByRole('heading', { name: 'Workspace', exact: true }).click();
   await page.screenshot({
-    path: '../docs/evidence/v21-mobile.png',
+    path: '../docs/evidence/redesign/mobile.png',
     fullPage: true,
   });
 });
@@ -367,6 +364,7 @@ test('dateline fit keeps markers together and camera restoration preserves an ex
   await navigate(page, 'New pin');
   await point(page, 'Fiji', '-17', '179');
   await point(page, 'Samoa', '-14', '-171');
+  await openMapActions(page);
   await page.getByRole('button', { name: 'Fit places', exact: true }).click();
   const bounds = await page
     .getByRole('region', { name: 'Interactive geographical map' })
@@ -450,11 +448,11 @@ test('all modes and appearance toggles synchronize with markers and persist; res
     'Convex hull',
     'Markers only',
   ]) {
-    const control = page.getByRole('button', { name, exact: true });
-    await control.click();
-    await expect(control).toHaveAttribute('aria-pressed', 'true');
+    const control = page.getByLabel('Ungrouped visualization mode');
+    await control.selectOption({ label: name });
+    await expect(control.locator('option:checked')).toHaveText(name);
   }
-  await navigate(page, 'Layers');
+  await openTask(page, 'Settings');
   await page.getByText('Map appearance', { exact: true }).click();
   await page.getByLabel('Show place labels').uncheck();
   await expect(page.locator('.place-label')).toHaveCount(0);
@@ -484,7 +482,7 @@ test('all modes and appearance toggles synchronize with markers and persist; res
     .toBe('#446688');
   await page.reload();
   await expect(page.locator('.geolens-marker')).toHaveCount(0);
-  await navigate(page, 'Layers');
+  await openTask(page, 'Settings');
   await page.getByText('Map appearance', { exact: true }).click();
   await expect(page.getByLabel('Line width', { exact: true })).toHaveValue('6');
   await page
@@ -563,3 +561,5 @@ test('provider configuration is resolved before any default tile or search reque
   await expect(page.getByLabel('Search for a place')).toBeVisible();
   await expect.poll(() => external).toBeGreaterThan(0);
 });
+
+test.use({ serviceWorkers: 'block' });

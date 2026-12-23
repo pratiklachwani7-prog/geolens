@@ -24,6 +24,7 @@ export type MapRequest = {
   token: number;
 };
 type Props = {
+  appTheme?: 'light' | 'dark';
   workspace: Workspace;
   tileUrl: string;
   pinMode: boolean;
@@ -285,9 +286,9 @@ export function MapView(props: Props) {
       L.geoJSON(countries, {
         pane: 'country-context',
         style: {
-          color: '#bcc7e1',
+          color: props.appTheme === 'dark' ? '#486455' : '#b5c5b8',
           weight: 1,
-          fillColor: '#e6ebfd',
+          fillColor: props.appTheme === 'dark' ? '#243e30' : '#f3f6ee',
           fillOpacity: 0.8,
         },
         interactive: false,
@@ -313,7 +314,14 @@ export function MapView(props: Props) {
       group.clearLayers();
       group.remove();
     };
-  }, [ready, countries, places, settings.theme, settings.boundaries]);
+  }, [
+    ready,
+    countries,
+    places,
+    settings.theme,
+    settings.boundaries,
+    props.appTheme,
+  ]);
 
   const markerLayer = useRef<ReturnType<typeof createMarkerLayer> | null>(null);
   useEffect(() => {

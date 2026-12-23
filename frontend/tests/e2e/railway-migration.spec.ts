@@ -45,3 +45,5 @@ test('adding the first railway layer preserves a railway-free raw workspace befo
     ),
   ).toBe(raw);
 });
+
+test.use({ serviceWorkers: 'block' });

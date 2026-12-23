@@ -31,3 +31,43 @@ The production candidate must meet the preserved feature matrix and receive fres
 ## Iteration2 decision
 
 Rerendered with the same fixture content and widths; prototype test passed. Viewed corrected light/dark1440captures: theme control is readable, dark ocean/canvas no longer has the light block, rows are denser and preserve focus targets, settings uses SVG. Phone and tablet captures remain in the prototype evidence set. **APPROVED FOR IMPLEMENTATION, direction A**, with PR-05reserved for actual-app320px/keyboard/scroll verification. This approval is internal design selection only. Production interaction, full accessibility, performance, device and owner acceptance are not inferred.
+
+## Working-app critique and corrections
+
+This is the implementing agent's internal review, not an independent reviewer or owner acceptance. Actual production screenshots and interaction tests supplement the prototype. Original content/390–820–1440viewports match the baseline captures; generated fixtures are labelled and are not owner screenshots.
+
+| ID | Severity / actual evidence | Cause and concrete correction | Retest |
+|---|---|---|---|
+| WR-01 | P1 dark notification contrast1.1; full-page railway axe failure | Old ink alias became pale text and was also used as a background. Explicit dark notification surface | Corrected full Chromium64pass and cross-engine dark axe/rail cases |
+| WR-02 | P1 storage warning intercepted header Search; quota/corrupt-storage tests timed out | Fixed banner covered a new action. Moved alert/recovery into inspector flow | Corrupt/quota/blocked-library journeys GREEN; navigation remains usable |
+| WR-03 | P2 unsubmitted query lost across Layers; new regression RED | SearchPanel unmounted local draft. App retains bounded session draft, not results or request | GREEN, all three engines; no automatic provider request |
+| WR-04 | P2 inspector scroll240→0on task return; regression RED | Shared scroller lacked per-task memory. Ref/layout-effect restoration | GREEN, all three engines |
+| WR-05 | P2 phone Search icon lacked visible label; dense entry choices consumed result height | Visible Search text; taller search pane; inline choice rows; irrelevant group chooser omitted when no groups; tighter form spacing | Actual phone error/loading/results captures viewed;320–1920overflow/200%text/short-landscape checks pass |
+| WR-06 | P1 actual WebKit dark selects had light native surface and pale text despite axe passing | Native control painting differed. Native color-scheme plus explicit closed-control appearance and chevron, retaining native selection | Before image retained in iteration-1; corrected actual dark390image viewed; final12theme/navigation cases pass |
+| WR-07 | P2 WebKit color-picker fallback clipped hex inside44px | Wider bounded field, readable mono value, responsive group form columns | Corrected820group capture viewed, complete hex readable; final9group/capture/resize cases pass |
+| WR-08 | P2 Saved primary save competed with management/file actions | Separate actual Current map summary/save, Named workspaces, reusable groups and Files/backups; no library rewrite |15three-engine saved-file/recovery cases in focused run pass; actual desktop Saved viewed |
+
+## Diagnostic scorecard
+
+Owner KB DESIGN_SCORECARD uses0–4, where3means good with documented gaps. These are internal diagnostic judgments from the cited evidence, not measured owner preference, independent certification or a fabricated perfect score.38/48=79.2%is a communication aid only.
+
+| Dimension | Score | Evidence / remaining gap |
+|---|---|---|
+| Visual hierarchy |3| Map-first three-task shell; long provider/timetable inspections still require scrolling |
+| Typography |3| Figtree roles, readable fields,200%text paths; actual device/font rendering pending |
+| Color coherence |3| Pine/mineral semantic chrome, corrected dark/native controls; user-chosen data colors remain arbitrary |
+| Layout composition |3|352/304pxinspector, useful map, phone non-overlap; owner composition preference pending |
+| Spacing |3| Separator rows, aligned controls, responsive color fields; long heterogeneous metadata still wraps |
+| Components |4| Native semantics and real empty/loading/error/cancel/save/recovery states verified in tested contexts |
+| Responsiveness |3|320–1920, intermediate, landscape and zoom fixtures; physical keyboards/safe areas unverified |
+| Interaction |4| Explicit actions, Back, non-drag controls, retained focus/draft/scroll and stable map identity in tested contexts |
+| Accessibility |3| Automated axe/keyboard/zoom plus actual native-control review; manual assistive technology pending |
+| Performance |3| Bounded1000points/20groups/3trains, retained unrelated geometry; local frame probe only, no field INP/device guarantee |
+| Functional completeness |3| Existing place/group/rail/library/PWA journeys retained; external production source/host acceptance stays blocked |
+| Product identity |3| Original cartographic workbench, restrained chrome, matching original SVG/installed icons; owner taste approval pending |
+
+## PAT-19 hygiene applicability
+
+Primary mobile navigation, logo, actual hash destinations/Back, form feedback, title/meta/favicon, narrow overflow, loading/error/recovery and source disclosures were exercised. No dead href="#", fake success, activity pulse or fabricated statistic is introduced. Contact links, marketing media, copyright-year footer and a mobile hamburger are N/A to this spatial workspace; labelled bottom navigation is its mobile navigation. Unknown hash routes resolve to Workspace; missing static assets return404. A custom public-host404and real host headers/installation remain future host checks. SVG/PNG artwork has explicit sizes; the local CLS probe observed0and an earlier0.001234sample, so no universal CLS=0claim is made.
+
+**Internal decision: APPROVED as the engineering candidate with documented P2/P3 limitations; no unresolved P0/P1 in tested contexts. Public release/owner acceptance remains BLOCKED/PENDING by the separate readiness gates.** Close geography can still produce overlapping labels at wide zoom; Focus/zoom, concise names and the list provide alternatives. Physical touch/keyboard/screen-reader/installation and owner aesthetics remain untested, not approved by this score. See [readiness](../../REDESIGN_READINESS.md) for exact execution/publication evidence and source limitations.

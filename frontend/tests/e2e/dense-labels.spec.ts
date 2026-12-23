@@ -43,3 +43,5 @@ test('dense maps bound permanent labels and reveal the selected marker name with
   ).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText(/Labels are sampled/)).toBeVisible();
 });
+
+test.use({ serviceWorkers: 'block' });

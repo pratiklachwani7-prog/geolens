@@ -30,21 +30,21 @@ test('measures 1000 real markers and prevents quadratic connections beyond the b
   const markersMs = performance.now() - start;
   await page
     .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name: 'Maps', exact: true })
+    .getByRole('link', { name: 'Workspace', exact: true })
     .click();
-  await page.getByRole('button', { name: 'All-to-all', exact: true }).click();
+  await page.getByLabel('Ungrouped visualization mode').selectOption('all');
   await expect(
     page.getByText(/All-to-all supports up to 50 points/),
   ).toBeVisible();
   const hullStart = performance.now();
-  await page.getByRole('button', { name: 'Convex hull', exact: true }).click();
-  await expect(
-    page.getByRole('button', { name: 'Convex hull', exact: true }),
-  ).toHaveAttribute('aria-pressed', 'true');
+  await page.getByLabel('Ungrouped visualization mode').selectOption('hull');
+  await expect(page.getByLabel('Ungrouped visualization mode')).toHaveValue(
+    'hull',
+  );
   await expect(page.locator('.geolens-marker')).toHaveCount(1000);
   const hullUpdateMs = performance.now() - hullStart;
   writeFileSync(
-    '../docs/evidence/v21-browser-performance.json',
+    '../docs/evidence/redesign/browser-performance.json',
     JSON.stringify(
       {
         environment: process.platform,
@@ -60,3 +60,5 @@ test('measures 1000 real markers and prevents quadratic connections beyond the b
     ),
   );
 });
+
+test.use({ serviceWorkers: 'block' });

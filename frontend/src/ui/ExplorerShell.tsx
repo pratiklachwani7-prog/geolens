@@ -1,22 +1,19 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import type { ReactNode } from 'react';
 
-export type Destination = 'home' | 'map' | 'new' | 'layers' | 'saved';
+export type Destination =
+  'home' | 'map' | 'new' | 'layers' | 'saved' | 'settings';
 const destinations: { id: Destination; label: string; path: string }[] = [
   {
-    id: 'home',
-    label: 'Home',
-    path: 'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
-  },
-  {
     id: 'map',
-    label: 'Maps',
+    label: 'Workspace',
     path: 'm3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16',
-  },
-  {
-    id: 'new',
-    label: 'New pin',
-    path: 'M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12ZM9 9h6m-3-3v6',
   },
   {
     id: 'layers',
@@ -27,9 +24,9 @@ const destinations: { id: Destination; label: string; path: string }[] = [
 ];
 function readDestination(): Destination {
   const value = location.hash.slice(1);
-  return destinations.some((d) => d.id === value)
+  return [...destinations.map((d) => d.id), 'new', 'settings'].includes(value)
     ? (value as Destination)
-    : 'home';
+    : 'map';
 }
 export function useDestination() {
   const [destination, setDestination] = useState(readDestination);
@@ -56,6 +53,7 @@ export function ExplorerShell({
   expanded,
   onExpand,
   panelRequest = 0,
+  onSearch,
 }: {
   destination: Destination;
   navigate: (d: Destination) => void;
@@ -68,21 +66,29 @@ export function ExplorerShell({
   expanded: boolean;
   onExpand: () => void;
   panelRequest?: number;
+  onSearch: () => void;
 }) {
   type Sheet = 'peek' | 'medium' | 'expanded';
-  const [sheetState, updateSheet] = useState<{ size: Sheet; request: number }>({
+  const sheetRequest = `${panelRequest}:${destination}`;
+  const [sheetState, updateSheet] = useState<{ size: Sheet; request: string }>({
     size: 'medium',
-    request: panelRequest,
+    request: sheetRequest,
   });
   const sheet: Sheet =
-    sheetState.request === panelRequest ? sheetState.size : 'medium';
+    sheetState.request === sheetRequest ? sheetState.size : 'medium';
   function setSheet(next: Sheet | ((old: Sheet) => Sheet)) {
     updateSheet({
       size: typeof next === 'function' ? next(sheet) : next,
-      request: panelRequest,
+      request: sheetRequest,
     });
   }
   const drag = useRef<number | null>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const scrollPositions = useRef(new Map<Destination, number>());
+  useLayoutEffect(() => {
+    if (content.current)
+      content.current.scrollTop = scrollPositions.current.get(destination) ?? 0;
+  }, [destination]);
   return (
     <div
       className={`app destination-${destination} ${expanded ? 'expanded' : ''} ${collapsed ? 'panel-collapsed' : ''}`}
@@ -101,9 +107,9 @@ export function ExplorerShell({
       <header className="app-header">
         <a
           className="brand"
-          href="#home"
-          aria-label="GeoLens home"
-          onClick={() => navigate('home')}
+          href="#map"
+          aria-label="GeoLens workspace"
+          onClick={() => navigate('map')}
         >
           <svg viewBox="0 0 40 40" aria-hidden="true">
             <path d="m7 30 11-22 15 22Z" />
@@ -115,19 +121,57 @@ export function ExplorerShell({
             GeoLens<span className="brand-dot">.</span>
           </span>
         </a>
+        <a
+          className="global-search"
+          href="#new"
+          onClick={onSearch}
+          aria-label="Search places or trains"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="6" />
+            <path d="m15 15 6 6" />
+          </svg>
+          <span className="search-full">Search places or trains</span>
+          <span className="search-short" aria-hidden="true">
+            Search
+          </span>
+        </a>
         <span className="local-status">
           <i aria-hidden="true" />
           On this device{' '}
           <span className="header-count">{placeCount} places</span>
         </span>
+        <button
+          className="settings-button"
+          aria-label="Settings"
+          aria-pressed={destination === 'settings'}
+          onClick={() => {
+            navigate('settings');
+            if (collapsed) onCollapse();
+          }}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 3 1-2h4l1 2 3 2 3 1v4l-2 2v3l-1 3-3 1-2 2h-4l-1-2-3-2-2-1v-4l2-2V7l1-3Z" />
+            <circle cx="12" cy="11" r="3" />
+          </svg>
+        </button>
       </header>
       <nav className="nav-rail" aria-label="Main navigation">
         {destinations.map((d) => (
           <a
             key={d.id}
             href={`#${d.id}`}
-            aria-current={destination === d.id ? 'page' : undefined}
-            onClick={() => navigate(d.id)}
+            aria-current={
+              destination === d.id ||
+              (d.id === 'map' &&
+                ['new', 'settings', 'home'].includes(destination))
+                ? 'page'
+                : undefined
+            }
+            onClick={() => {
+              navigate(d.id);
+              if (collapsed) onCollapse();
+            }}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d={d.path} />
@@ -139,6 +183,11 @@ export function ExplorerShell({
       <main className="explorer-main">
         <section className="map-section" aria-label="Map exploration">
           {map}
+          {expanded && (
+            <button className="exit-expanded secondary" onClick={onExpand}>
+              Exit expanded
+            </button>
+          )}
         </section>
         <aside
           className={`sidebar ${collapsed ? 'collapsed' : ''}`}
@@ -218,10 +267,11 @@ export function ExplorerShell({
                 {
                   {
                     home: 'GeoLens workspace',
-                    map: 'Your places.',
+                    map: 'Workspace',
                     new: 'Search and add',
-                    layers: 'Layers and settings',
+                    layers: 'Layers',
                     saved: 'Saved workspaces',
+                    settings: 'Settings',
                   }[destination]
                 }
               </h1>
@@ -235,7 +285,18 @@ export function ExplorerShell({
               {collapsed ? 'Show panel' : 'Hide panel'}
             </button>
           </div>
-          <div className="sidebar-content">{children}</div>
+          <div
+            className="sidebar-content"
+            ref={content}
+            onScroll={(event) =>
+              scrollPositions.current.set(
+                destination,
+                event.currentTarget.scrollTop,
+              )
+            }
+          >
+            {children}
+          </div>
         </aside>
         <button
           className="panel-reopen secondary"
@@ -244,11 +305,6 @@ export function ExplorerShell({
         >
           Show panel
         </button>
-        {expanded && (
-          <button className="exit-expanded secondary" onClick={onExpand}>
-            Exit expanded
-          </button>
-        )}
       </main>
     </div>
   );

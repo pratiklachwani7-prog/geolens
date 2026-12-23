@@ -68,16 +68,23 @@ export const PlaceCard = memo(function PlaceCard({
           )}
         </button>
         <button
-          className="secondary"
+          className="secondary place-focus"
           aria-label={`Focus ${p.name}`}
           onClick={() => onFocus(p.id)}
         >
-          Focus
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 2v5m0 10v5M2 12h5m10 0h5" />
+          </svg>
         </button>
       </div>
       <details className="place-more">
         <summary aria-label={`Actions and coordinates for ${p.name}`}>
-          Actions and coordinates
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="5" cy="12" r="1" />
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+          </svg>
         </summary>
         <small className="place-coordinates">
           {p.lat.toFixed(5)}°, {p.lon.toFixed(5)}°

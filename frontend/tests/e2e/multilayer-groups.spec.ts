@@ -1,10 +1,11 @@
+import { openTask } from '../task-navigation';
 import { test, expect } from '@playwright/test';
 import { initialWorkspace } from '../../src/domain/workspace';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 function artifact(name: string) {
   const project = test.info().project.name;
-  const folder = `../docs/evidence/multilayer${['firefox', 'webkit'].includes(project) ? '/' + project : ''}`;
+  const folder = `../docs/evidence/redesign/multilayer${['firefox', 'webkit'].includes(project) ? '/' + project : ''}`;
   mkdirSync(folder, { recursive: true });
   return `${folder}/${name}`;
 }
@@ -109,9 +110,9 @@ test('independent shapes/colors, shared markers, updates, ordering, hide and rec
   // The seed only runs when storage is empty; reload verifies saved state.
   await page.reload();
   await expect(page.locator('path[stroke="#147d70"]')).toHaveCount(3);
-  await nav.getByRole('link', { name: 'Maps', exact: true }).click();
+  await nav.getByRole('link', { name: 'Workspace', exact: true }).click();
   await expect(page.locator('.map-canvas')).toHaveCount(1);
-  mkdirSync('../docs/evidence/multilayer', { recursive: true });
+  mkdirSync('../docs/evidence/redesign/multilayer', { recursive: true });
   await page.screenshot({
     path: artifact('groups-desktop.png'),
   });
@@ -141,7 +142,7 @@ test('bulk assignment, direct-add group, saved snapshots and collection download
     .getByRole('button', { name: 'Add selected to group', exact: true })
     .click();
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
-  await nav.getByRole('link', { name: 'New pin', exact: true }).click();
+  await openTask(page, 'Search');
   await page
     .getByRole('combobox', { name: 'New locations group', exact: true })
     .selectOption({ label: 'Gujarat' });
@@ -255,7 +256,9 @@ test('functional group controls fit a narrow screen and provide contextual compa
       localStorage.setItem('geolens.workspace.v1', JSON.stringify(w));
   }, w);
   await page.goto('/#layers');
+  await openTask(page, 'Settings');
   await page.getByLabel('App theme').selectOption('dark');
+  await openTask(page, 'Layers');
   await page.getByText('Location groups', { exact: true }).click();
   await page.getByText('Advanced group comparison', { exact: true }).click();
   await page
@@ -283,7 +286,7 @@ test('functional group controls fit a narrow screen and provide contextual compa
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  mkdirSync('../docs/evidence/multilayer', { recursive: true });
+  mkdirSync('../docs/evidence/redesign/multilayer', { recursive: true });
   await page.screenshot({
     path: artifact('groups-phone-dark.png'),
   });
@@ -354,7 +357,7 @@ test('representative1000point20group workload keeps unrelated geometry and marke
   const hideMs = performance.now() - hideStart;
   await page.getByRole('checkbox', { name: /Group 0 · 51 places/ }).check();
   await expect(page.locator('.geolens-marker')).toHaveCount(1000);
-  mkdirSync('../docs/evidence/multilayer', { recursive: true });
+  mkdirSync('../docs/evidence/redesign/multilayer', { recursive: true });
   writeFileSync(
     artifact('group-performance.json'),
     JSON.stringify(
@@ -378,3 +381,5 @@ test('representative1000point20group workload keeps unrelated geometry and marke
   expect(restoreMs).toBeLessThan(10000);
   expect(colorMs).toBeLessThan(5000);
 });
+
+test.use({ serviceWorkers: 'block' });

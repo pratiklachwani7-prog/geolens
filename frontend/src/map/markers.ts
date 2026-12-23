@@ -140,7 +140,7 @@ export function createMarkerLayer(
             });
           }
           if (entry.name !== displayName || !entry.label.textContent)
-            entry.label.textContent = displayName;
+            entry.label.textContent = hoverLabels ? displayName : p.name;
           if (hoverLabels) {
             if (selected) entry.marker.openTooltip();
             else entry.marker.closeTooltip();

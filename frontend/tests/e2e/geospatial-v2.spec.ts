@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openTask } from '../task-navigation';
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://tile.openstreetmap.org/**', (r) =>
@@ -18,10 +19,12 @@ test('local Indian regions render independently, fit together and retain hidden 
     if (r.url().endsWith('/data/india-adm1.geojson')) loads++;
   });
   await page.goto('/#layers');
+  await openTask(page, 'Settings');
   await page.getByText('Map appearance', { exact: true }).click();
   await page
     .getByRole('combobox', { name: 'Basemap', exact: true })
     .selectOption('grid');
+  await openTask(page, 'Layers');
   await page.getByText(/Indian states & union territories/).click();
   await page.getByLabel('Gujarat', { exact: true }).check();
   await page.getByLabel('Maharashtra', { exact: true }).check();
@@ -97,3 +100,5 @@ test('radius presets persist and map click measurements remain temporary', async
     page.getByRole('list', { name: 'Latest measurement segments' }),
   ).toHaveCount(0);
 });
+
+test.use({ serviceWorkers: 'block' });

@@ -44,3 +44,5 @@ test('pointer reordering and keyboard move buttons preserve original-order recov
     'Ahmedabad',
   );
 });
+
+test.use({ serviceWorkers: 'block' });

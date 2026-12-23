@@ -16,6 +16,7 @@ import {
 } from './layers';
 
 type Props = {
+  managementOnly?: boolean;
   workspace: Workspace;
   onChange: (w: Workspace) => void;
   services: RailwayService[];
@@ -121,23 +122,27 @@ export default function RailwayPanel(props: Props) {
           provider-error fallback.
         </p>
       )}
-      <label className="check">
-        <input
-          type="checkbox"
-          checked={props.enabled}
-          onChange={(e) => {
-            invalidate();
-            props.onEnabled(e.target.checked);
-          }}
-        />
-        Use fictional train data for search
-      </label>
-      {!props.enabled && (
-        <RealRailwaySearch
-          workspace={workspace}
-          onService={props.onRealService}
-          onAdd={add}
-        />
+      {!props.managementOnly && (
+        <>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={props.enabled}
+              onChange={(e) => {
+                invalidate();
+                props.onEnabled(e.target.checked);
+              }}
+            />
+            Use fictional train data for search
+          </label>
+          {!props.enabled && (
+            <RealRailwaySearch
+              workspace={workspace}
+              onService={props.onRealService}
+              onAdd={add}
+            />
+          )}
+        </>
       )}
       {props.loading && <p role="status">Loading synthetic railway catalog…</p>}
       {props.error && (
@@ -148,7 +153,7 @@ export default function RailwayPanel(props: Props) {
           </button>
         </p>
       )}
-      {props.enabled && (
+      {props.enabled && !props.managementOnly && (
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -246,7 +251,7 @@ export default function RailwayPanel(props: Props) {
           )}
         </form>
       )}
-      {result && (
+      {result && !props.managementOnly && (
         <div aria-label="Train search results">
           <p role="status">
             {result.total

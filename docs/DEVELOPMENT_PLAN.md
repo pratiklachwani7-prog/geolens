@@ -1,5 +1,7 @@
 # GeoLens development contract
 
+Current2026-12-23: the owner authorized the comprehensive creative redesign, internal candidate selection and implementation. [ADR004](adr/004-cartographic-workbench.md), [execution](design/redesign/EXECUTION.md) and [readiness](REDESIGN_READINESS.md) supersede older Phase1/proposal-only/private-source gates below. Existing source repository/main publication is authorized; deployment, owner/device approval and production-source acceptance remain separate.
+
 V2.2 current scope/acceptance is tracked in [MILESTONES](MILESTONES.md), with [final report](V22_READINESS.md) and [responsive design/review/plan](designs/v21-responsive-design.md). The approved V2/V2.1/V2.2 briefs supersede older future-design/private-publication gates below. Preserve the historical V1 contract while using current verified evidence.
 
 Design reviewed internally on 2026-12-14; progression authorized by the owner's initiation brief. No production feature code existed at review. Scope: Phase 1 only.

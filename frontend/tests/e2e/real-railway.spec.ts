@@ -133,6 +133,31 @@ test('normal railway search uses the real adapter with fixture wire responses, a
       ),
     ),
   ).not.toContain('arrivalMinutes');
+  await page.getByRole('link', { name: 'Layers', exact: true }).click();
+  await page
+    .locator('summary')
+    .filter({ hasText: /^Train layers/ })
+    .click();
+  await expect(page.locator('.rail-layer-list > li')).toHaveCount(2);
+  await expect(
+    page.getByLabel('Real train number or name', { exact: true }),
+  ).toHaveCount(0);
+  const firstVisibility = page
+    .locator('.rail-layer-list > li')
+    .first()
+    .getByRole('checkbox')
+    .first();
+  await firstVisibility.uncheck();
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        JSON.parse(
+          localStorage.getItem('geolens.workspace.v1')!,
+        ).railwayLayers.map((layer: { visible: boolean }) => layer.visible),
+      ),
+    )
+    .toEqual([false, true]);
+  await firstVisibility.check();
 });
 
 test('canonical dated station-pair search labels nearby alternatives and preserves the selected ordered range/date', async ({

@@ -1,5 +1,7 @@
 # Multi-group and railway feature tracker
 
+Redesign2026-12-23 preserves group7/7 and railway7/8 implementation counts. RAIL-M1remains blocked on accepted production provenance/freshness; L1/L2 functional integration does not establish L3/L4 tracks or provider validity. Current presentation changes and separate owner/device status are in [readiness](REDESIGN_READINESS.md).
+
 Targeted usability correction cycle changes presentation/access only. Group7/7 and railway7/8 remain; RAIL-M1production source acceptance blocked. [Separate UX tracker](ux/USABILITY_CORRECTIONS.md).
 
 Real railway update2026-12-21: [working real enquiry/visualization evidence](REAL_RAILWAY_READINESS.md) extends M2–M7through the same engine. Loko client permission is established, but M1full production-source provenance/refresh/validity acceptance remains blocked. No source/API success automatically changes original15/16/M12. Foundation count remains7/8; group7/7 unchanged.

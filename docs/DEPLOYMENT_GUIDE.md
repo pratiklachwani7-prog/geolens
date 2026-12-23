@@ -1,5 +1,7 @@
 # Static deployment
 
+Current2026-12-23: public source publication to the existing intended repository is authorized; the older private-source-only statement below is historical. Public application deployment remains separately unapproved. [Redesign readiness checklist](REDESIGN_READINESS.md) records current owner/device/source/provider/SOI/host gates. Local static-header/cache tests exercise repository templates, not an actual public host. No native wrapper, signing/store publication, paid service or new backend is included.
+
 After V2 isolation, run npm install/build/preview commands from `frontend/`; deployable output is `frontend/dist`. Root docs/CI/backend reservation are not build output. Historical V1 commands refer to the earlier root layout.
 
 No production hosting or billable service is provisioned by this repository. Source publication and CI are separate from deployment.

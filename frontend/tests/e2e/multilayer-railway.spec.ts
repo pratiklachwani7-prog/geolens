@@ -1,3 +1,5 @@
+import { openMapActions } from '../task-navigation';
+import { openTask } from '../task-navigation';
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -10,7 +12,7 @@ import {
 
 function artifact(name: string) {
   const project = test.info().project.name;
-  const folder = `../docs/evidence/multilayer${['firefox', 'webkit'].includes(project) ? '/' + project : ''}`;
+  const folder = `../docs/evidence/redesign/multilayer${['firefox', 'webkit'].includes(project) ? '/' + project : ''}`;
   mkdirSync(folder, { recursive: true });
   return `${folder}/${name}`;
 }
@@ -137,10 +139,7 @@ test('mixed1000point20group3train workload preserves unrelated layers during a t
       .locator('.geolens-marker:not(.railway-marker)')
       .first()
       .elementHandle();
-  await page
-    .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name: 'New pin', exact: true })
-    .click();
+  await openTask(page, 'Search');
   await trains(page);
   const editStart = performance.now();
   await page
@@ -339,12 +338,13 @@ test('number/name search adds independent trains alongside groups, with shared s
   await expect(
     page.locator('.leaflet-region-outlines-pane canvas'),
   ).toBeVisible();
-  await nav.getByRole('link', { name: 'Maps', exact: true }).click();
+  await nav.getByRole('link', { name: 'Workspace', exact: true }).click();
+  await openMapActions(page);
   await page
     .getByRole('button', { name: 'Fit all visible layers', exact: true })
     .click();
   await expect(page.locator('.railway-marker')).toHaveCount(3);
-  mkdirSync('../docs/evidence/multilayer', { recursive: true });
+  mkdirSync('../docs/evidence/redesign/multilayer', { recursive: true });
   await page.screenshot({
     path: artifact('groups-trains-boundary-desktop.png'),
   });
@@ -586,11 +586,9 @@ for (const width of [320, 768, 1440])
       withTrains(),
     );
     await page.goto('/#layers');
+    await openTask(page, 'Settings');
     await page.getByLabel('App theme').selectOption('dark');
-    await page
-      .getByRole('navigation', { name: 'Main navigation' })
-      .getByRole('link', { name: 'New pin', exact: true })
-      .click();
+    await openTask(page, 'Search');
     await trains(page);
     await expect(page.locator('.railway-marker')).toHaveCount(3);
     await page
@@ -620,15 +618,16 @@ for (const width of [320, 768, 1440])
         .analyze()
     ).violations;
     expect(violations).toEqual([]);
-    mkdirSync('../docs/evidence/multilayer', { recursive: true });
+    mkdirSync('../docs/evidence/redesign/multilayer', { recursive: true });
     await page.screenshot({
       path: artifact(`railway-${width}-dark.png`),
     });
     if (width === 1440) {
       await page
         .getByRole('navigation', { name: 'Main navigation' })
-        .getByRole('link', { name: 'Maps', exact: true })
+        .getByRole('link', { name: 'Workspace', exact: true })
         .click();
+      await openMapActions(page);
       await page
         .getByRole('button', { name: 'Fit all visible layers', exact: true })
         .click();
@@ -644,3 +643,5 @@ for (const width of [320, 768, 1440])
       });
     }
   });
+
+test.use({ serviceWorkers: 'block' });

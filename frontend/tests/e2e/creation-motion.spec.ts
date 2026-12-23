@@ -6,9 +6,7 @@ test('path creation animates only an explicit action and honors reduced motion',
   await page.route('https://photon.komoot.io/**', (r) => r.abort());
   await page.goto('/');
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
-  await page
-    .getByRole('button', { name: 'Connected path', exact: true })
-    .click();
+  await page.getByLabel('Ungrouped visualization mode').selectOption('path');
   await expect(page.locator('.connection-draw')).toHaveCount(4);
   await page
     .getByTestId('location-card')
@@ -23,8 +21,8 @@ test('path creation animates only an explicit action and honors reduced motion',
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.connection-draw')).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page
-    .getByRole('button', { name: 'Connected path', exact: true })
-    .click();
+  await page.getByLabel('Ungrouped visualization mode').selectOption('path');
   await expect(page.locator('.connection-draw')).toHaveCount(0);
 });
+
+test.use({ serviceWorkers: 'block' });

@@ -1,5 +1,7 @@
 # Reusable architecture boundaries for UX redesign
 
+Implemented redesign2026-12-23 reuses the boundaries in this audit: one Leaflet map/reducer/library, all domain/provider/storage/interchange and datasets. ExplorerShell/App/styles own the changed presentation; RailwayPanel adds management-only composition, SearchPanel restores session drafts and map/markers adapt visual context/labels with accessible identity preserved. [ADR004](../adr/004-cartographic-workbench.md) and [current task map](../release/REDESIGN_OWNER_ACCEPTANCE.md) supersede the old proposal-only stops below. Owner/device/source acceptance remains separate.
+
 Targeted usability cycle reuses the existing editor, GroupPanel, RailwayPanel and WorkspacePanel without replacing domain mathematics, Leaflet or persistence. Photon station labels now require an explicit railway category before saying Railway station. CSS and presentation changes are temporary corrections; see [tracker](USABILITY_CORRECTIONS.md).
 
 Real-data continuation adds railway/lokoProvider.ts and RealRailwaySearch.tsx to the provider/presentation boundaries, feeding the same normalized service/map/library seams. Optional ref date/retrieval metadata and source/content-version matching are now compatibility contracts; external-provider fixtures block workers while separate PWA tests retain lifecycle coverage. No Leaflet/backend/model rebuild or broader redesign. [Current evidence](../REAL_RAILWAY_READINESS.md).

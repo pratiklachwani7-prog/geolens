@@ -186,10 +186,31 @@ export function WorkspacePanel({
     }
   }
   return (
-    <details className="appearance" open>
+    <details className="appearance workspace-library" open>
       <summary>Saved workspaces & files</summary>
       <div className="appearance-body">
-        <SavedGroups workspace={workspace} library={library} onApply={apply} />
+        <section
+          className="library-current"
+          aria-label="Current workspace save"
+        >
+          <h2>Current map</h2>
+          <p>
+            <strong>
+              {library.entries.find((entry) => entry.id === library.activeId)
+                ?.name ?? 'Current workspace'}
+            </strong>
+            <br />
+            {workspace.places.length} places · {workspace.groups?.length ?? 0}{' '}
+            groups · {workspace.railwayLayers?.length ?? 0} trains
+          </p>
+          <button
+            className="primary wide"
+            onClick={() => apply((lib) => saveActive(lib, workspace))}
+          >
+            Save current workspace
+          </button>
+        </section>
+        <h2>Named workspaces</h2>
         <p className="hint">
           Named workspaces stay on this device. Save records a previous
           revision; switching also saves current work. No cloud account or
@@ -248,12 +269,6 @@ export function WorkspacePanel({
           />
         </label>
         <div className="map-actions">
-          <button
-            className="secondary"
-            onClick={() => apply((lib) => saveActive(lib, workspace))}
-          >
-            Save current workspace
-          </button>
           <button
             className="secondary"
             onClick={() =>
@@ -340,7 +355,13 @@ export function WorkspacePanel({
             Recover deleted workspace
           </button>
         </div>
+        <SavedGroups workspace={workspace} library={library} onApply={apply} />
         <hr />
+        <h2>Files and backups</h2>
+        <p className="hint">
+          Export a portable copy. Import format states whether it merges places
+          or replaces a workspace or collection.
+        </p>
         <label>
           Import file format
           <select
