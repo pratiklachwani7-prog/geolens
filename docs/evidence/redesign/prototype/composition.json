@@ -1,0 +1,24 @@
+{
+  "method": "Actual local prototype render with labelled fixtures. Not production or owner acceptance.",
+  "measurements": [
+    {
+      "direction": "map",
+      "mapWidth": 1088,
+      "inspectorWidth": 352,
+      "viewport": 1440
+    },
+    {
+      "direction": "list",
+      "mapWidth": 720,
+      "inspectorWidth": 720,
+      "viewport": 1440
+    },
+    {
+      "direction": "command",
+      "mapWidth": 1440,
+      "inspectorWidth": 400,
+      "viewport": 1440
+    }
+  ],
+  "errors": []
+}

@@ -96,7 +96,9 @@ test('capture implemented workspace domains with deterministic data', async ({
     if (!localStorage.getItem('geolens.workspace.v1'))
       localStorage.setItem('geolens.workspace.v1', JSON.stringify(data));
   }, w);
-  const folder = `../docs/evidence/usability/${process.env.UI_BASELINE ? 'before' : 'after'}`;
+  const folder = process.env.REDESIGN_BASELINE
+    ? '../docs/evidence/redesign/before'
+    : `../docs/evidence/usability/${process.env.UI_BASELINE ? 'before' : 'after'}`;
   mkdirSync(folder, { recursive: true });
   async function capture(name: string) {
     for (const width of [390, 820, 1440]) {

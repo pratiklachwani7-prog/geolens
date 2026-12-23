@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>GeoLens — cartographic workbench design study</title>
+    <link
+      rel="stylesheet"
+      href="../../../frontend/node_modules/leaflet/dist/leaflet.css"
+    />
+    <style>
+      @font-face {
+        font-family: Figtree;
+        src: url("../../../frontend/public/fonts/figtree-latin-variable.woff2")
+          format("woff2");
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.45 Figtree,
+          system-ui,
+          sans-serif;
+        color: #172d24;
+        background: #e8eee8;
+        --surface: #fff;
+        --alt: #f3f6f2;
+        --line: #c7d1c9;
+        --muted: #52645a;
+        --ink: #172d24;
+        --accent: #145343;
+      }
+      body.dark {
+        --surface: #17271f;
+        --alt: #21372c;
+        --line: #557262;
+        --muted: #b6c9bb;
+        --ink: #eef5ef;
+        --accent: #75d9ac;
+        color: var(--ink);
+        background: #101c17;
+      }
+      button,
+      a {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        min-height: 44px;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--surface);
+        padding: 8px 12px;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #b47538;
+        outline-offset: 2px;
+      }
+      .study {
+        height: 40px;
+        padding: 4px 16px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        background: #172d24;
+        color: #fff;
+        font-size: 12px;
+      }
+      .study label {
+        margin-left: auto;
+      }
+      .study select {
+        font: inherit;
+        background: #fff;
+        color: #172d24;
+        min-height: 28px;
+      }
+      .study button {
+        font-size: 12px;
+        min-height: 28px;
+        padding: 2px 8px;
+        background: transparent;
+        color: #fff;
+        border-color: #557262;
+      }
+      .header {
+        height: 64px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        padding: 0 24px;
+      }
+      .brand {
+        font-weight: 750;
+        font-size: 23px;
+        letter-spacing: -0.05em;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .brand svg {
+        width: 26px;
+        height: 26px;
+        stroke: var(--accent);
+        fill: none;
+        stroke-width: 1.8;
+      }
+      .nav {
+        display: flex;
+        gap: 24px;
+        height: 100%;
+        align-items: center;
+      }
+      .nav span {
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+      .nav span:first-child {
+        border-bottom: 3px solid var(--accent);
+        font-weight: 650;
+      }
+      .search-launch {
+        margin-left: auto;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        min-width: 230px;
+        justify-content: flex-start;
+        color: var(--muted);
+      }
+      .search-launch svg {
+        width: 18px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+      }
+      .settings {
+        border: 0;
+        min-width: 44px;
+      }
+      .settings svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+      }
+      .workspace {
+        height: calc(100dvh - 104px);
+        min-height: 400px;
+        display: grid;
+        grid-template-columns: 352px minmax(0, 1fr);
+      }
+      .inspector {
+        background: var(--surface);
+        border-right: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        z-index: 500;
+      }
+      .inspector-title {
+        padding: 20px 20px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .inspector h1 {
+        font-size: 22px;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        margin: 0;
+      }
+      .primary {
+        background: var(--accent);
+        color: #fff;
+        border-color: transparent;
+      }
+      .dark .primary {
+        color: #10291c;
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        padding: 0 20px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .tabs button {
+        border: 0;
+        border-radius: 4px;
+        color: var(--muted);
+      }
+      .tabs button:first-child {
+        background: var(--alt);
+        color: var(--ink);
+        font-weight: 650;
+      }
+      .content {
+        overflow: auto;
+        min-height: 0;
+        flex: 1;
+      }
+      .section-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px 8px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr) 44px;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 20px;
+        border-bottom: 1px solid var(--line);
+        min-height: 68px;
+      }
+      .row strong {
+        display: block;
+        font-size: 15px;
+        font-weight: 650;
+      }
+      .row small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .index {
+        font:
+          13px ui-monospace,
+          monospace;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .swatch {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        margin-right: 5px;
+        background: var(--color);
+      }
+      .row button {
+        min-width: 44px;
+        padding: 8px;
+        border: 0;
+        font-size: 18px;
+      }
+      .layer {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 10px 20px;
+        font-size: 13px;
+      }
+      .layer .swatch {
+        width: 12px;
+        height: 12px;
+      }
+      .layer span:last-child {
+        margin-left: auto;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .inspector-footer {
+        padding: 16px 20px;
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+      }
+      .inspector-footer p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .inspector-footer div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .text-action {
+        border: 0;
+        background: transparent;
+        color: var(--accent);
+      }
+      .dark .map-region {
+        background: #101c17;
+      }
+      .map-region {
+        position: relative;
+        min-width: 0;
+        min-height: 0;
+        background: #e8eee8;
+      }
+      .map {
+        position: absolute;
+        inset: 0;
+      }
+      .map-tools {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        z-index: 600;
+        display: flex;
+        gap: 8px;
+      }
+      .map-tools button {
+        box-shadow: 0 1px 4px #172d2415;
+      }
+      .map-legend {
+        position: absolute;
+        bottom: 36px;
+        left: 16px;
+        z-index: 600;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 10px 12px;
+        font-size: 12px;
+        display: flex;
+        gap: 16px;
+      }
+      .map-credit {
+        position: absolute;
+        bottom: 8px;
+        left: 16px;
+        z-index: 600;
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 10px;
+        padding: 2px 6px;
+      }
+      .map-credit a {
+        color: inherit;
+      }
+      .sheet-controls {
+        display: none;
+      }
+      .prototype-note {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        z-index: 600;
+        font-size: 11px;
+        color: var(--muted);
+        padding: 6px 8px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        max-width: 230px;
+      }
+      .leaflet-container {
+        background: transparent !important;
+      }
+      .leaflet-control-zoom a {
+        color: #172d24 !important;
+        min-width: 44px;
+        min-height: 44px;
+        line-height: 44px !important;
+      }
+      .leaflet-control-attribution {
+        font-size: 9px !important;
+      }
+      body[data-layout="list"] .workspace {
+        grid-template-columns: minmax(440px, 50%) minmax(0, 1fr);
+      }
+      body[data-layout="command"] .workspace {
+        display: block;
+      }
+      body[data-layout="command"] .map-region {
+        height: 100%;
+      }
+      body[data-layout="command"] .inspector {
+        position: absolute;
+        top: 176px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 400px;
+        max-height: 65dvh;
+        border: 1px solid var(--line);
+        box-shadow: 0 12px 48px #172d2425;
+      }
+      body[data-layout="command"] .prototype-note {
+        top: auto;
+        bottom: 80px;
+      }
+      .map-title {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+      }
+      .command-hint {
+        display: none;
+      }
+      body[data-layout="command"] .command-hint {
+        display: block;
+        position: absolute;
+        top: 120px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 600;
+        padding: 8px 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      @media (min-width: 1700px) {
+        .workspace {
+          grid-template-columns: 384px minmax(0, 1fr);
+        }
+      }
+      @media (min-width: 720px) and (max-width: 1099px) {
+        .workspace {
+          grid-template-columns: 304px minmax(0, 1fr);
+        }
+        .header {
+          gap: 20px;
+          padding-inline: 16px;
+        }
+        .nav {
+          gap: 16px;
+        }
+        .search-launch {
+          min-width: 0;
+          font-size: 13px;
+        }
+        .prototype-note {
+          display: none;
+        }
+        .inspector-title,
+        .inspector-footer {
+          padding-inline: 16px;
+        }
+        .row {
+          padding-inline: 16px;
+        }
+      }
+      @media (max-width: 719px) {
+        .study {
+          height: 40px;
+          padding: 4px 8px;
+          gap: 4px;
+        }
+        .study > span {
+          max-width: 100px;
+          font-size: 10px;
+          line-height: 1.1;
+        }
+        .study label {
+          font-size: 0;
+        }
+        .study select {
+          font-size: 11px;
+          width: 106px;
+        }
+        .header {
+          height: 56px;
+          padding: 0 12px;
+          gap: 8px;
+        }
+        .brand {
+          font-size: 19px;
+          gap: 4px;
+        }
+        .brand svg {
+          width: 23px;
+          height: 23px;
+        }
+        .search-launch {
+          margin-left: auto;
+          min-width: 0;
+          font-size: 12px;
+          padding: 8px;
+        }
+        .search-launch svg {
+          width: 16px;
+        }
+        .settings {
+          font-size: 0;
+          min-width: 44px;
+          padding: 8px;
+        }
+        .settings svg {
+          display: block;
+          width: 20px;
+          height: 20px;
+          stroke: currentColor;
+          fill: none;
+          stroke-width: 1.8;
+        }
+        .nav {
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          height: calc(60px + env(safe-area-inset-bottom));
+          background: var(--surface);
+          border-top: 1px solid var(--line);
+          z-index: 900;
+          justify-content: space-around;
+          padding-bottom: env(safe-area-inset-bottom);
+          gap: 8px;
+          font-size: 13px;
+        }
+        .nav span:first-child {
+          border-bottom: 0;
+          border-top: 3px solid var(--accent);
+        }
+        .workspace,
+        body[data-layout="list"] .workspace {
+          position: relative;
+          display: block;
+          height: calc(100dvh - 156px - env(safe-area-inset-bottom));
+          min-height: 240px;
+        }
+        .map-region {
+          height: 100%;
+        }
+        .inspector,
+        body[data-layout="command"] .inspector {
+          position: absolute;
+          top: auto;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          width: auto;
+          transform: none;
+          height: 42%;
+          max-height: none;
+          border: 0;
+          border-top: 1px solid var(--line);
+          box-shadow: 0 -4px 24px #172d2410;
+        }
+        .sheet-controls {
+          display: flex;
+          min-height: 36px;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 12px;
+          font-size: 11px;
+          color: var(--muted);
+        }
+        .sheet-controls button {
+          font-size: 11px;
+          min-height: 36px;
+          border: 0;
+          padding: 4px 8px;
+        }
+        .sheet-controls i {
+          height: 3px;
+          width: 32px;
+          background: var(--line);
+          border-radius: 2px;
+          display: block;
+        }
+        .inspector-title {
+          padding: 8px 16px;
+        }
+        .inspector h1 {
+          font-size: 18px;
+        }
+        .tabs {
+          padding: 0 16px 8px;
+          gap: 4px;
+        }
+        .tabs button {
+          font-size: 12px;
+        }
+        .row {
+          min-height: 76px;
+          padding: 8px 16px;
+        }
+        .section-label {
+          padding: 12px 16px 4px;
+        }
+        .inspector-footer {
+          display: none;
+        }
+        .prototype-note {
+          display: none;
+        }
+        .map-tools {
+          top: 12px;
+          left: 12px;
+        }
+        .map-tools button {
+          font-size: 12px;
+        }
+        .map-legend {
+          bottom: calc(42% + 28px);
+          left: 12px;
+          font-size: 10px;
+          gap: 8px;
+          padding: 6px 8px;
+        }
+        .map-credit {
+          bottom: calc(42% + 4px);
+          left: 12px;
+          font-size: 8px;
+          max-width: 70%;
+        }
+        .leaflet-bottom {
+          bottom: calc(42% + 6px);
+        }
+        .inspector[data-expanded="true"] {
+          height: 85%;
+        }
+        body[data-layout="command"] .command-hint {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body data-layout="map">
+    <div class="study">
+      <span>GeoLens design study</span
+      ><label
+        >Composition
+        <select id="composition">
+          <option value="map">A · Map-first</option>
+          <option value="list">B · List-first</option>
+          <option value="command">C · Command-first</option>
+        </select></label
+      ><button id="theme">Dark study</button>
+    </div>
+    <header class="header">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 1v5m0 12v5M1 12h5m12 0h5m-5-7-8 8 2-6z" /></svg
+        >GeoLens
+      </div>
+      <nav class="nav" aria-label="Prototype navigation">
+        <span>Workspace</span><span>Layers</span><span>Saved</span>
+      </nav>
+      <button class="search-launch" aria-label="Search places or trains">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10" cy="10" r="6" />
+          <path d="m15 15 6 6" /></svg
+        >Search places or trains</button
+      ><button class="settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"
+          />
+        </svg>
+      </button>
+    </header>
+    <main class="workspace">
+      <aside class="inspector">
+        <div class="sheet-controls">
+          <i></i><span>Workspace details</span
+          ><button id="expand">Expand</button>
+        </div>
+        <div class="inspector-title">
+          <h1>Locations</h1>
+          <button class="primary">Add location</button>
+        </div>
+        <div class="tabs">
+          <button>Places</button><button>Measurements</button>
+        </div>
+        <div class="content">
+          <div class="section-label">
+            <span>7 locations</span><span>Custom order</span>
+          </div>
+          <div id="locations"></div>
+          <div class="section-label">
+            <span>Active groups</span><span>Manage</span>
+          </div>
+          <div class="layer">
+            <i class="swatch" style="--color: #2255aa"></i>Gujarat cities<span
+              >4 places</span
+            >
+          </div>
+          <div class="layer">
+            <i class="swatch" style="--color: #dd6655"></i>Rajasthan cities<span
+              >3 places</span
+            >
+          </div>
+        </div>
+        <footer class="inspector-footer">
+          <p>Local workspace</p>
+          <div>
+            <button>Save workspace</button
+            ><button class="text-action">View saved</button>
+          </div>
+        </footer>
+      </aside>
+      <section class="map-region" aria-label="Prototype map">
+        <div id="map" class="map"></div>
+        <div class="map-tools">
+          <button id="fit">Fit visible layers</button
+          ><button id="india">India view</button>
+        </div>
+        <div class="prototype-note">
+          Design prototype. Fixture points; provider and save controls are
+          illustrative.
+        </div>
+        <div class="map-legend">
+          <span
+            ><i class="swatch" style="--color: #2255aa"></i>Gujarat cities</span
+          ><span
+            ><i class="swatch" style="--color: #dd6655"></i>Rajasthan
+            cities</span
+          >
+        </div>
+        <div class="map-credit">
+          Country outlines: Natural Earth, generalized · Fixture coordinates
+        </div>
+      </section>
+    </main>
+    <div class="command-hint">
+      Command-first direction: task controls overlay the map.
+    </div>
+    <script src="../../../frontend/node_modules/leaflet/dist/leaflet.js"></script>
+    <script>
+      const places = [
+        ["Ahmedabad", 23.02, 72.58, "Gujarat cities"],
+        ["Vadodara", 22.3, 73.18, "Gujarat cities"],
+        ["Dahod", 22.83, 74.25, "Gujarat cities"],
+        ["Surat", 21.17, 72.83, "Gujarat cities"],
+        ["Ajmer", 26.45, 74.64, "Rajasthan cities"],
+        ["Beawar", 26.1, 74.32, "Rajasthan cities"],
+        ["Jaipur", 26.91, 75.78, "Rajasthan cities"],
+      ];
+      const map = L.map("map", {
+        zoomControl: false,
+        attributionControl: false,
+        zoomAnimation: false,
+      }).setView([24.4, 74.6], 6);
+      L.control.zoom({ position: "bottomright" }).addTo(map);
+      L.control.scale({ imperial: false, position: "bottomright" }).addTo(map);
+      let countries;
+      const countryStyle = () => ({
+        color: document.body.classList.contains("dark") ? "#557262" : "#b4c2b7",
+        fillColor: document.body.classList.contains("dark")
+          ? "#21372c"
+          : "#f4f6f1",
+        fillOpacity: 1,
+        weight: 1,
+      });
+      fetch("../../../frontend/public/data/countries.geojson")
+        .then((r) => r.json())
+        .then((data) => {
+          countries = L.geoJSON(data, {
+            style: countryStyle,
+            interactive: false,
+          }).addTo(map);
+          countries.bringToBack();
+          document.body.dataset.ready = "true";
+        });
+      places.forEach((p, i) => {
+        const marker = L.circleMarker([p[1], p[2]], {
+          radius: 6,
+          color: "#fff",
+          weight: 2,
+          fillColor: i < 4 ? "#2255aa" : "#dd6655",
+          fillOpacity: 1,
+        }).addTo(map);
+        if ([0, 3, 6].includes(i))
+          marker.bindTooltip(p[0], {
+            permanent: true,
+            direction: "right",
+            className: "map-title",
+          });
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML =
+          '<span class="index">' +
+          String(i + 1).padStart(2, "0") +
+          "</span><div><strong>" +
+          p[0] +
+          '</strong><small><i class="swatch" style="--color:' +
+          (i < 4 ? "#2255aa" : "#dd6655") +
+          '"></i>' +
+          p[3] +
+          '</small></div><button aria-label="Focus ' +
+          p[0] +
+          '">⌖</button>';
+        row.querySelector("button").onclick = () =>
+          map.setView([p[1], p[2]], 9);
+        document.getElementById("locations").append(row);
+      });
+      for (const [a, b, color] of [
+        [0, 4, "#2255aa"],
+        [4, 7, "#dd6655"],
+      ])
+        L.polygon(
+          places.slice(a, b).map((p) => [p[1], p[2]]),
+          { color, weight: 2, fillOpacity: 0.12, interactive: false },
+        ).addTo(map);
+      const fit = () =>
+        map.fitBounds(
+          places.map((p) => [p[1], p[2]]),
+          { padding: [64, 64] },
+        );
+      document.getElementById("fit").onclick = fit;
+      document.getElementById("india").onclick = () =>
+        map.setView([22.5, 79], 5);
+      document.getElementById("composition").onchange = (e) => {
+        document.body.dataset.layout = e.target.value;
+        requestAnimationFrame(() => map.invalidateSize());
+      };
+      document.getElementById("theme").onclick = () => {
+        document.body.classList.toggle("dark");
+        document.getElementById("theme").textContent =
+          document.body.classList.contains("dark")
+            ? "Light study"
+            : "Dark study";
+        countries?.setStyle(countryStyle());
+      };
+      document.getElementById("expand").onclick = () => {
+        const p = document.querySelector(".inspector");
+        p.dataset.expanded = p.dataset.expanded !== "true";
+        document.getElementById("expand").textContent =
+          p.dataset.expanded === "true" ? "Minimize" : "Expand";
+      };
+      new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(
+        document.getElementById("map"),
+      );
+    </script>
+  </body>
+</html>

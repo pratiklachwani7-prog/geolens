@@ -1,0 +1,256 @@
+{
+  "kb_root": "E:\\AI\\DESIGN_INTELLIGENCE_SYSTEM",
+  "version": "V1.0.0",
+  "observed_date": "2026-12-23",
+  "references": 22,
+  "insights": 36,
+  "patterns": 20,
+  "note": "Supplied analysis review, not new source inspection. Manifest provenance discrepancy is documented. Hashes support exact source identification; external KB is not a build dependency.",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f75a684b84b4eb9b1b663c969d3a458c6d6f5eeab33cf25f7dab58439a34eeb0",
+      "bytes": 2539
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "2ce7cafb8ffb5d494cb7814feef5b366dfa1a3f631014d32e4dedfa36a38526f",
+      "bytes": 2773
+    },
+    {
+      "path": "KNOWLEDGE_BASE_VERSION.md",
+      "sha256": "8287f7224d56c6ee199e2cc2bc8ffd6a7dbe45f1833dd7ab5528c367930ea7d2",
+      "bytes": 584
+    },
+    {
+      "path": "FINAL_REPORT.md",
+      "sha256": "fb0409683198bc7dccdab4cb12073ac9b02809744073b4aa0c0654474483d108",
+      "bytes": 3311
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "510c605d7066fb58819cd6583dcbbd139deec740df6d21dba161e7b2ef0d603b",
+      "bytes": 2089
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "sha256": "661262ba0806df41acf2e03d24a91661b6a09952fe2aac375d27354124bbfc67",
+      "bytes": 1893
+    },
+    {
+      "path": "SOURCE_ACCESS_REPORT.md",
+      "sha256": "892addd59af6ac50abc29c68624392558f81918fb12347981223672628b239e0",
+      "bytes": 4392
+    },
+    {
+      "path": "REFERENCE_PROGRESS.md",
+      "sha256": "3613214748b4c58b0e50c866ac20c4eb74c32f8f5d7cfc4540f480133a9792e5",
+      "bytes": 6609
+    },
+    {
+      "path": "00_SOURCE_MATERIAL/source_manifest.json",
+      "sha256": "4ea2a391f239c67e3b2c1781d1eb6a325b1fb2c550a73dd7f9cf651324588e0e",
+      "bytes": 6323
+    },
+    {
+      "path": "02_RESEARCH_SYNTHESIS/DESIGN_DECISION_FRAMEWORK.md",
+      "sha256": "c9c1701e7db2e4a30af11c93cf40f1ffd313173cb011bffaeb366c27d6eb6a79",
+      "bytes": 5297
+    },
+    {
+      "path": "02_RESEARCH_SYNTHESIS/CONTRADICTIONS_AND_TRADEOFFS.md",
+      "sha256": "de8ab58d47b505e70bdf65d22a148bde7393b3054f27d2cda175faffc96ca6d0",
+      "bytes": 3315
+    },
+    {
+      "path": "02_RESEARCH_SYNTHESIS/INSIGHT_CATALOG.md",
+      "sha256": "6f5867c37ff3e1ac67ba0994e9e48c0c2d99c6ff9d1d555d105cef944d177846",
+      "bytes": 14593
+    },
+    {
+      "path": "03_UI_UX_KNOWLEDGE/DESIGN_PATTERN_LIBRARY.md",
+      "sha256": "964b81f10044ea09f9685bfa4bf778dbb43c1d5a35f4014a5b8696387c8b5418",
+      "bytes": 34731
+    },
+    {
+      "path": "07_CODEX_AGENT_SKILLS/DESIGN_AGENT_INTEGRATION.md",
+      "sha256": "c8559a43befc994da859fec5d7bb2930996951f51f0c251defe5f024f5c4508e",
+      "bytes": 1836
+    },
+    {
+      "path": "09_PROMPT_LIBRARY/GEOLENS_ACTIVATION_PROMPT.md",
+      "sha256": "4924b12c3e3e51219f3f886e0e56f4b08fb3eca4019aec8d59573f0a9dc44982",
+      "bytes": 2948
+    },
+    {
+      "path": "10_QUALITY_ASSURANCE/DESIGN_SCORECARD.md",
+      "sha256": "7eeb07407e6f1f12ae527b2ad147330d7e7d0d4895f6d0f7a3b34bbb7b08d173",
+      "bytes": 3092
+    },
+    {
+      "path": "10_QUALITY_ASSURANCE/DESIGN_ACCEPTANCE_CRITERIA.md",
+      "sha256": "37111d47c31a0899313c0b131c5a9420b9ae3d28b1dab6fee4cd7ea092526482",
+      "bytes": 1881
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-01_ANALYSIS.md",
+      "sha256": "58e143a6ebe37d94142df5514963c8d45870bad77856c3524677fdc10f601c23",
+      "bytes": 9607
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-02_ANALYSIS.md",
+      "sha256": "1504e5b2b693b8abfe26125a22778947f60389d3dbac3e101133cdcada851766",
+      "bytes": 7097
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-03_ANALYSIS.md",
+      "sha256": "c02583cfe3414cca4044492cdcb0251dcf7ed7e11ae0492076393aefc97003d5",
+      "bytes": 4901
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-04_ANALYSIS.md",
+      "sha256": "8969534a0db7071ec3e52fd533108b3beb4857c0b5a6d68469c2c3e86163d469",
+      "bytes": 6857
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-05_ANALYSIS.md",
+      "sha256": "c9381819622865da31035abbaa2bfd80682d5db4df8a8d10a5e1b6e84fb3f742",
+      "bytes": 6111
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-06_ANALYSIS.md",
+      "sha256": "11e9ee8981f505b4b0c89a90aa383b7aead3eb7b48afd084bffc0c2e2634483a",
+      "bytes": 5770
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-07_ANALYSIS.md",
+      "sha256": "2ff2e607e9d1e613b4b4051b8e62d6584c3086bf3cbcbccf25be9bd1642a7c84",
+      "bytes": 5434
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-08_ANALYSIS.md",
+      "sha256": "57102f548619ea1798d681ab3d4a8d55a417f4a2eb0fac40b2d01329501cd025",
+      "bytes": 6398
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-09_ANALYSIS.md",
+      "sha256": "5f682b27ba914755486bf9f0581bb3ce4f2882b2e9e05720fb75c7793702b509",
+      "bytes": 7367
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-10_ANALYSIS.md",
+      "sha256": "ddbaadc3cacf978dfaf1e6967afeef640319370c4de792760a1de3398077510b",
+      "bytes": 6190
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-11_ANALYSIS.md",
+      "sha256": "39afcef471b75bfe15ec238211c1b3e8cb75fee6d60263baae9c01374e31dfc4",
+      "bytes": 15916
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-12_ANALYSIS.md",
+      "sha256": "bca55a612e518dea4d282efc52b30c7ad37413091487424ff055e086b4a1988c",
+      "bytes": 17199
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-13_ANALYSIS.md",
+      "sha256": "616491de138cc100a14d44135769606ee0126100284fc293e7f7c960b688c5bc",
+      "bytes": 17346
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-14_ANALYSIS.md",
+      "sha256": "1a09f7502dd39285d30638c4919a73b21bc03b6949bb6fca896845189a5b07ea",
+      "bytes": 9771
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-15_ANALYSIS.md",
+      "sha256": "9d525e129242d1bf9afcef19d180294a4322de723d9f101b5a71cf166a802132",
+      "bytes": 16035
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-16_ANALYSIS.md",
+      "sha256": "4e5616bc55e41687039e3feb21a8a3da85d986ec98c57bad1eafb16877b7f18b",
+      "bytes": 5642
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-17_ANALYSIS.md",
+      "sha256": "f745cbc7a910ccd171d4e525ae13d47ad2b0f474fb7c04663768a6a7f8e36cde",
+      "bytes": 15091
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-18_ANALYSIS.md",
+      "sha256": "b4431385f7c463d7bfa8ec7ab0d5780778fb8c1598cba51e0d53d1a654e69670",
+      "bytes": 13096
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-19_ANALYSIS.md",
+      "sha256": "40a242c4fdf0b390231f33dd40d98786c876f0748eaf8be5b37c301ca3515ec2",
+      "bytes": 16600
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-20_ANALYSIS.md",
+      "sha256": "d362b0d7ce51f403a1b917a0eceba7eb2bfc8676703dbd9d1465baa8b3964fe6",
+      "bytes": 6196
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-21_ANALYSIS.md",
+      "sha256": "bbff8d7d283e2c8ef4df8ac3ed7980eac9eee5ceca9e21997073439c710687ea",
+      "bytes": 15363
+    },
+    {
+      "path": "01_REEL_ANALYSIS/REF-22_ANALYSIS.md",
+      "sha256": "0f70c739611ba918a51d83ebe910b10fa41e61d8e01be97f5fdb3bad5d7a0834",
+      "bytes": 15356
+    },
+    {
+      "path": ".agents/skills/design-director/SKILL.md",
+      "sha256": "3ab382264689b79e8eaec8aa57d13a2550bce7f03870debf7e93e9f78e108f62",
+      "bytes": 2921
+    },
+    {
+      "path": ".agents/skills/ux-architect/SKILL.md",
+      "sha256": "c392b74edb2c66b93d7ff010a68e51b3f700d53b8e1d45f6048ec05981477fea",
+      "bytes": 2989
+    },
+    {
+      "path": ".agents/skills/responsive-design/SKILL.md",
+      "sha256": "66162d7f9ad5e7ada92a5e7274eac9974573a33e4805fcd93e68b35c99915e4e",
+      "bytes": 2588
+    },
+    {
+      "path": ".agents/skills/frontend-design-engineer/SKILL.md",
+      "sha256": "17fc22bce5cb86770f55b4357848ae8dcce0080ddca4557ece9c1ca94a208215",
+      "bytes": 2876
+    },
+    {
+      "path": ".agents/skills/design-critic/SKILL.md",
+      "sha256": "63219780d079d79f03f84db9d4a535fe724ae367313674df19364f32f27b13f1",
+      "bytes": 2768
+    },
+    {
+      "path": "04_RESPONSIVE_DESIGN/CROSS_PLATFORM_COMPATIBILITY.md",
+      "sha256": "6fe1d15be7ca2fef62b5058680401dc37b85d7ce46514792200b82691566e95d",
+      "bytes": 1378
+    },
+    {
+      "path": "04_RESPONSIVE_DESIGN/DESKTOP_DESIGN.md",
+      "sha256": "2c29cf2ed35bfa1646c867c75d694243047120ba4fe15970a11d3d5c37bb19f5",
+      "bytes": 933
+    },
+    {
+      "path": "04_RESPONSIVE_DESIGN/MOBILE_DESIGN.md",
+      "sha256": "679207eb20205ed58ab7e1af331da79e554c5cbf4b744adeec30d0e9dc57a415",
+      "bytes": 1651
+    },
+    {
+      "path": "04_RESPONSIVE_DESIGN/RESPONSIVE_DESIGN_GUIDE.md",
+      "sha256": "476defe40f4c783ba10c8fb8ade950620521358913a152a7e8040aa2f92955a7",
+      "bytes": 2435
+    },
+    {
+      "path": "04_RESPONSIVE_DESIGN/TABLET_DESIGN.md",
+      "sha256": "6ed2a7e91d1d06b61de6bbae5756a4aefd0456e398207cc02c78b0591cf4f3f4",
+      "bytes": 881
+    }
+  ]
+}

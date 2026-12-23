@@ -1,5 +1,7 @@
 # GeoLens learning handbook
 
+Comprehensive redesign adds [GL-LEARN-046 research traceability, context-sensitive product design, prototype critique and responsive composition](docs/learning/046-research-driven-product-design.md). Used at the actual research/design stage; not owner-studied. Preserve all prior IDs and study checkboxes. Implementation-specific learning follows verified code.
+
 Targeted usability corrections add [GL-LEARN-045 CSS cascade, component variants, information architecture, responsive sizing and actual browser visual evidence](docs/learning/045-usability-cascade-layout.md). Connected to the implemented search/workspace/group changes and deterministic regressions. Used, not owner-studied; all prior IDs and checkboxes preserved.
 
 Real railway continuation adds [GL-LEARN-044 real API contracts, canonical enquiry, content-version references, throttling/cancellation and source evidence](docs/learning/044-real-railway-provider.md). Actual adapter/UI/model/test paths and limits are documented; no new package/backend or owner study completion. Preserve001–043and all checkboxes.
