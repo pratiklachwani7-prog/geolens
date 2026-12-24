@@ -1,5 +1,7 @@
 # Multi-group and railway feature tracker
 
+V2.9reorganizes group/train experience and cartography while preserving existing models/fixtures/references. [UX9ledger](design/v29/EXECUTION.md) is separate from group7/7and railway7/8. Production UI will be real-Loko-only per owner, without deleting legacy stored refs or changing source-validity/track/SOI gates.
+
 Redesign2026-12-23 preserves group7/7 and railway7/8 implementation counts. RAIL-M1remains blocked on accepted production provenance/freshness; L1/L2 functional integration does not establish L3/L4 tracks or provider validity. Current presentation changes and separate owner/device status are in [readiness](REDESIGN_READINESS.md).
 
 Targeted usability correction cycle changes presentation/access only. Group7/7 and railway7/8 remain; RAIL-M1production source acceptance blocked. [Separate UX tracker](ux/USABILITY_CORRECTIONS.md).

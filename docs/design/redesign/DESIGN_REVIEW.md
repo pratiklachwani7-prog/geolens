@@ -1,5 +1,7 @@
 # Internal prototype review and selection
 
+Owner V2.9decision2026-12-24: REJECTED. This internal self-review/79.2%score did not establish actual usable experience. [New audit explains the failure](../v29/AUDIT.md); [UX9execution](../v29/EXECUTION.md) supersedes the approval below. Preserve the record as historical evidence, not the current design constraint.
+
 Reviewed actual local renderings2026-12-23. This is a direct agent review, not independent reviewer or owner approval. Research role: design-critic; PAT-18/19 and12-dimension scorecard. Browser captures are labelled prototype/fixture output; provider/save controls are illustrative. Production functionality is not certified by this review.
 
 ## Composition findings

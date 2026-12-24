@@ -1,0 +1,52 @@
+# GeoLens V2.9 experience engineering
+
+Owner brief received2026-12-24 explicitly REJECTS the prior knowledge-base-driven frontend. Functional regression success is acknowledged but does not satisfy user experience, cartography, discoverability or responsiveness. Proceed through audit, multiple rendered concepts, implementation, actual visual critique, verification and publication autonomously. Do not stop after this plan or seek repeated design approval.
+
+## Recoverable baseline
+
+- Recovered clean implementation a0f94d256dc4b0b15598e4ce2fb4e08a01316527on redesign/research-driven-workspace; design basis4bdabf0retained. The old branch preserves the rejected candidate without rewriting it.
+- Local main and fetched origin/main both dfcc4943da84d3b50dd5daff2eb9a982ed1bfe76. a0f94d2was not integrated/pushed; exact-commit Actions lookup returned no runs. No interrupted push is being retried or described as successful.
+- New feature branch: ux/v29-experience-engineering, starting at a0f94d2. All historical commits, existing storage formats, user data and datasets remain intact. Normal final main integration/push only after V2.9verification; no force push, public deployment, paid resources, new backend, native control or signing/store publication.
+- Old internal79.2%score is a historical self-assessment of a rejected candidate. It is not proof of owner usability, current release readiness or independent review. New decisions must address complete workflows rather than retain that composition by inertia.
+
+## Current work and required output
+
+1. Revalidate KB release/counts/hash changes and inspect sandbox/relevant skills/references. Source archive read-only; actual media verification and source claims remain distinct.
+2. Audit actual running a0f94d2with fixture-only Playwright and fresh phone/tablet/desktop screenshots. Inspect every place/group/train/boundary/library/settings/recovery/PWA seam, additional friction and complete A–Kscenarios. Set interaction/scroll/readability targets before implementation.
+3. Render at least three genuinely different task/cartographic concepts across phone/tablet/desktop. Compare train preview/add/second-train, visual group/layer management, map hierarchy and drag/resize behavior; select internally based on observed evidence.
+4. Implement coherent slices with meaningful RED→GREENbehavioral tests: real-only production train search and preview/add flow; separate layer management; dedicated zoom-aware railway symbols/labels/shared stations; lawful basemap/style hierarchy; draggable/resizable/persisted panels; compact groups/intent views; adaptive layout, contextual help and restrained notifications.
+5. Actual visual review and correction in both themes; complete A–K journeys with measured interaction/scroll targets. Full scoped regression,69+existing Chromium seams as evolved, cross-engine/touch/gesture/keyboard/responsive cases, root/nested/static/PWA/installed browsers/security/cache/type/lint/format/audit/hygiene. One heavy worker, external fixtures block workers and intercept network; separate PWA tests retain lifecycle.
+6. Update all traceability, learning, owner checklist and exact continuation/publication evidence. Integrate normally, verify exact remote/main and hosted CI. Final owner/physical-device acceptance stays pending; source/provider/SOI/host gates remain separate.
+
+## UX9 milestone ledger
+
+| ID | Deliverable | Status |
+|---|---|---|
+| UX9-M0 | Recovery and fresh baseline | COMPLETE: clean refs/history recovered;65fresh fixture captures, raw observations and audit run recorded |
+| UX9-M1 | KB reassessment and complete UX audit | COMPLETE: actual22/36/20/6counts,49unchanged hashes, source/visual29-capability audit and A–Ktargets |
+| UX9-M2 | Multiple experience concepts and rendered selection | IN_PROGRESS: three genuinely different task/cartographic compositions next |
+| UX9-M3 | Design system and intent architecture | PENDING |
+| UX9-M4 | Real railway workflow redesign | PENDING |
+| UX9-M5 | Railway cartography | PENDING |
+| UX9-M6 | Lawful basemap/boundary presentation | PENDING |
+| UX9-M7 | Draggable/resizable adaptive interaction system | PENDING |
+| UX9-M8 | Visual group/layer/workspace experience | PENDING |
+| UX9-M9 | Adaptive responsive implementation | PENDING |
+| UX9-M10 | Actual visual/usability/accessibility corrections | PENDING |
+| UX9-M11 | Full regression and production verification | PENDING |
+| UX9-M12 | Documentation/publication/handover | PENDING |
+| UX9-M13 | Owner visual and physical-device acceptance | PENDING_OWNER/HARDWARE; never agent-completed |
+
+Current counts:2complete,1in progress,11pending (including owner/device). Original15/16, groups7/7, railway7/8unchanged; original M12and RAIL-M1production provenance/freshness stay blocked; actual trackL3/L4and SOI conformity/provider capacity/public HTTPS remain unverified or blocked.
+
+## Nonnegotiable compatibility and evidence boundaries
+
+Normal railway enquiries use actual Loko; fictional controls must disappear from the production UI. Synthetic domain fixtures may remain only in tests or isolated development tooling, with no provider-error fallback. Preserve old references without silent substitution/deletion. Keep request guards, cancellation, version matching, ordered occurrences, null-coordinate gaps and reference-only saves.
+
+Keep Leaflet/domain/library unless a specific researched benefit justifies a narrowly scoped optional renderer; compare asset/memory/CSP/cache/attribution costs first. Do not invent city/district boundaries, actual tracks, operating-day decoding or real-time train position. Format human dates; expose technical encodings only in contextual details, marked unknown where unverified. Never cache/prefetch tiles or run automated public-provider browsers. Research provider terms from authoritative pages before choosing an endpoint.
+
+New layout preferences may use a separate validated UI preference key; never replace existing workspace/library persistence or clear workspaces to implement drag behavior. Drag handles must coexist with scrolling/map gestures and have keyboard/non-drag alternatives. Dynamic viewport handling is testable, but physical virtual keyboards/touch/Safari installation are not certified by emulation.
+
+## Exact continuation
+
+Read the V2.9attachment at C:/Users/FIRST/.codex/attachments/61f0d887-cd4b-4386-9a11-3717f73c84fc/Pasted text.txt. Do not resume the old pending a0f94d2publication as a standalone completion. Current next action: render/inspect at least three different phone/tablet/desktop experience prototypes using the [audit targets](AUDIT.md) and [KB/cartographic research](KNOWLEDGE_AND_CARTOGRAPHY.md). Then select internally and implement; do not stop at audit or repeat the rejected shell. No package installed yet; MapLibre/OpenFreeMap bridge is a researched option, not a selected/verified integration. Continue through implementation and verification without another design-approval stop.

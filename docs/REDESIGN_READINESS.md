@@ -1,5 +1,7 @@
 # Research-driven GeoLens frontend redesign
 
+Historical rejected-candidate report: owner V2.9feedback2026-12-24 rejects the a0f94d2frontend. It was not pushed or integrated; main/origin remain dfcc494and exact a0f94d2Actions lookup has no runs. [Current V2.9execution](design/v29/EXECUTION.md) supersedes the pending publication step below. Prior local tests remain historical functional evidence, not owner experience approval.
+
 Local implementation and engineering verification are complete on redesign/research-driven-workspace; source publication/exact hosted CI is pending until observed in the publication record below. Owner frontend acceptance remains **CHANGES_REQUESTED**; physical devices and public HTTPS installation remain pending. Original milestones **15/16**, group **7/7**, railway **7/8** remain unchanged. M12/RAIL-M1 remain blocked on accepted production provenance/freshness; L3/L4 tracks are unverified.
 
 ## Delivered architecture

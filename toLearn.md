@@ -1,5 +1,7 @@
 # GeoLens learning handbook
 
+V2.9adds [GL-LEARN-047 cartography, zoom-dependent rendering, collision budgets, pointer interactions and usability engineering](docs/learning/047-cartographic-experience-engineering.md). Research/audit concepts are distinguished from upcoming implementation; no owner study checkbox is completed. The prior knowledge-based candidate was rejected, so pattern compliance/green tests are not treated as owner usability evidence.
+
 Comprehensive redesign adds [GL-LEARN-046 research traceability, context-sensitive product design, prototype critique and responsive composition](docs/learning/046-research-driven-product-design.md). Used in actual design and implementation: session drafts, task scroll memory, map/pane resizing, dark native controls, library organization and fixture-clock debugging. Not owner-studied; preserve all prior IDs and unchecked study boxes.
 
 Targeted usability corrections add [GL-LEARN-045 CSS cascade, component variants, information architecture, responsive sizing and actual browser visual evidence](docs/learning/045-usability-cascade-layout.md). Connected to the implemented search/workspace/group changes and deterministic regressions. Used, not owner-studied; all prior IDs and checkboxes preserved.

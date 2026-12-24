@@ -1,0 +1,573 @@
+{
+  "revision": "a0f94d256dc4b0b15598e4ce2fb4e08a01316527",
+  "label": "Generated actual application captures with deterministic invented provider-wire schedules, not real timetables or owner screenshots. No external provider was contacted.",
+  "records": [
+    {
+      "name": "empty",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 868,
+      "clientHeight": 295,
+      "controls": 19
+    },
+    {
+      "name": "empty",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 0,
+      "scrollHeight": 1043,
+      "clientHeight": 1043,
+      "controls": 19
+    },
+    {
+      "name": "empty",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 900,
+      "clientHeight": 763,
+      "controls": 19
+    },
+    {
+      "name": "first-group",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 452,
+      "scrollHeight": 1705,
+      "clientHeight": 295,
+      "controls": 60
+    },
+    {
+      "name": "first-group",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 452,
+      "scrollHeight": 1926,
+      "clientHeight": 1043,
+      "controls": 60
+    },
+    {
+      "name": "first-group",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 452,
+      "scrollHeight": 1737,
+      "clientHeight": 763,
+      "controls": 60
+    },
+    {
+      "name": "workspace-groups",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 1027,
+      "scrollHeight": 2045,
+      "clientHeight": 295,
+      "controls": 92
+    },
+    {
+      "name": "workspace-groups",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 929,
+      "scrollHeight": 2392,
+      "clientHeight": 1043,
+      "controls": 92
+    },
+    {
+      "name": "workspace-groups",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 843,
+      "scrollHeight": 2077,
+      "clientHeight": 763,
+      "controls": 92
+    },
+    {
+      "name": "place-search",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 123,
+      "scrollHeight": 1424,
+      "clientHeight": 389,
+      "controls": 86
+    },
+    {
+      "name": "place-search",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 123,
+      "scrollHeight": 1684,
+      "clientHeight": 1043,
+      "controls": 86
+    },
+    {
+      "name": "place-search",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 123,
+      "scrollHeight": 1436,
+      "clientHeight": 763,
+      "controls": 86
+    },
+    {
+      "name": "multiple-place",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 123,
+      "scrollHeight": 1586,
+      "clientHeight": 389,
+      "controls": 87
+    },
+    {
+      "name": "multiple-place",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 123,
+      "scrollHeight": 1918,
+      "clientHeight": 1043,
+      "controls": 87
+    },
+    {
+      "name": "multiple-place",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 123,
+      "scrollHeight": 1598,
+      "clientHeight": 763,
+      "controls": 87
+    },
+    {
+      "name": "layers-groups",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 222,
+      "scrollHeight": 1715,
+      "clientHeight": 389,
+      "controls": 86
+    },
+    {
+      "name": "layers-groups",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 222,
+      "scrollHeight": 1786,
+      "clientHeight": 1043,
+      "controls": 86
+    },
+    {
+      "name": "layers-groups",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 222,
+      "scrollHeight": 1786,
+      "clientHeight": 763,
+      "controls": 86
+    },
+    {
+      "name": "group-comparison",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 1489,
+      "scrollHeight": 2101,
+      "clientHeight": 389,
+      "controls": 86
+    },
+    {
+      "name": "group-comparison",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 1208,
+      "scrollHeight": 2251,
+      "clientHeight": 1043,
+      "controls": 86
+    },
+    {
+      "name": "group-comparison",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 1232,
+      "scrollHeight": 2193,
+      "clientHeight": 763,
+      "controls": 86
+    },
+    {
+      "name": "railway-entry",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 520,
+      "clientHeight": 389,
+      "controls": 6
+    },
+    {
+      "name": "railway-entry",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 0,
+      "scrollHeight": 1043,
+      "clientHeight": 1043,
+      "controls": 6
+    },
+    {
+      "name": "railway-entry",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 763,
+      "clientHeight": 763,
+      "controls": 6
+    },
+    {
+      "name": "train-results",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 410,
+      "scrollHeight": 811,
+      "clientHeight": 389,
+      "controls": 8
+    },
+    {
+      "name": "train-results",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 0,
+      "scrollHeight": 1043,
+      "clientHeight": 1043,
+      "controls": 8
+    },
+    {
+      "name": "train-results",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 823,
+      "clientHeight": 763,
+      "controls": 8
+    },
+    {
+      "name": "schedule-preview",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 1036,
+      "clientHeight": 389,
+      "controls": 9
+    },
+    {
+      "name": "schedule-preview",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 0,
+      "scrollHeight": 1098,
+      "clientHeight": 1043,
+      "controls": 9
+    },
+    {
+      "name": "schedule-preview",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 1048,
+      "clientHeight": 763,
+      "controls": 9
+    },
+    {
+      "name": "added-train",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 285,
+      "scrollHeight": 2267,
+      "clientHeight": 389,
+      "controls": 50
+    },
+    {
+      "name": "added-train",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 285,
+      "scrollHeight": 2546,
+      "clientHeight": 1043,
+      "controls": 50
+    },
+    {
+      "name": "added-train",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 285,
+      "scrollHeight": 2378,
+      "clientHeight": 763,
+      "controls": 50
+    },
+    {
+      "name": "train-comparison",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 1154,
+      "scrollHeight": 3223,
+      "clientHeight": 389,
+      "controls": 55
+    },
+    {
+      "name": "train-comparison",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 1154,
+      "scrollHeight": 3702,
+      "clientHeight": 1043,
+      "controls": 55
+    },
+    {
+      "name": "train-comparison",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 1154,
+      "scrollHeight": 3447,
+      "clientHeight": 763,
+      "controls": 55
+    },
+    {
+      "name": "country-railway",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 717,
+      "scrollHeight": 1448,
+      "clientHeight": 295,
+      "controls": 92
+    },
+    {
+      "name": "country-railway",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 679,
+      "scrollHeight": 1722,
+      "clientHeight": 1043,
+      "controls": 92
+    },
+    {
+      "name": "country-railway",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 679,
+      "scrollHeight": 1480,
+      "clientHeight": 763,
+      "controls": 92
+    },
+    {
+      "name": "regional-railway",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 679,
+      "scrollHeight": 1448,
+      "clientHeight": 295,
+      "controls": 92
+    },
+    {
+      "name": "regional-railway",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 679,
+      "scrollHeight": 1722,
+      "clientHeight": 1043,
+      "controls": 92
+    },
+    {
+      "name": "regional-railway",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 679,
+      "scrollHeight": 1480,
+      "clientHeight": 763,
+      "controls": 92
+    },
+    {
+      "name": "saved",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 1581,
+      "clientHeight": 389,
+      "controls": 22
+    },
+    {
+      "name": "saved",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 0,
+      "scrollHeight": 1718,
+      "clientHeight": 1043,
+      "controls": 22
+    },
+    {
+      "name": "saved",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 1625,
+      "clientHeight": 763,
+      "controls": 22
+    },
+    {
+      "name": "import-error",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 1275,
+      "scrollHeight": 1664,
+      "clientHeight": 389,
+      "controls": 22
+    },
+    {
+      "name": "import-error",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 759,
+      "scrollHeight": 1802,
+      "clientHeight": 1043,
+      "controls": 22
+    },
+    {
+      "name": "import-error",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 945,
+      "scrollHeight": 1708,
+      "clientHeight": 763,
+      "controls": 22
+    },
+    {
+      "name": "coordinates",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 1513,
+      "clientHeight": 389,
+      "controls": 86
+    },
+    {
+      "name": "coordinates",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 0,
+      "scrollHeight": 1773,
+      "clientHeight": 1043,
+      "controls": 86
+    },
+    {
+      "name": "coordinates",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 1545,
+      "clientHeight": 763,
+      "controls": 86
+    },
+    {
+      "name": "boundaries",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 9,
+      "scrollHeight": 928,
+      "clientHeight": 389,
+      "controls": 128
+    },
+    {
+      "name": "boundaries",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 0,
+      "scrollHeight": 1043,
+      "clientHeight": 1043,
+      "controls": 128
+    },
+    {
+      "name": "boundaries",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 974,
+      "clientHeight": 763,
+      "controls": 128
+    },
+    {
+      "name": "settings",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 389,
+      "clientHeight": 389,
+      "controls": 13
+    },
+    {
+      "name": "settings",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 0,
+      "scrollHeight": 1043,
+      "clientHeight": 1043,
+      "controls": 13
+    },
+    {
+      "name": "settings",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 763,
+      "clientHeight": 763,
+      "controls": 13
+    },
+    {
+      "name": "settings-dark",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 389,
+      "clientHeight": 389,
+      "controls": 13
+    },
+    {
+      "name": "settings-dark",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 0,
+      "scrollHeight": 1043,
+      "clientHeight": 1043,
+      "controls": 13
+    },
+    {
+      "name": "settings-dark",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 0,
+      "scrollHeight": 763,
+      "clientHeight": 763,
+      "controls": 13
+    },
+    {
+      "name": "workspace-dark",
+      "width": 390,
+      "height": 900,
+      "scrollTop": 679,
+      "scrollHeight": 1448,
+      "clientHeight": 295,
+      "controls": 92
+    },
+    {
+      "name": "workspace-dark",
+      "width": 820,
+      "height": 1180,
+      "scrollTop": 679,
+      "scrollHeight": 1722,
+      "clientHeight": 1043,
+      "controls": 92
+    },
+    {
+      "name": "workspace-dark",
+      "width": 1440,
+      "height": 900,
+      "scrollTop": 679,
+      "scrollHeight": 1480,
+      "clientHeight": 763,
+      "controls": 92
+    }
+  ]
+}

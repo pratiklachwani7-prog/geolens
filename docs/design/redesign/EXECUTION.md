@@ -1,5 +1,7 @@
 # Comprehensive frontend redesign execution
 
+Superseded candidate: owner V2.9REJECTS a0f94d2despite satisfactory functional tests. [Current UX9execution](../v29/EXECUTION.md) and [critical audit](../v29/AUDIT.md) replace this design direction. Do not interpret historical completion or internal review below as owner approval.
+
 Authorized2026-12-23. Branch: redesign/research-driven-workspace, based on dfcc494. [Research integration](RESEARCH_INTEGRATION.md). Original15/16, groups7/7, railway7/8 remain unchanged; M12/RAIL-M1production-source gates stay blocked. Owner frontend remains CHANGES_REQUESTED; physical-device acceptance pending.
 
 ## Stages and checks

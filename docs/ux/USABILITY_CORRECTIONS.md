@@ -1,5 +1,7 @@
 # Targeted usability corrections
 
+V2.9owner rejection supersedes the earlier presentation acceptance direction. Historical UX-001–014functional fixes remain recorded; a new [critical UX9defect audit](../design/v29/AUDIT.md) and [14milestone ledger](../design/v29/EXECUTION.md) track full experience engineering. Do not call the rejected a0f94d2interface owner-accepted or repeat a palette-only correction.
+
 Owner scope, 2026-12-21: functional UI organization and responsive defects are authorized. Comprehensive identity/navigation redesign awaits Antigravity review and owner approval. Owner frontend acceptance remains CHANGES_REQUESTED; physical devices pending. Original milestones 15/16, groups 7/7, railway 7/8; M12 and RAIL-M1 retain production-source blockers.
 
 ## Feature organization audit

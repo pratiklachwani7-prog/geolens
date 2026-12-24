@@ -1,5 +1,7 @@
 # GeoLens V2.4 authoritative owner UAT tracker
 
+V2.9owner feedback explicitly REJECTS a0f94d2. Current [audit](design/v29/AUDIT.md)/[UX9-M13](design/v29/EXECUTION.md) retain CHANGES_REQUESTED and physical-device pending status. New concept selection/implementation is authorized autonomously; owner acceptance remains a later real review.
+
 Current2026-12-23: the comprehensive redesign is implemented and undergoing final automated verification. Use [current owner acceptance guide](release/REDESIGN_OWNER_ACCEPTANCE.md) for exact Workspace/Layers/Saved/Search/Settings labels. Older five-destination instructions and awaiting-research phase below are historical. All owner visual/device acceptance rows remain pending or CHANGES_REQUESTED; no individual row is silently accepted.
 
 Targeted usability fixes authorized2026-12-21 and tracked in [UX corrections](ux/USABILITY_CORRECTIONS.md). Implementation and automated evidence do not change owner CHANGES_REQUESTED or physical-device acceptance. Owner must review corrected search/map/groups/railways/saved flows.
