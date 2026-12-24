@@ -1,0 +1,227 @@
+[
+  {
+    "concept": "rail",
+    "width": 390,
+    "map": {
+      "x": 0,
+      "y": 100,
+      "width": 390,
+      "height": 304,
+      "top": 100,
+      "right": 390,
+      "bottom": 404,
+      "left": 0
+    },
+    "pane": {
+      "x": 0,
+      "y": 404,
+      "width": 390,
+      "height": 432,
+      "top": 404,
+      "right": 390,
+      "bottom": 836,
+      "left": 0
+    },
+    "overflow": false
+  },
+  {
+    "concept": "rail",
+    "width": 820,
+    "map": {
+      "x": 0,
+      "y": 100,
+      "width": 820,
+      "height": 432.8125,
+      "top": 100,
+      "right": 820,
+      "bottom": 532.8125,
+      "left": 0
+    },
+    "pane": {
+      "x": 0,
+      "y": 532.8125,
+      "width": 820,
+      "height": 583.1875,
+      "top": 532.8125,
+      "right": 820,
+      "bottom": 1116,
+      "left": 0
+    },
+    "overflow": false
+  },
+  {
+    "concept": "rail",
+    "width": 1440,
+    "map": {
+      "x": 448,
+      "y": 104,
+      "width": 992,
+      "height": 796,
+      "top": 104,
+      "right": 1440,
+      "bottom": 900,
+      "left": 448
+    },
+    "pane": {
+      "x": 68,
+      "y": 104,
+      "width": 380,
+      "height": 796,
+      "top": 104,
+      "right": 448,
+      "bottom": 900,
+      "left": 68
+    },
+    "overflow": false
+  },
+  {
+    "concept": "board",
+    "width": 390,
+    "map": {
+      "x": 0,
+      "y": 100,
+      "width": 390,
+      "height": 304,
+      "top": 100,
+      "right": 390,
+      "bottom": 404,
+      "left": 0
+    },
+    "pane": {
+      "x": 0,
+      "y": 404,
+      "width": 390,
+      "height": 432,
+      "top": 404,
+      "right": 390,
+      "bottom": 836,
+      "left": 0
+    },
+    "overflow": false
+  },
+  {
+    "concept": "board",
+    "width": 820,
+    "map": {
+      "x": 0,
+      "y": 100,
+      "width": 820,
+      "height": 432.8125,
+      "top": 100,
+      "right": 820,
+      "bottom": 532.8125,
+      "left": 0
+    },
+    "pane": {
+      "x": 0,
+      "y": 532.8125,
+      "width": 820,
+      "height": 583.1875,
+      "top": 532.8125,
+      "right": 820,
+      "bottom": 1116,
+      "left": 0
+    },
+    "overflow": false
+  },
+  {
+    "concept": "board",
+    "width": 1440,
+    "map": {
+      "x": 380,
+      "y": 104,
+      "width": 1060,
+      "height": 644,
+      "top": 104,
+      "right": 1440,
+      "bottom": 748,
+      "left": 380
+    },
+    "pane": {
+      "x": 0,
+      "y": 104,
+      "width": 380,
+      "height": 796,
+      "top": 104,
+      "right": 380,
+      "bottom": 900,
+      "left": 0
+    },
+    "overflow": false
+  },
+  {
+    "concept": "dock",
+    "width": 390,
+    "map": {
+      "x": 0,
+      "y": 100,
+      "width": 390,
+      "height": 304,
+      "top": 100,
+      "right": 390,
+      "bottom": 404,
+      "left": 0
+    },
+    "pane": {
+      "x": 0,
+      "y": 404,
+      "width": 390,
+      "height": 432,
+      "top": 404,
+      "right": 390,
+      "bottom": 836,
+      "left": 0
+    },
+    "overflow": false
+  },
+  {
+    "concept": "dock",
+    "width": 820,
+    "map": {
+      "x": 0,
+      "y": 100,
+      "width": 820,
+      "height": 432.8125,
+      "top": 100,
+      "right": 820,
+      "bottom": 532.8125,
+      "left": 0
+    },
+    "pane": {
+      "x": 0,
+      "y": 532.8125,
+      "width": 820,
+      "height": 583.1875,
+      "top": 532.8125,
+      "right": 820,
+      "bottom": 1116,
+      "left": 0
+    },
+    "overflow": false
+  },
+  {
+    "concept": "dock",
+    "width": 1440,
+    "map": {
+      "x": 0,
+      "y": 104,
+      "width": 1440,
+      "height": 796,
+      "top": 104,
+      "right": 1440,
+      "bottom": 900,
+      "left": 0
+    },
+    "pane": {
+      "x": 1044,
+      "y": 120,
+      "width": 380,
+      "height": 680,
+      "top": 120,
+      "right": 1424,
+      "bottom": 800,
+      "left": 1044
+    },
+    "overflow": false
+  }
+]
