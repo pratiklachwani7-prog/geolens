@@ -1,0 +1,156 @@
+from pathlib import Path
+import sys
+p=Path('frontend/src/features/railway/RealRailwaySearch.tsx')
+s=p.read_text(encoding='utf-8')
+start=s.index('      <details className="provider-details">')
+end=s.index('      </details>',start)+len('      </details>')
+block=s[start:end]
+s=s[:start]+s[end:]
+s=s.replace('      {status && <p role="status">{status}</p>}',block+'\n      {status && <p role="status">{status}</p>}')
+s=s.replace('              Load schedule\n','              Preview journey\n')
+p.write_bytes(s.encode('utf-8'))
+p=Path('frontend/src/features/workspaces/WorkspacePanel.tsx')
+s=p.read_text(encoding='utf-8')
+start=s.index('        <label>\n          Saved workspace')
+end=s.index('        <label>\n          Workspace name',start)
+s=s[:start]+'''        <div className="saved-map-cards" aria-label="Saved maps">{library.entries.map((entry) => <button className="saved-map-card" key={entry.id} aria-pressed={chosen === entry.id} onClick={() => { setChosen(entry.id); setName(entry.name); }}><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m6 34 12-23 22 25Z M18 11l7 18 15 7"/><circle cx="18" cy="11" r="3"/><circle cx="6" cy="34" r="3"/><circle cx="40" cy="36" r="3"/></svg><span><strong>{entry.name}</strong><small>{entry.workspace.places.length} places · {entry.workspace.groups?.length ?? 0} groups · {entry.workspace.railwayLayers?.length ?? 0} trains{entry.id === library.activeId ? ' · Active' : ''}</small></span></button>)}</div>
+        <button className="secondary wide" onClick={() => apply((lib) => openEntry(lib, workspace, chosen), true)}>Open workspace</button>
+        <details className="library-management" open><summary>Create or manage maps</summary><div>
+'''+s[end:]
+start=s.index('        <div className="map-actions">\n          <button\n            className="secondary"\n            onClick={() =>\n              apply((lib) => openEntry')
+end=s.index('        </div>',start)+len('        </div>')
+s=s[:start]+s[end:]
+s=s.replace('        </div>\n        <div hidden={intent !== \'groups\'}>', '        </div></details>\n        </div>\n        <div hidden={intent !== \'groups\'}>',1)
+p.write_bytes(s.encode('utf-8'))
+sys.exit()
+import sys
+p=Path('frontend/src/features/railway/RailwayPanel.tsx')
+s=p.read_text(encoding='utf-8').replace('  scheduledClock,\n','')
+start=s.index('  const [page, setPage] = useState(0),')
+s=s[:start]+'''  const metrics = trainMetrics(layer, services);
+  return <div aria-label="Selected train controls" className="train-inspector">
+    <h3>{metrics ? metrics.service.train.name : layer.serviceId}</h3>
+    <div className="train-style-controls"><label>Selected train color<input type="color" value={layer.color} onChange={(e) => onChange({ color: e.target.value })}/></label>
+    <label>Selected train route accuracy<select value={layer.accuracyLevel} onChange={(e) => onChange({ accuracyLevel: Number(e.target.value) as 1 | 2 })}><option value="1">Stations only</option><option value="2">Approximate connections</option></select></label></div>
+    <div className="property-actions"><button className="secondary" disabled={!metrics?.extent} onClick={() => metrics?.extent && onFit(metrics.extent.bounds)}>Fit selected train</button><button className="text-button" onClick={onRemove}>Remove selected train</button></div>
+    {!metrics ? <p role="status">Dataset/version unavailable. The reference and style are preserved; no fallback to a different timetable. Load its exact saved reference from Trains.</p> : <>
+      {metrics.missingCoordinates > 0 && <p role="status">{metrics.missingCoordinates} stop occurrences lack coordinates; gaps are not connected.</p>}
+      <RailwaySchedule match={{ service: metrics.service, fromSequence: layer.fromSequence, toSequence: layer.toSequence, ...(layer.journeyDate ? { journeyDate: layer.journeyDate } : {}) }} onStation={onStation}/>
+    </>}
+  </div>;
+}
+'''
+p.write_bytes(s.encode('utf-8'))
+sys.exit()
+import sys
+p=Path('frontend/src/features/groups/GroupPanel.tsx')
+s=p.read_text(encoding='utf-8').replace('  assignGroup,','  memberIds,\n  addMembers,')
+s=s.replace("  const [pendingDelete", "  const [creating, setCreating] = useState(false), [comparing, setComparing] = useState(false);\n  const [pendingDelete",1)
+s=s.replace('<details className="appearance group-controls">\n      <summary>Location groups</summary>','<section className="group-controls">\n      <h2>Location groups</h2>')
+start=s.index('        <button\n          className="secondary"\n          disabled=')
+end=s.index('        <form',start)
+s=s[:start]+'''        <div className="layer-task-actions">
+          {(selected || creating || comparing) && <button className="text-button" onClick={() => { setSelected(null); setCreating(false); setComparing(false); }}>← All groups</button>}
+          {!selected && !creating && !comparing && <><button className="secondary" onClick={() => setCreating(true)}>Create a group</button><button className="text-button" disabled={(workspace.groups?.length ?? 0) < 2} onClick={() => setComparing(true)}>Compare groups</button></>}
+        </div>
+        {creating && <form'''+s[end+len('        <form'):]
+s=s.replace('            setSelected(id);','            setSelected(id);\n            setCreating(false);')
+s=s.replace('        </form>\n        {selectedPlace && (','        </form>}\n        {selectedPlace && selected && (',1)
+start=s.index('        {selectedPlace && selected && (')
+end=s.index('        <ul className="results">',start)
+s=s[:start]+'''        {selectedPlace && selected && <details className="membership-controls"><summary>Memberships for {selectedPlace.name}</summary>{workspace.groups?.map((g) => <label className="check" key={g.id}><input type="checkbox" checked={memberIds(workspace, g).includes(selectedPlace.id)} onChange={(e) => change(() => e.target.checked ? addMembers(workspace, g.id, [selectedPlace.id]) : removeMembers(workspace, g.id, [selectedPlace.id]))}/>{selectedPlace.name} belongs to {g.name}</label>)}</details>}
+        {!creating && !comparing && <ul className="group-layer-rows">
+'''+s[end+len('        <ul className="results">\n'):]
+s=s.replace('workspace.groups?.map((group)', 'workspace.groups?.filter((g) => !selected || selected === g.id).map((group)',1)
+s=s.replace("selected={(selected ?? workspace.groups?.[0]?.id) === group.id}", 'selected={selected === group.id}')
+s=s.replace('        </ul>\n        {pendingDelete','        </ul>}\n        {pendingDelete',1)
+s=s.replace('        <GroupComparison workspace={workspace} />','        {comparing && <GroupComparison workspace={workspace} />}')
+s=s.replace('    </details>\n  );\n}\nfunction GroupRow','    </section>\n  );\n}\nfunction GroupRow',1)
+s=s.replace('    <li>\n      <label className="check">','    <li className={selected ? \'group-inspector\' : \'group-layer-row\'}>\n      <label className="check">',1)
+s=s.replace('      {selected && (\n        <>','      {!selected && <button className="layer-name" aria-label={`Select group ${group.name}`} onClick={onSelect}><strong>{group.name}</strong><small>{count} places · {group.mode}</small></button>}\n      {selected && (\n        <>',1)
+s=s.replace('      <button className="secondary" aria-pressed={selected} onClick={onSelect}>\n        Select group {group.name}\n      </button>','')
+s=s.replace('      <button className="text-button" onClick={onRemove}>\n        Ungroup & remove {group.name}\n      </button>','      {selected && <button className="text-button" onClick={onRemove}>Ungroup &amp; remove {group.name}</button>}')
+# Memberships are primary in the selected inspector; canonical multiple membership is never flattened to a single old groupId.
+s=s.replace('<details className="membership-controls">','<details className="membership-controls" open>')
+p.write_bytes(s.encode('utf-8'))
+p=Path('frontend/src/features/groups/GroupComparison.tsx')
+s=p.read_text(encoding='utf-8').replace('<details data-group-comparison>','<details data-group-comparison open>')
+p.write_bytes(s.encode('utf-8'))
+sys.exit()
+import sys
+p=Path('frontend/src/App.tsx')
+s=p.read_text(encoding='utf-8')
+start=s.index('            <details className="appearance">\n              <summary>\n                Train layers')
+end=s.index('            <IndianBoundaryPanel',start)
+part=s[start:end].replace('<details className="appearance">','<section className="train-layers">',1).replace('<summary>','<h2>',1).replace('</summary>','</h2>',1)
+at=part.rfind('</details>'); part=part[:at]+'</section>'+part[at+10:]
+s=s[:start]+part+s[end:]
+p.write_bytes(s.encode('utf-8'))
+sys.exit()
+import re
+p=Path('frontend/src/App.tsx')
+s=p.read_text(encoding='utf-8')
+s=s.replace("import { useRailwayCatalog } from './features/railway/useRailwayCatalog';\n",'')
+s=s.replace('  geographicalLayers,\n','')
+start=s.index("  const [searchFor, setSearchFor]")
+end=s.index('  const [realServices', start)
+s=s[:start]+"  const [railStationId, setRailStationId] = useState<string | null>(null);\n"+s[end:]
+start=s.index('  const railwayServices = useMemo(')
+end=s.index('  const acceptRealService',start)
+s=s[:start]+'  const railwayServices = realServices;\n'+s[end:]
+s=re.sub(r"^\s*setSearchFor\('(places|trains)'\);\n",'\n',s,flags=re.M)
+s=s.replace('stationChoices([...railData.services, ...next]);','stationChoices(next);')
+start=s.index('  const ungroupedPlaces = useMemo(')
+end=s.index('  const mapWorkspace',start)
+s=s[:start]+s[end:]
+start=s.index('          loading={railData.loading}')
+end=s.index('          onFit=',start)
+s=s[:start]+s[end:]
+s=s.replace('                        disabled={railData.loading}\n','')
+start=s.index('                  railwayStatus={')
+end=s.index('                  selectedRailStationId=',start)
+s=s[:start]+s[end:]
+p.write_bytes(s.encode('utf-8'))
+p=Path('frontend/src/features/railway/RailwayPanel.tsx')
+s=p.read_text(encoding='utf-8')
+start=s.index('  loading: boolean;')
+end=s.index('  onFit:',start)
+s=s[:start]+s[end:]
+p.write_bytes(s.encode('utf-8'))
+p=Path('frontend/src/workbench.css')
+s=p.read_text(encoding='utf-8')
+start=s.index('.place-list {')
+end=s.index('@media (max-width: 1099px)')
+s='/* Retained feature controls; V2.9 layout lives in experience.css. */\n'+s[start:end]
+p.write_bytes(s.encode('utf-8'))
+raise SystemExit
+p=Path('frontend/src/features/railway/RailwayPanel.tsx')
+s=p.read_text(encoding='utf-8')
+start=s.index('      <h2>Railway explorer</h2>')
+end=s.index('      {layers.length > 0 && (', start)
+s=s[:start]+'''      {!props.managementOnly && (
+        <RealRailwaySearch workspace={workspace} onService={props.onRealService} onAdd={add} />
+      )}
+      {props.managementOnly && <h2>Scheduled journeys</h2>}
+'''+s[end:]
+# Search and management are distinct task surfaces.
+s=s.replace('{layers.length > 0 && (','{props.managementOnly && layers.length > 0 && (')
+s=s.replace('{compareIds.filter((id)', '{props.managementOnly && compareIds.filter((id)')
+s=s.replace('{selectedStation && (','{props.managementOnly && selectedStation && (')
+p.write_bytes(s.encode('utf-8'))
+p=Path('frontend/src/App.tsx')
+s=p.read_text(encoding='utf-8')
+start=s.index('      <label className="search-kind">\n        Search for')
+end=s.index('          {!!workspace.groups?.length',start)
+s=s[:start]+s[end:]
+end=s.index('  const membershipNames',start)
+prefix=s[:end]
+prefix=prefix.replace('        </>\n      )}\n    </>\n  );\n','    </>\n  );\n')
+s=prefix+s[end:]
+s=s.replace("{destination === 'new' && (", "{(destination === 'new' || destination === 'map') && (")
+s=s.replace("{searchFor === 'places' && placeList}",'{placeList}')
+s=s.replace("{destination === 'map' && (", "{destination === 'trains' && railwayControls()}\n        {destination === 'measure' && (")
+s=s.replace('            {placeList}\n            <SpatialInfo','            <SpatialInfo')
+s=s.replace('places={ungroupedPlaces}\n              mode=', 'places={mapWorkspace.places}\n              mode=')
+s=s.replace("setSearchFor('trains');\n                    navigate('new');", "navigate('trains');")
+p.write_bytes(s.encode('utf-8'))

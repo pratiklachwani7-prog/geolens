@@ -4,6 +4,7 @@ import {
   useMemo,
   useReducer,
   useState,
+  useRef,
   lazy,
   Suspense,
 } from 'react';
@@ -34,12 +35,12 @@ import {
   visiblePlaces,
   groupPoints,
   memberIds,
-  geographicalLayers,
 } from './features/groups/groups';
 import { groupExtent } from './features/groups/comparison';
 import { GroupAssignment } from './features/groups/GroupAssignment';
-import { useRailwayCatalog } from './features/railway/useRailwayCatalog';
 import { stationChoices } from './features/railway/provider';
+import type { RailwayMatch } from './features/railway/provider';
+import { addTrainLayer, trainMetrics } from './features/railway/layers';
 const RailwayPanel = lazy(() => import('./features/railway/RailwayPanel'));
 import { IndianBoundaryPanel } from './features/boundaries/IndianBoundaryPanel';
 import { findIndianRegion } from './features/boundaries/indianRegions';
@@ -96,6 +97,7 @@ function readLocal() {
 }
 
 export default function App() {
+  const libraryControl = useRef<{ save: () => void }>(null);
   const [destination, navigate] = useDestination();
   const [preferences, setPreferences] = useState<{
     theme: 'light' | 'dark';
@@ -121,22 +123,23 @@ export default function App() {
     [locating, setLocating] = useState(false);
   const [snapshot] = useState(readLocal);
   const [workspace, dispatch] = useReducer(transition, snapshot.workspace);
-  const [searchFor, setSearchFor] = useState<'places' | 'trains'>('places'),
-    [railDemoEnabled, setRailDemoEnabled] = useState(false),
-    [railStationId, setRailStationId] = useState<string | null>(null);
-  const railData = useRailwayCatalog(
-    railDemoEnabled ||
-      !!workspace.railwayLayers?.some(
-        (l) => l.providerId === 'geolens-synthetic',
-      ),
-  );
+  const [railStationId, setRailStationId] = useState<string | null>(null);
+  const [railPreview, setRailPreview] = useState<RailwayMatch | null>(null);
+  const [layerKind, setLayerKind] = useState<
+    'groups' | 'trains' | 'boundaries'
+  >('groups');
+  const [placeIntent, setPlaceIntent] = useState<'find' | 'list'>('find');
+  const [detailedBasemap, setDetailedBasemap] = useState(() => {
+    try {
+      return localStorage.getItem('geolens.basemap.v1') === 'detail';
+    } catch {
+      return false;
+    }
+  });
   const [realServices, setRealServices] = useState<
     import('./features/railway/railway').RailwayService[]
   >([]);
-  const railwayServices = useMemo(
-    () => [...railData.services, ...realServices],
-    [railData.services, realServices],
-  );
+  const railwayServices = realServices;
   const acceptRealService = (
     service: import('./features/railway/railway').RailwayService,
   ) => {
@@ -155,7 +158,7 @@ export default function App() {
       throw new Error(
         'Session railway catalog budget reached. Export current references before opening a fresh session.',
       );
-    stationChoices([...railData.services, ...next]);
+    stationChoices(next);
     setRealServices(next);
   };
   const [panelRequest, setPanelRequest] = useState(0);
@@ -182,11 +185,9 @@ export default function App() {
   const selectRailStation = useCallback(
     (id: string) => {
       setRailStationId(id);
-      setSearchFor('trains');
-      navigate('new');
-      setMessage(
-        'Synthetic station selected. Details are available in Search → Trains.',
-      );
+      setLayerKind('trains');
+
+      navigate('layers');
     },
     [navigate],
   );
@@ -209,8 +210,12 @@ export default function App() {
     [],
   );
   const select = useCallback(
-    (id: string) => dispatch({ type: 'select', id }),
-    [],
+    (id: string) => {
+      dispatch({ type: 'select', id });
+      setPlaceIntent('list');
+      navigate('map');
+    },
+    [navigate],
   );
   const camera = useCallback(
     (camera: Camera) => dispatch({ type: 'camera', camera }),
@@ -218,7 +223,7 @@ export default function App() {
   );
   const editPlace = useCallback(
     (place: Place) => {
-      setSearchFor('places');
+      setPlaceIntent('find');
       navigate('new');
       setTab('coordinates');
       setEditing(place);
@@ -422,15 +427,6 @@ export default function App() {
     () => visiblePlaces({ places: workspace.places, groups: workspace.groups }),
     [workspace.places, workspace.groups],
   );
-  const ungroupedPlaces = useMemo(
-    () =>
-      geographicalLayers({
-        places: workspace.places,
-        groups: workspace.groups,
-        settings: workspace.settings,
-      })[0].points,
-    [workspace.places, workspace.groups, workspace.settings],
-  );
   const mapWorkspace = useMemo(
     () => ({ ...workspace, places: shownPlaces }),
     [workspace, shownPlaces],
@@ -469,7 +465,7 @@ export default function App() {
       (position) => {
         setLocating(false);
         setTab('coordinates');
-        setSearchFor('places');
+
         navigate('new');
         addCustom(
           { lat: position.coords.latitude, lon: position.coords.longitude },
@@ -486,7 +482,7 @@ export default function App() {
     );
   }
   function openPlaceSearch() {
-    setSearchFor('places');
+    setPlaceIntent('find');
     setTab('search');
     setEditing(null);
     setPinMode(false);
@@ -503,11 +499,24 @@ export default function App() {
           onChange={replace}
           services={railwayServices}
           onRealService={acceptRealService}
-          loading={railData.loading}
-          error={railData.error}
-          retry={railData.retry}
-          enabled={railDemoEnabled}
-          onEnabled={setRailDemoEnabled}
+          onPreview={(match) => {
+            setRailPreview(match);
+            if (match) setLayerKind('trains');
+            if (match) {
+              const layer = addTrainLayer(
+                { ...workspace, railwayLayers: [] },
+                match,
+                'preview',
+              ).railwayLayers![0];
+              const extent = trainMetrics(layer, [match.service])?.extent;
+              if (extent)
+                setRequest((r) => ({
+                  type: 'bounds',
+                  bounds: extent.bounds,
+                  token: r.token + 1,
+                }));
+            }
+          }}
           onFit={(bounds) =>
             setRequest((r) => ({
               type: 'bounds',
@@ -523,92 +532,76 @@ export default function App() {
   }
   const editor = (
     <>
-      <label className="search-kind">
-        Search for
-        <select
-          value={searchFor}
-          onChange={(e) => setSearchFor(e.target.value as 'places' | 'trains')}
-        >
-          <option value="places">Places</option>
-          <option value="trains">Trains</option>
-        </select>
-      </label>
-      {searchFor === 'trains' ? (
-        railwayControls()
-      ) : (
-        <>
-          {!!workspace.groups?.length && (
-            <label className="search-kind">
-              New locations group
-              <select
-                value={
-                  workspace.groups?.some((g) => g.id === newGroupId)
-                    ? newGroupId
-                    : ''
-                }
-                onChange={(e) => setNewGroupId(e.target.value)}
-              >
-                <option value="">Ungrouped</option>
-                {workspace.groups?.map((g) => (
-                  <option key={g.id} value={g.id}>
-                    {g.name}
-                    {g.visible ? '' : ' (hidden)'}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-          <div className="entry-tabs" role="group" aria-label="Add locations">
-            {(
-              [
-                { id: 'search', label: 'Search' },
-                { id: 'bulk', label: 'Paste list' },
-                { id: 'coordinates', label: 'Coordinates' },
-              ] as const
-            ).map((t) => (
-              <button
-                key={t.id}
-                aria-pressed={tab === t.id}
-                onClick={() => {
-                  setTab(t.id);
-                  setEditing(null);
-                  setPinMode(false);
-                }}
-              >
-                {t.label}
-              </button>
+      {!!workspace.groups?.length && (
+        <label className="search-kind">
+          New locations group
+          <select
+            value={
+              workspace.groups?.some((g) => g.id === newGroupId)
+                ? newGroupId
+                : ''
+            }
+            onChange={(e) => setNewGroupId(e.target.value)}
+          >
+            <option value="">Ungrouped</option>
+            {workspace.groups?.map((g) => (
+              <option key={g.id} value={g.id}>
+                {g.name}
+                {g.visible ? '' : ' (hidden)'}
+              </option>
             ))}
-          </div>
-          {tab === 'coordinates' ? (
-            <CoordinatesForm
-              key={editing?.id ?? 'new'}
-              editing={editing}
-              onSubmit={addCustom}
-              onCancel={() => setEditing(null)}
-              pinMode={pinMode}
-              onDrop={() => {
-                setEditing(null);
-                setMeasuring(false);
-                setPinMode((v) => !v);
-                navigate('map');
-              }}
-            />
-          ) : configReady ? (
-            <SearchPanel
-              draft={searchDraft}
-              onDraftChange={(change) =>
-                setSearchDraft((old) => ({ ...old, ...change }))
-              }
-              key={config.photonUrl}
-              search={geocoder}
-              bulk={tab === 'bulk'}
-              onAdd={add}
-              addedIds={workspace.places.map((p) => p.id)}
-            />
-          ) : (
-            <p role="status">Loading search provider…</p>
-          )}
-        </>
+          </select>
+        </label>
+      )}
+      <div className="entry-tabs" role="group" aria-label="Add locations">
+        {(
+          [
+            { id: 'search', label: 'Search' },
+            { id: 'bulk', label: 'Paste list' },
+            { id: 'coordinates', label: 'Coordinates' },
+          ] as const
+        ).map((t) => (
+          <button
+            key={t.id}
+            aria-pressed={tab === t.id}
+            onClick={() => {
+              setTab(t.id);
+              setEditing(null);
+              setPinMode(false);
+            }}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      {tab === 'coordinates' ? (
+        <CoordinatesForm
+          key={editing?.id ?? 'new'}
+          editing={editing}
+          onSubmit={addCustom}
+          onCancel={() => setEditing(null)}
+          pinMode={pinMode}
+          onDrop={() => {
+            setEditing(null);
+            setMeasuring(false);
+            setPinMode((v) => !v);
+            navigate('map');
+          }}
+        />
+      ) : configReady ? (
+        <SearchPanel
+          draft={searchDraft}
+          onDraftChange={(change) =>
+            setSearchDraft((old) => ({ ...old, ...change }))
+          }
+          key={config.photonUrl}
+          search={geocoder}
+          bulk={tab === 'bulk'}
+          onAdd={add}
+          addedIds={workspace.places.map((p) => p.id)}
+        />
+      ) : (
+        <p role="status">Loading search provider…</p>
       )}
     </>
   );
@@ -726,7 +719,6 @@ export default function App() {
           <button
             className="text-button"
             onClick={() => {
-              setSearchFor('places');
               navigate('new');
             }}
           >
@@ -739,9 +731,12 @@ export default function App() {
   return (
     <>
       <ExplorerShell
-        onSearch={openPlaceSearch}
+        onSave={() => libraryControl.current?.save()}
         destination={destination}
-        navigate={navigate}
+        navigate={(next) => {
+          if (next === 'map' || next === 'new') setPlaceIntent('find');
+          navigate(next);
+        }}
         theme={preferences.theme}
         placeCount={workspace.places.length}
         collapsed={collapsed}
@@ -751,6 +746,41 @@ export default function App() {
         panelRequest={panelRequest}
         map={
           <>
+            <label className="basemap-control">
+              <span className="sr-only">Map basemap</span>
+              <select
+                aria-label="Map basemap"
+                value={
+                  detailedBasemap
+                    ? 'detail'
+                    : workspace.settings.theme === 'grid'
+                      ? 'atlas'
+                      : 'street'
+                }
+                onChange={(e) => {
+                  const detail = e.target.value === 'detail';
+                  setDetailedBasemap(detail);
+                  try {
+                    localStorage.setItem(
+                      'geolens.basemap.v1',
+                      detail ? 'detail' : 'legacy',
+                    );
+                  } catch {
+                    /* Optional map preference. */
+                  }
+                  dispatch({
+                    type: 'settings',
+                    settings: {
+                      theme: e.target.value === 'street' ? 'standard' : 'grid',
+                    },
+                  });
+                }}
+              >
+                <option value="atlas">Atlas · local</option>
+                <option value="street">Streets · OSM</option>
+                <option value="detail">Muted · OpenFreeMap</option>
+              </select>
+            </label>
             <div className="map-topbar">
               <div className="map-context">
                 <span className="context-dot" />
@@ -761,6 +791,16 @@ export default function App() {
                     : 'Your world, connected'}
               </div>
               <div className="map-actions">
+                <button
+                  className="map-measure secondary"
+                  aria-label="Measure geography"
+                  title="Measure geography"
+                  onClick={() => navigate('measure')}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m3 17 14-14 4 4L7 21Zm10-10 3 3m-6 0 3 3m-6 0 3 3" />
+                  </svg>
+                </button>
                 <details className="map-menu">
                   <summary>Map actions</summary>
                   <div
@@ -792,7 +832,6 @@ export default function App() {
                       <button
                         className="secondary"
                         onClick={() => askMap('layers')}
-                        disabled={railData.loading}
                       >
                         Fit all visible layers
                       </button>
@@ -815,29 +854,31 @@ export default function App() {
                 </details>
               </div>
             </div>
-            <label className="mode-bar">
-              Ungrouped geometry
-              <select
-                aria-label="Ungrouped visualization mode"
-                value={workspace.settings.mode}
-                onChange={(event) => {
-                  setCreationToken((n) => n + 1);
-                  dispatch({
-                    type: 'settings',
-                    settings: {
-                      mode: event.target
-                        .value as typeof workspace.settings.mode,
-                    },
-                  });
-                }}
-              >
-                {modes.map((mode) => (
-                  <option key={mode.id} value={mode.id}>
-                    {mode.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+            {['map', 'new', 'measure'].includes(destination) && (
+              <label className="mode-bar">
+                Ungrouped geometry
+                <select
+                  aria-label="Ungrouped visualization mode"
+                  value={workspace.settings.mode}
+                  onChange={(event) => {
+                    setCreationToken((n) => n + 1);
+                    dispatch({
+                      type: 'settings',
+                      settings: {
+                        mode: event.target
+                          .value as typeof workspace.settings.mode,
+                      },
+                    });
+                  }}
+                >
+                  {modes.map((mode) => (
+                    <option key={mode.id} value={mode.id}>
+                      {mode.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <div
               className={`map-wrap ${creationToken > 0 && workspace.places.length <= 50 ? (creationToken % 2 ? 'path-build-a' : 'path-build-b') : ''}`}
             >
@@ -846,11 +887,8 @@ export default function App() {
                   appTheme={preferences.theme}
                   workspace={mapWorkspace}
                   railwayServices={railwayServices}
-                  railwayStatus={
-                    railData.loading
-                      ? 'Loading local fictional railway data…'
-                      : railData.error
-                  }
+                  railwayPreview={destination === 'trains' ? railPreview : null}
+                  detailedBasemap={detailedBasemap}
                   selectedRailStationId={railStationId}
                   onRailStationSelect={selectRailStation}
                   creationToken={creationToken}
@@ -924,20 +962,47 @@ export default function App() {
             </button>
           </div>
         )}
-        {destination === 'new' && (
+        <div hidden={destination !== 'new' && destination !== 'map'}>
           <>
-            {editor}
-            {searchFor === 'places' && placeList}
+            <div className="entry-tabs" role="group" aria-label="Places task">
+              <button
+                aria-pressed={placeIntent === 'find'}
+                onClick={() => setPlaceIntent('find')}
+              >
+                Find places
+              </button>
+              <button
+                aria-pressed={placeIntent === 'list'}
+                onClick={() => setPlaceIntent('list')}
+              >
+                On this map ({workspace.places.length})
+              </button>
+            </div>
+            <div hidden={placeIntent !== 'find'}>
+              {editor}
+              {!workspace.places.length && (
+                <button
+                  className="text-button"
+                  onClick={() => {
+                    loadExample();
+                    setPlaceIntent('list');
+                  }}
+                >
+                  Try five Indian cities
+                </button>
+              )}
+            </div>
+            <div hidden={placeIntent !== 'list'}>{placeList}</div>
           </>
-        )}
-        {destination === 'map' && (
+        </div>
+        <div hidden={destination !== 'trains'}>{railwayControls()}</div>
+        {destination === 'measure' && (
           <>
             <button className="text-button" onClick={() => navigate('layers')}>
               Manage groups and layers
             </button>
-            {placeList}
             <SpatialInfo
-              places={ungroupedPlaces}
+              places={mapWorkspace.places}
               mode={workspace.settings.mode}
               units={preferences.units}
             />
@@ -956,7 +1021,7 @@ export default function App() {
             />
             <div className="sidebar-footer workspace-footer">
               <button className="secondary" onClick={() => navigate('saved')}>
-                Save current workspace
+                Open saved maps
               </button>
               <a href="#saved">View saved workspaces</a>
             </div>
@@ -1012,24 +1077,34 @@ export default function App() {
         )}
         {destination === 'layers' && (
           <>
-            <p className="hint">
-              Independent groups, train connections and administrative
-              boundaries share this map. Hiding a layer keeps its data.
-            </p>
-            {groupControls}
-            <details className="appearance">
-              <summary>
+            <div className="entry-tabs" role="group" aria-label="Layer type">
+              {(['groups', 'trains', 'boundaries'] as const).map((kind) => (
+                <button
+                  key={kind}
+                  aria-pressed={layerKind === kind}
+                  onClick={() => setLayerKind(kind)}
+                >
+                  {kind === 'groups'
+                    ? 'Groups'
+                    : kind === 'trains'
+                      ? 'Trains'
+                      : 'Boundaries'}
+                </button>
+              ))}
+            </div>
+            <div hidden={layerKind !== 'groups'}>{groupControls}</div>
+            <section className="train-layers" hidden={layerKind !== 'trains'}>
+              <h2>
                 Train layers{' '}
                 <span className="count">
                   {workspace.railwayLayers?.length ?? 0}
                 </span>
-              </summary>
+              </h2>
               <div className="appearance-body">
                 <button
                   className="secondary"
                   onClick={() => {
-                    setSearchFor('trains');
-                    navigate('new');
+                    navigate('trains');
                   }}
                 >
                   Search trains
@@ -1042,27 +1117,32 @@ export default function App() {
                   </p>
                 )}
               </div>
-            </details>
-            <IndianBoundaryPanel
-              selectedIds={exploration.boundaryIds}
-              onSelectionChange={(boundaryIds) =>
-                updateExploration({ boundaryIds })
-              }
-              onFit={fitBoundaries}
-              style={{
-                ...exploration.boundaryStyle,
-                visible: exploration.boundaryStyle.visible ?? true,
-              }}
-              onStyleChange={(style) =>
-                updateExploration({
-                  boundaryStyle: { ...exploration.boundaryStyle, ...style },
-                })
-              }
-            />
+            </section>
+            <div hidden={layerKind !== 'boundaries'}>
+              <IndianBoundaryPanel
+                selectedIds={exploration.boundaryIds}
+                onSelectionChange={(boundaryIds) =>
+                  updateExploration({ boundaryIds })
+                }
+                onFit={fitBoundaries}
+                style={{
+                  ...exploration.boundaryStyle,
+                  visible: exploration.boundaryStyle.visible ?? true,
+                }}
+                onStyleChange={(style) =>
+                  updateExploration({
+                    boundaryStyle: { ...exploration.boundaryStyle, ...style },
+                  })
+                }
+              />
+            </div>
           </>
         )}
-        {destination === 'saved' && (
+        <div hidden={destination !== 'saved'}>
           <WorkspacePanel
+            active={destination === 'saved'}
+            saveControl={libraryControl}
+            onNotice={setMessage}
             workspace={workspace}
             onChange={(next) => {
               replace(next);
@@ -1084,10 +1164,10 @@ export default function App() {
               navigate('map');
             }}
           />
-        )}
+        </div>
       </ExplorerShell>
       <div className="announcements" aria-live="polite" aria-atomic="true">
-        {message}
+        {message && <span>{message}</span>}
         {message && (
           <button
             aria-label="Dismiss notification"

@@ -111,6 +111,11 @@ export function createMarkerLayer(
           entry.index = i;
         }
         entry.dot.dataset.ordered = String(ordered);
+        entry.dot.dataset.kind = p.custom
+          ? 'custom'
+          : (sharedColors?.get(p.id)?.length ?? 0) > 0
+            ? 'group'
+            : 'place';
         const placeColor = colors?.get(p.id) ?? color;
         const membershipColors = sharedColors?.get(p.id) ?? [];
         entry.dot.style.background =

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { createMarkerLayer } from './markers';
+import { createRailwayMarkers } from './railwayMarkers';
 import L from 'leaflet';
 import type { FeatureCollection } from 'geojson';
 import type { Camera, Point, Workspace } from '../domain/types';
+import { initialWorkspace } from '../domain/workspace';
 import { geodesicLine, longitudeFrame, wrapLongitude } from '../domain/spatial';
 import { selectBoundaries } from '../domain/boundaries';
 import {
@@ -14,7 +16,8 @@ import { matchIndianPlace } from '../features/boundaries/indianRegions';
 import { radiusCircle } from '../features/spatial/measurements';
 import { geographicalLayers, markerGroupView } from '../features/groups/groups';
 import { createGroupLayers } from './groupLayers';
-import { railwayMap } from '../features/railway/layers';
+import { addTrainLayer, railwayMap } from '../features/railway/layers';
+import type { RailwayMatch } from '../features/railway/provider';
 import type { RailwayService } from '../features/railway/railway';
 
 export type MapRequest = {
@@ -25,6 +28,7 @@ export type MapRequest = {
 };
 type Props = {
   appTheme?: 'light' | 'dark';
+  detailedBasemap?: boolean;
   workspace: Workspace;
   tileUrl: string;
   pinMode: boolean;
@@ -37,6 +41,7 @@ type Props = {
   measured?: Point[];
   onMeasure?: (point: Point) => void;
   railwayServices?: RailwayService[];
+  railwayPreview?: RailwayMatch | null;
   railwayStatus?: string;
   selectedRailStationId?: string | null;
   onRailStationSelect?: (id: string) => void;
@@ -50,6 +55,55 @@ export function MapView(props: Props) {
   const [ready, setReady] = useState(false),
     [tileState, setTileState] = useState('loading'),
     [failure, setFailure] = useState('');
+  const [detailState, setDetailState] = useState<{
+    theme: string;
+    status: 'loading' | 'ready' | 'error';
+  } | null>(null);
+  const detailStatus =
+    props.detailedBasemap && detailState && detailState.theme === props.appTheme
+      ? detailState.status
+      : 'loading';
+  useEffect(() => {
+    const instance = map.current;
+    if (!ready || !instance || !props.detailedBasemap) return;
+    let cancelled = false,
+      failed = false,
+      layer: { remove: () => void } | undefined;
+    const theme = props.appTheme ?? 'light';
+    const fail = () => {
+      if (!cancelled && !failed) {
+        failed = true;
+        layer?.remove();
+        setDetailState({ theme, status: 'error' });
+      }
+    };
+    void import('./detailedBasemap')
+      .then(({ createDetailedBasemap }) => {
+        if (cancelled) return;
+        setDetailState({ theme, status: 'loading' });
+        layer = createDetailedBasemap(
+          instance,
+          theme,
+          () => {
+            if (!cancelled && !failed)
+              setDetailState({ theme, status: 'ready' });
+          },
+          fail,
+        );
+        if (failed) layer.remove();
+      })
+      .catch((error: unknown) => {
+        console.warn(
+          'Detailed basemap initialization failed:',
+          error instanceof Error ? error.message : 'unknown error',
+        );
+        fail();
+      });
+    return () => {
+      cancelled = true;
+      layer?.remove();
+    };
+  }, [ready, props.detailedBasemap, props.appTheme]);
   const [countries, setCountries] = useState<FeatureCollection | null>(null),
     [boundaryError, setBoundaryError] = useState(false),
     [retry, setRetry] = useState(0);
@@ -62,29 +116,49 @@ export function MapView(props: Props) {
     ),
   );
   const exploration = props.workspace.exploration;
-  const railView = useMemo(
-    () =>
-      railwayMap(
-        props.workspace.railwayLayers ?? [],
-        props.railwayServices ?? [],
-      ),
-    [props.workspace.railwayLayers, props.railwayServices],
-  );
+  const railView = useMemo(() => {
+    const layers = props.workspace.railwayLayers ?? [];
+    const match = props.railwayPreview;
+    let preview = layers;
+    if (
+      match &&
+      !layers.some(
+        (l) =>
+          l.serviceId === match.service.serviceId &&
+          l.catalogVersion === match.service.provenance.datasetVersion &&
+          l.fromSequence === match.fromSequence &&
+          l.toSequence === match.toSequence &&
+          l.journeyDate === match.journeyDate,
+      )
+    ) {
+      preview = [
+        ...layers,
+        {
+          ...addTrainLayer(initialWorkspace(), match, 'preview')
+            .railwayLayers![0],
+          color: '#7861b8',
+        },
+      ];
+    }
+    return railwayMap(preview, props.railwayServices ?? []);
+  }, [
+    props.workspace.railwayLayers,
+    props.railwayServices,
+    props.railwayPreview,
+  ]);
   const fitData = useRef({ countries, indian, stations: railView.stations });
   useEffect(() => {
     fitData.current = { countries, indian, stations: railView.stations };
   }, [countries, indian, railView.stations]);
   const railLayers = useRef<{
-    markers: ReturnType<typeof createMarkerLayer>;
+    markers: ReturnType<typeof createRailwayMarkers>;
     geometry: ReturnType<typeof createGroupLayers>;
   } | null>(null);
   useEffect(() => {
     if (!map.current || !ready) return;
     const geometry = createGroupLayers(map.current, 'railway-connections'),
-      markers = createMarkerLayer(
-        map.current,
-        (id) => current.current.onRailStationSelect?.(id),
-        'geolens-marker railway-marker',
+      markers = createRailwayMarkers(map.current, (id) =>
+        current.current.onRailStationSelect?.(id),
       );
     railLayers.current = { geometry, markers };
     return () => {
@@ -100,9 +174,9 @@ export function MapView(props: Props) {
       selectedId: props.selectedRailStationId ?? null,
       markers: settings.markers,
       labels: settings.labels,
-      color: '#147d70',
-      ordered: false,
-      hoverLabels: true,
+      sourceIds: railView.sourceIds,
+      destinationIds: railView.destinationIds,
+      previewIds: railView.previewIds,
       colors: railView.colors,
       identities: railView.identities,
       sharedColors: railView.sharedColors,
@@ -116,6 +190,7 @@ export function MapView(props: Props) {
     camera.lon,
   ]);
   const needsIndian =
+    settings.theme === 'grid' ||
     !!exploration?.boundaryIds.length ||
     places.some((p) => !!matchIndianPlace(p));
   useEffect(() => {
@@ -225,7 +300,13 @@ export function MapView(props: Props) {
 
   useEffect(() => {
     const m = map.current;
-    if (!m || !ready || props.workspace.settings.theme === 'grid') return;
+    if (
+      !m ||
+      !ready ||
+      props.workspace.settings.theme === 'grid' ||
+      props.detailedBasemap
+    )
+      return;
     const tile = L.tileLayer(props.tileUrl, {
       maxZoom: 19,
       attribution:
@@ -250,7 +331,13 @@ export function MapView(props: Props) {
       tile.remove();
       tile.off();
     };
-  }, [ready, props.tileUrl, props.workspace.settings.theme, retry]);
+  }, [
+    ready,
+    props.tileUrl,
+    props.workspace.settings.theme,
+    props.detailedBasemap,
+    retry,
+  ]);
 
   const geometryLayers = useRef<ReturnType<typeof createGroupLayers> | null>(
     null,
@@ -282,17 +369,39 @@ export function MapView(props: Props) {
     const m = map.current;
     if (!m || !ready) return;
     const group = L.layerGroup().addTo(m);
-    if (settings.theme === 'grid' && countries)
+    if (
+      settings.theme === 'grid' &&
+      countries &&
+      !(props.detailedBasemap && detailStatus === 'ready')
+    )
       L.geoJSON(countries, {
         pane: 'country-context',
         style: {
-          color: props.appTheme === 'dark' ? '#486455' : '#b5c5b8',
-          weight: 1,
-          fillColor: props.appTheme === 'dark' ? '#243e30' : '#f3f6ee',
-          fillOpacity: 0.8,
+          color: props.appTheme === 'dark' ? '#526673' : '#bacbd3',
+          weight: camera.zoom < 5 ? 1.2 : 0.8,
+          fillColor: props.appTheme === 'dark' ? '#23333e' : '#f4f3ed',
+          fillOpacity: 1,
         },
         interactive: false,
       }).addTo(group);
+    if (
+      settings.theme === 'grid' &&
+      indian &&
+      camera.zoom >= 4 &&
+      !(props.detailedBasemap && detailStatus === 'ready')
+    ) {
+      L.geoJSON(indian, {
+        pane: 'country-context',
+        interactive: false,
+        style: {
+          color: props.appTheme === 'dark' ? '#627a88' : '#c6d2d8',
+          weight: camera.zoom >= 7 ? 1 : 0.6,
+          opacity: camera.zoom >= 6 ? 0.8 : 0.45,
+          fill: false,
+          dashArray: '3 4',
+        },
+      }).addTo(group);
+    }
     if (settings.boundaries && countries) {
       const selected = selectBoundaries(countries, places);
       const collection: FeatureCollection = {
@@ -321,6 +430,10 @@ export function MapView(props: Props) {
     settings.theme,
     settings.boundaries,
     props.appTheme,
+    props.detailedBasemap,
+    detailStatus,
+    indian,
+    camera.zoom,
   ]);
 
   const markerLayer = useRef<ReturnType<typeof createMarkerLayer> | null>(null);
@@ -531,22 +644,51 @@ export function MapView(props: Props) {
         aria-label="Interactive geographical map"
         tabIndex={0}
       />
-      {!!props.workspace.railwayLayers?.length && (
-        <div className="railway-map-notice" role="note">
-          {props.workspace.railwayLayers.some(
-            (l) => l.providerId === 'geolens-synthetic',
-          )
-            ? 'Includes saved SYNTHETIC railway demonstration layers.'
-            : 'Loko scheduled railway layers.'}{' '}
-          L1stations / L2straight connections, never actual tracks.{' '}
-          {railView.missing > 0
-            ? `${railView.missing}stop occurrences lack coordinates; gaps are not connected. `
-            : ''}
-          {railView.unavailable.length > 0
-            ? `${railView.unavailable.length}layer references are unavailable or awaiting their exact catalog version. `
-            : ''}
-          {props.railwayStatus}
-        </div>
+      {props.detailedBasemap && (
+        <span
+          className={detailStatus === 'error' ? 'basemap-status' : 'sr-only'}
+          role="status"
+        >
+          {detailStatus === 'ready'
+            ? 'Detailed map ready'
+            : detailStatus === 'error'
+              ? 'Detailed map unavailable. Using local Atlas.'
+              : 'Loading detailed map; local Atlas remains available.'}
+        </span>
+      )}
+      {(!!props.workspace.railwayLayers?.length || !!props.railwayPreview) && (
+        <details className="map-key">
+          <summary>
+            {props.railwayPreview ? 'Journey preview' : 'Map key'}
+            {railView.unavailable.length
+              ? ` · ${railView.unavailable.length} unavailable`
+              : ''}
+          </summary>
+          <div>
+            <p className="key-symbols">
+              <span>▣ Source</span>
+              <span>● Destination</span>
+              <span>· Station</span>
+              <span>◎ Shared</span>
+            </p>
+            <p>
+              Dashed lines connect scheduled stops approximately. They are never
+              actual railway tracks.
+            </p>
+            {props.workspace.railwayLayers?.some(
+              (l) => l.providerId === 'geolens-synthetic',
+            )
+              ? 'Includes saved SYNTHETIC railway demonstration layers.'
+              : 'Loko scheduled railway layers.'}{' '}
+            {railView.missing > 0
+              ? `${railView.missing}stop occurrences lack coordinates; gaps are not connected. `
+              : ''}
+            {railView.unavailable.length > 0
+              ? `${railView.unavailable.length}layer references are unavailable or awaiting their exact catalog version. `
+              : ''}
+            {props.railwayStatus}
+          </div>
+        </details>
       )}
       {geometryWarnings.length > 0 && (
         <div className={'boundary-notice'} role={'status'}>

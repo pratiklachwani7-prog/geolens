@@ -24,20 +24,20 @@ Owner brief received2026-12-24 explicitly REJECTS the prior knowledge-base-drive
 |---|---|---|
 | UX9-M0 | Recovery and fresh baseline | COMPLETE: clean refs/history recovered;65fresh fixture captures, raw observations and audit run recorded |
 | UX9-M1 | KB reassessment and complete UX audit | COMPLETE: actual22/36/20/6counts,49unchanged hashes, source/visual29-capability audit and A–Ktargets |
-| UX9-M2 | Multiple experience concepts and rendered selection | IN_PROGRESS: three genuinely different task/cartographic compositions next |
-| UX9-M3 | Design system and intent architecture | PENDING |
-| UX9-M4 | Real railway workflow redesign | PENDING |
-| UX9-M5 | Railway cartography | PENDING |
-| UX9-M6 | Lawful basemap/boundary presentation | PENDING |
-| UX9-M7 | Draggable/resizable adaptive interaction system | PENDING |
-| UX9-M8 | Visual group/layer/workspace experience | PENDING |
-| UX9-M9 | Adaptive responsive implementation | PENDING |
-| UX9-M10 | Actual visual/usability/accessibility corrections | PENDING |
+| UX9-M2 | Multiple experience concepts and rendered selection | COMPLETE: A/B/C rendered390/820/1440, actual review/corrections and internal selection in CONCEPT_REVIEW.md |
+| UX9-M3 | Design system and intent architecture | IN_PROGRESS: direct task canvas implementation; new navigation/layout slice passes, complete visual validation pending |
+| UX9-M4 | Real railway workflow redesign | IN_PROGRESS: real-only search, temporary map preview, ordered timeline and Add boundary pass focused fixtures; broader compatibility pending |
+| UX9-M5 | Railway cartography | IN_PROGRESS: dedicated symbols/density/collision implemented; scoped tests pass, dense visual review pending |
+| UX9-M6 | Lawful basemap/boundary presentation | IN_PROGRESS: optional lazy MapLibre/OpenFreeMap fixture load/fallback passes; complete style/source/cache/static verification pending |
+| UX9-M7 | Draggable/resizable adaptive interaction system | IN_PROGRESS: remembered width, direct pointer/rAF sheets and click/keyboard alternatives; full gesture/viewport matrix pending |
+| UX9-M8 | Visual group/layer/workspace experience | IN_PROGRESS: canonical memberships, focused layers and separate library intents; latest shared Save/controller/card edits require browser regression |
+| UX9-M9 | Adaptive responsive implementation | IN_PROGRESS: selected direction implemented; full width/orientation/input matrix pending |
+| UX9-M10 | Actual visual/usability/accessibility corrections | IN_PROGRESS: rendered defects found/fixed, including preview scroll and tooltip columns; dense/final captures and accessibility review pending |
 | UX9-M11 | Full regression and production verification | PENDING |
 | UX9-M12 | Documentation/publication/handover | PENDING |
-| UX9-M13 | Owner visual and physical-device acceptance | PENDING_OWNER/HARDWARE; never agent-completed |
+| UX9-M13 | Owner visual and physical-device acceptance | BLOCKED_OWNER/HARDWARE: V2.10 appreciates current identity, final usability/device acceptance remains separate |
 
-Current counts:2complete,1in progress,11pending (including owner/device). Original15/16, groups7/7, railway7/8unchanged; original M12and RAIL-M1production provenance/freshness stay blocked; actual trackL3/L4and SOI conformity/provider capacity/public HTTPS remain unverified or blocked.
+Current reconciled counts:3complete,8in progress,2pending,1owner/hardware-blocked. [V2.10 continuation](../v210/EXECUTION.md) preserves the current visual identity and extends interaction scope without restarting the rendered concept cycle. Original15/16, groups7/7, railway7/8unchanged; original M12and RAIL-M1production provenance/freshness stay blocked; actual trackL3/L4and SOI conformity/provider capacity/public HTTPS remain unverified or blocked.
 
 ## Nonnegotiable compatibility and evidence boundaries
 
@@ -49,4 +49,4 @@ New layout preferences may use a separate validated UI preference key; never rep
 
 ## Exact continuation
 
-Read the V2.9attachment at C:/Users/FIRST/.codex/attachments/61f0d887-cd4b-4386-9a11-3717f73c84fc/Pasted text.txt. Do not resume the old pending a0f94d2publication as a standalone completion. Current next action: render/inspect at least three different phone/tablet/desktop experience prototypes using the [audit targets](AUDIT.md) and [KB/cartographic research](KNOWLEDGE_AND_CARTOGRAPHY.md). Then select internally and implement; do not stop at audit or repeat the rejected shell. No package installed yet; MapLibre/OpenFreeMap bridge is a researched option, not a selected/verified integration. Continue through implementation and verification without another design-approval stop.
+V2.10 owner clarification now preserves the current visual direction; [current execution](../v210/EXECUTION.md). Three concepts are rendered/selected at b80d54d; implementation has91unit/7native and5focused browser passes, with broad old navigation/real-provider fixture adaptation and full verification pending. Optional MapLibre/OpenFreeMap is installed/lazy-loaded and its local fixture fallback passes, but dense/static/PWA/provider availability/physical acceptance are not certified. The temporary edit script is archived as non-executable historical text under evidence/v210; never rerun its transformations. Continue from actual source through the remaining interaction requirements, verification and normal source publication. Do not restart concepts or publish a0f94d2alone as completion.

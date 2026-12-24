@@ -130,6 +130,9 @@ export function railwayMap(
   const routes: GeographicalLayer[] = [],
     stations = new Map<string, Place>(),
     membership = new Map<string, { names: string[]; colors: string[] }>(),
+    sourceIds = new Set<string>(),
+    destinationIds = new Set<string>(),
+    previewIds = new Set<string>(),
     unavailable: string[] = [];
   let missing = 0;
   for (const layer of layers) {
@@ -141,6 +144,10 @@ export function railwayMap(
     }
     const { service, stops } = selected,
       index = new Map(service.stations.map((s) => [s.id, s]));
+    sourceIds.add(`rail:${stops[0].stationId}`);
+    destinationIds.add(`rail:${stops.at(-1)!.stationId}`);
+    if (layer.id === 'preview')
+      for (const stop of stops) previewIds.add(`rail:${stop.stationId}`);
     let segment: Place[] = [],
       part = 0;
     const seen = new Set<string>();
@@ -191,6 +198,9 @@ export function railwayMap(
   }
   return {
     layers: routes,
+    sourceIds,
+    destinationIds,
+    previewIds,
     stations: [...stations.values()],
     colors: new Map(
       [...membership].map(([id, value]) => [id, value.colors[0]]),

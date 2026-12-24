@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
-import type { RailwayService } from './railway';
-import { loadRailwayServices } from './provider';
+import type { RailwayService } from '../../src/features/railway/railway';
+import { loadRailwayServices } from '../../src/features/railway/provider';
 import { syntheticProvider } from './syntheticProvider';
 
 export function useRailwayCatalog(enabled: boolean) {

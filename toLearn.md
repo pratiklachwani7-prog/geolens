@@ -1,5 +1,7 @@
 # GeoLens learning handbook
 
+V2.10 preserves the appreciated visual direction while refining interactions. GL-LEARN-047 now links actual optional-renderer, station-symbol, pointer/viewport, ordered timetable and shared library-controller code. [Current audit/knowledge decisions](docs/design/v210/AUDIT_AND_TARGETS.md) distinguish partially verified behavior from pending deterministic colors, successful-add reset, primary Measure and coordinated themes. All owner study checkboxes remain unchecked.
+
 V2.9adds [GL-LEARN-047 cartography, zoom-dependent rendering, collision budgets, pointer interactions and usability engineering](docs/learning/047-cartographic-experience-engineering.md). Research/audit concepts are distinguished from upcoming implementation; no owner study checkbox is completed. The prior knowledge-based candidate was rejected, so pattern compliance/green tests are not treated as owner usability evidence.
 
 Comprehensive redesign adds [GL-LEARN-046 research traceability, context-sensitive product design, prototype critique and responsive composition](docs/learning/046-research-driven-product-design.md). Used in actual design and implementation: session drafts, task scroll memory, map/pane resizing, dark native controls, library organization and fixture-clock debugging. Not owner-studied; preserve all prior IDs and unchecked study boxes.

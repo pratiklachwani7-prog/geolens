@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { normalizeService } from '../src/features/railway/railway';
-import { createSyntheticProvider } from '../src/features/railway/syntheticProvider';
+import { createSyntheticProvider } from './fixtures/syntheticProvider';
 import {
   searchServices,
   searchRailway,

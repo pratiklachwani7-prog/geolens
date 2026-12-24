@@ -1,5 +1,7 @@
 # GeoLens authoritative V2.3 milestone record
 
+V2.10 preserves the current identity and extends usability/responsive engineering. Its separate16-row [UX10ledger](design/v210/EXECUTION.md) and reconciled14-row [UX9ledger](design/v29/EXECUTION.md) do not change original15/16completion or unblock M12. Current source is a partially verified local candidate; owner/device/source/deployment gates remain separate.
+
 V2.9owner experience rejection opens a separate [UX9ledger](design/v29/EXECUTION.md):2complete/1in progress/11pending at audit checkpoint. Original15/16and blocked M12remain unchanged. Previous UX-M0–M9engineering evidence describes the rejected a0f94d2candidate, not owner acceptance or completion of V2.9.
 
 Redesign2026-12-23 changes presentation and its verification, not original milestone definitions/counts:15/16complete; original M12production railway acceptance stays blocked. [Separate UX ledger](design/redesign/EXECUTION.md) and [readiness](REDESIGN_READINESS.md) track the authorized redesign; source publication/automation cannot complete owner/device/provider/SOI gates.

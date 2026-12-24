@@ -7,7 +7,8 @@ import type {
 } from '../../domain/types';
 import {
   addGroup,
-  assignGroup,
+  memberIds,
+  addMembers,
   removeGroup,
   updateGroup,
   groupPoints,
@@ -36,6 +37,8 @@ export function GroupPanel({
     ),
     [status, setStatus] = useState(''),
     [selected, setSelected] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false),
+    [comparing, setComparing] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
   const selectedPlace = workspace.places.find(
     (p) => p.id === workspace.selectedId,
@@ -51,122 +54,135 @@ export function GroupPanel({
     }
   }
   return (
-    <details className="appearance group-controls">
-      <summary>Location groups</summary>
+    <section className="group-controls">
+      <h2>Location groups</h2>
       <div className="appearance-body">
-        <button
-          className="secondary"
-          disabled={(workspace.groups?.length ?? 0) < 2}
-          onClick={(e) => {
-            const comparison = e.currentTarget
-              .closest('.group-controls')
-              ?.querySelector<HTMLDetailsElement>('[data-group-comparison]');
-            if (comparison) {
-              comparison.open = true;
-              comparison.scrollIntoView({ block: 'start' });
-              comparison.querySelector('summary')?.focus();
-            }
-          }}
-        >
-          Compare groups
-        </button>
-        <p className="hint">
-          Groups have independent geometry. Additive memberships can share a
-          place; the single-place selector moves it. Hidden groups stay saved;
-          removing a group keeps its places.
-        </p>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            const id = crypto.randomUUID();
-            change(() => addGroup(workspace, name, color, id));
-            setSelected(id);
-            setColor(
-              GROUP_COLORS[
-                ((workspace.groups?.length ?? 0) + 1) % GROUP_COLORS.length
-              ],
-            );
-            if (name.trim()) setName('');
-          }}
-        >
-          <label>
-            New group name
-            <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={80}
-            />
-          </label>
-          <label>
-            New group color
-            <input
-              type="color"
-              value={color}
-              onChange={(e) => setColor(e.target.value)}
-            />
-          </label>
-          <button
-            className="secondary wide"
-            type="submit"
-            disabled={!name.trim()}
-          >
-            Create group
-          </button>
-        </form>
-        {selectedPlace && (
-          <label>
-            Group for selected place: {selectedPlace.name}
-            <select
-              aria-label="Group for selected place"
-              value={selectedPlace.groupId ?? ''}
-              onChange={(e) =>
-                change(() =>
-                  assignGroup(
-                    workspace,
-                    selectedPlace.id,
-                    e.target.value || null,
-                  ),
-                )
-              }
-            >
-              <option value="">Ungrouped</option>
-              {workspace.groups?.map((g) => (
-                <option key={g.id} value={g.id}>
-                  {g.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        <ul className="results">
-          {workspace.groups?.map((group) => (
-            <GroupRow
-              key={`${group.id}:${group.name}`}
-              group={{ ...group, mode: group.mode ?? workspace.settings.mode }}
-              selected={(selected ?? workspace.groups?.[0]?.id) === group.id}
-              count={groupPoints(workspace, group.id).length}
-              onUpdate={(changes) =>
-                change(() => updateGroup(workspace, group.id, changes))
-              }
-              onRemove={() => setPendingDelete(group.id)}
-              points={groupPoints(workspace, group.id)}
-              onDuplicate={() =>
-                change(() => duplicateGroup(workspace, group.id))
-              }
-              onMove={(id, delta) =>
-                change(() => reorderMember(workspace, group.id, id, delta))
-              }
-              onRemoveMember={(id) =>
-                change(() => removeMembers(workspace, group.id, [id]))
-              }
-              onFit={() => onSelectGroup?.(group.id)}
-              onSelect={() => {
-                setSelected(group.id);
-                onSelectGroup?.(group.id);
+        <div className="layer-task-actions">
+          {(selected || creating || comparing) && (
+            <button
+              className="text-button"
+              onClick={() => {
+                setSelected(null);
+                setCreating(false);
+                setComparing(false);
               }}
-            />
-          ))}
-        </ul>
+            >
+              ← All groups
+            </button>
+          )}
+          {!selected && !creating && !comparing && (
+            <>
+              <button className="secondary" onClick={() => setCreating(true)}>
+                Create a group
+              </button>
+              <button
+                className="text-button"
+                disabled={(workspace.groups?.length ?? 0) < 2}
+                onClick={() => setComparing(true)}
+              >
+                Compare groups
+              </button>
+            </>
+          )}
+        </div>
+        {creating && (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const id = crypto.randomUUID();
+              change(() => addGroup(workspace, name, color, id));
+              setSelected(id);
+              setCreating(false);
+              setColor(
+                GROUP_COLORS[
+                  ((workspace.groups?.length ?? 0) + 1) % GROUP_COLORS.length
+                ],
+              );
+              if (name.trim()) setName('');
+            }}
+          >
+            <label>
+              New group name
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={80}
+              />
+            </label>
+            <label>
+              New group color
+              <input
+                type="color"
+                value={color}
+                onChange={(e) => setColor(e.target.value)}
+              />
+            </label>
+            <button
+              className="secondary wide"
+              type="submit"
+              disabled={!name.trim()}
+            >
+              Create group
+            </button>
+          </form>
+        )}
+        {selectedPlace && selected && (
+          <details className="membership-controls" open>
+            <summary>Memberships for {selectedPlace.name}</summary>
+            {workspace.groups?.map((g) => (
+              <label className="check" key={g.id}>
+                <input
+                  type="checkbox"
+                  checked={memberIds(workspace, g).includes(selectedPlace.id)}
+                  onChange={(e) =>
+                    change(() =>
+                      e.target.checked
+                        ? addMembers(workspace, g.id, [selectedPlace.id])
+                        : removeMembers(workspace, g.id, [selectedPlace.id]),
+                    )
+                  }
+                />
+                {selectedPlace.name} belongs to {g.name}
+              </label>
+            ))}
+          </details>
+        )}
+        {!creating && !comparing && (
+          <ul className="group-layer-rows">
+            {workspace.groups
+              ?.filter((g) => !selected || selected === g.id)
+              .map((group) => (
+                <GroupRow
+                  key={`${group.id}:${group.name}`}
+                  group={{
+                    ...group,
+                    mode: group.mode ?? workspace.settings.mode,
+                  }}
+                  selected={selected === group.id}
+                  count={groupPoints(workspace, group.id).length}
+                  onUpdate={(changes) =>
+                    change(() => updateGroup(workspace, group.id, changes))
+                  }
+                  onRemove={() => setPendingDelete(group.id)}
+                  points={groupPoints(workspace, group.id)}
+                  onDuplicate={() =>
+                    change(() => duplicateGroup(workspace, group.id))
+                  }
+                  onMove={(id, delta) =>
+                    change(() => reorderMember(workspace, group.id, id, delta))
+                  }
+                  onRemoveMember={(id) =>
+                    change(() => removeMembers(workspace, group.id, [id]))
+                  }
+                  onFit={() => onSelectGroup?.(group.id)}
+                  onSelect={() => {
+                    setSelected(group.id);
+                    onSelectGroup?.(group.id);
+                  }}
+                />
+              ))}
+          </ul>
+        )}
         {pendingDelete && (
           <div role="group" aria-label="Confirm group removal">
             <p>
@@ -198,14 +214,14 @@ export function GroupPanel({
             Recover removed group
           </button>
         )}
-        <GroupComparison workspace={workspace} />
+        {comparing && <GroupComparison workspace={workspace} />}
         {status && (
           <p role="status" className="form-error">
             {status}
           </p>
         )}
       </div>
-    </details>
+    </section>
   );
 }
 function GroupRow({
@@ -241,7 +257,7 @@ function GroupRow({
     Math.max(0, Math.ceil(points.length / 100) - 1),
   );
   return (
-    <li>
+    <li className={selected ? 'group-inspector' : 'group-layer-row'}>
       <label className="check">
         <input
           type="checkbox"
@@ -253,8 +269,22 @@ function GroupRow({
           style={{ backgroundColor: group.color }}
           aria-hidden="true"
         />
-        {group.name} · {count} places
+        <span className={selected ? '' : 'sr-only'}>
+          {group.name} · {count} places
+        </span>
       </label>
+      {!selected && (
+        <button
+          className="layer-name"
+          aria-label={`Select group ${group.name}`}
+          onClick={onSelect}
+        >
+          <strong>{group.name}</strong>
+          <small>
+            {count} places · {group.mode}
+          </small>
+        </button>
+      )}
       {selected && (
         <>
           <label>
@@ -389,12 +419,12 @@ function GroupRow({
           </label>
         </>
       )}
-      <button className="secondary" aria-pressed={selected} onClick={onSelect}>
-        Select group {group.name}
-      </button>
-      <button className="text-button" onClick={onRemove}>
-        Ungroup & remove {group.name}
-      </button>
+
+      {selected && (
+        <button className="text-button" onClick={onRemove}>
+          Ungroup &amp; remove {group.name}
+        </button>
+      )}
     </li>
   );
 }

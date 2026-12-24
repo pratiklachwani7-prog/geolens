@@ -1,5 +1,8 @@
-import type { RailwayProvider } from './provider';
-import { SYNTHETIC_PROVIDER_ID, SYNTHETIC_CATALOG_VERSION } from './catalog';
+import type { RailwayProvider } from '../../src/features/railway/provider';
+import {
+  SYNTHETIC_PROVIDER_ID,
+  SYNTHETIC_CATALOG_VERSION,
+} from '../../src/features/railway/catalog';
 /** Local app-owned fictional data only. Caller cancellation never authorizes a remote source. */
 export function createSyntheticProvider(
   fetcher: typeof fetch,
@@ -56,5 +59,5 @@ export function createSyntheticProvider(
 }
 export const syntheticProvider = createSyntheticProvider(
   fetch,
-  `${import.meta.env.BASE_URL}data/railway-synthetic.json`,
+  '/tests/fixtures/railway-synthetic.json',
 );

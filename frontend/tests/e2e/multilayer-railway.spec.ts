@@ -376,7 +376,7 @@ test('untrusted station labels render as text in controls and map tooltips', asy
   page,
 }) => {
   const raw = JSON.parse(
-    await readFile('public/data/railway-synthetic.json', 'utf-8'),
+    await readFile('tests/fixtures/railway-synthetic.json', 'utf-8'),
   );
   const label = 'Synthetic <img src=x onerror=globalThis.__railXss=true> Alpha';
   for (const service of raw)
@@ -490,7 +490,10 @@ test('local provider failures show retry and place search remains available', as
   page,
 }) => {
   let count = 0;
-  const catalog = await readFile('public/data/railway-synthetic.json', 'utf-8');
+  const catalog = await readFile(
+    'tests/fixtures/railway-synthetic.json',
+    'utf-8',
+  );
   await page.route('**/data/railway-synthetic.json', async (r) => {
     count++;
     if (count === 1) await r.fulfill({ status: 503, body: 'Unavailable' });
@@ -539,7 +542,10 @@ test('local provider failures show retry and place search remains available', as
 test('a delayed catalog response cannot reopen a replaced search context', async ({
   page,
 }) => {
-  const catalog = await readFile('public/data/railway-synthetic.json', 'utf-8');
+  const catalog = await readFile(
+    'tests/fixtures/railway-synthetic.json',
+    'utf-8',
+  );
   let release = () => {},
     finished = false;
   const gate = new Promise<void>((resolve) => {

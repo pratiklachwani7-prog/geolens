@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useImperativeHandle, useRef, useState } from 'react';
+import type { Ref } from 'react';
 import type { Workspace } from '../../domain/types';
 import {
   createEntry,
@@ -52,10 +53,16 @@ export function WorkspacePanel({
   workspace,
   onOpen,
   onChange,
+  saveControl,
+  onNotice,
+  active = true,
 }: {
   workspace: Workspace;
   onOpen: (workspace: Workspace) => void;
   onChange: (workspace: Workspace) => void;
+  saveControl?: Ref<{ save: () => void }>;
+  onNotice?: (message: string) => void;
+  active?: boolean;
 }) {
   const [loaded] = useState(() => loadCollection(workspace)),
     [library, setLibrary] = useState(loaded.library),
@@ -73,6 +80,7 @@ export function WorkspacePanel({
     >('workspace');
   const [pendingCollection, setPendingCollection] =
     useState<WorkspaceLibrary | null>(null);
+  const [intent, setIntent] = useState<'maps' | 'groups' | 'files'>('maps');
   const current = useRef({ workspace, library }),
     mounted = useRef(true),
     importRequest = useRef(0);
@@ -85,14 +93,22 @@ export function WorkspacePanel({
       mounted.current = false;
     };
   }, []);
+  useEffect(() => {
+    if (!active) importRequest.current++;
+  }, [active]);
   function apply(
     operation: (library: WorkspaceLibrary) => WorkspaceLibrary,
     open = false,
+    notify = false,
   ) {
     if (needsRecovery) {
       setStatus(
         'Recover the collection explicitly before changing saved workspaces.',
       );
+      if (notify)
+        onNotice?.(
+          'Recover the collection explicitly in Maps before saving. Current work is unchanged.',
+        );
       return;
     }
     try {
@@ -103,6 +119,7 @@ export function WorkspacePanel({
       const active = next.entries.find((e) => e.id === next.activeId)!;
       setName(active.name);
       setStatus('Workspace collection saved on this device.');
+      if (notify) onNotice?.('Map saved on this device.');
       if (open) onOpen(active.workspace);
     } catch (error) {
       setStatus(
@@ -110,8 +127,15 @@ export function WorkspacePanel({
           ? `Workspace collection could not be saved: ${error.message}`
           : 'Storage is unavailable. Keep this page open.',
       );
+      if (notify)
+        onNotice?.(
+          'Map could not be saved. Keep this page open and export from Maps → Files.',
+        );
     }
   }
+  useImperativeHandle(saveControl, () => ({
+    save: () => apply((lib) => saveActive(lib, workspace), false, true),
+  }));
   function exportFile(kind: 'workspace' | 'csv' | 'geojson') {
     try {
       download(
@@ -186,327 +210,372 @@ export function WorkspacePanel({
     }
   }
   return (
-    <details className="appearance workspace-library" open>
-      <summary>Saved workspaces & files</summary>
+    <section className="workspace-library">
       <div className="appearance-body">
-        <section
-          className="library-current"
-          aria-label="Current workspace save"
-        >
-          <h2>Current map</h2>
-          <p>
-            <strong>
-              {library.entries.find((entry) => entry.id === library.activeId)
-                ?.name ?? 'Current workspace'}
-            </strong>
-            <br />
-            {workspace.places.length} places · {workspace.groups?.length ?? 0}{' '}
-            groups · {workspace.railwayLayers?.length ?? 0} trains
-          </p>
-          <button
-            className="primary wide"
-            onClick={() => apply((lib) => saveActive(lib, workspace))}
+        <div className="entry-tabs" role="group" aria-label="Library section">
+          {(['maps', 'groups', 'files'] as const).map((tab) => (
+            <button
+              key={tab}
+              aria-pressed={intent === tab}
+              onClick={() => setIntent(tab)}
+            >
+              {tab === 'maps' ? 'Maps' : tab === 'groups' ? 'Groups' : 'Files'}
+            </button>
+          ))}
+        </div>
+        <div hidden={intent !== 'maps'}>
+          <section
+            className="library-current"
+            aria-label="Current workspace save"
           >
-            Save current workspace
-          </button>
-        </section>
-        <h2>Named workspaces</h2>
-        <p className="hint">
-          Named workspaces stay on this device. Save records a previous
-          revision; switching also saves current work. No cloud account or
-          backup service.
-        </p>
-        {needsRecovery && (
+            <h2>Current map</h2>
+            <p>
+              <strong>
+                {library.entries.find((entry) => entry.id === library.activeId)
+                  ?.name ?? 'Current workspace'}
+              </strong>
+              <br />
+              {workspace.places.length} places · {workspace.groups?.length ?? 0}{' '}
+              groups · {workspace.railwayLayers?.length ?? 0} trains
+            </p>
+            <button
+              className="primary wide"
+              onClick={() => apply((lib) => saveActive(lib, workspace))}
+            >
+              Save current workspace
+            </button>
+          </section>
+          <h2>Named workspaces</h2>
+          <p className="hint">
+            Named workspaces stay on this device. Save records a previous
+            revision; switching also saves current work. No cloud account or
+            backup service.
+          </p>
+          {needsRecovery && (
+            <button
+              className="secondary wide"
+              onClick={() => {
+                try {
+                  const recovered = recoverLibrary(localStorage, workspace);
+                  setLibrary(recovered);
+                  setChosen(recovered.activeId);
+                  setName(recovered.entries[0].name);
+                  setNeedsRecovery(false);
+                  setStatus(
+                    'Collection recovered from current workspace. Previous raw collection was preserved separately.',
+                  );
+                } catch {
+                  setStatus(
+                    'Recovery could not be stored. Existing data remains unchanged; export your current workspace.',
+                  );
+                }
+              }}
+            >
+              Recover collection from current workspace
+            </button>
+          )}
+          <div className="saved-map-cards" aria-label="Saved maps">
+            {library.entries.map((entry) => (
+              <button
+                className="saved-map-card"
+                key={entry.id}
+                aria-pressed={chosen === entry.id}
+                onClick={() => {
+                  setChosen(entry.id);
+                  setName(entry.name);
+                }}
+              >
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="m6 34 12-23 22 25Z M18 11l7 18 15 7" />
+                  <circle cx="18" cy="11" r="3" />
+                  <circle cx="6" cy="34" r="3" />
+                  <circle cx="40" cy="36" r="3" />
+                </svg>
+                <span>
+                  <strong>{entry.name}</strong>
+                  <small>
+                    {entry.workspace.places.length} places ·{' '}
+                    {entry.workspace.groups?.length ?? 0} groups ·{' '}
+                    {entry.workspace.railwayLayers?.length ?? 0} trains
+                    {entry.id === library.activeId ? ' · Active' : ''}
+                  </small>
+                </span>
+              </button>
+            ))}
+          </div>
           <button
             className="secondary wide"
-            onClick={() => {
-              try {
-                const recovered = recoverLibrary(localStorage, workspace);
-                setLibrary(recovered);
-                setChosen(recovered.activeId);
-                setName(recovered.entries[0].name);
-                setNeedsRecovery(false);
-                setStatus(
-                  'Collection recovered from current workspace. Previous raw collection was preserved separately.',
-                );
-              } catch {
-                setStatus(
-                  'Recovery could not be stored. Existing data remains unchanged; export your current workspace.',
-                );
-              }
-            }}
-          >
-            Recover collection from current workspace
-          </button>
-        )}
-        <label>
-          Saved workspace
-          <select
-            aria-label="Saved workspace"
-            value={chosen}
-            onChange={(e) => {
-              setChosen(e.target.value);
-              setName(
-                library.entries.find((item) => item.id === e.target.value)
-                  ?.name ?? '',
-              );
-            }}
-          >
-            {library.entries.map((entry) => (
-              <option key={entry.id} value={entry.id}>
-                {entry.name}
-                {entry.id === library.activeId ? ' (active)' : ''}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Workspace name
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            maxLength={80}
-          />
-        </label>
-        <div className="map-actions">
-          <button
-            className="secondary"
             onClick={() =>
               apply((lib) => openEntry(lib, workspace, chosen), true)
             }
           >
             Open workspace
           </button>
+          <details className="library-management" open>
+            <summary>Create or manage maps</summary>
+            <div>
+              <label>
+                Workspace name
+                <input
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  maxLength={80}
+                />
+              </label>
+
+              <div className="map-actions">
+                <button
+                  className="secondary"
+                  onClick={() =>
+                    apply((lib) => createEntry(lib, workspace, name), true)
+                  }
+                >
+                  Create workspace
+                </button>
+                <button
+                  className="secondary"
+                  onClick={() => apply((lib) => renameEntry(lib, chosen, name))}
+                >
+                  Rename workspace
+                </button>
+                <button
+                  className="secondary"
+                  onClick={() =>
+                    apply((lib) => duplicateEntry(lib, workspace), true)
+                  }
+                >
+                  Duplicate workspace
+                </button>
+              </div>
+              <button
+                className="text-button"
+                onClick={() => setPendingDelete(true)}
+              >
+                Delete selected workspace
+              </button>
+              {pendingDelete && (
+                <div
+                  className="notice"
+                  role="group"
+                  aria-label="Confirm workspace deletion"
+                >
+                  <p>
+                    Delete this saved entry? Its latest saved state stays
+                    recoverable until another deletion.
+                  </p>
+                  <button
+                    className="secondary"
+                    onClick={() => setPendingDelete(false)}
+                  >
+                    Keep saved workspace
+                  </button>
+                  <button
+                    className="secondary"
+                    onClick={() => {
+                      apply(
+                        (lib) =>
+                          deleteEntry(saveActive(lib, workspace), chosen),
+                        true,
+                      );
+                      setPendingDelete(false);
+                    }}
+                  >
+                    Confirm workspace deletion
+                  </button>
+                </div>
+              )}
+              <div className="map-actions">
+                <button
+                  className="secondary"
+                  disabled={
+                    !library.entries.find((e) => e.id === library.activeId)
+                      ?.previous
+                  }
+                  onClick={() =>
+                    apply((lib) => restorePrevious(lib, workspace), true)
+                  }
+                >
+                  Restore previous save
+                </button>
+                <button
+                  className="secondary"
+                  disabled={!library.deleted}
+                  onClick={() =>
+                    apply(
+                      (lib) => recoverDeleted(saveActive(lib, workspace)),
+                      true,
+                    )
+                  }
+                >
+                  Recover deleted workspace
+                </button>
+              </div>
+            </div>
+          </details>
         </div>
-        <div className="map-actions">
-          <button
-            className="secondary"
-            onClick={() =>
-              apply((lib) => createEntry(lib, workspace, name), true)
-            }
-          >
-            Create workspace
-          </button>
-          <button
-            className="secondary"
-            onClick={() => apply((lib) => renameEntry(lib, chosen, name))}
-          >
-            Rename workspace
-          </button>
-          <button
-            className="secondary"
-            onClick={() => apply((lib) => duplicateEntry(lib, workspace), true)}
-          >
-            Duplicate workspace
-          </button>
-        </div>
-        <button className="text-button" onClick={() => setPendingDelete(true)}>
-          Delete selected workspace
-        </button>
-        {pendingDelete && (
-          <div
-            className="notice"
-            role="group"
-            aria-label="Confirm workspace deletion"
-          >
-            <p>
-              Delete this saved entry? Its latest saved state stays recoverable
-              until another deletion.
-            </p>
-            <button
-              className="secondary"
-              onClick={() => setPendingDelete(false)}
-            >
-              Keep saved workspace
-            </button>
-            <button
-              className="secondary"
-              onClick={() => {
-                apply(
-                  (lib) => deleteEntry(saveActive(lib, workspace), chosen),
-                  true,
-                );
-                setPendingDelete(false);
-              }}
-            >
-              Confirm workspace deletion
-            </button>
-          </div>
-        )}
-        <div className="map-actions">
-          <button
-            className="secondary"
-            disabled={
-              !library.entries.find((e) => e.id === library.activeId)?.previous
-            }
-            onClick={() =>
-              apply((lib) => restorePrevious(lib, workspace), true)
-            }
-          >
-            Restore previous save
-          </button>
-          <button
-            className="secondary"
-            disabled={!library.deleted}
-            onClick={() =>
-              apply((lib) => recoverDeleted(saveActive(lib, workspace)), true)
-            }
-          >
-            Recover deleted workspace
-          </button>
-        </div>
-        <SavedGroups workspace={workspace} library={library} onApply={apply} />
-        <hr />
-        <h2>Files and backups</h2>
-        <p className="hint">
-          Export a portable copy. Import format states whether it merges places
-          or replaces a workspace or collection.
-        </p>
-        <label>
-          Import file format
-          <select
-            aria-label="Import file format"
-            value={format}
-            onChange={(e) => setFormat(e.target.value as typeof format)}
-          >
-            <option value="workspace">
-              GeoLens workspace JSON (replace current)
-            </option>
-            <option value="csv">CSV locations (merge)</option>
-            <option value="geojson">GeoJSON Points (merge)</option>
-            <option value="collection">
-              GeoLens complete collection JSON (replace collection)
-            </option>
-          </select>
-        </label>
-        <button
-          className="secondary"
-          onClick={() => {
-            try {
-              download(
-                exportCollection(saveActive(library, workspace)),
-                'geolens-collection.json',
-                'application/json',
-              );
-              setStatus('Complete collection export prepared.');
-            } catch (error) {
-              setStatus(
-                error instanceof Error
-                  ? error.message
-                  : 'Collection export failed.',
-              );
-            }
-          }}
-        >
-          Export complete collection
-        </button>
-        {pendingCollection && (
-          <div role="group" aria-label="Confirm collection replacement">
-            <p>
-              Replace the complete local collection from this file? Current
-              collection is backed up first.
-            </p>
-            <button
-              className="secondary"
-              onClick={() => setPendingCollection(null)}
-            >
-              Keep current collection
-            </button>
-            <button
-              className="secondary"
-              onClick={() => {
-                try {
-                  const previous = exportCollection(
-                    saveActive(library, workspace),
-                  );
-                  localStorage.setItem(
-                    'geolens.library.v1.previous-import',
-                    previous,
-                  );
-                  persistLibrary(localStorage, pendingCollection);
-                  setLibrary(pendingCollection);
-                  setChosen(pendingCollection.activeId);
-                  setPendingCollection(null);
-                  onOpen(
-                    pendingCollection.entries.find(
-                      (e) => e.id === pendingCollection.activeId,
-                    )!.workspace,
-                  );
-                } catch (error) {
-                  setStatus(
-                    error instanceof Error
-                      ? error.message
-                      : 'Collection replacement failed.',
-                  );
-                }
-              }}
-            >
-              Confirm collection replacement
-            </button>
-          </div>
-        )}
-        <button
-          className="text-button"
-          onClick={() => {
-            try {
-              const raw = localStorage.getItem(
-                'geolens.library.v1.previous-import',
-              );
-              if (!raw)
-                throw new Error(
-                  'No previous imported collection backup exists.',
-                );
-              setPendingCollection(importCollection(raw));
-              setStatus(
-                'Previous collection ready for explicit restore confirmation.',
-              );
-            } catch (error) {
-              setStatus(
-                error instanceof Error ? error.message : 'Restore failed.',
-              );
-            }
-          }}
-        >
-          Restore previous collection import
-        </button>
-        <label>
-          Import workspace or locations
-          <input
-            type="file"
-            accept=".json,.csv,.geojson,application/json,text/csv"
-            onChange={(e) => {
-              void importFile(e.target.files?.[0]);
-              e.target.value = '';
-            }}
+        <div hidden={intent !== 'groups'}>
+          <SavedGroups
+            workspace={workspace}
+            library={library}
+            onApply={apply}
           />
-        </label>
-        <p className="hint">
-          Imports: at most 2 MB / 5,000 points. CSV headers latitude/longitude;
-          name optional. GeoJSON accepts Point features only. JSON restores
-          groups/styles. Coordinates are not sent to a geocoder.
-        </p>
-        <div className="map-actions">
-          <button className="secondary" onClick={() => exportFile('workspace')}>
-            Export workspace JSON
-          </button>
-          <button className="secondary" onClick={() => exportFile('csv')}>
-            Export locations CSV
-          </button>
-          <button className="secondary" onClick={() => exportFile('geojson')}>
-            Export locations GeoJSON
-          </button>
         </div>
-        <p className="hint">
-          CSV text starting like a spreadsheet formula receives a protective
-          apostrophe. Map screenshot export is not available: raster capture
-          depends on provider/CORS/attribution rights.
-        </p>
+        <div hidden={intent !== 'files'}>
+          <h2>Files and backups</h2>
+          <p className="hint">
+            Export a portable copy. Import format states whether it merges
+            places or replaces a workspace or collection.
+          </p>
+          <label>
+            Import file format
+            <select
+              aria-label="Import file format"
+              value={format}
+              onChange={(e) => setFormat(e.target.value as typeof format)}
+            >
+              <option value="workspace">
+                GeoLens workspace JSON (replace current)
+              </option>
+              <option value="csv">CSV locations (merge)</option>
+              <option value="geojson">GeoJSON Points (merge)</option>
+              <option value="collection">
+                GeoLens complete collection JSON (replace collection)
+              </option>
+            </select>
+          </label>
+          <button
+            className="secondary"
+            onClick={() => {
+              try {
+                download(
+                  exportCollection(saveActive(library, workspace)),
+                  'geolens-collection.json',
+                  'application/json',
+                );
+                setStatus('Complete collection export prepared.');
+              } catch (error) {
+                setStatus(
+                  error instanceof Error
+                    ? error.message
+                    : 'Collection export failed.',
+                );
+              }
+            }}
+          >
+            Export complete collection
+          </button>
+          {pendingCollection && (
+            <div role="group" aria-label="Confirm collection replacement">
+              <p>
+                Replace the complete local collection from this file? Current
+                collection is backed up first.
+              </p>
+              <button
+                className="secondary"
+                onClick={() => setPendingCollection(null)}
+              >
+                Keep current collection
+              </button>
+              <button
+                className="secondary"
+                onClick={() => {
+                  try {
+                    const previous = exportCollection(
+                      saveActive(library, workspace),
+                    );
+                    localStorage.setItem(
+                      'geolens.library.v1.previous-import',
+                      previous,
+                    );
+                    persistLibrary(localStorage, pendingCollection);
+                    setLibrary(pendingCollection);
+                    setChosen(pendingCollection.activeId);
+                    setPendingCollection(null);
+                    onOpen(
+                      pendingCollection.entries.find(
+                        (e) => e.id === pendingCollection.activeId,
+                      )!.workspace,
+                    );
+                  } catch (error) {
+                    setStatus(
+                      error instanceof Error
+                        ? error.message
+                        : 'Collection replacement failed.',
+                    );
+                  }
+                }}
+              >
+                Confirm collection replacement
+              </button>
+            </div>
+          )}
+          <button
+            className="text-button"
+            onClick={() => {
+              try {
+                const raw = localStorage.getItem(
+                  'geolens.library.v1.previous-import',
+                );
+                if (!raw)
+                  throw new Error(
+                    'No previous imported collection backup exists.',
+                  );
+                setPendingCollection(importCollection(raw));
+                setStatus(
+                  'Previous collection ready for explicit restore confirmation.',
+                );
+              } catch (error) {
+                setStatus(
+                  error instanceof Error ? error.message : 'Restore failed.',
+                );
+              }
+            }}
+          >
+            Restore previous collection import
+          </button>
+          <label>
+            Import workspace or locations
+            <input
+              type="file"
+              accept=".json,.csv,.geojson,application/json,text/csv"
+              onChange={(e) => {
+                void importFile(e.target.files?.[0]);
+                e.target.value = '';
+              }}
+            />
+          </label>
+          <p className="hint">
+            Imports: at most 2 MB / 5,000 points. CSV headers
+            latitude/longitude; name optional. GeoJSON accepts Point features
+            only. JSON restores groups/styles. Coordinates are not sent to a
+            geocoder.
+          </p>
+          <div className="map-actions">
+            <button
+              className="secondary"
+              onClick={() => exportFile('workspace')}
+            >
+              Export workspace JSON
+            </button>
+            <button className="secondary" onClick={() => exportFile('csv')}>
+              Export locations CSV
+            </button>
+            <button className="secondary" onClick={() => exportFile('geojson')}>
+              Export locations GeoJSON
+            </button>
+          </div>
+          <p className="hint">
+            CSV text starting like a spreadsheet formula receives a protective
+            apostrophe. Map screenshot export is not available: raster capture
+            depends on provider/CORS/attribution rights.
+          </p>
+        </div>
         {status && (
           <p className="search-status" role="status">
             {status}
           </p>
         )}
       </div>
-    </details>
+    </section>
   );
 }
