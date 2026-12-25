@@ -1,5 +1,7 @@
 # GeoLens learning handbook
 
+Master continuation adds [GL-LEARN-048 consumer state boundaries, visible/atomic grouping, scoped measurement composition, center-preserving map resize and virtual-clock evidence](docs/learning/048-consumer-interaction-state.md). Links explain actual code, why it exists and interview questions; owner study boxes remain unchecked. Autocomplete, advanced styles, export and sharing are upcoming scope, not completed learning/implementation claims.
+
 V2.10 preserves the appreciated visual direction while refining interactions. GL-LEARN-047 now links actual optional-renderer, station-symbol, pointer/viewport, ordered timetable and shared library-controller code. [Current audit/knowledge decisions](docs/design/v210/AUDIT_AND_TARGETS.md) distinguish partially verified behavior from pending deterministic colors, successful-add reset, primary Measure and coordinated themes. All owner study checkboxes remain unchecked.
 
 V2.9adds [GL-LEARN-047 cartography, zoom-dependent rendering, collision budgets, pointer interactions and usability engineering](docs/learning/047-cartographic-experience-engineering.md). Research/audit concepts are distinguished from upcoming implementation; no owner study checkbox is completed. The prior knowledge-based candidate was rejected, so pattern compliance/green tests are not treated as owner usability evidence.

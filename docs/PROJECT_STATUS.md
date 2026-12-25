@@ -1,4 +1,8 @@
+Current scoped verification2026-12-26:15combined affected Chromium cases passed; subsequent center-preserving resize passed3interaction cases with camera assertions; fresh lint passes. Radius scope and retained-preview heading defects are fixed. Full cross-engine/static/PWA/performance and publication remain pending. Next: hamburger/contextual panel controls and independent focus.
+
 # GeoLens project status
+
+Master continuation2026-12-26 supersedes historical task stops below. Preserve current identity; [active execution and separate20-row GL11ledger](design/v211/EXECUTION.md). Recovered b83af59on ux/v29-experience-engineering with11tracked/11untracked newer paths; main/fetched origin still dfcc494. Current visible grouping/search reset/primary Measure slice passes3focused workflows;7adapted real-railway cases pass, full prior matrices/publication pending. UX9=3complete/8in progress/2pending/1acceptance-blocked; UX10=0complete/12in progress/3pending/1acceptance-blocked; GL11at recovery=0complete/2in progress/17pending/1acceptance-blocked. Original15/16,groups7/7,rail7/8and all source/SOI/owner/device/deployment gates remain separate.
 
 V2.9active2026-12-24: owner rejects a0f94d2experience. [Fresh audit/65captures/targets](design/v29/AUDIT.md), [current execution](design/v29/EXECUTION.md). Branch ux/v29-experience-engineering preserves a0f94d2on the old redesign branch; main/origin still dfcc494, no a0f94d2hosted run or push. UX9:2complete/1in progress/11pending; concepts/prototypes then full implementation remain. Do not resume the older standalone publication step. Owner/device and original15/16/group7/7/rail7/8/source/SOI/capacity/host gates remain unchanged.
 

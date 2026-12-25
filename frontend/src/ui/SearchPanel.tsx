@@ -41,6 +41,7 @@ export function SearchPanel({
   }
   const controller = useRef<AbortController | null>(null),
     version = useRef(0);
+  const input = useRef<HTMLInputElement>(null);
   useEffect(
     () => () => {
       version.current++;
@@ -143,6 +144,7 @@ export function SearchPanel({
         <label htmlFor="place-search">Search for a place</label>
         <div className="search-row">
           <input
+            ref={input}
             id="place-search"
             value={query}
             onChange={(e) => {
@@ -161,7 +163,7 @@ export function SearchPanel({
             onClick={() => {
               invalidate();
               setQuery('');
-              document.getElementById('place-search')?.focus();
+              input.current?.focus();
             }}
           >
             Clear
@@ -226,7 +228,12 @@ export function SearchPanel({
               onClick={() => {
                 if (onAdd(p)) {
                   if (bulk && queue.length) advance();
-                  else setStatus(`${p.name} added.`);
+                  else {
+                    invalidate();
+                    setQuery('');
+                    setStatus(`${p.name} added. Ready for your next place.`);
+                  }
+                  input.current?.focus();
                 } else setStatus('This location is already in your workspace.');
               }}
               aria-label={`${addedIds.includes(p.id) ? 'Added' : 'Add'} ${p.name}, ${p.admin}`}

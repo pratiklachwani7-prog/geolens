@@ -1,6 +1,12 @@
 import { useState } from 'react';
-import type { Workspace } from '../../domain/types';
-import { addGroup, addMembers, moveMembers, GROUP_COLORS } from './groups';
+import type { Mode, Workspace } from '../../domain/types';
+import {
+  addGroup,
+  addMembers,
+  moveMembers,
+  updateGroup,
+  GROUP_COLORS,
+} from './groups';
 
 export function GroupAssignment({
   workspace,
@@ -20,24 +26,39 @@ export function GroupAssignment({
   onChange: (w: Workspace) => void;
 }) {
   const [target, setTarget] = useState(''),
-    [name, setName] = useState(''),
-    [color, setColor] = useState(
-      GROUP_COLORS[(workspace.groups?.length ?? 0) % GROUP_COLORS.length],
-    ),
+    [name, setName] = useState('');
+  const [color, setColor] = useState(
+    GROUP_COLORS[(workspace.groups?.length ?? 0) % GROUP_COLORS.length],
+  );
+  const [mode, setMode] = useState<Mode | null>(null),
+    [open, setOpen] = useState(false),
     [status, setStatus] = useState('');
+  const suggestedMode: Mode =
+    selectedIds.length >= 3
+      ? 'shape'
+      : selectedIds.length === 2
+        ? 'path'
+        : 'markers';
   function apply(move = false) {
     try {
       let next = workspace,
         id = target;
       if (!id) {
         id = crypto.randomUUID();
-        next = addGroup(next, name, color, id);
+        next = updateGroup(addGroup(next, name, color, id), id, {
+          mode: mode ?? suggestedMode,
+        });
       }
       next = move
         ? moveMembers(next, id, selectedIds)
         : addMembers(next, id, selectedIds);
       onChange(next);
       onClear();
+      setOpen(false);
+      setName('');
+      setTarget('');
+      setMode(null);
+      setColor(GROUP_COLORS[(next.groups?.length ?? 0) % GROUP_COLORS.length]);
       setStatus('Group membership updated.');
     } catch (error) {
       setStatus(
@@ -46,9 +67,8 @@ export function GroupAssignment({
     }
   }
   return (
-    <details className="appearance">
-      <summary>Group selected locations ({selectedIds.length})</summary>
-      <div className="appearance-body">
+    <section className="group-selection" aria-label="Group places">
+      <div className="selection-toolbar">
         <button
           className="secondary"
           aria-pressed={enabled}
@@ -58,63 +78,161 @@ export function GroupAssignment({
             ? 'Finish selecting locations'
             : 'Select locations for grouping'}
         </button>
-        <button className="secondary" onClick={onSelectAll}>
+        <button className="text-button" onClick={onSelectAll}>
           Select all locations
         </button>
-        <button className="text-button" onClick={onClear}>
+        <strong className="selection-count" role="status">
+          {selectedIds.length} selected
+        </strong>
+        <button
+          className="text-button"
+          disabled={!selectedIds.length}
+          onClick={onClear}
+        >
           Clear group selection
         </button>
-        <label>
-          Add to group
-          <select value={target} onChange={(e) => setTarget(e.target.value)}>
-            <option value="">Create a new group</option>
-            {workspace.groups?.map((g) => (
-              <option key={g.id} value={g.id}>
-                {g.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        {!target && (
-          <>
-            <label>
-              Selected group name
-              <input
-                value={name}
-                maxLength={80}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </label>
-            <label>
-              Selected group color
-              <input
-                type="color"
-                value={color}
-                onChange={(e) => setColor(e.target.value)}
-              />
-            </label>
-          </>
-        )}
-        <button
-          className="secondary"
-          disabled={!selectedIds.length || (!target && !name.trim())}
-          onClick={() => apply()}
-        >
-          Add selected to group
-        </button>
-        <button
-          className="secondary"
-          disabled={!selectedIds.length || (!target && !name.trim())}
-          onClick={() => apply(true)}
-        >
-          Move selected to group
-        </button>
-        <p className="hint">
-          Add keeps other memberships; Move removes them. Shared places keep one
-          geographical record.
-        </p>
-        {status && <p role="status">{status}</p>}
+        <div className="selection-actions">
+          <button
+            className="primary"
+            disabled={!selectedIds.length}
+            onClick={() => {
+              setTarget('');
+              setOpen(true);
+            }}
+          >
+            Create group
+          </button>
+          {!!workspace.groups?.length && (
+            <button
+              className="secondary"
+              disabled={!selectedIds.length}
+              onClick={() => {
+                setTarget(workspace.groups![0].id);
+                setOpen(true);
+              }}
+            >
+              Add to group
+            </button>
+          )}
+        </div>
       </div>
-    </details>
+      {!selectedIds.length && (
+        <p className="hint">
+          Select places above or below, then create a group or add them to an
+          existing one.
+        </p>
+      )}
+      {open && (
+        <form
+          className="group-selection-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            apply();
+          }}
+        >
+          <label>
+            Add to group
+            <select value={target} onChange={(e) => setTarget(e.target.value)}>
+              <option value="">Create a new group</option>
+              {workspace.groups?.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          {!target && (
+            <>
+              <label>
+                Group name
+                <input
+                  aria-label="Selected group name"
+                  value={name}
+                  maxLength={80}
+                  onChange={(e) => setName(e.target.value)}
+                  autoFocus
+                />
+              </label>
+              <label>
+                Group color
+                <input
+                  type="color"
+                  aria-label="Selected group color"
+                  value={color}
+                  onChange={(e) => setColor(e.target.value)}
+                />
+              </label>
+              <div
+                className="group-color-presets"
+                role="group"
+                aria-label="Group color presets"
+              >
+                {GROUP_COLORS.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    aria-label={`Use group color ${c}`}
+                    aria-pressed={color === c}
+                    style={{ backgroundColor: c }}
+                    onClick={() => setColor(c)}
+                  />
+                ))}
+              </div>
+              <label>
+                Visualization
+                <select
+                  value={mode ?? suggestedMode}
+                  onChange={(e) => setMode(e.target.value as Mode)}
+                >
+                  <option value="markers">Points</option>
+                  <option value="path">Connected path</option>
+                  <option value="shape">Closed shape</option>
+                  <option value="hull">Convex hull</option>
+                  <option value="all">All-to-all · up to50points</option>
+                </select>
+              </label>
+            </>
+          )}
+          <div className="property-actions">
+            <button
+              className="primary"
+              type="submit"
+              disabled={!selectedIds.length || (!target && !name.trim())}
+            >
+              {target
+                ? 'Add selected to group'
+                : `Create group with ${selectedIds.length} places`}
+            </button>
+            <button
+              className="text-button"
+              type="button"
+              onClick={() => setOpen(false)}
+            >
+              Cancel grouping
+            </button>
+          </div>
+          <details>
+            <summary>Move instead of sharing</summary>
+            <p className="hint">
+              Add keeps other memberships. Move removes them; every place still
+              has one geographical record.
+            </p>
+            <button
+              className="secondary"
+              type="button"
+              disabled={!selectedIds.length || (!target && !name.trim())}
+              onClick={() => apply(true)}
+            >
+              Move selected to group
+            </button>
+          </details>
+        </form>
+      )}
+      {status && (
+        <p className="search-status" role="status">
+          {status}
+        </p>
+      )}
+    </section>
   );
 }

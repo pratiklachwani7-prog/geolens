@@ -1,0 +1,33 @@
+{
+  "observed_date": "2026-12-26",
+  "head": "b83af595b38d5323e87f7dd2b5d02ff03e043285",
+  "changed_files": [
+    " M docs/evidence/v29/implementation/group-inspector.png",
+    " M docs/evidence/v29/implementation/phone-preview.png",
+    " M frontend/src/App.tsx",
+    " M frontend/src/experience.css",
+    " M frontend/src/features/groups/GroupAssignment.tsx",
+    " M frontend/src/ui/ExplorerShell.tsx",
+    " M frontend/src/ui/SearchPanel.tsx",
+    " M frontend/tests/e2e/real-railway-accessibility.spec.ts",
+    " M frontend/tests/e2e/real-railway-recovery.spec.ts",
+    " M frontend/tests/e2e/real-railway.spec.ts",
+    " M frontend/tests/task-navigation.ts",
+    "?? docs/evidence/v210/group-flow-green.json",
+    "?? docs/evidence/v210/group-flow-red.json",
+    "?? docs/evidence/v210/measure-green.json",
+    "?? docs/evidence/v210/measure-red.json",
+    "?? docs/evidence/v210/railway-recovery-accessibility.json",
+    "?? docs/evidence/v210/real-railway-regression.json",
+    "?? docs/evidence/v210/search-reset-green.json",
+    "?? docs/evidence/v210/search-reset-red.json",
+    "?? frontend/src/ui/MeasurePanel.tsx",
+    "?? frontend/tests/e2e/v210-experience.spec.ts",
+    "?? frontend/tests/fixtures/owner-cities.ts"
+  ],
+  "tracked_modified": 11,
+  "untracked": 11,
+  "knowledge_files_checked": 49,
+  "knowledge_changed": [],
+  "executable_temporary_script_present": false
+}

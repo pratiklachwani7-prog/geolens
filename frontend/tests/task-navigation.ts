@@ -1,17 +1,19 @@
 import type { Page } from '@playwright/test';
 
-/** Task navigation keeps functional tests aligned with the three-destination IA. */
+/** Legacy task names map to the current visible intent without changing assertions. */
 export async function openTask(page: Page, task: string) {
-  if (task === 'Search' || task === 'New pin')
-    return page
-      .getByRole('link', { name: 'Search places or trains', exact: true })
-      .click();
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  if (['Search', 'New pin', 'Maps', 'Home'].includes(task)) {
+    await nav.getByRole('link', { name: 'Places', exact: true }).click();
+    return task === 'Search' || task === 'New pin'
+      ? page.getByRole('button', { name: 'Find places', exact: true }).click()
+      : page.getByRole('button', { name: /^On this map \(/ }).click();
+  }
   if (task === 'Settings')
     return page.getByRole('button', { name: 'Settings', exact: true }).click();
-  return page
-    .getByRole('navigation', { name: 'Main navigation' })
+  return nav
     .getByRole('link', {
-      name: task === 'Maps' || task === 'Home' ? 'Workspace' : task,
+      name: task === 'Saved' ? 'Maps' : task,
       exact: true,
     })
     .click();

@@ -335,6 +335,9 @@ test('schedule preview draws before Add and preserves ordered repeated stops wit
   ).toBeDisabled();
   await page.getByRole('link', { name: 'Layers', exact: true }).click();
   await expect(
+    page.getByRole('heading', { name: 'On this map', exact: true }),
+  ).toBeVisible();
+  await expect(
     page.getByRole('checkbox', { name: /^Compare train Contract/ }),
   ).toHaveCount(1);
 });

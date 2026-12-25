@@ -1,5 +1,7 @@
 # Multi-group and railway feature tracker
 
+Master continuation2026-12-26: group7/7and railway7/8foundation counts remain. New consumer controls/styles, autocomplete, export/sharing and track/boundary investigations belong to the separate [GL11ledger](design/v211/EXECUTION.md), not retroactive completion of RAIL-M1/original M12. Actual network geometry is distinct from a verified scheduled-service route; production provenance/freshness and SOI/device/deployment gates remain open.
+
 V2.9reorganizes group/train experience and cartography while preserving existing models/fixtures/references. [UX9ledger](design/v29/EXECUTION.md) is separate from group7/7and railway7/8. Production UI will be real-Loko-only per owner, without deleting legacy stored refs or changing source-validity/track/SOI gates.
 
 Redesign2026-12-23 preserves group7/7 and railway7/8 implementation counts. RAIL-M1remains blocked on accepted production provenance/freshness; L1/L2 functional integration does not establish L3/L4 tracks or provider validity. Current presentation changes and separate owner/device status are in [readiness](REDESIGN_READINESS.md).

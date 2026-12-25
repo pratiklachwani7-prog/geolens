@@ -33,6 +33,11 @@ const destinations: { id: Destination; label: string; path: string }[] = [
     path: 'm2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5',
   },
   {
+    id: 'measure',
+    label: 'Measure',
+    path: 'm3 17 14-14 4 4L7 21Zm10-10 3 3m-6 0 3 3m-6 0 3 3',
+  },
+  {
     id: 'saved',
     label: 'Maps',
     path: 'm3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16',

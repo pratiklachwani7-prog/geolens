@@ -5,6 +5,7 @@ test('conflicting external canonical stations leave the existing map usable inst
   page,
   context,
 }) => {
+  await page.clock.install({ time: new Date('2026-12-24T12:00:00Z') });
   await context.route('**/*', (route) => {
     const url = new URL(route.request().url());
     if (url.hostname === '127.0.0.1') return route.continue();
@@ -29,10 +30,7 @@ test('conflicting external canonical stations leave the existing map usable inst
       data.stations[1].name = 'Conflicting canonical name';
     return route.fulfill({ json: data, headers });
   });
-  await page.goto('/#new');
-  await page
-    .getByRole('combobox', { name: 'Search for', exact: true })
-    .selectOption('trains');
+  await page.goto('/#trains');
   await page
     .getByLabel('Real train number or name', { exact: true })
     .fill('Contract');
@@ -52,6 +50,10 @@ test('conflicting external canonical stations leave the existing map usable inst
     })
     .click();
   await page
+    .getByRole('button', { name: 'Find another train', exact: true })
+    .click();
+  await page.clock.runFor(1300);
+  await page
     .getByRole('button', {
       name: 'Load schedule Contract fixture eight 00008',
       exact: true,
@@ -62,6 +64,9 @@ test('conflicting external canonical stations leave the existing map usable inst
   ).toBeVisible();
   await expect(page.locator('.railway-marker')).toHaveCount(3);
   await expect(
-    page.getByRole('combobox', { name: 'Search for', exact: true }),
+    page.getByRole('textbox', {
+      name: 'Real train number or name',
+      exact: true,
+    }),
   ).toBeVisible();
 });

@@ -258,7 +258,11 @@ export function MapView(props: Props) {
         });
       });
       const observer = new ResizeObserver(() =>
-        instance?.invalidateSize({ pan: false }),
+        instance?.invalidateSize({
+          animate: false,
+          pan: true,
+          debounceMoveend: true,
+        }),
       );
       observer.observe(container.current!);
       const frame = requestAnimationFrame(() => setReady(true));

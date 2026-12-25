@@ -33,10 +33,7 @@ for (const width of [320, 768, 1440])
         JSON.stringify({ theme: 'dark', units: 'km' }),
       ),
     );
-    await page.goto('/#new');
-    await page
-      .getByRole('combobox', { name: 'Search for', exact: true })
-      .selectOption('trains');
+    await page.goto('/#trains');
     await page
       .getByLabel('Real train number or name', { exact: true })
       .fill('00007');

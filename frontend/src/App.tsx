@@ -25,7 +25,7 @@ import { SearchPanel } from './ui/SearchPanel';
 import type { SearchDraft } from './ui/SearchPanel';
 import { CoordinatesForm } from './ui/CoordinatesForm';
 import { Appearance } from './ui/Appearance';
-import { SpatialInfo } from './ui/SpatialInfo';
+import { MeasurePanel } from './ui/MeasurePanel';
 import { ConfirmDialog } from './ui/ConfirmDialog';
 import { PlaceList } from './ui/PlaceList';
 import { ExplorerShell, useDestination } from './ui/ExplorerShell';
@@ -996,37 +996,25 @@ export default function App() {
           </>
         </div>
         <div hidden={destination !== 'trains'}>{railwayControls()}</div>
-        {destination === 'measure' && (
-          <>
-            <button className="text-button" onClick={() => navigate('layers')}>
-              Manage groups and layers
-            </button>
-            <SpatialInfo
-              places={mapWorkspace.places}
-              mode={workspace.settings.mode}
-              units={preferences.units}
-            />
-            <SpatialTools
-              places={mapWorkspace.places}
-              selectedId={workspace.selectedId}
-              radius={exploration.radius}
-              onRadiusChange={(radius) => updateExploration({ radius })}
-              measuring={measuring}
-              onMeasuringChange={(value) => {
-                setMeasuring(value);
-                setPinMode(false);
-              }}
-              measured={measured}
-              onClearMeasurements={() => setMeasured([])}
-            />
-            <div className="sidebar-footer workspace-footer">
-              <button className="secondary" onClick={() => navigate('saved')}>
-                Open saved maps
-              </button>
-              <a href="#saved">View saved workspaces</a>
-            </div>
-          </>
-        )}
+        <div hidden={destination !== 'measure'}>
+          <MeasurePanel workspace={workspace} units={preferences.units}>
+            {(scopePoints) => (
+              <SpatialTools
+                places={scopePoints}
+                selectedId={workspace.selectedId}
+                radius={exploration.radius}
+                onRadiusChange={(radius) => updateExploration({ radius })}
+                measuring={measuring}
+                onMeasuringChange={(value) => {
+                  setMeasuring(value);
+                  setPinMode(false);
+                }}
+                measured={measured}
+                onClearMeasurements={() => setMeasured([])}
+              />
+            )}
+          </MeasurePanel>
+        </div>
         {destination === 'settings' && (
           <>
             <label>

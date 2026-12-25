@@ -1,4 +1,127 @@
 /* V2.9: direct task canvas. Data colors remain user-owned. */
+.group-selection {
+  border-block: 1px solid var(--border);
+  padding: 12px 0;
+  margin: 12px 0 16px;
+}
+.selection-toolbar {
+  display: flex;
+  gap: 4px 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.selection-toolbar > button {
+  font-size: 12px;
+  min-height: 44px;
+}
+.selection-count {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--teal);
+}
+.selection-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+}
+.selection-actions > button {
+  min-height: 44px;
+  flex: 1;
+  font-size: 13px;
+}
+.group-selection-form {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.group-color-presets {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 16px;
+}
+.group-color-presets button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border: 5px solid var(--paper);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--border);
+}
+.group-color-presets button[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.group-selection-form > details {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.group-selection-form > details > summary {
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.place-main > .check {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+}
+.measurement-disclaimer {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+.measurement-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.measurement-tabs button {
+  min-height: 44px;
+  font-size: 12px;
+}
+.measurement-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+.measurement-answer {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.measurement-answer > span,
+.measurement-answer > small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.measurement-answer > strong {
+  display: block;
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0;
+}
+.measurement-method {
+  font-size: 12px;
+  line-height: 1.6;
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+}
+.measurement-method > summary {
+  min-height: 44px;
+  padding: 12px 0;
+  color: var(--muted);
+  cursor: pointer;
+}
 .primary {
   background: #236b91;
   color: white;
@@ -519,7 +642,9 @@
   cursor: pointer;
   color: var(--muted);
 }
-.sidebar:has(.real-railway-search[data-preview='true']) .panel-size-options {
+.destination-trains
+  .sidebar:has(.real-railway-search[data-preview='true'])
+  .panel-size-options {
   display: none;
 }
 .timeline-pagination {
@@ -1004,7 +1129,9 @@
     top: 62px;
     left: 10px;
   }
-  .sidebar:has(.real-railway-search[data-preview='true']) .sidebar-title {
+  .destination-trains
+    .sidebar:has(.real-railway-search[data-preview='true'])
+    .sidebar-title {
     display: none;
   }
   .app {
