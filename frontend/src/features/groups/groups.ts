@@ -4,15 +4,9 @@ import type {
   WorkspaceGroup,
   Mode,
 } from '../../domain/types';
+import { DATA_COLORS } from '../../domain/workspace';
 
-export const GROUP_COLORS = [
-  '#2b3a9e',
-  '#d65b4b',
-  '#147d70',
-  '#7755bb',
-  '#a56413',
-  '#2677a6',
-];
+export const GROUP_COLORS = DATA_COLORS;
 export type GroupStyle = Partial<
   Pick<
     WorkspaceGroup,
@@ -369,7 +363,9 @@ export function geographicalLayers(
   });
   return layers;
 }
-export function markerGroupView(w: Workspace) {
+export function markerGroupView(
+  w: Pick<Workspace, 'places' | 'groups' | 'settings'>,
+) {
   const membership = new Map<string, { names: string[]; colors: string[] }>();
   for (const g of w.groups ?? [])
     if (g.visible)
@@ -383,7 +379,9 @@ export function markerGroupView(w: Workspace) {
     colors: new Map(
       w.places.map((p) => [
         p.id,
-        membership.get(p.id)?.colors[0] ?? w.settings.markerColor,
+        membership.get(p.id)?.colors[0] ??
+          p.style?.color ??
+          w.settings.markerColor,
       ]),
     ),
     identities: new Map(

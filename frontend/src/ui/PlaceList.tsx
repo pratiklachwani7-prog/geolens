@@ -12,6 +12,7 @@ type Props = Omit<
   onReorder?: (places: Place[]) => void;
   bulkIds?: string[];
   membershipNames?: Map<string, string>;
+  colors?: Map<string, string>;
 };
 const PAGE_SIZE = 100;
 export function PlaceList({
@@ -20,6 +21,7 @@ export function PlaceList({
   onReorder,
   bulkIds,
   membershipNames,
+  colors,
   ...card
 }: Props) {
   const dragging = useRef<string | null>(null);
@@ -69,6 +71,7 @@ export function PlaceList({
           <PlaceCard
             key={place.id}
             {...card}
+            color={colors?.get(place.id) ?? card.color}
             checked={bulkIds?.includes(place.id)}
             memberships={membershipNames?.get(place.id)}
             place={place}

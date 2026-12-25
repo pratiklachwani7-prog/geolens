@@ -5,6 +5,7 @@ import { longitudeFrame } from '../domain/spatial';
 type Entry = {
   marker: L.Marker;
   dot: HTMLDivElement;
+  counter: HTMLSpanElement;
   label: HTMLSpanElement | null;
   name: string;
   index: number;
@@ -62,16 +63,20 @@ export function createMarkerLayer(
         places.length > 200 ? Math.ceil(places.length / 100) : 1;
       places.forEach((p, i) => {
         const displayName = identities?.get(p.id) ?? p.name;
+        const labelName = p.style?.label?.trim() || p.name;
         const position: L.LatLngTuple = [p.lat, frame.unwrap(p.lon) + offset];
         let entry = entries.get(p.id);
         if (!entry) {
           const dot = document.createElement('div');
           dot.className = 'marker-number';
+          const counter = document.createElement('span');
+          counter.className = 'marker-index';
+          dot.append(counter);
           const icon = L.divIcon({
             html: dot,
             className,
-            iconSize: [32, 38],
-            iconAnchor: [16, 36],
+            iconSize: [52, 56],
+            iconAnchor: [26, 52],
           });
           const marker = L.marker(position, {
             icon,
@@ -92,6 +97,7 @@ export function createMarkerLayer(
           entry = {
             marker,
             dot,
+            counter,
             label: null,
             name: '',
             index: -1,
@@ -104,13 +110,18 @@ export function createMarkerLayer(
         if (c.lat !== position[0] || c.lng !== position[1])
           entry.marker.setLatLng(position);
         if (entry.index !== i || entry.name !== displayName) {
-          entry.dot.textContent = String(i + 1);
+          entry.counter.textContent = String(i + 1);
           const element = entry.marker.getElement();
           element?.setAttribute('aria-label', `${i + 1}. ${displayName}`);
           element?.setAttribute('title', `${i + 1}. ${displayName}`);
           entry.index = i;
         }
         entry.dot.dataset.ordered = String(ordered);
+        entry.dot.dataset.shape = p.style?.shape ?? 'auto';
+        const size = p.style?.size ?? 30;
+        entry.dot.style.width = `${size}px`;
+        entry.dot.style.height = `${size}px`;
+        entry.dot.style.marginLeft = `${-size / 2}px`;
         entry.dot.dataset.kind = p.custom
           ? 'custom'
           : (sharedColors?.get(p.id)?.length ?? 0) > 0
@@ -132,7 +143,11 @@ export function createMarkerLayer(
           entry.marker.setZIndexOffset(selected ? 1000 : 0);
           entry.selected = selected;
         }
-        if (labels && (labelStep === 1 || i % labelStep === 0 || selected)) {
+        if (
+          labels &&
+          p.style?.labels !== false &&
+          (labelStep === 1 || i % labelStep === 0 || selected)
+        ) {
           if (!entry.label) {
             entry.label = document.createElement('span');
             entry.marker.bindTooltip(entry.label, {
@@ -144,8 +159,7 @@ export function createMarkerLayer(
                 : 'place-label',
             });
           }
-          if (entry.name !== displayName || !entry.label.textContent)
-            entry.label.textContent = hoverLabels ? displayName : p.name;
+          entry.label.textContent = hoverLabels ? displayName : labelName;
           if (hoverLabels) {
             if (selected) entry.marker.openTooltip();
             else entry.marker.closeTooltip();

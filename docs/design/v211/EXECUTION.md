@@ -38,7 +38,7 @@ The knowledge base remains read-only at E:/AI/DESIGN_INTELLIGENCE_SYSTEM. V1.0.0
 | GL11-M08 | Results/preview/timeline/added actions/saved-train journey | PENDING |
 | GL11-M09 | Independent persisted train route/station styling | PENDING |
 | GL11-M10 | Track source investigation and qualified integration or precise blocker | PENDING: preserve working L1/L2; no actual-alignment claim |
-| GL11-M11 | Stable place/group identity and persisted marker styles | PENDING |
+| GL11-M11 | Stable place/group identity and persisted marker styles | IN_PROGRESS: central defaults, individual shape/size/labels, reversible group precedence and6three-engine styling/limit cases pass; full multi-layer/performance pending |
 | GL11-M12 | Licensed progressive administrative levels or precise source limits | PENDING |
 | GL11-M13 | Supported basemap expansion, previews and fallback | PENDING |
 | GL11-M14 | Consolidated controls and interactive truthful legend | PENDING |
@@ -49,7 +49,7 @@ The knowledge base remains read-only at E:/AI/DESIGN_INTELLIGENCE_SYSTEM. V1.0.0
 | GL11-M19 | Documentation, normal source publication/exact CI/clean tree | PENDING |
 | GL11-M20 | Owner/device acceptance and deployment gate preparation | BLOCKED_OWNER/HARDWARE; preparation can proceed, acceptance cannot be invented |
 
-Current counts:2complete,2in progress,15pending,1owner/hardware-blocked. Recovery counts were0complete/2in progress/17pending/1blocked. Original15/16, groups7/7, railway7/8; UX9=3complete/8in progress/2pending/1acceptance-blocked; reconciled UX10=0complete/12in progress/3pending/1acceptance-blocked. These are separate scope ledgers, never an aggregate completion percentage. External source/legal/capacity/physical/HTTPS gates remain independently unresolved.
+Current counts:2complete,3in progress,14pending,1owner/hardware-blocked. Recovery counts were0complete/2in progress/17pending/1blocked. Original15/16, groups7/7, railway7/8; UX9=3complete/8in progress/2pending/1acceptance-blocked; reconciled UX10=0complete/12in progress/3pending/1acceptance-blocked. These are separate scope ledgers, never an aggregate completion percentage. External source/legal/capacity/physical/HTTPS gates remain independently unresolved.
 
 ## Exact next task
 

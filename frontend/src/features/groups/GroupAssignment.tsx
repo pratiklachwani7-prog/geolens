@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Mode, Workspace } from '../../domain/types';
+import { nextDataColor } from '../../domain/workspace';
 import {
   addGroup,
   addMembers,
@@ -27,9 +28,7 @@ export function GroupAssignment({
 }) {
   const [target, setTarget] = useState(''),
     [name, setName] = useState('');
-  const [color, setColor] = useState(
-    GROUP_COLORS[(workspace.groups?.length ?? 0) % GROUP_COLORS.length],
-  );
+  const [color, setColor] = useState(nextDataColor(workspace));
   const [mode, setMode] = useState<Mode | null>(null),
     [open, setOpen] = useState(false),
     [status, setStatus] = useState('');
@@ -58,7 +57,7 @@ export function GroupAssignment({
       setName('');
       setTarget('');
       setMode(null);
-      setColor(GROUP_COLORS[(next.groups?.length ?? 0) % GROUP_COLORS.length]);
+      setColor(nextDataColor(next));
       setStatus('Group membership updated.');
     } catch (error) {
       setStatus(
@@ -97,6 +96,7 @@ export function GroupAssignment({
             disabled={!selectedIds.length}
             onClick={() => {
               setTarget('');
+              if (!name) setColor(nextDataColor(workspace));
               setOpen(true);
             }}
           >

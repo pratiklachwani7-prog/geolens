@@ -1,3 +1,5 @@
+GL-LEARN-050: [Persisted marker styles and shared colors](docs/learning/050-persisted-marker-styles.md). Owner study remains unchecked.
+
 GL-LEARN-049: [Independent focus and map input](docs/learning/049-focus-and-map-input.md). Owner study remains unchecked.
 
 # GeoLens learning handbook

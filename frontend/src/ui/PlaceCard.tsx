@@ -1,5 +1,7 @@
-import { memo } from 'react';
-import type { Place } from '../domain/types';
+import { memo, useState } from 'react';
+import type { CSSProperties } from 'react';
+import type { Place, PlaceStyle } from '../domain/types';
+import { PlaceStyleEditor } from './PlaceStyleEditor';
 
 type Props = {
   place: Place;
@@ -12,6 +14,7 @@ type Props = {
   onMove: (id: string, delta: number) => void;
   onEdit: (place: Place) => void;
   onRemove: (id: string) => void;
+  onStyle: (id: string, style: PlaceStyle) => void;
   onToggleBulk?: (id: string) => void;
   checked?: boolean;
   memberships?: string;
@@ -32,7 +35,9 @@ export const PlaceCard = memo(function PlaceCard({
   onToggleBulk,
   checked,
   memberships,
+  onStyle,
 }: Props) {
+  const [styling, setStyling] = useState(false);
   return (
     <li
       data-testid="location-card"
@@ -68,6 +73,15 @@ export const PlaceCard = memo(function PlaceCard({
           )}
         </button>
         <button
+          className="place-style-swatch secondary"
+          aria-label={`Style ${p.name}`}
+          aria-expanded={styling}
+          style={{ '--swatch-color': color } as CSSProperties}
+          onClick={() => setStyling((value) => !value)}
+        >
+          <span aria-hidden="true" />
+        </button>
+        <button
           className="secondary place-focus"
           aria-label={`Focus ${p.name}`}
           onClick={() => onFocus(p.id)}
@@ -78,6 +92,9 @@ export const PlaceCard = memo(function PlaceCard({
           </svg>
         </button>
       </div>
+      {styling && (
+        <PlaceStyleEditor place={p} color={color} onChange={onStyle} />
+      )}
       <details className="place-more">
         <summary aria-label={`Actions and coordinates for ${p.name}`}>
           <svg viewBox="0 0 24 24" aria-hidden="true">

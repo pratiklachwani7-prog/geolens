@@ -1,3 +1,5 @@
+Marker-style slice: domain/workspace.ts validates and allocates styles; ui/PlaceStyleEditor.tsx and PlaceCard.tsx expose independent color/shape/size/labels; map/markers.ts updates keyed DOM safely; groups/groups.ts applies reversible group precedence; railway/layers.ts shares allocation; workspaces/interchange.ts preserves styles and null focus. Tests: place-styles.test.ts and e2e/v211-styling.spec.ts.
+
 Current control slice: domain/workspace.ts explicit/toggle/null focus; App.tsx independent group selection and clear actions; map/MapView.tsx tool-first empty clicks and bounded existing Leaflet wheel handling; ui/ExplorerShell.tsx header hamburger/contextual sizing; tests/e2e/v211-controls.spec.ts public interaction and width evidence.
 
 # GeoLens feature traceability

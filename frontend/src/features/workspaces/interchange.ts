@@ -1,5 +1,9 @@
 import type { Place, Workspace } from '../../domain/types';
-import { isDuplicate, restoreWorkspace } from '../../domain/workspace';
+import {
+  isDuplicate,
+  restoreWorkspace,
+  createColorAllocator,
+} from '../../domain/workspace';
 import { validateCoordinates } from '../../domain/spatial';
 
 export type LocationFormat = 'csv' | 'geojson';
@@ -194,6 +198,10 @@ export function mergeLocations(
   places: Place[],
 ): { workspace: Workspace; duplicates: number } {
   const result = [...workspace.places];
+  const nextColor = createColorAllocator({
+    ...workspace,
+    places: [...workspace.places, ...places.filter((p) => !!p.style)],
+  });
   let duplicates = 0,
     sequence = result.reduce((n, p) => Math.max(n, p.sequence + 1), 0);
   for (const place of places) {
@@ -201,13 +209,17 @@ export function mergeLocations(
       duplicates++;
       continue;
     }
-    result.push({ ...place, sequence: sequence++ });
+    result.push({
+      ...place,
+      sequence: sequence++,
+      style: place.style ?? { color: nextColor() },
+    });
   }
   return {
     workspace: {
       ...workspace,
       places: result,
-      selectedId: workspace.selectedId ?? result[0]?.id ?? null,
+      selectedId: workspace.selectedId,
     },
     duplicates,
   };

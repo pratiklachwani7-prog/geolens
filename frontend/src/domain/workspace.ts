@@ -6,7 +6,59 @@ import type {
   Workspace,
   WorkspaceGroup,
   RailwayLayer,
+  PlaceStyle,
 } from './types';
+
+/** Dark data colors use a white edge/text; shapes and labels carry identity too. */
+export const DATA_COLORS = [
+  '#2b3a9e',
+  '#147d70',
+  '#7755bb',
+  '#a56413',
+  '#2677a6',
+  '#ad394b',
+  '#6d5d20',
+  '#565c70',
+];
+export function createColorAllocator(w: Workspace): () => string {
+  const used = [
+    ...w.places.map((p) => p.style?.color ?? w.settings.markerColor),
+    ...(w.groups ?? []).map((g) => g.color),
+    ...(w.railwayLayers ?? []).map((l) => l.color),
+  ].map((c) => c.toLowerCase());
+  const counts = DATA_COLORS.map(
+    (color) => used.filter((c) => c === color).length,
+  );
+  return () => {
+    const index = counts.indexOf(Math.min(...counts));
+    counts[index]++;
+    return DATA_COLORS[index];
+  };
+}
+export function nextDataColor(w: Workspace): string {
+  return createColorAllocator(w)();
+}
+export function validPlaceStyle(s: unknown): s is PlaceStyle {
+  return (
+    object(s) &&
+    typeof s.color === 'string' &&
+    /^#[0-9a-f]{6}$/i.test(s.color) &&
+    (s.shape === undefined ||
+      ['pin', 'circle', 'square', 'diamond'].includes(String(s.shape))) &&
+    (s.size === undefined || finite(s.size, 20, 48)) &&
+    (s.labels === undefined || typeof s.labels === 'boolean') &&
+    (s.label === undefined || text(s.label, 80))
+  );
+}
+function copyPlaceStyle(s: PlaceStyle): PlaceStyle {
+  return {
+    color: s.color,
+    ...(s.shape !== undefined ? { shape: s.shape } : {}),
+    ...(s.size !== undefined ? { size: s.size } : {}),
+    ...(s.labels !== undefined ? { labels: s.labels } : {}),
+    ...(s.label !== undefined ? { label: s.label } : {}),
+  };
+}
 
 export const STORAGE_KEY = 'geolens.workspace.v1';
 export const defaultSettings = (): Settings => ({
@@ -33,6 +85,7 @@ export type Action =
   | { type: 'remove'; id: string }
   | { type: 'select'; id: string | null }
   | { type: 'toggle-focus'; id: string }
+  | { type: 'place-style'; id: string; style: PlaceStyle }
   | { type: 'move'; id: string; delta: number }
   | { type: 'order'; places: Place[] }
   | { type: 'edit'; id: string; name: string; lat: number; lon: number }
@@ -76,6 +129,9 @@ export function transition(w: Workspace, action: Action): Workspace {
           {
             ...action.place,
             sequence,
+            style: action.place.style
+              ? copyPlaceStyle(action.place.style)
+              : { color: nextDataColor(w) },
             ...(action.groupId ? { groupId: action.groupId } : {}),
           },
         ],
@@ -138,6 +194,17 @@ export function transition(w: Workspace, action: Action): Workspace {
     case 'toggle-focus':
       return w.places.some((p) => p.id === action.id)
         ? { ...w, selectedId: w.selectedId === action.id ? null : action.id }
+        : w;
+    case 'place-style':
+      return validPlaceStyle(action.style)
+        ? {
+            ...w,
+            places: w.places.map((p) =>
+              p.id === action.id
+                ? { ...p, style: copyPlaceStyle(action.style) }
+                : p,
+            ),
+          }
         : w;
     case 'move': {
       const places = [...w.places],
@@ -216,7 +283,9 @@ export function validPlace(p: unknown): p is Place {
     finite(p.lon, -180, 180) &&
     finite(p.sequence, 0, Number.MAX_SAFE_INTEGER) &&
     Number.isInteger(p.sequence) &&
-    (p.groupId === undefined || (text(p.groupId, 200) && p.groupId.length > 0))
+    (p.groupId === undefined ||
+      (text(p.groupId, 200) && p.groupId.length > 0)) &&
+    (p.style === undefined || validPlaceStyle(p.style))
   );
 }
 
@@ -424,6 +493,7 @@ export function restoreWorkspace(raw: string | null): {
           custom: p.custom,
           sequence: p.sequence,
           ...(p.groupId !== undefined ? { groupId: p.groupId } : {}),
+          ...(p.style !== undefined ? { style: copyPlaceStyle(p.style) } : {}),
         })),
         selectedId: w.selectedId as string | null,
         settings: {

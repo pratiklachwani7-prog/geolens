@@ -13,6 +13,27 @@ import {
   compareTrains,
 } from '../src/features/railway/layers';
 
+it('allocates new train colors around existing place and group choices without changing those choices', () => {
+  const w = initialWorkspace();
+  w.groups = [
+    {
+      id: 'a',
+      name: 'Existing',
+      color: '#147d70',
+      pointIds: [],
+      visible: true,
+    },
+  ];
+  const service = normalizeService(serviceInput());
+  const next = addTrainLayer(
+    w,
+    { service, fromSequence: 1, toSequence: 4 },
+    'new',
+  );
+  expect(next.railwayLayers![0].color).not.toBe('#147d70');
+  expect(next.groups).toEqual(w.groups);
+});
+
 it('withholds common/different station claims when a selected timetable is unavailable', () => {
   const service = normalizeService(serviceInput());
   const w = addTrainLayer(

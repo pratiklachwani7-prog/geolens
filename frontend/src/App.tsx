@@ -8,7 +8,14 @@ import {
   lazy,
   Suspense,
 } from 'react';
-import type { Place, Point, SortOrder, Mode, Camera } from './domain/types';
+import type {
+  Place,
+  PlaceStyle,
+  Point,
+  SortOrder,
+  Mode,
+  Camera,
+} from './domain/types';
 import {
   defaultSettings,
   initialWorkspace,
@@ -35,6 +42,7 @@ import {
   visiblePlaces,
   groupPoints,
   memberIds,
+  markerGroupView,
 } from './features/groups/groups';
 import { groupExtent } from './features/groups/comparison';
 import { GroupAssignment } from './features/groups/GroupAssignment';
@@ -223,6 +231,11 @@ export default function App() {
   );
   const clearFocus = useCallback(
     () => dispatch({ type: 'select', id: null }),
+    [],
+  );
+  const stylePlace = useCallback(
+    (id: string, style: PlaceStyle) =>
+      dispatch({ type: 'place-style', id, style }),
     [],
   );
   const editPlace = useCallback(
@@ -612,6 +625,15 @@ export default function App() {
       )}
     </>
   );
+  const placeColors = useMemo(
+    () =>
+      markerGroupView({
+        places: workspace.places,
+        groups: workspace.groups,
+        settings: workspace.settings,
+      }).colors,
+    [workspace.places, workspace.groups, workspace.settings],
+  );
   const membershipNames = useMemo(() => {
     const names = new Map<string, string>();
     for (const group of workspace.groups ?? [])
@@ -701,6 +723,8 @@ export default function App() {
             places={workspace.places}
             selectedId={workspace.selectedId}
             color={workspace.settings.markerColor}
+            colors={placeColors}
+            onStyle={stylePlace}
             bulkIds={bulkIds}
             membershipNames={membershipNames}
             onToggleBulk={bulkEnabled ? toggleBulk : undefined}

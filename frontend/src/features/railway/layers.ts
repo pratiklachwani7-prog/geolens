@@ -1,5 +1,9 @@
 import type { Workspace, RailwayLayer, Place, Point } from '../../domain/types';
-import { parseRailwayLayers } from '../../domain/workspace';
+import {
+  parseRailwayLayers,
+  DATA_COLORS,
+  nextDataColor,
+} from '../../domain/workspace';
 import type { RailwayService, RailwayStation } from './railway';
 import { approvedRailwayService } from './railway';
 import type { RailwayMatch } from './provider';
@@ -7,7 +11,7 @@ import type { GeographicalLayer } from '../groups/groups';
 import { groupExtent } from '../groups/comparison';
 import { distanceKm } from '../../domain/spatial';
 
-export const TRAIN_COLORS = ['#147d70', '#7755bb', '#a56413', '#2677a6'];
+export const TRAIN_COLORS = DATA_COLORS;
 export function addTrainLayer(
   w: Workspace,
   match: RailwayMatch,
@@ -41,7 +45,7 @@ export function addTrainLayer(
     serviceId: service.serviceId,
     fromSequence: match.fromSequence,
     toSequence: match.toSequence,
-    color: TRAIN_COLORS[layers.length % TRAIN_COLORS.length],
+    color: nextDataColor(w),
     visible: true,
     accuracyLevel: 2,
     ...(match.journeyDate ? { journeyDate: match.journeyDate } : {}),

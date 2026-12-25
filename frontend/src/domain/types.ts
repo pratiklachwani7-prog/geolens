@@ -1,4 +1,11 @@
 export type Point = { lat: number; lon: number };
+export type PlaceStyle = {
+  color: string;
+  shape?: 'pin' | 'circle' | 'square' | 'diamond';
+  size?: number;
+  labels?: boolean;
+  label?: string;
+};
 export type Place = Point & {
   id: string;
   name: string;
@@ -8,6 +15,7 @@ export type Place = Point & {
   custom: boolean;
   sequence: number;
   groupId?: string;
+  style?: PlaceStyle;
 };
 export type Mode = 'markers' | 'path' | 'shape' | 'all' | 'hull';
 export type SortOrder =

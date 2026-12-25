@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { nextDataColor } from '../../domain/workspace';
 import type {
   Workspace,
   WorkspaceGroup,
@@ -16,7 +17,6 @@ import {
   reorderMember,
   removeMembers,
   recoverGroup,
-  GROUP_COLORS,
 } from './groups';
 import type { GroupStyle } from './groups';
 import { groupSummary } from './comparison';
@@ -32,9 +32,7 @@ export function GroupPanel({
   onSelectGroup?: (id: string) => void;
 }) {
   const [name, setName] = useState(''),
-    [color, setColor] = useState(
-      GROUP_COLORS[(workspace.groups?.length ?? 0) % GROUP_COLORS.length],
-    ),
+    [color, setColor] = useState(nextDataColor(workspace)),
     [status, setStatus] = useState(''),
     [selected, setSelected] = useState<string | null>(null);
   const [creating, setCreating] = useState(false),
@@ -47,10 +45,12 @@ export function GroupPanel({
     try {
       onChange(operation());
       setStatus('');
+      return true;
     } catch (error) {
       setStatus(
         error instanceof Error ? error.message : 'Group change failed.',
       );
+      return false;
     }
   }
   return (
@@ -72,7 +72,13 @@ export function GroupPanel({
           )}
           {!selected && !creating && !comparing && (
             <>
-              <button className="secondary" onClick={() => setCreating(true)}>
+              <button
+                className="secondary"
+                onClick={() => {
+                  if (!name) setColor(nextDataColor(workspace));
+                  setCreating(true);
+                }}
+              >
                 Create a group
               </button>
               <button
@@ -90,14 +96,10 @@ export function GroupPanel({
             onSubmit={(e) => {
               e.preventDefault();
               const id = crypto.randomUUID();
-              change(() => addGroup(workspace, name, color, id));
+              if (!change(() => addGroup(workspace, name, color, id))) return;
               setSelected(id);
               setCreating(false);
-              setColor(
-                GROUP_COLORS[
-                  ((workspace.groups?.length ?? 0) + 1) % GROUP_COLORS.length
-                ],
-              );
+              setColor(nextDataColor(workspace));
               if (name.trim()) setName('');
             }}
           >
