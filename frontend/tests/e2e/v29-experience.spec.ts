@@ -155,7 +155,7 @@ test('direct real railway discovery and remembered accessible inspector sizing',
   await expect(resize).toHaveAttribute('aria-valuenow', '600');
   await page.reload();
   await expect(resize).toHaveAttribute('aria-valuenow', '600');
-  await page.getByText('Panel size options', { exact: true }).click();
+  await page.getByRole('button', { name: 'Panel layout', exact: true }).click();
   await page
     .getByRole('button', { name: 'Comfortable panel', exact: true })
     .click();
@@ -166,6 +166,7 @@ test('direct real railway discovery and remembered accessible inspector sizing',
     exact: true,
   });
   await expect(handle).toBeVisible();
+  await page.getByRole('button', { name: 'Panel layout', exact: true }).click();
   await page
     .getByRole('button', { name: 'Expand details sheet', exact: true })
     .click();
@@ -173,6 +174,7 @@ test('direct real railway discovery and remembered accessible inspector sizing',
     'data-sheet',
     'expanded',
   );
+  await page.getByRole('button', { name: 'Panel layout', exact: true }).click();
   await page
     .getByRole('button', { name: 'Minimize details sheet', exact: true })
     .click();

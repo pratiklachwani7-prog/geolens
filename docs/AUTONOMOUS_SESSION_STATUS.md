@@ -1,3 +1,5 @@
+Current checkpoint2026-12-26: b098fb5 preserves group/search/Measure work. New hamburger/contextual sizing and independent null focus plus bounded wheel pass9focused cases across Chromium/Firefox/WebKit;11affected Chromium cases,91unit/7native, build and lint pass. Full matrices, remaining master features and publication remain pending. Next: central persisted place/group/train styles.
+
 Current scoped verification2026-12-26:15combined affected Chromium cases passed; subsequent center-preserving resize passed3interaction cases with camera assertions; fresh lint passes. Radius scope and retained-preview heading defects are fixed. Full cross-engine/static/PWA/performance and publication remain pending. Next: hamburger/contextual panel controls and independent focus.
 
 # GeoLens continuation checkpoint

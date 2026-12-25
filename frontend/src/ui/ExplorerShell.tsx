@@ -113,6 +113,32 @@ export function ExplorerShell({
   onSave: () => void;
 }) {
   const [layout, setLayout] = useState(readLayout);
+  const [sizing, setSizing] = useState(false);
+  const sizingButton = useRef<HTMLButtonElement>(null);
+  const sizingMenu = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!sizing) return;
+    const dismiss = (e: PointerEvent) => {
+      if (
+        !sizingMenu.current?.contains(e.target as Node) &&
+        !sizingButton.current?.contains(e.target as Node)
+      )
+        setSizing(false);
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setSizing(false);
+        sizingButton.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [sizing]);
   const request = `${panelRequest}:${destination}`;
   const [sheetState, updateSheet] = useState({ size: layout.sheet, request });
   const sheet = sheetState.request === request ? sheetState.size : 'medium';
@@ -195,6 +221,20 @@ export function ExplorerShell({
         Skip to location controls
       </a>
       <header className="app-header">
+        <button
+          className="panel-toggle secondary"
+          aria-label={collapsed ? 'Show task panel' : 'Hide task panel'}
+          aria-expanded={!collapsed}
+          aria-controls="workspace-panel"
+          onClick={() => {
+            setSizing(false);
+            onCollapse();
+          }}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
         <a
           className="brand"
           href="#map"
@@ -325,27 +365,6 @@ export function ExplorerShell({
             >
               <span />
             </div>
-            <button
-              className="text-button"
-              aria-label="Minimize details sheet"
-              onClick={() => setSheet('peek')}
-            >
-              Compact
-            </button>
-            <button
-              className="text-button"
-              aria-label="Medium details sheet"
-              onClick={() => setSheet('medium')}
-            >
-              Half
-            </button>
-            <button
-              className="text-button"
-              aria-label="Expand details sheet"
-              onClick={() => setSheet('expanded')}
-            >
-              Expand
-            </button>
           </div>
           <div className="sidebar-title">
             <h1>
@@ -363,13 +382,68 @@ export function ExplorerShell({
               }
             </h1>
             <button
-              className="collapse-button secondary"
-              aria-label={collapsed ? 'Show panel' : 'Hide panel'}
-              onClick={onCollapse}
-              aria-expanded={!collapsed}
+              ref={sizingButton}
+              className="panel-layout-button secondary"
+              aria-label="Panel layout"
+              aria-expanded={sizing}
+              aria-controls="panel-layout-options"
+              onClick={() => setSizing((value) => !value)}
             >
-              {collapsed ? 'Show panel' : 'Hide panel'}
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16v16H4ZM10 4v16" />
+              </svg>
             </button>
+            {sizing && (
+              <div
+                id="panel-layout-options"
+                ref={sizingMenu}
+                className="panel-layout-menu"
+                role="group"
+                aria-label="Panel layout options"
+              >
+                <div className="desktop-panel-presets">
+                  {(
+                    [
+                      ['Compact panel', 300],
+                      ['Comfortable panel', 380],
+                      ['Wide panel', 600],
+                    ] as const
+                  ).map(([label, width]) => (
+                    <button
+                      key={label}
+                      onClick={() => {
+                        setLayout((old) => ({ ...old, width }));
+                        setSizing(false);
+                        sizingButton.current?.focus();
+                      }}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <div className="sheet-panel-presets">
+                  {(
+                    [
+                      ['Compact', 'Minimize details sheet', 'peek'],
+                      ['Half', 'Medium details sheet', 'medium'],
+                      ['Expand', 'Expand details sheet', 'expanded'],
+                    ] as const
+                  ).map(([label, accessible, size]) => (
+                    <button
+                      key={size}
+                      aria-label={accessible}
+                      onClick={() => {
+                        setSheet(size);
+                        setSizing(false);
+                        sizingButton.current?.focus();
+                      }}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
           <div
             className="sidebar-content"
@@ -380,27 +454,6 @@ export function ExplorerShell({
           >
             {children}
           </div>
-          <details className="panel-size-options">
-            <summary>Panel size options</summary>
-            <div>
-              <button
-                onClick={() => setLayout((old) => ({ ...old, width: 300 }))}
-              >
-                Compact panel
-              </button>
-              <button
-                onClick={() => setLayout((old) => ({ ...old, width: 380 }))}
-              >
-                Comfortable panel
-              </button>
-              <button
-                onClick={() => setLayout((old) => ({ ...old, width: 600 }))}
-              >
-                Wide panel
-              </button>
-              <button onClick={onCollapse}>Hide panel</button>
-            </div>
-          </details>
           <div
             className="pane-resize"
             role="separator"
@@ -457,13 +510,6 @@ export function ExplorerShell({
             }}
           />
         </aside>
-        <button
-          className="panel-reopen secondary"
-          onClick={onCollapse}
-          hidden={!collapsed}
-        >
-          Show panel
-        </button>
       </main>
     </div>
   );

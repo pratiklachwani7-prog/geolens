@@ -1,3 +1,5 @@
+Recovery checkpoint b098fb5 established before substantive master work. New control slice: hamburger/contextual sizing, draft retention, true null focus and bounded wheel verified with9three-engine cases and11affected Chromium cases. The sixteen-width control-only case passes; it does not certify every application workflow.
+
 # GeoLens master continuation: V2.9, V2.10 and V2.11
 
 Owner mission received2026-12-26. Preserve the appreciated map-first visual identity and all existing geography, memberships, references, storage and Git history. This is consumer-facing interaction/feature completion, not another aesthetic rebuild. Finish V2.9/V2.10 engineering gates without pretending that partial tests establish release acceptance. V2.11 is tracked separately; establish a verified recoverable source checkpoint before its substantive new features.
@@ -26,11 +28,11 @@ The knowledge base remains read-only at E:/AI/DESIGN_INTELLIGENCE_SYSTEM. V1.0.0
 
 | ID | Acceptance criterion | Status |
 |---|---|---|
-| GL11-M01 | Actual recovery, counts and recoverable source checkpoint | IN_PROGRESS: refs22changed paths/hash refresh recovered; new checkpoint pending |
+| GL11-M01 | Actual recovery, counts and recoverable source checkpoint | COMPLETE: refs/counts/hash refresh and verified recoverable b098fb5 checkpoint |
 | GL11-M02 | KB trace and complete source/rendered UX audit | IN_PROGRESS: existing49sources unchanged; new owner/agent findings being mapped |
 | GL11-M03 | Responsive architecture and input/viewport verification | PENDING |
-| GL11-M04 | Hamburger/panel/contextual resize/navigation | PENDING |
-| GL11-M05 | Independent focus/clear state and controlled wheel/pinch | PENDING |
+| GL11-M04 | Hamburger/panel/contextual resize/navigation | COMPLETE in scoped engineering terms: persistent toggle, retained drafts, compact click/keyboard alternatives and9three-engine control cases; owner/device acceptance separate |
+| GL11-M05 | Independent focus/clear state and controlled wheel/pinch | IN_PROGRESS: null/toggle/Escape/empty clicks/bulk independence and bounded wheel/keyboard verified; pinch/physical-input coverage pending |
 | GL11-M06 | Consumer hierarchy/copy with essential disclosures | PENDING |
 | GL11-M07 | Accessible station autocomplete/resolution/coverage guards | PENDING |
 | GL11-M08 | Results/preview/timeline/added actions/saved-train journey | PENDING |
@@ -47,7 +49,7 @@ The knowledge base remains read-only at E:/AI/DESIGN_INTELLIGENCE_SYSTEM. V1.0.0
 | GL11-M19 | Documentation, normal source publication/exact CI/clean tree | PENDING |
 | GL11-M20 | Owner/device acceptance and deployment gate preparation | BLOCKED_OWNER/HARDWARE; preparation can proceed, acceptance cannot be invented |
 
-Counts at recovery:0complete,2in progress,17pending,1owner/hardware-blocked. Original15/16, groups7/7, railway7/8; UX9=3complete/8in progress/2pending/1acceptance-blocked; reconciled UX10=0complete/12in progress/3pending/1acceptance-blocked. These are separate scope ledgers, never an aggregate completion percentage. External source/legal/capacity/physical/HTTPS gates remain independently unresolved.
+Current counts:2complete,2in progress,15pending,1owner/hardware-blocked. Recovery counts were0complete/2in progress/17pending/1blocked. Original15/16, groups7/7, railway7/8; UX9=3complete/8in progress/2pending/1acceptance-blocked; reconciled UX10=0complete/12in progress/3pending/1acceptance-blocked. These are separate scope ledgers, never an aggregate completion percentage. External source/legal/capacity/physical/HTTPS gates remain independently unresolved.
 
 ## Exact next task
 

@@ -34,6 +34,7 @@ type Props = {
   pinMode: boolean;
   request: MapRequest;
   onSelect: (id: string) => void;
+  onClearFocus?: () => void;
   onDrop: (point: Point) => void;
   onCamera: (camera: Camera) => void;
   measuring?: boolean;
@@ -222,6 +223,12 @@ export function MapView(props: Props) {
         minZoom: 2,
         maxZoom: 19,
         zoomControl: false,
+        // Leaflet owns wheel/pinch/keyboard handling. Accumulate small deltas
+        // before snapping; the default whole-step ceil amplifies trackpads.
+        wheelPxPerZoomLevel: 180,
+        wheelDebounceTime: 120,
+        zoomSnap: 0.25,
+        zoomDelta: 1,
         preferCanvas: true,
         zoomAnimation: false,
         fadeAnimation: false,
@@ -242,11 +249,14 @@ export function MapView(props: Props) {
           });
           return;
         }
-        if (current.current.pinMode)
+        if (current.current.pinMode) {
           current.current.onDrop({
             lat: e.latlng.lat,
             lon: wrapLongitude(e.latlng.lng),
           });
+          return;
+        }
+        current.current.onClearFocus?.();
       });
       instance.on('moveend', () => {
         if (!instance) return;

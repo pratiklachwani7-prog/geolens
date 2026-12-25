@@ -31,7 +31,8 @@ export type Action =
   | { type: 'replace'; workspace: Workspace }
   | { type: 'add'; place: Place; groupId?: string }
   | { type: 'remove'; id: string }
-  | { type: 'select'; id: string }
+  | { type: 'select'; id: string | null }
+  | { type: 'toggle-focus'; id: string }
   | { type: 'move'; id: string; delta: number }
   | { type: 'order'; places: Place[] }
   | { type: 'edit'; id: string; name: string; lat: number; lon: number }
@@ -127,13 +128,16 @@ export function transition(w: Workspace, action: Action): Workspace {
               },
             }
           : {}),
-        selectedId:
-          w.selectedId === action.id ? (places[0]?.id ?? null) : w.selectedId,
+        selectedId: w.selectedId === action.id ? null : w.selectedId,
       };
     }
     case 'select':
-      return w.places.some((p) => p.id === action.id)
+      return action.id === null || w.places.some((p) => p.id === action.id)
         ? { ...w, selectedId: action.id }
+        : w;
+    case 'toggle-focus':
+      return w.places.some((p) => p.id === action.id)
+        ? { ...w, selectedId: w.selectedId === action.id ? null : action.id }
         : w;
     case 'move': {
       const places = [...w.places],

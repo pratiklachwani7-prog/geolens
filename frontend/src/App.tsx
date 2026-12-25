@@ -211,7 +211,7 @@ export default function App() {
   );
   const select = useCallback(
     (id: string) => {
-      dispatch({ type: 'select', id });
+      dispatch({ type: 'toggle-focus', id });
       setPlaceIntent('list');
       navigate('map');
     },
@@ -219,6 +219,10 @@ export default function App() {
   );
   const camera = useCallback(
     (camera: Camera) => dispatch({ type: 'camera', camera }),
+    [],
+  );
+  const clearFocus = useCallback(
+    () => dispatch({ type: 'select', id: null }),
     [],
   );
   const editPlace = useCallback(
@@ -245,10 +249,12 @@ export default function App() {
   }, []);
   const focusPlace = useCallback(
     (id: string) => {
-      select(id);
+      dispatch({ type: 'select', id });
+      setPlaceIntent('list');
+      navigate('map');
       askMap('focus', id);
     },
-    [select, askMap],
+    [navigate, askMap],
   );
 
   useEffect(() => {
@@ -311,9 +317,10 @@ export default function App() {
   }, [workspace, snapshot]);
   useEffect(() => {
     const escape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && !e.defaultPrevented) {
         setPinMode(false);
         setExpanded(false);
+        dispatch({ type: 'select', id: null });
       }
     };
     window.addEventListener('keydown', escape);
@@ -685,6 +692,11 @@ export default function App() {
             onClear={() => setBulkIds([])}
             onChange={replace}
           />
+          {workspace.selectedId && (
+            <button className="text-button" onClick={clearFocus}>
+              Clear place focus
+            </button>
+          )}
           <PlaceList
             places={workspace.places}
             selectedId={workspace.selectedId}
@@ -896,6 +908,7 @@ export default function App() {
                   pinMode={pinMode}
                   request={request}
                   onSelect={select}
+                  onClearFocus={clearFocus}
                   onDrop={drop}
                   onCamera={camera}
                   measuring={measuring}

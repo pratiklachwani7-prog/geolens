@@ -1,3 +1,5 @@
+GL-LEARN-049: [Independent focus and map input](docs/learning/049-focus-and-map-input.md). Owner study remains unchecked.
+
 # GeoLens learning handbook
 
 Master continuation adds [GL-LEARN-048 consumer state boundaries, visible/atomic grouping, scoped measurement composition, center-preserving map resize and virtual-clock evidence](docs/learning/048-consumer-interaction-state.md). Links explain actual code, why it exists and interview questions; owner study boxes remain unchecked. Autocomplete, advanced styles, export and sharing are upcoming scope, not completed learning/implementation claims.

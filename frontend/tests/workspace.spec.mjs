@@ -49,7 +49,7 @@ test('workspace preserves identity, original order and safely restores validated
     true,
   );
   w = transition(w, { type: 'remove', id: 'b' });
-  assert.equal(w.selectedId, 'a');
+  assert.equal(w.selectedId, null);
   assert.deepEqual(parseBulk('Ahmedabad, India\nMumbai', false), [
     'Ahmedabad, India',
     'Mumbai',

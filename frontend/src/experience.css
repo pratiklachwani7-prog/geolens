@@ -855,16 +855,62 @@
   letter-spacing: -0.6px;
   margin: 0;
 }
-.sidebar-title .collapse-button {
+.panel-toggle,
+.panel-layout-button {
   width: 44px;
   min-width: 44px;
   min-height: 44px;
-  font-size: 0;
-  padding: 0;
+  padding: 10px;
 }
-.collapse-button:after {
-  content: '←';
-  font-size: 20px;
+.panel-toggle svg,
+.panel-layout-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.sidebar-title {
+  position: relative;
+}
+.panel-layout-menu {
+  position: fixed;
+  top: 112px;
+  left: calc(72px + var(--pane-width, 380px) - 232px);
+  z-index: 850;
+  width: min(220px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.panel-layout-menu button {
+  min-height: 44px;
+  width: 100%;
+  text-align: left;
+  background: var(--paper);
+  color: var(--ink);
+}
+.panel-layout-menu button:hover {
+  background: var(--surface);
+}
+.sheet-panel-presets {
+  display: none;
+}
+@media (max-width: 900px) {
+  .panel-layout-menu {
+    top: 64px;
+    left: auto;
+    right: 12px;
+  }
+  .desktop-panel-presets {
+    display: none;
+  }
+  .sheet-panel-presets {
+    display: block;
+  }
 }
 .sidebar-content {
   padding: 20px 24px;
