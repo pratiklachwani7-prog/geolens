@@ -132,6 +132,7 @@ export default function App() {
   const [snapshot] = useState(readLocal);
   const [workspace, dispatch] = useReducer(transition, snapshot.workspace);
   const [railStationId, setRailStationId] = useState<string | null>(null);
+  const [railLayerId, setRailLayerId] = useState<string | null>(null);
   const [railPreview, setRailPreview] = useState<RailwayMatch | null>(null);
   const [layerKind, setLayerKind] = useState<
     'groups' | 'trains' | 'boundaries'
@@ -514,6 +515,11 @@ export default function App() {
     return (
       <Suspense fallback={<p role="status">Loading railway controls…</p>}>
         <RailwayPanel
+          selectedLayerId={railLayerId}
+          onSelectLayer={setRailLayerId}
+          onManage={() => { setLayerKind('trains'); navigate('layers'); }}
+          geocode={geocoder}
+          active={destination === 'trains'}
           managementOnly={managementOnly}
           workspace={workspace}
           onChange={replace}

@@ -32,10 +32,10 @@ test('conflicting external canonical stations leave the existing map usable inst
   });
   await page.goto('/#trains');
   await page
-    .getByLabel('Real train number or name', { exact: true })
+    .getByLabel('Train name or number', { exact: true })
     .fill('Contract');
   await page
-    .getByRole('button', { name: 'Search real trains', exact: true })
+    .getByRole('button', { name: 'Find trains', exact: true })
     .click();
   await page
     .getByRole('button', {
@@ -45,14 +45,16 @@ test('conflicting external canonical stations leave the existing map usable inst
     .click();
   await page
     .getByRole('button', {
-      name: 'Add real journey 00007 stops 1–4',
+      name: 'Add journey 00007 stops 1–4',
       exact: true,
     })
     .click();
   await page
-    .getByRole('button', { name: 'Find another train', exact: true })
+    .getByRole('button', { name: 'New search', exact: true })
     .click();
   await page.clock.runFor(1300);
+  await page.getByRole('textbox', { name: 'Train name or number', exact: true }).fill('00008');
+  await page.getByRole('button', { name: 'Find trains', exact: true }).click();
   await page
     .getByRole('button', {
       name: 'Load schedule Contract fixture eight 00008',
@@ -65,7 +67,7 @@ test('conflicting external canonical stations leave the existing map usable inst
   await expect(page.locator('.railway-marker')).toHaveCount(3);
   await expect(
     page.getByRole('textbox', {
-      name: 'Real train number or name',
+      name: 'Train name or number',
       exact: true,
     }),
   ).toBeVisible();

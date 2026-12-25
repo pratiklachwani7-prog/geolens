@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { createGeocoder } from '../../providers/photon';
 import type { Workspace, RailwayLayer } from '../../domain/types';
 import type { RailwayService } from './railway';
 import { stationChoices } from './provider';
@@ -15,6 +16,8 @@ import {
 } from './layers';
 
 type Props = {
+  geocode: ReturnType<typeof createGeocoder>;
+  active?: boolean;
   managementOnly?: boolean;
   workspace: Workspace;
   onChange: (w: Workspace) => void;
@@ -24,12 +27,15 @@ type Props = {
   onStation: (id: string) => void;
   onRealService: (service: RailwayService) => void;
   onPreview?: (match: RailwayMatch | null) => void;
+  selectedLayerId: string | null;
+  onSelectLayer: (id: string | null) => void;
+  onManage: () => void;
 };
 export default function RailwayPanel(props: Props) {
   const { workspace, services } = props;
   const [status, setStatus] = useState(''),
-    [selected, setSelected] = useState<string | null>(null),
     [compareIds, setCompareIds] = useState<string[]>([]);
+  const selected = props.selectedLayerId, setSelected = props.onSelectLayer;
   function change(operation: () => Workspace) {
     try {
       props.onChange(operation());
@@ -44,7 +50,6 @@ export default function RailwayPanel(props: Props) {
     change(() => {
       const next = addTrainLayer(workspace, match),
         layer = next.railwayLayers!.at(-1)!;
-      setSelected(layer.id);
       const extent = trainMetrics(layer, services)?.extent;
       if (extent) props.onFit(extent.bounds);
       return next;
@@ -66,9 +71,14 @@ export default function RailwayPanel(props: Props) {
     <section aria-label="Railway explorer">
       {!props.managementOnly && (
         <RealRailwaySearch
+          geocode={props.geocode}
+          active={props.active}
           workspace={workspace}
           onService={props.onRealService}
           onAdd={add}
+          onStyle={id => { setSelected(id); props.onManage(); }}
+          onFocus={id => { const layer = workspace.railwayLayers?.find(l => l.id === id); const extent = layer && trainMetrics(layer, services)?.extent; if (extent) props.onFit(extent.bounds); }}
+          onRemove={id => { change(() => removeTrainLayer(workspace, id)); if (selected === id) setSelected(null); }}
           onPreview={(match) => props.onPreview?.(match)}
         />
       )}

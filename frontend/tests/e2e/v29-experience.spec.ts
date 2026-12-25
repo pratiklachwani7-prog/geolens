@@ -136,7 +136,7 @@ test('direct real railway discovery and remembered accessible inspector sizing',
   await page.getByRole('link', { name: 'Trains', exact: true }).click();
   await expect(
     page.getByRole('textbox', {
-      name: 'Real train number or name',
+      name: 'Train name or number',
       exact: true,
     }),
   ).toBeVisible();
@@ -296,10 +296,10 @@ test('schedule preview draws before Add and preserves ordered repeated stops wit
   });
   await page.goto('/#trains');
   await page
-    .getByRole('textbox', { name: 'Real train number or name', exact: true })
+    .getByRole('textbox', { name: 'Train name or number', exact: true })
     .fill('Contract');
   await page
-    .getByRole('button', { name: 'Search real trains', exact: true })
+    .getByRole('button', { name: 'Find trains', exact: true })
     .click();
   await page
     .getByRole('button', {
@@ -325,16 +325,20 @@ test('schedule preview draws before Add and preserves ordered repeated stops wit
           .railwayLayers?.length ?? 0,
     ),
   ).toBe(0);
-  const add = page.getByRole('button', { name: /^Add real journey 00007/ });
+  const add = page.getByRole('button', { name: /^Add journey 00007/ });
   await expect(add).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Panel layout', exact: true })).toBeVisible();
   mkdirSync('../docs/evidence/v29/implementation', { recursive: true });
   await page.screenshot({
     path: '../docs/evidence/v29/implementation/phone-preview.png',
   });
   await add.click();
   await expect(
-    page.getByRole('button', { name: 'Added to map', exact: true }),
-  ).toBeDisabled();
+    page.getByText('Added to map', { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Style route', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Focus route', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'New search', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Layers', exact: true }).click();
   await expect(
     page.getByRole('heading', { name: 'On this map', exact: true }),

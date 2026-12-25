@@ -118,10 +118,10 @@ for (const prefix of ['/', '/GeoLens/'])
       .getByRole('combobox', { name: 'Search for', exact: true })
       .selectOption('trains');
     await page
-      .getByLabel('Real train number or name', { exact: true })
+      .getByLabel('Train name or number', { exact: true })
       .fill('00007');
     await page
-      .getByRole('button', { name: 'Search real trains', exact: true })
+      .getByRole('button', { name: 'Find trains', exact: true })
       .click();
     await page
       .getByRole('button', {
@@ -131,7 +131,7 @@ for (const prefix of ['/', '/GeoLens/'])
       .click();
     await page
       .getByRole('button', {
-        name: 'Add real journey 00007 stops 1–4',
+        name: 'Add journey 00007 stops 1–4',
         exact: true,
       })
       .click();

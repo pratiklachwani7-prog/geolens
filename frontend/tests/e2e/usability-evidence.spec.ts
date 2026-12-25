@@ -140,10 +140,10 @@ test('capture implemented workspace domains with deterministic data', async ({
     .getByRole('combobox', { name: 'Search for', exact: true })
     .selectOption('trains');
   await page
-    .getByLabel('Real train number or name', { exact: true })
+    .getByLabel('Train name or number', { exact: true })
     .fill('Contract');
   await page
-    .getByRole('button', { name: 'Search real trains', exact: true })
+    .getByRole('button', { name: 'Find trains', exact: true })
     .click();
   await expect(page.locator('.rail-search-results li')).toHaveCount(2);
   if (!process.env.UI_BASELINE)
@@ -165,7 +165,7 @@ test('capture implemented workspace domains with deterministic data', async ({
       .click();
     await page
       .getByRole('button', {
-        name: new RegExp(`Add real journey ${number} stops`),
+        name: new RegExp(`Add journey ${number} stops`),
       })
       .first()
       .click();

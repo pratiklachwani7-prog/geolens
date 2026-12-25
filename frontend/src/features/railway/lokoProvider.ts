@@ -1,5 +1,7 @@
 import { normalizeService } from './railway';
 import type { RailwayService } from './railway';
+import type { Point } from '../../domain/types';
+import { distanceKm } from '../../domain/spatial';
 export const LOKO_ID = 'loko';
 export const LOKO_BASE = 'https://lokox.devh.in';
 export type TrainOption = {
@@ -12,6 +14,13 @@ export type TrainOption = {
   runsOnDate?: boolean;
 };
 export type StationOption = { code: string; name: string };
+export type NearbyStation = StationOption &
+  Point & { distanceKm: number; trains: number };
+const finite = (value: unknown, min: number, max: number): value is number =>
+  typeof value === 'number' &&
+  Number.isFinite(value) &&
+  value >= min &&
+  value <= max;
 function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value))
     throw new Error('Invalid Loko record.');
@@ -165,13 +174,22 @@ async function json(response: Response): Promise<unknown> {
   }
 }
 export function createLokoProvider(fetcher: typeof fetch = fetch) {
-  let active = false,
+  let pending = 0,
     nextStart = 0;
+  let tail = Promise.resolve();
   async function request(path: string, signal: AbortSignal, body?: unknown) {
-    if (active) throw new Error('Another railway request is still running.');
-    active = true;
+    signal.throwIfAborted();
+    if (pending >= 4)
+      throw new Error('Railway searches are busy. Please wait a moment.');
+    pending++;
+    const previous = tail;
+    let release!: () => void;
+    tail = new Promise<void>((resolve) => {
+      release = resolve;
+    });
     const combined = AbortSignal.any([signal, AbortSignal.timeout(15000)]);
     try {
+      await previous;
       combined.throwIfAborted();
       const delay = Math.max(0, nextStart - Date.now());
       if (delay)
@@ -204,7 +222,8 @@ export function createLokoProvider(fetcher: typeof fetch = fetch) {
       combined.throwIfAborted();
       return result;
     } finally {
-      active = false;
+      pending--;
+      release();
     }
   }
   return {
@@ -253,6 +272,63 @@ export function createLokoProvider(fetcher: typeof fetch = fetch) {
           return { code: code(r.code), name: text(r.name) };
         })
         .slice(0, 50);
+    },
+    async nearbyStations(
+      point: Point,
+      signal: AbortSignal,
+    ): Promise<NearbyStation[]> {
+      if (!finite(point.lat, -90, 90) || !finite(point.lon, -180, 180))
+        throw new Error('Invalid place coordinates.');
+      const raw = record(
+        await request(
+          `/api/v1/stations/near?lat=${point.lat}&lng=${point.lon}&radius_km=25&min_trains=1&limit=50`,
+          signal,
+        ),
+      );
+      if (
+        raw.lat !== point.lat ||
+        raw.lng !== point.lon ||
+        raw.radius_km !== 25 ||
+        !finite(raw.count, 0, 100000) ||
+        !Number.isInteger(raw.count)
+      )
+        throw new Error('Nearby station coverage does not match this place.');
+      const rows = list(raw.stations, 50);
+      if (raw.count < rows.length)
+        throw new Error('Invalid nearby station coverage count.');
+      const seen = new Set<string>();
+      return rows
+        .map((value) => {
+          const row = record(value),
+            c = code(row.code);
+          if (seen.has(c))
+            throw new Error('Conflicting nearby station identities.');
+          seen.add(c);
+          if (!finite(row.lat, -90, 90) || !finite(row.lng, -180, 180))
+            throw new Error(
+              'Nearby station coordinates are unavailable. Choose a station instead.',
+            );
+          if (
+            !finite(row.trains, 0, 100000) ||
+            !Number.isInteger(row.trains) ||
+            !finite(row.distance_km, 0, 26)
+          )
+            throw new Error(
+              'Nearby station eligibility or distance is unavailable.',
+            );
+          const station = {
+            code: c,
+            name: text(row.name),
+            lat: row.lat,
+            lon: row.lng,
+            trains: row.trains,
+          };
+          return { ...station, distanceKm: distanceKm(point, station) };
+        })
+        .filter((s) => s.trains > 0 && s.distanceKm <= 25)
+        .sort(
+          (a, b) => a.distanceKm - b.distanceKm || a.code.localeCompare(b.code),
+        );
     },
     async findTrains(
       from: string,

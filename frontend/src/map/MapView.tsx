@@ -56,6 +56,28 @@ export function MapView(props: Props) {
   const [ready, setReady] = useState(false),
     [tileState, setTileState] = useState('loading'),
     [failure, setFailure] = useState('');
+  const showsLoko =
+    props.railwayPreview?.service.provenance.sourceId === 'loko' ||
+    props.workspace.railwayLayers?.some(
+      (l) => l.visible && l.providerId === 'loko',
+    );
+  useEffect(() => {
+    if (!ready) return;
+    const attribution = map.current?.attributionControl;
+    const credit = 'Country outlines: <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noreferrer">Natural Earth</a> · generalized, not legal boundaries';
+    attribution?.addAttribution(credit);
+    return () => { attribution?.removeAttribution(credit); };
+  }, [ready]);
+  useEffect(() => {
+    if (!ready || !showsLoko) return;
+    const attribution = map.current?.attributionControl;
+    const credit =
+      '<a class="loko-credit" href="https://loko.devh.in" target="_blank" rel="noreferrer">Train data by Loko</a>';
+    attribution?.addAttribution(credit);
+    return () => {
+      attribution?.removeAttribution(credit);
+    };
+  }, [ready, showsLoko]);
   const [detailState, setDetailState] = useState<{
     theme: string;
     status: 'loading' | 'ready' | 'error';
@@ -748,17 +770,6 @@ export function MapView(props: Props) {
               : `No bundled boundary: ${missing.join(', ')}. Showing markers.`}
           </div>
         )}
-      <div className="data-credit">
-        Country outlines:{' '}
-        <a
-          href="https://www.naturalearthdata.com/about/terms-of-use/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Natural Earth
-        </a>{' '}
-        · generalized, not legal boundaries
-      </div>
     </>
   );
 }

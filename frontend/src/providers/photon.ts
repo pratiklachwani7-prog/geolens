@@ -99,7 +99,11 @@ export function createGeocoder(
 ) {
   const cache = new Map<string, Place[]>();
   let lastRequest = -Infinity;
-  return async (query: string, signal: AbortSignal): Promise<Place[]> => {
+  return async (
+    query: string,
+    signal: AbortSignal,
+    waitForSlot = false,
+  ): Promise<Place[]> => {
     const q = query.trim(),
       key = q.toLocaleLowerCase();
     if (!q || q.length > 250)
@@ -107,6 +111,24 @@ export function createGeocoder(
     signal.throwIfAborted();
     const cached = cache.get(key);
     if (cached) return cached.map((p) => ({ ...p }));
+    while (waitForSlot && now() - lastRequest < 1200) {
+      signal.throwIfAborted();
+      await new Promise<void>((resolve, reject) => {
+        const cancel = () => {
+          clearTimeout(timer);
+          reject(signal.reason);
+        };
+        const timer = setTimeout(
+          () => {
+            signal.removeEventListener('abort', cancel);
+            resolve();
+          },
+          1200 - (now() - lastRequest),
+        );
+        signal.addEventListener('abort', cancel, { once: true });
+      });
+    }
+    signal.throwIfAborted();
     if (now() - lastRequest < 1200)
       throw new Error('Please wait a moment before another search.');
     lastRequest = now();

@@ -117,6 +117,11 @@ export function RailwaySchedule({
           </button>
         </div>
       )}
+      <p className="rail-source-credit">
+        <a href="https://loko.devh.in" target="_blank" rel="noreferrer">
+          Train data by Loko
+        </a>
+      </p>
       <details className="provider-details">
         <summary>Source and operating information</summary>
         <p>

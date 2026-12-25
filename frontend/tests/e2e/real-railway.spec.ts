@@ -66,15 +66,15 @@ test('normal railway search uses the real adapter with fixture wire responses, a
   await page.goto('/#trains');
   await expect(
     page.getByRole('textbox', {
-      name: 'Real train number or name',
+      name: 'Train name or number',
       exact: true,
     }),
   ).toBeVisible();
   await page
-    .getByRole('textbox', { name: 'Real train number or name', exact: true })
+    .getByRole('textbox', { name: 'Train name or number', exact: true })
     .fill('Contract');
   await page
-    .getByRole('button', { name: 'Search real trains', exact: true })
+    .getByRole('button', { name: 'Find trains', exact: true })
     .click();
   await page
     .getByRole('button', {
@@ -82,19 +82,21 @@ test('normal railway search uses the real adapter with fixture wire responses, a
       exact: true,
     })
     .click();
-  await page.getByRole('button', { name: /^Add real journey 00007/ }).click();
+  await page.getByRole('button', { name: /^Add journey 00007/ }).click();
   await expect(page.locator('.railway-marker')).toHaveCount(3);
   await page
-    .getByRole('button', { name: 'Find another train', exact: true })
+    .getByRole('button', { name: 'New search', exact: true })
     .click();
   await page.clock.runFor(1300);
+  await page.getByRole('textbox', { name: 'Train name or number', exact: true }).fill('00008');
+  await page.getByRole('button', { name: 'Find trains', exact: true }).click();
   await page
     .getByRole('button', {
       name: 'Load schedule Contract fixture eight 00008',
       exact: true,
     })
     .click();
-  await page.getByRole('button', { name: /^Add real journey 00008/ }).click();
+  await page.getByRole('button', { name: /^Add journey 00008/ }).click();
   await page.getByRole('link', { name: 'Layers', exact: true }).click();
   await expect(
     page.getByRole('checkbox', { name: /^Compare train Contract/ }),
@@ -129,7 +131,7 @@ test('normal railway search uses the real adapter with fixture wire responses, a
     .click();
   await expect(page.locator('.railway-marker')).toHaveCount(3);
   await page
-    .getByRole('button', { name: 'Find another train', exact: true })
+    .getByRole('button', { name: 'New search', exact: true })
     .click();
   await page.clock.runFor(1300);
   await page
@@ -146,7 +148,7 @@ test('normal railway search uses the real adapter with fixture wire responses, a
   await page.getByRole('link', { name: 'Layers', exact: true }).click();
   await expect(page.locator('.rail-layer-list > li')).toHaveCount(2);
   await expect(
-    page.getByLabel('Real train number or name', { exact: true }),
+    page.getByLabel('Train name or number', { exact: true }),
   ).toBeHidden();
   const firstVisibility = page
     .locator('.rail-layer-list > li')
@@ -173,34 +175,18 @@ test('canonical dated station-pair search labels nearby alternatives and preserv
   await page
     .getByRole('button', { name: 'Between stations', exact: true })
     .click();
-  await page
-    .getByLabel('Source station name or code', { exact: true })
-    .fill('Alpha');
-  await page
-    .getByRole('button', { name: 'Search source stations', exact: true })
-    .click();
-  await page
-    .getByRole('combobox', { name: 'Canonical source station', exact: true })
-    .selectOption('AAA');
-  await page
-    .getByLabel('Destination station name or code', { exact: true })
-    .fill('Gamma');
+  await page.getByRole('combobox', { name: 'From', exact: true }).fill('Alpha');
   await page.clock.runFor(1300);
+  await page.getByRole('option', { name: 'Contract Alpha AAA', exact: true }).click();
+  await page.getByRole('combobox', { name: 'To', exact: true }).fill('Gamma');
+  await page.clock.runFor(1300);
+  await page.getByRole('option', { name: 'Contract Gamma CCC', exact: true }).click();
   await page
-    .getByRole('button', { name: 'Search destination stations', exact: true })
-    .click();
-  await page
-    .getByRole('combobox', {
-      name: 'Canonical destination station',
-      exact: true,
-    })
-    .selectOption('CCC');
-  await page
-    .getByLabel('Railway journey date', { exact: true })
+    .getByLabel('Journey date', { exact: true })
     .fill('2026-12-22');
   await page.clock.runFor(1300);
   await page
-    .getByRole('button', { name: 'Search real trains', exact: true })
+    .getByRole('button', { name: 'Find trains', exact: true })
     .click();
   await expect(page.getByText(/Nearby-station alternative: AAB/)).toBeVisible();
   await page.clock.runFor(1300);
@@ -212,7 +198,7 @@ test('canonical dated station-pair search labels nearby alternatives and preserv
     .click();
   await page
     .getByRole('button', {
-      name: 'Add real journey 00007 stops 1–4',
+      name: 'Add journey 00007 stops 1–4',
       exact: true,
     })
     .click();
@@ -241,10 +227,10 @@ test('real provider errors never load or substitute synthetic services', async (
   );
   await page.goto('/#trains');
   await page
-    .getByLabel('Real train number or name', { exact: true })
+    .getByLabel('Train name or number', { exact: true })
     .fill('12951');
   await page
-    .getByRole('button', { name: 'Search real trains', exact: true })
+    .getByRole('button', { name: 'Find trains', exact: true })
     .click();
   await expect(page.getByText(/HTTP503/)).toBeVisible();
   await expect(page.locator('.railway-marker')).toHaveCount(0);

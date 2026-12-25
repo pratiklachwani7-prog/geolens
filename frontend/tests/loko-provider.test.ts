@@ -2,6 +2,81 @@ import { expect, it, vi } from 'vitest';
 import { createLokoProvider } from '../src/features/railway/lokoProvider';
 import { lokoSchedule } from './fixtures/loko';
 
+it('validates bounded nearby coverage and calculates distances from station coordinates instead of trusting order', async () => {
+  const raw = {
+    lat: 23,
+    lng: 72,
+    radius_km: 25,
+    count: 2,
+    stations: [
+      {
+        code: 'FAR',
+        name: 'Farther fixture',
+        lat: 23.05,
+        lng: 72,
+        distance_km: 5.56,
+        trains: 2,
+      },
+      {
+        code: 'NEAR',
+        name: 'Nearest fixture',
+        lat: 23.01,
+        lng: 72,
+        distance_km: 1.11,
+        trains: 1,
+      },
+    ],
+  };
+  let request = '';
+  const provider = createLokoProvider(async (url) => {
+    request = String(url);
+    return new Response(JSON.stringify(raw));
+  });
+  const found = await provider.nearbyStations(
+    { lat: 23, lon: 72 },
+    new AbortController().signal,
+  );
+  expect(found.map((s) => s.code)).toEqual(['NEAR', 'FAR']);
+  expect(found[0].distanceKm).toBeCloseTo(1.112, 2);
+  expect(request).toContain('radius_km=25&min_trains=1&limit=50');
+  raw.stations[1].lat = null as unknown as number;
+  await expect(
+    provider.nearbyStations({ lat: 23, lon: 72 }, new AbortController().signal),
+  ).rejects.toThrow(/coordinates/);
+});
+
+it('serializes simultaneous station enquiries and never transmits a cancelled queued query', async () => {
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const calls: string[] = [];
+  const provider = createLokoProvider(async (url) => {
+    calls.push(String(url));
+    await held;
+    return new Response('[]');
+  });
+  const first = provider.searchStations('first', new AbortController().signal);
+  const queued = provider
+    .searchStations('second', new AbortController().signal)
+    .then(
+      (value) => ({ value }),
+      (error) => ({ error }),
+    );
+  const abort = new AbortController();
+  const second = provider.searchStations('obsolete', abort.signal);
+  const rejection = expect(second).rejects.toThrow();
+  abort.abort();
+  release();
+  await first;
+  await rejection;
+  expect(await queued).toEqual({ value: [] });
+  expect(calls).toEqual([
+    'https://lokox.devh.in/api/v1/search/station?q=first',
+    'https://lokox.devh.in/api/v1/search/station?q=second',
+  ]);
+});
+
 it.each([429, 500])(
   'keeps provider HTTP%s failures visible without fabricated results',
   async (status) => {
