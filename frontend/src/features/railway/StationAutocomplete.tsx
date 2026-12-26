@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { lokoProvider } from './lokoProvider';
 import type { StationOption } from './lokoProvider';
 
@@ -20,6 +20,12 @@ export function StationAutocomplete({
   const id = useId();
   const [open, setOpen] = useState(false),
     [cursor, setCursor] = useState(-1);
+  const list = useRef<HTMLUListElement>(null);
+  useLayoutEffect(() => {
+    const option = list.current?.children[cursor] as HTMLElement | undefined;
+    if (active && open && option)
+      option.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [cursor, active, open]);
   const [result, setResult] = useState<{
     query: string;
     items: StationOption[];
@@ -112,6 +118,7 @@ export function StationAutocomplete({
         }}
       />
       <ul
+        ref={list}
         id={`${id}-options`}
         role="listbox"
         aria-label={`${label} station suggestions`}

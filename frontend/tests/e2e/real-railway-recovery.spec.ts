@@ -34,9 +34,7 @@ test('conflicting external canonical stations leave the existing map usable inst
   await page
     .getByLabel('Train name or number', { exact: true })
     .fill('Contract');
-  await page
-    .getByRole('button', { name: 'Find trains', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Find trains', exact: true }).click();
   await page
     .getByRole('button', {
       name: 'Load schedule Contract fixture seven 00007',
@@ -49,11 +47,11 @@ test('conflicting external canonical stations leave the existing map usable inst
       exact: true,
     })
     .click();
-  await page
-    .getByRole('button', { name: 'New search', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'New search', exact: true }).click();
   await page.clock.runFor(1300);
-  await page.getByRole('textbox', { name: 'Train name or number', exact: true }).fill('00008');
+  await page
+    .getByRole('textbox', { name: 'Train name or number', exact: true })
+    .fill('00008');
   await page.getByRole('button', { name: 'Find trains', exact: true }).click();
   await page
     .getByRole('button', {

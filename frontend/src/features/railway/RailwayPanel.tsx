@@ -35,11 +35,12 @@ export default function RailwayPanel(props: Props) {
   const { workspace, services } = props;
   const [status, setStatus] = useState(''),
     [compareIds, setCompareIds] = useState<string[]>([]);
-  const selected = props.selectedLayerId, setSelected = props.onSelectLayer;
+  const selected = props.selectedLayerId,
+    setSelected = props.onSelectLayer;
   function change(operation: () => Workspace) {
     try {
       props.onChange(operation());
-      setStatus('Railway layer updated.');
+      setStatus('');
     } catch (error) {
       setStatus(
         error instanceof Error ? error.message : 'Railway change failed.',
@@ -76,13 +77,30 @@ export default function RailwayPanel(props: Props) {
           workspace={workspace}
           onService={props.onRealService}
           onAdd={add}
-          onStyle={id => { setSelected(id); props.onManage(); }}
-          onFocus={id => { const layer = workspace.railwayLayers?.find(l => l.id === id); const extent = layer && trainMetrics(layer, services)?.extent; if (extent) props.onFit(extent.bounds); }}
-          onRemove={id => { change(() => removeTrainLayer(workspace, id)); if (selected === id) setSelected(null); }}
+          onStyle={(id) => {
+            setSelected(id);
+            props.onManage();
+          }}
+          onFocus={(id) => {
+            const layer = workspace.railwayLayers?.find((l) => l.id === id);
+            const extent = layer && trainMetrics(layer, services)?.extent;
+            if (extent) props.onFit(extent.bounds);
+          }}
+          onRemove={(id) => {
+            change(() => removeTrainLayer(workspace, id));
+            if (selected === id) setSelected(null);
+          }}
           onPreview={(match) => props.onPreview?.(match)}
         />
       )}
       {props.managementOnly && <h2>Scheduled journeys</h2>}
+      {props.managementOnly && layers.some((l) => l.providerId === 'loko') && (
+        <p className="rail-source-credit">
+          <a href="https://loko.devh.in" target="_blank" rel="noreferrer">
+            Train data by Loko
+          </a>
+        </p>
+      )}
       {props.managementOnly && layers.length > 0 && (
         <>
           <h3>Selected railway layers</h3>

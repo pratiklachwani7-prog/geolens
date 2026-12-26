@@ -19,7 +19,9 @@ export function RealRailwaySearch({
   onPreview,
   active = true,
   geocode,
-  onStyle, onFocus, onRemove,
+  onStyle,
+  onFocus,
+  onRemove,
 }: {
   workspace: Workspace;
   onService: (s: RailwayService) => void;
@@ -95,9 +97,7 @@ export function RealRailwaySearch({
     } catch (error) {
       if (id === version.current && !abort.signal.aborted)
         setStatus(
-          error instanceof Error
-            ? error.message
-            : 'Train search failed.',
+          error instanceof Error ? error.message : 'Train search failed.',
         );
     } finally {
       if (id === version.current) setBusy(false);
@@ -140,11 +140,10 @@ export function RealRailwaySearch({
           ...(option.journeyDate ? { journeyDate: option.journeyDate } : {}),
         });
         setStatus(
-          existingVersion
-            ? existingVersion === service.provenance.datasetVersion
-              ? 'Saved timetable version restored.'
-              : 'Saved timetable changed. Old references remain unavailable; review and explicitly add the new version.'
-            : 'Schedule loaded. Review the stops and add a journey.',
+          existingVersion &&
+            existingVersion !== service.provenance.datasetVersion
+            ? 'Saved timetable changed. Old references remain unavailable; review and explicitly add the new version.'
+            : '',
         );
       },
     );
@@ -156,11 +155,13 @@ export function RealRailwaySearch({
       aria-label="Indian railway search"
       data-preview={matches.length > 0}
     >
-      <p className="rail-source-credit">
-        <a href="https://loko.devh.in" target="_blank" rel="noreferrer">
-          Train data by Loko
-        </a>
-      </p>
+      {!matches.length && (
+        <p className="rail-source-credit">
+          <a href="https://loko.devh.in" target="_blank" rel="noreferrer">
+            Train data by Loko
+          </a>
+        </p>
+      )}
       {!matches.length && (
         <p className="hint">
           Searches go to Loko.{' '}
@@ -358,7 +359,7 @@ export function RealRailwaySearch({
                         : 'Choose which place you mean, then find trains.'
                       : items.length
                         ? `${items.length} provider matches displayed (maximum50); refine if needed.`
-                      : 'No trains found. Change your search and try again.',
+                        : 'No trains found. Change your search and try again.',
                   );
                 },
               );
@@ -435,85 +436,148 @@ export function RealRailwaySearch({
         </label>
       )}
       {matches.slice(selectedMatch, selectedMatch + 1).map((match) => {
-        const added = workspace.railwayLayers?.find(l => l.providerId === match.service.provenance.sourceId && l.catalogVersion === match.service.provenance.datasetVersion && l.serviceId === match.service.serviceId && l.fromSequence === match.fromSequence && l.toSequence === match.toSequence && l.journeyDate === match.journeyDate);
+        const added = workspace.railwayLayers?.find(
+          (l) =>
+            l.providerId === match.service.provenance.sourceId &&
+            l.catalogVersion === match.service.provenance.datasetVersion &&
+            l.serviceId === match.service.serviceId &&
+            l.fromSequence === match.fromSequence &&
+            l.toSequence === match.toSequence &&
+            l.journeyDate === match.journeyDate,
+        );
         return (
-        <div
-          className="journey-preview"
-          key={
-            match.service.serviceId +
-            ':' +
-            match.fromSequence +
-            ':' +
-            match.toSequence
-          }
-        >
-          <div className="journey-toolbar"><button
-            className="text-button back-to-matches"
-            onClick={() => {
-              setMatches([]);
-              onPreview(null);
-            }}
+          <div
+            className="journey-preview"
+            key={
+              match.service.serviceId +
+              ':' +
+              match.fromSequence +
+              ':' +
+              match.toSequence
+            }
           >
-            ← All matches
-          </button>
-          <button className="secondary" onClick={() => { invalidate(); setQuery(''); requestAnimationFrame(() => root.current?.querySelector('input')?.focus()); }}>New search</button></div>
-          <h2 className="journey-title">{match.service.train.name}</h2>
-          <p className="schedule-meta">
-            {match.service.train.number} · Scheduled journey
-          </p>
-          <RailwaySchedule match={match} />
-          <div className="journey-primary">
-            {added ? <div className="route-added-actions"><strong>Added to map</strong><div><button className="secondary" onClick={() => onStyle(added.id)}>Style route</button><button className="secondary" onClick={() => onFocus(added.id)}>Focus route</button><button className="secondary" onClick={() => { onRemove(added.id); invalidate(); }}>Remove</button></div></div> : <button
-              className="primary"
-              aria-label={`Add journey ${match.service.train.number} stops ${match.fromSequence}–${match.toSequence}`}
-              onClick={() => onAdd(match)}
-            >
-              Add to map
-            </button>}
-          </div>
-        </div>
-      );})}
-      {!matches.length && !!workspace.railwayLayers?.some((l) => l.providerId === 'loko') && (
-        <details open={!query && !matches.length && !options.length}>
-          <summary>Saved trains</summary>
-          <p>
-            Opening a workspace does not poll a provider. Explicitly load each
-            saved timetable; changed content never replaces an old version
-            silently.
-          </p>
-          {workspace.railwayLayers
-            .filter((l) => l.providerId === 'loko')
-            .map((layer) => (
+            <div className="journey-toolbar">
+              <button
+                className="text-button back-to-matches"
+                onClick={() => {
+                  setMatches([]);
+                  onPreview(null);
+                }}
+              >
+                ← All matches
+              </button>
               <button
                 className="secondary"
-                key={layer.id}
-                disabled={busy}
                 onClick={() => {
-                  const number = layer.serviceId.replace(/^loko:/, '');
-                  load(
-                    {
-                      number,
-                      name: 'Saved train',
-                      ...(layer.journeyDate
-                        ? { journeyDate: layer.journeyDate }
-                        : {}),
-                    },
-                    layer.catalogVersion,
+                  invalidate();
+                  setQuery('');
+                  requestAnimationFrame(() =>
+                    root.current?.querySelector('input')?.focus(),
                   );
                 }}
               >
-                Load saved train {layer.serviceId.replace(/^loko:/, '')}
+                New search
               </button>
-            ))}
+            </div>
+            <h2 className="journey-title">{match.service.train.name}</h2>
+            <p className="schedule-meta">
+              {match.service.train.number} ·{' '}
+              <a
+                className="journey-provider-credit"
+                href="https://loko.devh.in"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Train data by Loko
+              </a>
+            </p>
+            <RailwaySchedule match={match} showCredit={false} />
+            <div className="journey-primary">
+              {added ? (
+                <div className="route-added-actions">
+                  <strong>Added to map</strong>
+                  <div>
+                    <button
+                      className="secondary"
+                      onClick={() => onStyle(added.id)}
+                    >
+                      Style route
+                    </button>
+                    <button
+                      className="secondary"
+                      onClick={() => onFocus(added.id)}
+                    >
+                      Focus route
+                    </button>
+                    <button
+                      className="secondary"
+                      onClick={() => {
+                        onRemove(added.id);
+                        invalidate();
+                      }}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  className="primary"
+                  aria-label={`Add journey ${match.service.train.number} stops ${match.fromSequence}–${match.toSequence}`}
+                  onClick={() => onAdd(match)}
+                >
+                  Add to map
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      })}
+      {!matches.length &&
+        !!workspace.railwayLayers?.some((l) => l.providerId === 'loko') && (
+          <details open={!query && !matches.length && !options.length}>
+            <summary>Saved trains</summary>
+            <p>
+              Opening a workspace does not poll a provider. Explicitly load each
+              saved timetable; changed content never replaces an old version
+              silently.
+            </p>
+            {workspace.railwayLayers
+              .filter((l) => l.providerId === 'loko')
+              .map((layer) => (
+                <button
+                  className="secondary"
+                  key={layer.id}
+                  disabled={busy}
+                  onClick={() => {
+                    const number = layer.serviceId.replace(/^loko:/, '');
+                    load(
+                      {
+                        number,
+                        name: 'Saved train',
+                        ...(layer.journeyDate
+                          ? { journeyDate: layer.journeyDate }
+                          : {}),
+                      },
+                      layer.catalogVersion,
+                    );
+                  }}
+                >
+                  Load saved train {layer.serviceId.replace(/^loko:/, '')}
+                </button>
+              ))}
+          </details>
+        )}
+      {!matches.length && (
+        <details className="provider-details">
+          <summary>Source information and travel limits</summary>
+          <p className="hint">
+            No booking or live tracking. Provider refresh, schedule validity and
+            upstream provenance are not supplied. Verify operation before
+            travel.
+          </p>
         </details>
       )}
-      {!matches.length && <details className="provider-details">
-        <summary>Source information and travel limits</summary>
-        <p className="hint">
-          No booking or live tracking. Provider refresh, schedule validity and
-          upstream provenance are not supplied. Verify operation before travel.
-        </p>
-      </details>}
       {status && <p role="status">{status}</p>}
     </section>
   );

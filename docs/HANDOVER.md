@@ -1,3 +1,5 @@
+Active master checkpoint2026-12-26: preserve ux/v29-experience-engineering and all history. Station autocomplete/resolution and preview/added actions have focused unit/three-engine evidence; remaining master scope is still substantial. Latest source commit before this slice was ebb5fdc. Do not replay completed concepts or old login work. Finish common UX/train styling/map controls/export/share and full current matrices before normal main publication.
+
 Current scoped verification2026-12-26:15combined affected Chromium cases passed; subsequent center-preserving resize passed3interaction cases with camera assertions; fresh lint passes. Radius scope and retained-preview heading defects are fixed. Full cross-engine/static/PWA/performance and publication remain pending. Next: hamburger/contextual panel controls and independent focus.
 
 # GeoLens handover

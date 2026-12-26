@@ -64,9 +64,12 @@ export function MapView(props: Props) {
   useEffect(() => {
     if (!ready) return;
     const attribution = map.current?.attributionControl;
-    const credit = 'Country outlines: <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noreferrer">Natural Earth</a> · generalized, not legal boundaries';
+    const credit =
+      'Country outlines: <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noreferrer">Natural Earth</a> · generalized, not legal boundaries';
     attribution?.addAttribution(credit);
-    return () => { attribution?.removeAttribution(credit); };
+    return () => {
+      attribution?.removeAttribution(credit);
+    };
   }, [ready]);
   useEffect(() => {
     if (!ready || !showsLoko) return;

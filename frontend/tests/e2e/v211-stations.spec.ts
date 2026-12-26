@@ -4,31 +4,105 @@ import { mkdirSync } from 'node:fs';
 
 test.use({ serviceWorkers: 'block' });
 
-test('open station suggestions remain accessible on phone tablet and desktop in coordinated themes', async ({ page, context }) => {
+test('keyboard navigation keeps the active suggestion visible in a long bounded station list', async ({
+  page,
+  context,
+}) => {
   await page.clock.install();
-  await context.route('**/*', route => {
+  await context.route('**/*', (route) =>
+    new URL(route.request().url()).hostname === '127.0.0.1'
+      ? route.continue()
+      : route.fulfill({
+          json: Array.from({ length: 20 }, (_, index) => ({
+            code: `C${index}`,
+            name: `Contract station ${index}`,
+          })),
+        }),
+  );
+  await page.goto('/#trains');
+  await page
+    .getByRole('button', { name: 'Between stations', exact: true })
+    .click();
+  const from = page.getByRole('combobox', { name: 'From', exact: true });
+  await from.fill('Long list');
+  await page.clock.runFor(1200);
+  await expect(
+    page
+      .getByRole('listbox', { name: 'From station suggestions', exact: true })
+      .getByRole('option'),
+  ).toHaveCount(20);
+  await from.press('ArrowUp');
+  await expect(
+    page.getByRole('option', { name: 'Contract station 19 C19', exact: true }),
+  ).toBeInViewport();
+  await from.press('Enter');
+  await expect(from).toHaveValue('Contract station 19 (C19)');
+});
+
+test('open station suggestions remain accessible on phone tablet and desktop in coordinated themes', async ({
+  page,
+  context,
+}) => {
+  await page.clock.install();
+  await context.route('**/*', (route) => {
     const url = new URL(route.request().url());
     if (url.hostname === '127.0.0.1') return route.continue();
-    return url.pathname.endsWith('/search/station') ? route.fulfill({ json: [{ code: 'AAA', name: 'Contract Alpha' }, { code: 'AAB', name: 'Contract Alpha East' }] }) : route.abort('blockedbyclient');
+    return url.pathname.endsWith('/search/station')
+      ? route.fulfill({
+          json: [
+            { code: 'AAA', name: 'Contract Alpha' },
+            { code: 'AAB', name: 'Contract Alpha East' },
+          ],
+        })
+      : route.abort('blockedbyclient');
   });
   await page.goto('/#trains');
-  await page.getByRole('button', { name: 'Between stations', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Between stations', exact: true })
+    .click();
   mkdirSync('../docs/evidence/v211/stations', { recursive: true });
-  for (const [width, theme] of [[320,'dark'],[820,'light'],[1440,'dark']] as const) {
+  for (const [width, theme] of [
+    [320, 'dark'],
+    [820, 'light'],
+    [1440, 'dark'],
+  ] as const) {
     await page.setViewportSize({ width, height: width === 820 ? 1180 : 900 });
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    await page.getByRole('combobox', { name: 'App theme', exact: true }).selectOption(theme);
+    await page
+      .getByRole('combobox', { name: 'App theme', exact: true })
+      .selectOption(theme);
     await page.getByRole('link', { name: 'Trains', exact: true }).click();
     if (width <= 900) {
-      await page.getByRole('button', { name: 'Panel layout', exact: true }).click();
-      await page.getByRole('button', { name: 'Expand details sheet', exact: true }).click();
+      await page
+        .getByRole('button', { name: 'Panel layout', exact: true })
+        .click();
+      await page
+        .getByRole('button', { name: 'Expand details sheet', exact: true })
+        .click();
     }
     const from = page.getByRole('combobox', { name: 'From', exact: true });
-    await from.fill('Alpha'); await from.focus(); await page.clock.runFor(1500);
-    await expect(page.getByRole('option', { name: 'Contract Alpha AAA', exact: true })).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    expect((await new AxeBuilder({ page }).include('[aria-label="Railway explorer"]').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([]);
-    await page.screenshot({ path: `../docs/evidence/v211/stations/suggestions-${width}-${theme}.png` });
+    await from.fill('Alpha');
+    await from.focus();
+    await page.clock.runFor(1500);
+    await expect(
+      page.getByRole('option', { name: 'Contract Alpha AAA', exact: true }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    expect(
+      (
+        await new AxeBuilder({ page })
+          .include('[aria-label="Railway explorer"]')
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+          .analyze()
+      ).violations,
+    ).toEqual([]);
+    await page.screenshot({
+      path: `../docs/evidence/v211/stations/suggestions-${width}-${theme}.png`,
+    });
   }
 });
 

@@ -1,3 +1,5 @@
+Continuous remote checkpointing2026-12-26 supersedes final-only publication. Existing ux/v29-experience-engineering was normally pushed and exact remote68d6ee2b08810635bd27ddfe44835b0f9cdaec96 verified; main remainsdfcc494. Hosted manual run51946611101 was requested for that commit; failed at format:check in10files before runtime gates. Current formatting corrections pass locally; next exact CI remains required. Commit/push/verify each subsequent meaningful slice, preserve stable main until integration gates. New owner mission retains the existing twenty milestones and prioritizes advanced train styles after finishing this station/journey checkpoint.
+
 Recovery checkpoint b098fb5 established before substantive master work. New control slice: hamburger/contextual sizing, draft retention, true null focus and bounded wheel verified with9three-engine cases and11affected Chromium cases. The sixteen-width control-only case passes; it does not certify every application workflow.
 
 # GeoLens master continuation: V2.9, V2.10 and V2.11
@@ -34,8 +36,8 @@ The knowledge base remains read-only at E:/AI/DESIGN_INTELLIGENCE_SYSTEM. V1.0.0
 | GL11-M04 | Hamburger/panel/contextual resize/navigation | COMPLETE in scoped engineering terms: persistent toggle, retained drafts, compact click/keyboard alternatives and9three-engine control cases; owner/device acceptance separate |
 | GL11-M05 | Independent focus/clear state and controlled wheel/pinch | IN_PROGRESS: null/toggle/Escape/empty clicks/bulk independence and bounded wheel/keyboard verified; pinch/physical-input coverage pending |
 | GL11-M06 | Consumer hierarchy/copy with essential disclosures | PENDING |
-| GL11-M07 | Accessible station autocomplete/resolution/coverage guards | PENDING |
-| GL11-M08 | Results/preview/timeline/added actions/saved-train journey | PENDING |
+| GL11-M07 | Accessible station autocomplete/resolution/coverage guards | IN_PROGRESS:15three-engine station cases, ambiguity/cancellation/coverage and visible distance pass; final keyboard scroll correction and full regression pending |
+| GL11-M08 | Results/preview/timeline/added actions/saved-train journey | IN_PROGRESS:17affected Chromium and3three-engine action cases pass; compact preview/Style/Focus/selective Remove/New search implemented; complete acceptance pending |
 | GL11-M09 | Independent persisted train route/station styling | PENDING |
 | GL11-M10 | Track source investigation and qualified integration or precise blocker | PENDING: preserve working L1/L2; no actual-alignment claim |
 | GL11-M11 | Stable place/group identity and persisted marker styles | IN_PROGRESS: central defaults, individual shape/size/labels, reversible group precedence and6three-engine styling/limit cases pass; full multi-layer/performance pending |
@@ -49,8 +51,8 @@ The knowledge base remains read-only at E:/AI/DESIGN_INTELLIGENCE_SYSTEM. V1.0.0
 | GL11-M19 | Documentation, normal source publication/exact CI/clean tree | PENDING |
 | GL11-M20 | Owner/device acceptance and deployment gate preparation | BLOCKED_OWNER/HARDWARE; preparation can proceed, acceptance cannot be invented |
 
-Current counts:2complete,3in progress,14pending,1owner/hardware-blocked. Recovery counts were0complete/2in progress/17pending/1blocked. Original15/16, groups7/7, railway7/8; UX9=3complete/8in progress/2pending/1acceptance-blocked; reconciled UX10=0complete/12in progress/3pending/1acceptance-blocked. These are separate scope ledgers, never an aggregate completion percentage. External source/legal/capacity/physical/HTTPS gates remain independently unresolved.
+Current counts:2complete,5in progress,12pending,1owner/hardware-blocked. Recovery counts were0complete/2in progress/17pending/1blocked. Original15/16, groups7/7, railway7/8; UX9=3complete/8in progress/2pending/1acceptance-blocked; reconciled UX10=0complete/13in progress/2pending/1acceptance-blocked. These are separate scope ledgers, never an aggregate completion percentage. External source/legal/capacity/physical/HTTPS gates remain independently unresolved.
 
 ## Exact next task
 
-Checkpoint current group/search/Measure slices, then complete outstanding V2.9/V2.10 behavior and regression adaptations. The radius-scope and hidden-preview heading defects were reproduced and fixed;15combined affected Chromium cases passed. A subsequent center-preserving map-resize correction passed the3interaction cases, including saved camera assertions. Fresh lint passes. These are scoped results, not broad regression or publication completion. Next implement the compact hamburger/contextual panel controls, then independent focus and controlled zoom. Continue independent work while data-dependent features stay explicitly gated.
+Finish and publish the current station/journey documentation and keyboard-scroll correction. Preserve the15three-engine station,3three-engine action and17affected Chromium results as overlapping scoped evidence. Then implement independent railway route and station presets/styles. Continue map controls/legend/theme/notices, source/basemap investigation, export/sharing and full responsive/release matrices; do not restart completed concepts or UI slices. Source is a development checkpoint, not a verified release.

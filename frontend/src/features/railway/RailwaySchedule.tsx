@@ -21,9 +21,11 @@ export function journeyClock(minutes: number | null) {
 export function RailwaySchedule({
   match,
   onStation,
+  showCredit = true,
 }: {
   match: RailwayMatch;
   onStation?: (id: string) => void;
+  showCredit?: boolean;
 }) {
   const [page, setPage] = useState(0);
   const service = match.service,
@@ -117,11 +119,13 @@ export function RailwaySchedule({
           </button>
         </div>
       )}
-      <p className="rail-source-credit">
-        <a href="https://loko.devh.in" target="_blank" rel="noreferrer">
-          Train data by Loko
-        </a>
-      </p>
+      {showCredit && (
+        <p className="rail-source-credit">
+          <a href="https://loko.devh.in" target="_blank" rel="noreferrer">
+            Train data by Loko
+          </a>
+        </p>
+      )}
       <details className="provider-details">
         <summary>Source and operating information</summary>
         <p>

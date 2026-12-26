@@ -142,9 +142,7 @@ test('capture implemented workspace domains with deterministic data', async ({
   await page
     .getByLabel('Train name or number', { exact: true })
     .fill('Contract');
-  await page
-    .getByRole('button', { name: 'Find trains', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Find trains', exact: true }).click();
   await expect(page.locator('.rail-search-results li')).toHaveCount(2);
   if (!process.env.UI_BASELINE)
     expect(

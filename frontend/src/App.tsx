@@ -517,7 +517,10 @@ export default function App() {
         <RailwayPanel
           selectedLayerId={railLayerId}
           onSelectLayer={setRailLayerId}
-          onManage={() => { setLayerKind('trains'); navigate('layers'); }}
+          onManage={() => {
+            setLayerKind('trains');
+            navigate('layers');
+          }}
           geocode={geocoder}
           active={destination === 'trains'}
           managementOnly={managementOnly}

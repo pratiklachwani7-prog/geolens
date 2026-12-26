@@ -298,9 +298,7 @@ test('schedule preview draws before Add and preserves ordered repeated stops wit
   await page
     .getByRole('textbox', { name: 'Train name or number', exact: true })
     .fill('Contract');
-  await page
-    .getByRole('button', { name: 'Find trains', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Find trains', exact: true }).click();
   await page
     .getByRole('button', {
       name: 'Load schedule Contract fixture seven 00007',
@@ -327,18 +325,24 @@ test('schedule preview draws before Add and preserves ordered repeated stops wit
   ).toBe(0);
   const add = page.getByRole('button', { name: /^Add journey 00007/ });
   await expect(add).toBeInViewport();
-  await expect(page.getByRole('button', { name: 'Panel layout', exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Panel layout', exact: true }),
+  ).toBeVisible();
   mkdirSync('../docs/evidence/v29/implementation', { recursive: true });
   await page.screenshot({
     path: '../docs/evidence/v29/implementation/phone-preview.png',
   });
   await add.click();
+  await expect(page.getByText('Added to map', { exact: true })).toBeVisible();
   await expect(
-    page.getByText('Added to map', { exact: true }),
+    page.getByRole('button', { name: 'Style route', exact: true }),
   ).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Style route', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Focus route', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'New search', exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Focus route', exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'New search', exact: true }),
+  ).toBeVisible();
   await page.getByRole('link', { name: 'Layers', exact: true }).click();
   await expect(
     page.getByRole('heading', { name: 'On this map', exact: true }),

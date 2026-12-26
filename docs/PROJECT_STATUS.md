@@ -1,3 +1,5 @@
+Current station/journey slice2026-12-26: local engineering evidence is99unit/7native,15three-engine station cases,3three-engine route-action cases and17affected Chromium passes. No new main integration, push or hosted CI. Owner/device/source/track/SOI/capacity/HTTPS/deployment gates remain separate. See design/v211/EXECUTION.md for current counts and next work.
+
 Current scoped verification2026-12-26:15combined affected Chromium cases passed; subsequent center-preserving resize passed3interaction cases with camera assertions; fresh lint passes. Radius scope and retained-preview heading defects are fixed. Full cross-engine/static/PWA/performance and publication remain pending. Next: hamburger/contextual panel controls and independent focus.
 
 # GeoLens project status
