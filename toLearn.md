@@ -1,3 +1,5 @@
+GL-LEARN-054: [Theme and feedback lifecycle](docs/learning/054-theme-and-feedback-lifecycle.md). Owner study remains unchecked.
+
 GL-LEARN-053: [CI recovery and browser contracts](docs/learning/053-ci-recovery-and-browser-contracts.md). Owner study remains unchecked.
 
 GL-LEARN-052: [Independent railway styles](docs/learning/052-independent-railway-styles.md). Owner study remains unchecked.

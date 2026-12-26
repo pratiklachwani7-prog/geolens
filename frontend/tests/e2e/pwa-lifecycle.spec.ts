@@ -68,14 +68,13 @@ test('an updated worker waits for editing tabs to close and preserves local work
     'Passive update lifecycle is verified in Chromium.',
   );
   const source = readFileSync('public/sw.js', 'utf8');
+  const version = /const VERSION = '[^']+';/;
+  expect(source).toMatch(version);
   let revision = 1;
   await context.route('**/sw.js', (r) =>
     r.fulfill({
       contentType: 'application/javascript',
-      body: source.replace(
-        "const VERSION = 'v1'",
-        `const VERSION = 'lifecycle-${revision}'`,
-      ),
+      body: source.replace(version, `const VERSION = 'lifecycle-${revision}';`),
     }),
   );
   await page.route('https://tile.openstreetmap.org/**', (r) => r.abort());

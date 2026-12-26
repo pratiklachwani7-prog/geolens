@@ -86,36 +86,45 @@ export function MapView(props: Props) {
     status: 'loading' | 'ready' | 'error';
   } | null>(null);
   const detailStatus =
-    props.detailedBasemap && detailState && detailState.theme === props.appTheme
+    props.detailedBasemap &&
+    detailState &&
+    (detailState.status === 'error' ||
+      detailState.theme === (props.appTheme ?? 'light'))
       ? detailState.status
       : 'loading';
+  const detailLayer = useRef<{
+    remove: () => void;
+    setTheme: (theme: 'light' | 'dark') => void;
+  } | null>(null);
   useEffect(() => {
     const instance = map.current;
     if (!ready || !instance || !props.detailedBasemap) return;
     let cancelled = false,
       failed = false,
-      layer: { remove: () => void } | undefined;
-    const theme = props.appTheme ?? 'light';
-    const fail = () => {
+      layer: NonNullable<typeof detailLayer.current> | undefined;
+    const fail = (theme = current.current.appTheme ?? 'light') => {
       if (!cancelled && !failed) {
         failed = true;
         layer?.remove();
+        if (detailLayer.current === layer) detailLayer.current = null;
         setDetailState({ theme, status: 'error' });
       }
     };
     void import('./detailedBasemap')
       .then(({ createDetailedBasemap }) => {
         if (cancelled) return;
+        const theme = current.current.appTheme ?? 'light';
         setDetailState({ theme, status: 'loading' });
         layer = createDetailedBasemap(
           instance,
           theme,
-          () => {
+          (theme) => {
             if (!cancelled && !failed)
               setDetailState({ theme, status: 'ready' });
           },
           fail,
         );
+        detailLayer.current = layer;
         if (failed) layer.remove();
       })
       .catch((error: unknown) => {
@@ -128,8 +137,12 @@ export function MapView(props: Props) {
     return () => {
       cancelled = true;
       layer?.remove();
+      if (detailLayer.current === layer) detailLayer.current = null;
     };
-  }, [ready, props.detailedBasemap, props.appTheme]);
+  }, [ready, props.detailedBasemap]);
+  useEffect(() => {
+    detailLayer.current?.setTheme(props.appTheme ?? 'light');
+  }, [props.appTheme]);
   const [countries, setCountries] = useState<FeatureCollection | null>(null),
     [boundaryError, setBoundaryError] = useState(false),
     [retry, setRetry] = useState(0);

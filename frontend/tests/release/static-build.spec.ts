@@ -27,8 +27,12 @@ for (const prefix of ['/', '/GeoLens/']) {
     const config = await request.get(prefix + 'config.json');
     expect(config.headers()['cache-control']).toBe('no-store');
     const html = await response.text(),
-      script = html.match(/<script[^>]+src="([^"]+)"/)![1];
+      script = html.match(/<script type="module"[^>]+src="([^"]+)"/)![1];
     expect(script.startsWith(prefix + 'assets/')).toBe(true);
+    const initialTheme = await request.get(prefix + 'theme-init.js');
+    expect(initialTheme.ok()).toBe(true);
+    expect(initialTheme.headers()['content-type']).toContain('javascript');
+    expect(initialTheme.headers()['cache-control']).toBe('no-cache');
     const asset = await request.get(script);
     expect(asset.ok()).toBe(true);
     expect(asset.headers()['content-type']).toContain('javascript');

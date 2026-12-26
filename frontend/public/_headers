@@ -11,6 +11,8 @@
   Cache-Control: no-cache
 /sw.js
   Cache-Control: no-cache
+/theme-init.js
+  Cache-Control: no-cache
 /config.json
   Cache-Control: no-store
 /manifest.webmanifest
@@ -26,6 +28,8 @@
 /GeoLens/index.html
   Cache-Control: no-cache
 /GeoLens/sw.js
+  Cache-Control: no-cache
+/GeoLens/theme-init.js
   Cache-Control: no-cache
 /GeoLens/config.json
   Cache-Control: no-store

@@ -21,8 +21,8 @@
     "test:installed": "playwright test --config playwright.installed.config.ts",
     "test:v23": "playwright test --config playwright.v23.config.ts",
     "test:multilayer": "playwright test --config playwright.multilayer.config.ts",
-    "format": "prettier --write src tests scripts *.json *.ts *.js *.html ../.github",
-    "format:check": "prettier --check src tests scripts *.json *.ts *.js *.html ../.github",
+    "format": "prettier --write src tests scripts public/*.js *.json *.ts *.js *.html ../.github",
+    "format:check": "prettier --check src tests scripts public/*.js *.json *.ts *.js *.html ../.github",
     "perf": "node scripts/performance.mjs"
   },
   "dependencies": {

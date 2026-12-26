@@ -40,15 +40,15 @@ V2.9 has three completed discovery/design milestones. Direct task navigation, re
 | UX10-M07 | Railway color customization | IN_PROGRESS: independent basic color persists in adapted real-provider regression; discovery/advanced presentation pending |
 | UX10-M08 | Search improvement/reset | IN_PROGRESS: success clears/results/focus, duplicate/navigation drafts retained; ranking/remaining states pending |
 | UX10-M09 | Primary geographical Measure interface | IN_PROGRESS: fifth task, known343.6km pair, scopes/shape/tools/group views; radius scope regression fixed, full controls/visual review pending |
-| UX10-M10 | Notification/popup refinement | PENDING: brief routine feedback, persistent consequential problems, no obstruction |
-| UX10-M11 | Theme transition/persistence | PENDING: coordinated180–250ms properties, initial-theme flash prevention, reduced motion |
+| UX10-M10 | Notification/popup refinement | IN_PROGRESS:1800msroutine notices, persistent actionable warnings and no routine overwrite; final consumer information/visual review pending |
+| UX10-M11 | Theme transition/persistence | IN_PROGRESS: prepaint explicit/device theme,200msdecorative transitions with readable atomic text/surfaces, reduced motion and retained detailed renderer; full release verification pending |
 | UX10-M12 | Mobile/iOS adaptive layout | IN_PROGRESS: retained pointer/rAF sheet/viewport mechanics; complete mobile interaction matrix pending |
 | UX10-M13 | Tablet/desktop adaptive layout | IN_PROGRESS: retained constrained width/click/keyboard sizing; full orientation/zoom matrix pending |
 | UX10-M14 | Accessibility/performance verification | IN_PROGRESS: retained/adapted real-rail dark320/768/1440axe cases pass; full cross-engine/performance pending |
 | UX10-M15 | Full regression/docs/source publication | IN_PROGRESS: b83af59recoverable source and current checkpoints; broad verification/main push/exact Actions pending |
 | UX10-M16 | Owner and physical-device acceptance | BLOCKED_OWNER/HARDWARE: prepare exact steps; never infer from emulation or direction appreciation |
 
-Reconciled2026-12-26 counts:0complete,13in progress,2pending,1owner/hardware-blocked. [Master V2.11 continuation](../v211/EXECUTION.md) extends scope while preserving this identity and the remaining V2.9/V2.10 gates. Original15/16, groups7/7and railway7/8remain separate. Original M12/RAIL-M1production provenance/freshness, L3/L4verified tracks, SOI conformity, provider capacity and public HTTPS/deployment gates are not resolved by UI improvements.
+Reconciled2026-12-26 counts:0complete,15in progress,0pending,1owner/hardware-blocked. [Master V2.11 continuation](../v211/EXECUTION.md) extends scope while preserving this identity and the remaining V2.9/V2.10 gates. Original15/16, groups7/7and railway7/8remain separate. Original M12/RAIL-M1production provenance/freshness, L3/L4verified tracks, SOI conformity, provider capacity and public HTTPS/deployment gates are not resolved by UI improvements.
 
 ## Current next action
 

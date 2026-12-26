@@ -22,6 +22,10 @@ for (const prefix of ['/', '/GeoLens/']) {
     w.settings.theme = 'grid';
     w.settings.mode = 'hull';
     await page.addInitScript((w) => {
+      localStorage.setItem(
+        'geolens.preferences.v1',
+        JSON.stringify({ theme: 'dark', units: 'km' }),
+      );
       if (!localStorage.getItem('geolens.workspace.v1'))
         localStorage.setItem('geolens.workspace.v1', JSON.stringify(w));
     }, w);
@@ -43,6 +47,24 @@ for (const prefix of ['/', '/GeoLens/']) {
     await context.setOffline(true);
     await page.reload();
     await expect(page.locator('.map-canvas')).toHaveCount(1);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    expect(
+      await page.evaluate(async (prefix) => {
+        const names = (await caches.keys()).filter((name) =>
+          name.startsWith(`geolens-shell:${encodeURIComponent(prefix)}:`),
+        );
+        const urls = (
+          await Promise.all(
+            names.map(async (name) =>
+              (await (await caches.open(name)).keys()).map(
+                (request) => new URL(request.url).pathname,
+              ),
+            ),
+          )
+        ).flat();
+        return urls.includes(`${prefix}theme-init.js`);
+      }, prefix),
+    ).toBe(true);
     await expect(
       page.getByLabel('Workspace name', { exact: true }),
     ).toHaveValue('Offline redesign fixture');

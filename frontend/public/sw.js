@@ -1,5 +1,5 @@
 /* GeoLens shell only. Bump VERSION for a changed shell/cache policy. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const BASE = new URL(self.registration.scope);
 const PREFIX = `geolens-shell:${encodeURIComponent(BASE.pathname)}:`;
 const CACHE = PREFIX + VERSION;
@@ -76,6 +76,7 @@ self.addEventListener('fetch', (event) => {
   const shell =
     request.mode === 'navigate' && (path === '' || path === 'index.html');
   const staticAsset =
+    (request.destination === 'script' && path === 'theme-init.js') ||
     (['script', 'style'].includes(request.destination) &&
       /^assets\/[\w.-]+\.(js|css)$/.test(path)) ||
     (request.destination === 'font' && /^fonts\/[\w.-]+\.woff2?$/.test(path)) ||

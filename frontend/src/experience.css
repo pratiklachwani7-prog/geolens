@@ -1,4 +1,19 @@
 /* V2.9: direct task canvas. Data colors remain user-owned. */
+.app,
+.app-header,
+.nav-rail,
+.sidebar,
+.sidebar-title,
+.map-menu > div,
+.map-legend,
+.leaflet-control-attribution,
+.app :is(button, input, select, textarea) {
+  /* Text and its surface switch together. Interpolating both creates a low-
+     contrast midpoint; keep gentle motion on non-textual decoration only. */
+  transition-property: border-color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
 .map-toolbar {
   position: absolute;
   z-index: 610;

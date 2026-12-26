@@ -61,7 +61,7 @@ export function WorkspacePanel({
   onOpen: (workspace: Workspace) => void;
   onChange: (workspace: Workspace) => void;
   saveControl?: Ref<{ save: () => void }>;
-  onNotice?: (message: string) => void;
+  onNotice?: (message: string, kind?: 'routine' | 'warning') => void;
   active?: boolean;
 }) {
   const [loaded] = useState(() => loadCollection(workspace)),
@@ -108,6 +108,7 @@ export function WorkspacePanel({
       if (notify)
         onNotice?.(
           'Recover the collection explicitly in Maps before saving. Current work is unchanged.',
+          'warning',
         );
       return;
     }
@@ -130,6 +131,7 @@ export function WorkspacePanel({
       if (notify)
         onNotice?.(
           'Map could not be saved. Keep this page open and export from Maps → Files.',
+          'warning',
         );
     }
   }

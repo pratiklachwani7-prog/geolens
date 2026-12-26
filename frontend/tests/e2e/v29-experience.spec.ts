@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openTask } from '../task-navigation';
 import { lokoSchedule } from '../fixtures/loko';
 import { initialWorkspace } from '../../src/domain/workspace';
 import { mkdirSync } from 'node:fs';
@@ -120,6 +121,14 @@ test('optional detailed basemap keeps Leaflet features and falls back truthfully
   ).toBeVisible();
   await expect(page.locator('.maplibregl-canvas')).toHaveCount(0);
   expect(await node!.evaluate((el) => el.isConnected)).toBe(true);
+  await openTask(page, 'Settings');
+  await page.getByLabel('App theme', { exact: true }).selectOption('dark');
+  await expect(
+    page.getByText('Detailed map unavailable. Using local Atlas.', {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(page.locator('.maplibregl-canvas')).toHaveCount(0);
   expect(pageErrors).toEqual([]);
 });
 test('direct real railway discovery and remembered accessible inspector sizing', async ({

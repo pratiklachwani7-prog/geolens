@@ -8,6 +8,8 @@ import {
   lazy,
   Suspense,
 } from 'react';
+import { useAppTheme } from './ui/useAppTheme';
+import type { ThemeChoice } from './ui/useAppTheme';
 import type {
   Place,
   PlaceStyle,
@@ -110,7 +112,7 @@ export default function App() {
   const libraryControl = useRef<{ save: () => void }>(null);
   const [destination, navigate] = useDestination();
   const [preferences, setPreferences] = useState<{
-    theme: 'light' | 'dark';
+    theme: ThemeChoice;
     units: 'km' | 'mi';
   }>(() => {
     try {
@@ -118,16 +120,14 @@ export default function App() {
         localStorage.getItem('geolens.preferences.v1') ?? '{}',
       );
       return {
-        theme: raw.theme === 'dark' ? 'dark' : 'light',
+        theme: ['light', 'dark'].includes(raw.theme) ? raw.theme : 'system',
         units: raw.units === 'mi' ? 'mi' : 'km',
       };
     } catch {
-      return { theme: 'light', units: 'km' };
+      return { theme: 'system', units: 'km' };
     }
   });
-  useEffect(() => {
-    document.documentElement.dataset.theme = preferences.theme;
-  }, [preferences.theme]);
+  const appTheme = useAppTheme(preferences.theme);
   const [measuring, setMeasuring] = useState(false),
     [measured, setMeasured] = useState<Point[]>([]),
     [locating, setLocating] = useState(false);
@@ -192,7 +192,24 @@ export default function App() {
     [],
   );
   const [storageWarning, setStorageWarning] = useState(snapshot.warning),
-    [message, setMessage] = useState('');
+    [notice, setNotice] = useState<{
+      text: string;
+      kind: 'routine' | 'warning';
+      id: number;
+    } | null>(null);
+  const noticeSequence = useRef(0);
+  const setMessage = useCallback(
+    (text: string, kind: 'routine' | 'warning' = 'routine') => {
+      const next = text ? { text, kind, id: ++noticeSequence.current } : null;
+      setNotice((previous) =>
+        next && kind === 'routine' && previous?.kind === 'warning'
+          ? previous
+          : next,
+      );
+    },
+    [],
+  );
+  const message = notice?.text ?? '';
   const selectRailStation = useCallback(
     (id: string) => {
       setRailStationId(id);
@@ -288,13 +305,14 @@ export default function App() {
         if (!abort.signal.aborted)
           setMessage(
             'Provider configuration could not load. Using documented defaults.',
+            'warning',
           );
       })
       .finally(() => {
         if (!abort.signal.aborted) setConfigReady(true);
       });
     return () => abort.abort();
-  }, []);
+  }, [setMessage]);
   useEffect(() => {
     // Save committed state immediately: a debounce can lose points on fast reload/navigation.
     try {
@@ -344,10 +362,14 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!message) return;
-    const timer = setTimeout(() => setMessage(''), 5000);
+    if (!notice || notice.kind === 'warning') return;
+    const timer = setTimeout(
+      () =>
+        setNotice((current) => (current?.id === notice.id ? null : current)),
+      1800,
+    );
     return () => clearTimeout(timer);
-  }, [message]);
+  }, [notice]);
 
   function add(place: Place) {
     if (isDuplicate(workspace.places, place)) {
@@ -480,7 +502,10 @@ export default function App() {
   };
   function locate() {
     if (!navigator.geolocation) {
-      setMessage('Location is unavailable. Add coordinates instead.');
+      setMessage(
+        'Location is unavailable. Add coordinates instead.',
+        'warning',
+      );
       return;
     }
     setLocating(true);
@@ -499,6 +524,7 @@ export default function App() {
         setLocating(false);
         setMessage(
           'Location could not be obtained. You can add coordinates instead.',
+          'warning',
         );
       },
       { timeout: 10000, maximumAge: 60000, enableHighAccuracy: false },
@@ -806,7 +832,7 @@ export default function App() {
           if (next === 'new') setPlaceIntent('find');
           navigate(next);
         }}
-        theme={preferences.theme}
+        theme={appTheme}
         placeCount={workspace.places.length}
         collapsed={collapsed}
         onCollapse={() => setCollapsed((v) => !v)}
@@ -933,7 +959,7 @@ export default function App() {
             >
               {configReady ? (
                 <MapView
-                  appTheme={preferences.theme}
+                  appTheme={appTheme}
                   workspace={mapWorkspace}
                   railwayServices={railwayServices}
                   railwayPreview={destination === 'trains' ? railPreview : null}
@@ -1075,12 +1101,13 @@ export default function App() {
                 onChange={(e) =>
                   setPreferences((p) => ({
                     ...p,
-                    theme: e.target.value as 'light' | 'dark',
+                    theme: e.target.value as ThemeChoice,
                   }))
                 }
               >
                 <option value="light">Light</option>
                 <option value="dark">Dark</option>
+                <option value="system">Use device theme</option>
               </select>
             </label>
             <label>
