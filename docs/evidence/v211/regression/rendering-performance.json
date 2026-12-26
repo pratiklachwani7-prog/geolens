@@ -1,0 +1,42 @@
+{
+  "cls": 0.007072435652702761,
+  "supported": true,
+  "feedback": [
+    {
+      "target": "Layers",
+      "ms": 24
+    },
+    {
+      "target": "Maps",
+      "ms": 27.899999999906868
+    },
+    {
+      "target": "Places",
+      "ms": 27.300000000279397
+    },
+    {
+      "target": "Map actions",
+      "ms": 27.100000000093132
+    }
+  ],
+  "shifts": [
+    {
+      "value": 0.0005753686556927298,
+      "nodes": [
+        "BUTTON.text-button"
+      ]
+    },
+    {
+      "value": 0.006497066997010031,
+      "nodes": [
+        "DIV.leaflet-bottom leaflet-right"
+      ]
+    }
+  ],
+  "browser": "160.0.8195.19",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "note": "One local fixture probe; click-to-second-animation-frame includes browser scheduling, not field INP or provider latency. CLS excludes recent-input shifts. Not physical-device certification."
+}

@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 import { initialWorkspace } from '../../src/domain/workspace';
+import { openTask, openMapActions } from '../task-navigation';
 
 test('measures 1000 real markers and prevents quadratic connections beyond the budget', async ({
   page,
@@ -28,13 +29,13 @@ test('measures 1000 real markers and prevents quadratic connections beyond the b
   await page.goto('/');
   await expect(page.locator('.geolens-marker')).toHaveCount(1000);
   const markersMs = performance.now() - start;
-  await page
-    .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name: 'Workspace', exact: true })
-    .click();
+  await openTask(page, 'Workspace');
+  await openMapActions(page);
   await page.getByLabel('Ungrouped visualization mode').selectOption('all');
   await expect(
-    page.getByText(/All-to-all supports up to 50 points/),
+    page
+      .locator('.boundary-notice')
+      .filter({ hasText: /All-to-all supports up to 50 points/ }),
   ).toBeVisible();
   const hullStart = performance.now();
   await page.getByLabel('Ungrouped visualization mode').selectOption('hull');
@@ -44,7 +45,7 @@ test('measures 1000 real markers and prevents quadratic connections beyond the b
   await expect(page.locator('.geolens-marker')).toHaveCount(1000);
   const hullUpdateMs = performance.now() - hullStart;
   writeFileSync(
-    '../docs/evidence/redesign/browser-performance.json',
+    '../docs/evidence/v211/regression/browser-performance.json',
     JSON.stringify(
       {
         environment: process.platform,

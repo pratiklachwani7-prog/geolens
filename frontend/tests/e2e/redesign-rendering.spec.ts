@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 import { initialWorkspace } from '../../src/domain/workspace';
+import { openMapActions } from '../task-navigation';
 
 type Metrics = {
   cls: number;
@@ -85,9 +86,9 @@ test('record local layout stability and browser-frame feedback without provider 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  for (const task of ['Layers', 'Saved', 'Workspace'])
+  for (const task of ['Layers', 'Maps', 'Places'])
     await page.getByRole('link', { name: task, exact: true }).click();
-  await page.locator('.map-menu > summary').click();
+  await openMapActions(page);
   await expect(
     page.getByRole('button', { name: 'India view', exact: true }),
   ).toBeVisible();
@@ -98,7 +99,7 @@ test('record local layout stability and browser-frame feedback without provider 
   expect(metrics.supported).toBe(true);
   expect(metrics.cls).toBeLessThan(0.1);
   writeFileSync(
-    '../docs/evidence/redesign/rendering-performance.json',
+    '../docs/evidence/v211/regression/rendering-performance.json',
     JSON.stringify(
       {
         ...metrics,

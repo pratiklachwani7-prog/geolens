@@ -1,3 +1,5 @@
+CI recovery after shutdown2026-12-26: preserved remote2e27e4a. Run51946611101format failure fully reproduced from ten exact blobs; corrected files pass formatting. Downloaded685-file artifact is historical evidence, no fresh tests. Subsequent51946786152passed core gates then timed out on obsolete browser flows. Current18adapted navigation/group/geometry/performance cases pass;15three-engine map-control cases pass. Real group-removal/Places-intent/all-to-all warning defects corrected. Synthetic-only railway browser contracts still require equivalent real-wire adaptation; full CI is not green. Current changes will be published as an in-progress development checkpoint; main unchanged. Next: finish railway fixture/migration/static adaptations and run all gates, automatically inspect exact hosted outcomes. GL11=2C/7IP/10P/1owner-blocked; UX9=3C/8IP/2P/1blocked; UX10=0C/13IP/2P/1blocked; original15/16,groups7/7,rail7/8unchanged.
+
 Continuous remote checkpointing2026-12-26 supersedes final-only publication. Existing ux/v29-experience-engineering was normally pushed and exact remote68d6ee2b08810635bd27ddfe44835b0f9cdaec96 verified; main remainsdfcc494. Hosted manual run51946611101 was requested for that commit; failed at format:check in10files before runtime gates. Current formatting corrections pass locally; next exact CI remains required. Commit/push/verify each subsequent meaningful slice, preserve stable main until integration gates. New owner mission retains the existing twenty milestones and prioritizes advanced train styles after finishing this station/journey checkpoint.
 
 Recovery checkpoint b098fb5 established before substantive master work. New control slice: hamburger/contextual sizing, draft retention, true null focus and bounded wheel verified with9three-engine cases and11affected Chromium cases. The sixteen-width control-only case passes; it does not certify every application workflow.
@@ -43,7 +45,7 @@ The knowledge base remains read-only at E:/AI/DESIGN_INTELLIGENCE_SYSTEM. V1.0.0
 | GL11-M11 | Stable place/group identity and persisted marker styles | IN_PROGRESS: central defaults, individual shape/size/labels, reversible group precedence and6three-engine styling/limit cases pass; full multi-layer/performance pending |
 | GL11-M12 | Licensed progressive administrative levels or precise source limits | PENDING |
 | GL11-M13 | Supported basemap expansion, previews and fallback | PENDING |
-| GL11-M14 | Consolidated controls and interactive truthful legend | PENDING |
+| GL11-M14 | Consolidated controls and interactive truthful legend | IN_PROGRESS: compact toolbar/legend and independent visibility,15three-engine control cases; complete visual/full release matrix pending |
 | GL11-M15 | Verified permitted PNG/PDF export/failure alternative | PENDING |
 | GL11-M16 | Explicit private sharing and validated bounded restore | PENDING |
 | GL11-M17 | Theme/notification/search refinements fully verified | PENDING |
@@ -51,7 +53,7 @@ The knowledge base remains read-only at E:/AI/DESIGN_INTELLIGENCE_SYSTEM. V1.0.0
 | GL11-M19 | Documentation, normal source publication/exact CI/clean tree | PENDING |
 | GL11-M20 | Owner/device acceptance and deployment gate preparation | BLOCKED_OWNER/HARDWARE; preparation can proceed, acceptance cannot be invented |
 
-Current counts:2complete,6in progress,11pending,1owner/hardware-blocked. Recovery counts were0complete/2in progress/17pending/1blocked. Original15/16, groups7/7, railway7/8; UX9=3complete/8in progress/2pending/1acceptance-blocked; reconciled UX10=0complete/13in progress/2pending/1acceptance-blocked. These are separate scope ledgers, never an aggregate completion percentage. External source/legal/capacity/physical/HTTPS gates remain independently unresolved.
+Current counts:2complete,7in progress,10pending,1owner/hardware-blocked. Recovery counts were0complete/2in progress/17pending/1blocked. Original15/16, groups7/7, railway7/8; UX9=3complete/8in progress/2pending/1acceptance-blocked; reconciled UX10=0complete/13in progress/2pending/1acceptance-blocked. These are separate scope ledgers, never an aggregate completion percentage. External source/legal/capacity/physical/HTTPS gates remain independently unresolved.
 
 ## Exact next task
 

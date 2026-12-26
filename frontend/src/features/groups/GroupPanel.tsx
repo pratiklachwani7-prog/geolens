@@ -200,7 +200,8 @@ export function GroupPanel({
             <button
               className="secondary"
               onClick={() => {
-                change(() => removeGroup(workspace, pendingDelete));
+                if (change(() => removeGroup(workspace, pendingDelete)))
+                  setSelected(null);
                 setPendingDelete(null);
               }}
             >

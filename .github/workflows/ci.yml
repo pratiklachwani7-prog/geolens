@@ -1,7 +1,7 @@
 name: GeoLens quality
 on:
   push:
-    branches: [main]
+    branches: [main, ux/v29-experience-engineering]
   pull_request:
   workflow_dispatch:
 permissions:

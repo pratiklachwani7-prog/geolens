@@ -198,7 +198,7 @@ export function MapView(props: Props) {
     railLayers.current?.markers.update({
       places: railView.stations,
       selectedId: props.selectedRailStationId ?? null,
-      markers: settings.markers,
+      markers: settings.railwayStations ?? settings.markers,
       labels: settings.labels,
       sourceIds: railView.sourceIds,
       destinationIds: railView.destinationIds,
@@ -213,6 +213,7 @@ export function MapView(props: Props) {
     railView,
     props.selectedRailStationId,
     settings.markers,
+    settings.railwayStations,
     settings.labels,
     camera.lon,
   ]);
@@ -695,40 +696,6 @@ export function MapView(props: Props) {
               ? 'Detailed map unavailable. Using local Atlas.'
               : 'Loading detailed map; local Atlas remains available.'}
         </span>
-      )}
-      {(!!props.workspace.railwayLayers?.length || !!props.railwayPreview) && (
-        <details className="map-key">
-          <summary>
-            {props.railwayPreview ? 'Journey preview' : 'Map key'}
-            {railView.unavailable.length
-              ? ` · ${railView.unavailable.length} unavailable`
-              : ''}
-          </summary>
-          <div>
-            <p className="key-symbols">
-              <span>▣ Source</span>
-              <span>● Destination</span>
-              <span>· Station</span>
-              <span>◎ Shared</span>
-            </p>
-            <p>
-              Dashed lines connect scheduled stops approximately. They are never
-              actual railway tracks.
-            </p>
-            {props.workspace.railwayLayers?.some(
-              (l) => l.providerId === 'geolens-synthetic',
-            )
-              ? 'Includes saved SYNTHETIC railway demonstration layers.'
-              : 'Loko scheduled railway layers.'}{' '}
-            {railView.missing > 0
-              ? `${railView.missing}stop occurrences lack coordinates; gaps are not connected. `
-              : ''}
-            {railView.unavailable.length > 0
-              ? `${railView.unavailable.length}layer references are unavailable or awaiting their exact catalog version. `
-              : ''}
-            {props.railwayStatus}
-          </div>
-        </details>
       )}
       {geometryWarnings.length > 0 && (
         <div className={'boundary-notice'} role={'status'}>

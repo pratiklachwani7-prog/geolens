@@ -1,6 +1,11 @@
 import L from 'leaflet';
 import type { GeographicalLayer } from '../features/groups/groups';
-import { geodesicLine, longitudeFrame, visualization } from '../domain/spatial';
+import {
+  geodesicLine,
+  longitudeFrame,
+  visualization,
+  MAX_PAIR_POINTS,
+} from '../domain/spatial';
 
 export const TOTAL_LAYER_EDGE_BUDGET = 9000;
 /** Stable keyed layers: a changed color/visibility never rebuilds unrelated geometry. */
@@ -52,7 +57,9 @@ export function createGroupLayers(map: L.Map, pane = 'overlayPane') {
         ]);
         const estimate =
           layer.mode === 'all'
-            ? (layer.points.length * (layer.points.length - 1)) / 2
+            ? layer.points.length > MAX_PAIR_POINTS
+              ? 0
+              : (layer.points.length * (layer.points.length - 1)) / 2
             : layer.mode === 'markers'
               ? 0
               : layer.points.length;

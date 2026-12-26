@@ -4,6 +4,97 @@ import { mkdirSync } from 'node:fs';
 
 test.use({ serviceWorkers: 'block' });
 
+test('the compact map legend toggles groups and marker families independently without changing camera or focus', async ({
+  page,
+  context,
+}) => {
+  await context.route('**/*', (route) =>
+    new URL(route.request().url()).hostname === '127.0.0.1'
+      ? route.continue()
+      : route.abort('blockedbyclient'),
+  );
+  const w = initialWorkspace();
+  w.settings.theme = 'grid';
+  w.places = ['Ahmedabad', 'Jaipur'].map((name, sequence) => ({
+    id: name,
+    name,
+    sequence,
+    lat: 23 + sequence,
+    lon: 72 + sequence,
+    kind: 'city',
+    admin: '',
+    countryCode: 'IN',
+    custom: false,
+  }));
+  w.selectedId = 'Ahmedabad';
+  w.groupSchemaVersion = 2;
+  w.groups = [
+    {
+      id: 'g',
+      name: 'Capital pair',
+      color: '#147d70',
+      visible: true,
+      pointIds: ['Ahmedabad', 'Jaipur'],
+      mode: 'path',
+    },
+  ];
+  await page.addInitScript(
+    (value) =>
+      localStorage.setItem('geolens.workspace.v1', JSON.stringify(value)),
+    w,
+  );
+  await page.goto('/');
+  const map = await page.locator('.map-canvas').elementHandle();
+  await page.getByText('Map layers', { exact: true }).click();
+  const legend = page.getByRole('group', { name: 'Map legend', exact: true });
+  await legend
+    .getByRole('checkbox', { name: 'Place markers', exact: true })
+    .uncheck();
+  await expect(page.locator('.geolens-marker')).toHaveCount(0);
+  await expect(
+    legend.getByRole('checkbox', { name: 'Station markers', exact: true }),
+  ).toBeChecked();
+  await legend
+    .getByRole('checkbox', { name: 'Place markers', exact: true })
+    .check();
+  await expect(page.locator('.geolens-marker')).toHaveCount(2);
+  await legend
+    .getByRole('checkbox', { name: 'Group Capital pair', exact: true })
+    .uncheck();
+  await expect(page.locator('path[stroke="#147d70"]')).toHaveCount(0);
+  await legend
+    .getByRole('checkbox', { name: 'Group Capital pair', exact: true })
+    .check();
+  await expect(page.locator('path[stroke="#147d70"]')).toHaveCount(1);
+  await page.getByText('Map actions', { exact: true }).click();
+  await expect(legend).toBeHidden();
+  await page
+    .getByRole('combobox', {
+      name: 'Ungrouped visualization mode',
+      exact: true,
+    })
+    .focus();
+  await page.keyboard.press('Escape');
+  await expect(
+    page.getByRole('combobox', {
+      name: 'Ungrouped visualization mode',
+      exact: true,
+    }),
+  ).toBeHidden();
+  await page.getByText('Map layers', { exact: true }).click();
+  await legend
+    .getByRole('checkbox', { name: 'Station markers', exact: true })
+    .focus();
+  await page.keyboard.press('Escape');
+  await expect(legend).toBeHidden();
+  expect(await map!.evaluate((el) => el.isConnected)).toBe(true);
+  const current = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('geolens.workspace.v1')!),
+  );
+  expect(current.selectedId).toBe('Ahmedabad');
+  expect(current.camera).toEqual(w.camera);
+});
+
 test('task controls fit the required sixteen widths and the compact sheet retains reachable layout alternatives', async ({
   page,
   context,

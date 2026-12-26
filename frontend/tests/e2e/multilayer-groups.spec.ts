@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 function artifact(name: string) {
   const project = test.info().project.name;
-  const folder = `../docs/evidence/redesign/multilayer${['firefox', 'webkit'].includes(project) ? '/' + project : ''}`;
+  const folder = `../docs/evidence/v211/regression/multilayer${['firefox', 'webkit'].includes(project) ? '/' + project : ''}`;
   mkdirSync(folder, { recursive: true });
   return `${folder}/${name}`;
 }
@@ -65,7 +65,6 @@ test('independent shapes/colors, shared markers, updates, ordering, hide and rec
       localStorage.setItem('geolens.workspace.v1', JSON.stringify(w));
   }, fixture());
   await page.goto('/#layers');
-  const nav = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(page.locator('.geolens-marker')).toHaveCount(4);
   await expect(page.locator('path[stroke="#2255aa"]')).toHaveCount(3);
   await expect(page.locator('path[stroke="#dd6655"]')).toHaveCount(1);
@@ -74,7 +73,9 @@ test('independent shapes/colors, shared markers, updates, ordering, hide and rec
       '.geolens-marker[aria-label*="Blue #3"][aria-label*="Coral #1"]',
     ),
   ).toHaveCount(1);
-  await page.getByText('Location groups', { exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Select group Blue', exact: true })
+    .click();
   await page
     .getByRole('combobox', { name: 'Mode for Blue', exact: true })
     .selectOption('hull');
@@ -110,9 +111,9 @@ test('independent shapes/colors, shared markers, updates, ordering, hide and rec
   // The seed only runs when storage is empty; reload verifies saved state.
   await page.reload();
   await expect(page.locator('path[stroke="#147d70"]')).toHaveCount(3);
-  await nav.getByRole('link', { name: 'Workspace', exact: true }).click();
+  await openTask(page, 'Workspace');
   await expect(page.locator('.map-canvas')).toHaveCount(1);
-  mkdirSync('../docs/evidence/redesign/multilayer', { recursive: true });
+  mkdirSync('../docs/evidence/v211/regression/multilayer', { recursive: true });
   await page.screenshot({
     path: artifact('groups-desktop.png'),
   });
@@ -124,7 +125,6 @@ test('bulk assignment, direct-add group, saved snapshots and collection download
   await page
     .getByRole('button', { name: 'Try five Indian cities', exact: true })
     .click();
-  await page.getByText('Group selected locations (0)', { exact: true }).click();
   await page
     .getByRole('button', { name: 'Select locations for grouping', exact: true })
     .click();
@@ -137,11 +137,11 @@ test('bulk assignment, direct-add group, saved snapshots and collection download
   await page
     .getByRole('checkbox', { name: 'Select Surat for grouping', exact: true })
     .check();
+  await page.getByRole('button', { name: 'Create group', exact: true }).click();
   await page.getByLabel('Selected group name', { exact: true }).fill('Gujarat');
   await page
-    .getByRole('button', { name: 'Add selected to group', exact: true })
+    .getByRole('button', { name: 'Create group with 2 places', exact: true })
     .click();
-  const nav = page.getByRole('navigation', { name: 'Main navigation' });
   await openTask(page, 'Search');
   await page
     .getByRole('combobox', { name: 'New locations group', exact: true })
@@ -151,7 +151,11 @@ test('bulk assignment, direct-add group, saved snapshots and collection download
   await page.getByLabel('Latitude', { exact: true }).fill('23.1');
   await page.getByLabel('Longitude', { exact: true }).fill('72.6');
   await page.getByRole('button', { name: 'Add point', exact: true }).click();
-  await nav.getByRole('link', { name: 'Saved', exact: true }).click();
+  await openTask(page, 'Saved');
+  await page
+    .getByRole('group', { name: 'Library section', exact: true })
+    .getByRole('button', { name: 'Groups', exact: true })
+    .click();
   await page.getByText('Reusable saved groups', { exact: true }).click();
   await page
     .getByRole('button', { name: 'Save individual group', exact: true })
@@ -163,6 +167,10 @@ test('bulk assignment, direct-add group, saved snapshots and collection download
   ).toHaveCount(2);
   const download = page.waitForEvent('download');
   await page
+    .getByRole('group', { name: 'Library section', exact: true })
+    .getByRole('button', { name: 'Files', exact: true })
+    .click();
+  await page
     .getByRole('button', { name: 'Export complete collection', exact: true })
     .click();
   const file = await download;
@@ -171,12 +179,20 @@ test('bulk assignment, direct-add group, saved snapshots and collection download
   const collection = JSON.parse(await readFile(path, 'utf-8'));
   expect(collection.library.savedGroups[0].workspace.places).toHaveLength(3);
   await page
+    .getByRole('group', { name: 'Library section', exact: true })
+    .getByRole('button', { name: 'Groups', exact: true })
+    .click();
+  await page
     .getByRole('button', { name: 'Add saved group to workspace', exact: true })
     .click();
   await expect(page).toHaveURL(/#map$/);
   await expect(page.locator('.geolens-marker')).toHaveCount(6);
   await expect(page.locator('.map-canvas')).toHaveCount(1);
-  await nav.getByRole('link', { name: 'Saved', exact: true }).click();
+  await openTask(page, 'Saved');
+  await page
+    .getByRole('group', { name: 'Library section', exact: true })
+    .getByRole('button', { name: 'Files', exact: true })
+    .click();
   await page
     .getByRole('combobox', { name: 'Import file format', exact: true })
     .selectOption('collection');
@@ -214,7 +230,9 @@ test('every group mode and style acts independently without a global cross-group
   await page.goto('/#layers');
   await expect(page.locator('path[stroke="#2255aa"]')).toHaveCount(6);
   await expect(page.locator('path[stroke="#dd6655"]')).toHaveCount(1);
-  await page.getByText('Location groups', { exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Select group Blue', exact: true })
+    .click();
   const mode = page.getByRole('combobox', {
     name: 'Mode for Blue',
     exact: true,
@@ -259,8 +277,9 @@ test('functional group controls fit a narrow screen and provide contextual compa
   await openTask(page, 'Settings');
   await page.getByLabel('App theme').selectOption('dark');
   await openTask(page, 'Layers');
-  await page.getByText('Location groups', { exact: true }).click();
-  await page.getByText('Advanced group comparison', { exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Compare groups', exact: true })
+    .click();
   await page
     .getByRole('checkbox', { name: 'Compare group Blue', exact: true })
     .check();
@@ -286,7 +305,7 @@ test('functional group controls fit a narrow screen and provide contextual compa
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  mkdirSync('../docs/evidence/redesign/multilayer', { recursive: true });
+  mkdirSync('../docs/evidence/v211/regression/multilayer', { recursive: true });
   await page.screenshot({
     path: artifact('groups-phone-dark.png'),
   });
@@ -333,7 +352,9 @@ test('representative1000point20group workload keeps unrelated geometry and marke
   await page.goto('/#layers');
   await expect(page.locator('.geolens-marker')).toHaveCount(1000);
   const restoreMs = performance.now() - start;
-  await page.getByText('Location groups', { exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Select group Group 0', exact: true })
+    .click();
   const untouched = await page
     .locator('path[stroke="#dd6655"]')
     .first()
@@ -357,7 +378,7 @@ test('representative1000point20group workload keeps unrelated geometry and marke
   const hideMs = performance.now() - hideStart;
   await page.getByRole('checkbox', { name: /Group 0 · 51 places/ }).check();
   await expect(page.locator('.geolens-marker')).toHaveCount(1000);
-  mkdirSync('../docs/evidence/redesign/multilayer', { recursive: true });
+  mkdirSync('../docs/evidence/v211/regression/multilayer', { recursive: true });
   writeFileSync(
     artifact('group-performance.json'),
     JSON.stringify(

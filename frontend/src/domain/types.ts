@@ -23,6 +23,7 @@ export type SortOrder =
 export type Settings = {
   mode: Mode;
   markers: boolean;
+  railwayStations?: boolean;
   labels: boolean;
   boundaries: boolean;
   fill: boolean;

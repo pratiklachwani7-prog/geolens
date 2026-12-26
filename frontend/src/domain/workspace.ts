@@ -328,7 +328,9 @@ export function restoreWorkspace(raw: string | null): {
         (k) =>
           typeof s[k] === 'string' && /^#[0-9a-f]{6}$/i.test(s[k] as string),
       ) ||
-      !finite(s.lineWidth, 1, 8)
+      !finite(s.lineWidth, 1, 8) ||
+      (s.railwayStations !== undefined &&
+        typeof s.railwayStations !== 'boolean')
     )
       throw new Error('Invalid settings');
     if (
@@ -501,6 +503,9 @@ export function restoreWorkspace(raw: string | null): {
           mode: s.mode as Settings['mode'],
           theme: s.theme as Settings['theme'],
           markers: s.markers as boolean,
+          ...(typeof s.railwayStations === 'boolean'
+            ? { railwayStations: s.railwayStations }
+            : {}),
           labels: s.labels as boolean,
           boundaries: s.boundaries as boolean,
           fill: s.fill as boolean,

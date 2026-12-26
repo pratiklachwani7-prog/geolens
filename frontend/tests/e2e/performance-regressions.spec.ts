@@ -1,11 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
 import { initialWorkspace } from '../../src/domain/workspace';
+import { openTask } from '../task-navigation';
 
 async function maps(page: Page) {
-  await page
-    .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name: 'Workspace', exact: true })
-    .click();
+  await openTask(page, 'Workspace');
 }
 
 test.beforeEach(async ({ page }) => {
@@ -86,6 +84,7 @@ test('measurement tables render only when requested and close without retaining 
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
   await maps(page);
   await expect(page.getByRole('table', { includeHidden: true })).toHaveCount(0);
+  await openTask(page, 'Measure');
   await page
     .getByText('Consecutive distances & initial bearings', { exact: false })
     .click();

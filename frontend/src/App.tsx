@@ -35,6 +35,8 @@ import { Appearance } from './ui/Appearance';
 import { MeasurePanel } from './ui/MeasurePanel';
 import { ConfirmDialog } from './ui/ConfirmDialog';
 import { PlaceList } from './ui/PlaceList';
+import { MapLegend } from './ui/MapLegend';
+import { MapToolbar } from './ui/MapToolbar';
 import { ExplorerShell, useDestination } from './ui/ExplorerShell';
 import { WorkspacePanel } from './features/workspaces/WorkspacePanel';
 import { GroupPanel } from './features/groups/GroupPanel';
@@ -668,6 +670,28 @@ export default function App() {
       }}
     />
   );
+  const geometryControl = (
+    <label className="map-geometry-control">
+      Ungrouped geometry
+      <select
+        aria-label="Ungrouped visualization mode"
+        value={workspace.settings.mode}
+        onChange={(event) => {
+          setCreationToken((n) => n + 1);
+          dispatch({
+            type: 'settings',
+            settings: { mode: event.target.value as Mode },
+          });
+        }}
+      >
+        {modes.map((mode) => (
+          <option key={mode.id} value={mode.id}>
+            {mode.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
   const placeList = (
     <section className="places-section" aria-labelledby="places-heading">
       <div className="section-heading">
@@ -779,7 +803,7 @@ export default function App() {
         onSave={() => libraryControl.current?.save()}
         destination={destination}
         navigate={(next) => {
-          if (next === 'map' || next === 'new') setPlaceIntent('find');
+          if (next === 'new') setPlaceIntent('find');
           navigate(next);
         }}
         theme={preferences.theme}
@@ -791,139 +815,119 @@ export default function App() {
         panelRequest={panelRequest}
         map={
           <>
-            <label className="basemap-control">
-              <span className="sr-only">Map basemap</span>
-              <select
-                aria-label="Map basemap"
-                value={
-                  detailedBasemap
-                    ? 'detail'
-                    : workspace.settings.theme === 'grid'
-                      ? 'atlas'
-                      : 'street'
-                }
-                onChange={(e) => {
-                  const detail = e.target.value === 'detail';
-                  setDetailedBasemap(detail);
-                  try {
-                    localStorage.setItem(
-                      'geolens.basemap.v1',
-                      detail ? 'detail' : 'legacy',
-                    );
-                  } catch {
-                    /* Optional map preference. */
-                  }
-                  dispatch({
-                    type: 'settings',
-                    settings: {
-                      theme: e.target.value === 'street' ? 'standard' : 'grid',
-                    },
-                  });
-                }}
-              >
-                <option value="atlas">Atlas · local</option>
-                <option value="street">Streets · OSM</option>
-                <option value="detail">Muted · OpenFreeMap</option>
-              </select>
-            </label>
-            <div className="map-topbar">
-              <div className="map-context">
-                <span className="context-dot" />
-                {pinMode
-                  ? 'Drop a pin'
-                  : measuring
-                    ? 'Click map to measure'
-                    : 'Your world, connected'}
-              </div>
-              <div className="map-actions">
-                <button
-                  className="map-measure secondary"
-                  aria-label="Measure geography"
-                  title="Measure geography"
-                  onClick={() => navigate('measure')}
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m3 17 14-14 4 4L7 21Zm10-10 3 3m-6 0 3 3m-6 0 3 3" />
-                  </svg>
-                </button>
-                <details className="map-menu">
-                  <summary>Map actions</summary>
-                  <div
-                    onClick={(event) => {
-                      if ((event.target as HTMLElement).closest('button'))
-                        event.currentTarget.parentElement?.removeAttribute(
-                          'open',
-                        );
-                    }}
-                  >
-                    <button
-                      className="secondary"
-                      onClick={() => askMap('fit')}
-                      disabled={!mapWorkspace.places.length}
-                    >
-                      Fit places
-                    </button>
-                    <button className="secondary" onClick={openPlaceSearch}>
-                      Search places
-                    </button>
-                    <button
-                      className="secondary"
-                      onClick={() => askMap('reset')}
-                    >
-                      India view
-                    </button>
-                    {workspace.groups?.length ||
-                    workspace.railwayLayers?.length ? (
-                      <button
-                        className="secondary"
-                        onClick={() => askMap('layers')}
-                      >
-                        Fit all visible layers
-                      </button>
-                    ) : null}
-                    <button
-                      className="secondary"
-                      onClick={locate}
-                      disabled={locating}
-                    >
-                      {locating ? 'Locating…' : 'My location'}
-                    </button>
-                    <button
-                      className="secondary"
-                      aria-pressed={expanded}
-                      onClick={() => setExpanded((v) => !v)}
-                    >
-                      {expanded ? 'Restore workspace' : 'Expand map'}
-                    </button>
-                  </div>
-                </details>
-              </div>
-            </div>
-            {['map', 'new', 'measure'].includes(destination) && (
-              <label className="mode-bar">
-                Ungrouped geometry
+            <MapToolbar>
+              <label className="basemap-control">
+                <span className="sr-only">Map basemap</span>
                 <select
-                  aria-label="Ungrouped visualization mode"
-                  value={workspace.settings.mode}
-                  onChange={(event) => {
-                    setCreationToken((n) => n + 1);
+                  aria-label="Map basemap"
+                  value={
+                    detailedBasemap
+                      ? 'detail'
+                      : workspace.settings.theme === 'grid'
+                        ? 'atlas'
+                        : 'street'
+                  }
+                  onChange={(e) => {
+                    const detail = e.target.value === 'detail';
+                    setDetailedBasemap(detail);
+                    try {
+                      localStorage.setItem(
+                        'geolens.basemap.v1',
+                        detail ? 'detail' : 'legacy',
+                      );
+                    } catch {
+                      /* Optional map preference. */
+                    }
                     dispatch({
                       type: 'settings',
                       settings: {
-                        mode: event.target
-                          .value as typeof workspace.settings.mode,
+                        theme:
+                          e.target.value === 'street' ? 'standard' : 'grid',
                       },
                     });
                   }}
                 >
-                  {modes.map((mode) => (
-                    <option key={mode.id} value={mode.id}>
-                      {mode.label}
-                    </option>
-                  ))}
+                  <option value="atlas">Atlas · local</option>
+                  <option value="street">Streets · OSM</option>
+                  <option value="detail">Muted · OpenFreeMap</option>
                 </select>
               </label>
-            )}
+              <div className="map-topbar">
+                <div className="map-context">
+                  <span className="context-dot" />
+                  {pinMode
+                    ? 'Drop a pin'
+                    : measuring
+                      ? 'Click map to measure'
+                      : 'Your world, connected'}
+                </div>
+                <div className="map-actions">
+                  <details className="map-menu">
+                    <summary>Map actions</summary>
+                    <div
+                      onClick={(event) => {
+                        if ((event.target as HTMLElement).closest('button'))
+                          event.currentTarget.parentElement?.removeAttribute(
+                            'open',
+                          );
+                      }}
+                    >
+                      {geometryControl}
+                      <button
+                        className="secondary"
+                        onClick={() => navigate('measure')}
+                      >
+                        Measure geography
+                      </button>
+                      <button
+                        className="secondary"
+                        onClick={() => askMap('fit')}
+                        disabled={!mapWorkspace.places.length}
+                      >
+                        Fit places
+                      </button>
+                      <button className="secondary" onClick={openPlaceSearch}>
+                        Search places
+                      </button>
+                      <button
+                        className="secondary"
+                        onClick={() => askMap('reset')}
+                      >
+                        India view
+                      </button>
+                      {workspace.groups?.length ||
+                      workspace.railwayLayers?.length ? (
+                        <button
+                          className="secondary"
+                          onClick={() => askMap('layers')}
+                        >
+                          Fit all visible layers
+                        </button>
+                      ) : null}
+                      <button
+                        className="secondary"
+                        onClick={locate}
+                        disabled={locating}
+                      >
+                        {locating ? 'Locating…' : 'My location'}
+                      </button>
+                      <button
+                        className="secondary"
+                        aria-pressed={expanded}
+                        onClick={() => setExpanded((v) => !v)}
+                      >
+                        {expanded ? 'Restore workspace' : 'Expand map'}
+                      </button>
+                    </div>
+                  </details>
+                </div>
+              </div>
+              <MapLegend
+                workspace={workspace}
+                services={railwayServices}
+                onChange={replace}
+              />
+            </MapToolbar>
             <div
               className={`map-wrap ${creationToken > 0 && workspace.places.length <= 50 ? (creationToken % 2 ? 'path-build-a' : 'path-build-b') : ''}`}
             >
