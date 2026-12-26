@@ -7,6 +7,7 @@ import type {
   WorkspaceGroup,
   RailwayLayer,
   PlaceStyle,
+  StationStyle,
 } from './types';
 
 /** Dark data colors use a white edge/text; shapes and labels carry identity too. */
@@ -559,6 +560,41 @@ export function parseRailwayLayers(value: unknown): RailwayLayer[] {
       throw new Error('Invalid railway layer reference/style.');
     ids.add(raw.id);
     let routeStyle: RailwayLayer['routeStyle'];
+    let stationStyle: StationStyle | undefined;
+    if (raw.stationStyle !== undefined) {
+      const style = raw.stationStyle;
+      if (
+        !object(style) ||
+        !['auto', 'all', 'terminals'].includes(String(style.visibility)) ||
+        !['auto', 'all', 'none'].includes(String(style.labels))
+      )
+        throw new Error('Invalid station visibility or labels.');
+      const symbol = (value: unknown) => {
+        if (
+          !object(value) ||
+          !['circle', 'square', 'diamond', 'ring'].includes(
+            String(value.shape),
+          ) ||
+          !finite(value.size, 6, 36) ||
+          (value.color !== undefined &&
+            (typeof value.color !== 'string' ||
+              !/^#[0-9a-f]{6}$/i.test(value.color)))
+        )
+          throw new Error('Invalid station symbol style.');
+        return {
+          shape: value.shape as StationStyle['terminal']['shape'],
+          size: value.size,
+          ...(typeof value.color === 'string' ? { color: value.color } : {}),
+        };
+      };
+      stationStyle = {
+        visibility: style.visibility as StationStyle['visibility'],
+        labels: style.labels as StationStyle['labels'],
+        terminal: symbol(style.terminal),
+        intermediate: symbol(style.intermediate),
+        shared: symbol(style.shared),
+      };
+    }
     if (raw.routeStyle !== undefined) {
       const style = raw.routeStyle;
       if (
@@ -611,6 +647,7 @@ export function parseRailwayLayers(value: unknown): RailwayLayer[] {
       visible: raw.visible,
       accuracyLevel: raw.accuracyLevel,
       ...(routeStyle ? { routeStyle } : {}),
+      ...(stationStyle ? { stationStyle } : {}),
       ...(typeof raw.journeyDate === 'string'
         ? { journeyDate: raw.journeyDate }
         : {}),

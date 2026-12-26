@@ -65,6 +65,26 @@ test('route styling changes only the chosen train and preserves reference identi
   await page.getByLabel('Route thickness', { exact: true }).fill('7');
   await page.getByLabel('Route opacity', { exact: true }).fill('0.4');
   await page.getByLabel('Route outline', { exact: true }).check();
+  await page
+    .getByRole('button', { name: 'Station preset All stops', exact: true })
+    .click();
+  await page.getByText('Advanced station style', { exact: true }).click();
+  await page
+    .getByRole('combobox', { name: 'Station labels', exact: true })
+    .selectOption('none');
+  await page.getByLabel('Shared station size', { exact: true }).fill('32');
+  await page
+    .getByRole('combobox', { name: 'Shared station shape', exact: true })
+    .selectOption('diamond');
+  await page
+    .getByLabel('Shared station color', { exact: true })
+    .fill('#ad394b');
+  await expect(
+    page.locator('.railway-symbol[data-shape="diamond"]'),
+  ).toHaveCount(3);
+  await expect(
+    page.locator('.railway-symbol[data-shape="diamond"]').first(),
+  ).toHaveCSS('width', '32px');
   const after = await page.evaluate(() =>
     JSON.parse(localStorage.getItem('geolens.workspace.v1')!),
   );
@@ -79,7 +99,7 @@ test('route styling changes only the chosen train and preserves reference identi
   expect(await map!.evaluate((el) => el.isConnected)).toBe(true);
   mkdirSync('../docs/evidence/v211/journeys', { recursive: true });
   await page.screenshot({
-    path: '../docs/evidence/v211/journeys/route-style-desktop.png',
+    path: '../docs/evidence/v211/journeys/station-style-desktop.png',
   });
   await page.setViewportSize({ width: 390, height: 900 });
   await page.getByRole('button', { name: 'Panel layout', exact: true }).click();
@@ -87,7 +107,7 @@ test('route styling changes only the chosen train and preserves reference identi
     .getByRole('button', { name: 'Expand details sheet', exact: true })
     .click();
   await page.screenshot({
-    path: '../docs/evidence/v211/journeys/route-style-phone.png',
+    path: '../docs/evidence/v211/journeys/station-style-phone.png',
   });
   await page.getByRole('button', { name: 'Save map', exact: true }).click();
   await page.reload();

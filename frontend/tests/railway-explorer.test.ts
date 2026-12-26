@@ -14,6 +14,37 @@ import {
   compareTrains,
 } from '../src/features/railway/layers';
 
+it('preserves independent station role styles and shared memberships without fabricating major-stop metadata', () => {
+  const service = normalizeService(serviceInput());
+  let w = addTrainLayer(
+    initialWorkspace(),
+    { service, fromSequence: 1, toSequence: 4 },
+    'one',
+  );
+  w = addTrainLayer(w, { service, fromSequence: 1, toSequence: 3 }, 'two');
+  const stationStyle = {
+    visibility: 'all',
+    labels: 'none',
+    terminal: { shape: 'square', size: 28, color: '#ad394b' },
+    intermediate: { shape: 'circle', size: 14 },
+    shared: { shape: 'diamond', size: 30, color: '#147d70' },
+  } as const;
+  const styled = updateTrainLayer(w, 'one', { stationStyle });
+  expect(restoreWorkspace(JSON.stringify(styled)).workspace).toEqual(styled);
+  expect(styled.railwayLayers![1]).toEqual(w.railwayLayers![1]);
+  const view = railwayMap(styled.railwayLayers!, [service]);
+  expect(view.stationStyles.get('rail:SYN:A')).toHaveLength(2);
+  expect(view.stationStyles.get('rail:SYN:A')![0]).toMatchObject({
+    style: stationStyle,
+    terminal: true,
+  });
+  expect(() =>
+    updateTrainLayer(w, 'one', {
+      stationStyle: { ...stationStyle, visibility: 'major' as 'all' },
+    }),
+  ).toThrow();
+});
+
 it('persists independent route patterns width opacity and casing without altering reference identity or another train', () => {
   const service = normalizeService(serviceInput());
   let w = addTrainLayer(

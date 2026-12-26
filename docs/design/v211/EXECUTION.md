@@ -38,7 +38,7 @@ The knowledge base remains read-only at E:/AI/DESIGN_INTELLIGENCE_SYSTEM. V1.0.0
 | GL11-M06 | Consumer hierarchy/copy with essential disclosures | PENDING |
 | GL11-M07 | Accessible station autocomplete/resolution/coverage guards | IN_PROGRESS:15three-engine station cases, ambiguity/cancellation/coverage and visible distance pass; final keyboard scroll correction and full regression pending |
 | GL11-M08 | Results/preview/timeline/added actions/saved-train journey | IN_PROGRESS:17affected Chromium and3three-engine action cases pass; compact preview/Style/Focus/selective Remove/New search implemented; complete acceptance pending |
-| GL11-M09 | Independent persisted train route/station styling | IN_PROGRESS: route patterns/width/opacity/casing verified with3three-engine cases; station customization next |
+| GL11-M09 | Independent persisted train route/station styling | IN_PROGRESS: route patterns/width/opacity/casing plus station role/visibility/label styles persist;6three-engine cases pass; full dense/performance/release acceptance pending |
 | GL11-M10 | Track source investigation and qualified integration or precise blocker | PENDING: preserve working L1/L2; no actual-alignment claim |
 | GL11-M11 | Stable place/group identity and persisted marker styles | IN_PROGRESS: central defaults, individual shape/size/labels, reversible group precedence and6three-engine styling/limit cases pass; full multi-layer/performance pending |
 | GL11-M12 | Licensed progressive administrative levels or precise source limits | PENDING |
@@ -55,4 +55,4 @@ Current counts:2complete,6in progress,11pending,1owner/hardware-blocked. Recover
 
 ## Exact next task
 
-Finish and publish the current station/journey documentation and keyboard-scroll correction. Preserve the15three-engine station,3three-engine action and17affected Chromium results as overlapping scoped evidence. Then implement independent railway route and station presets/styles. Continue map controls/legend/theme/notices, source/basemap investigation, export/sharing and full responsive/release matrices; do not restart completed concepts or UI slices. Source is a development checkpoint, not a verified release.
+Publish station customization checkpoint, preserve remote development history, and continue consolidated map controls/interactive legend and theme/notices. Advanced route/station styles are implemented with focused three-engine evidence; broad dense/performance/full application gates remain open. Collect hosted51946786152and resolve actual regressions without weakening tests. Then source/basemap investigation, export/sharing and full responsive/release verification.

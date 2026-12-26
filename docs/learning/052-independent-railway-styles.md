@@ -23,7 +23,15 @@ The geographical renderer receives line opacity separately from polygon fill opa
 - `tests/e2e/v211-journeys.spec.ts`: actual two-train style controls, SVGdash/width, stable map and save/reload.
 - `docs/evidence/v211/route-style-cross-browser.json`:3focused passes; actual phone/desktop captures under `journeys/`.
 
-Station presets/customization are the next separate slice. Whole-application release, source provenance, actual track geometry and owner/device acceptance remain open.
+## Station customization continuation
+
+Optional `stationStyle` carries automatic/all/terminal visibility, automatic/all/hidden labels and separate terminal/intermediate/shared symbols. Each symbol validates shape,6–36pxsize and an optional explicit color. Absent colors follow the route. No major-stop mode exists because the source supplies no accepted classification.
+
+A shared geographical station keeps one44pxtarget and one canonical identity. Visible memberships combine colors; the largest symbol size wins and explicit shape ties resolve by layer ID. Visibility is the union of visible memberships, so hiding one train's intermediate stops never hides a stop required by another visible train. Labels follow the same union; global label visibility remains the outer gate. Ordered timetable occurrences are unaffected. Diamond glyphs counter-rotate to remain readable.
+
+`StationStyleEditor.tsx`, `layers.ts` stationStyles projection and `map/railwayMarkers.ts` implement this behavior. `station-style-cross-browser.json` records6focused cases across three engines, including the two-train styling and selective removal workflows. Current101unit/7native pass. Actual station phone capture was inspected; broader dense/physical/performance acceptance remains pending.
+
+Whole-application release, source provenance, actual track geometry and owner/device acceptance remain open.
 
 ## Placement questions
 

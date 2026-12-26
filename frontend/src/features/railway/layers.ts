@@ -1,4 +1,10 @@
-import type { Workspace, RailwayLayer, Place, Point } from '../../domain/types';
+import type {
+  Workspace,
+  RailwayLayer,
+  Place,
+  Point,
+  StationStyle,
+} from '../../domain/types';
 import {
   parseRailwayLayers,
   DATA_COLORS,
@@ -63,7 +69,10 @@ export function updateTrainLayer(
   w: Workspace,
   id: string,
   changes: Partial<
-    Pick<RailwayLayer, 'color' | 'visible' | 'accuracyLevel' | 'routeStyle'>
+    Pick<
+      RailwayLayer,
+      'color' | 'visible' | 'accuracyLevel' | 'routeStyle' | 'stationStyle'
+    >
   >,
 ): Workspace {
   return {
@@ -134,6 +143,15 @@ export function railwayMap(
   services: readonly RailwayService[],
 ) {
   const routes: GeographicalLayer[] = [],
+    stationStyles = new Map<
+      string,
+      {
+        layerId: string;
+        color: string;
+        terminal: boolean;
+        style?: StationStyle;
+      }[]
+    >(),
     stations = new Map<string, Place>(),
     membership = new Map<string, { names: string[]; colors: string[] }>(),
     sourceIds = new Set<string>(),
@@ -199,6 +217,16 @@ export function railwayMap(
       segment.push(p);
       stations.set(p.id, p);
       if (!seen.has(p.id)) {
+        const styles = stationStyles.get(p.id) ?? [];
+        styles.push({
+          layerId: layer.id,
+          color: layer.color,
+          terminal:
+            stop.stationId === stops[0].stationId ||
+            stop.stationId === stops.at(-1)!.stationId,
+          ...(layer.stationStyle ? { style: layer.stationStyle } : {}),
+        });
+        stationStyles.set(p.id, styles);
         const info = membership.get(p.id) ?? { names: [], colors: [] };
         const sequences = occurrences.get(stop.stationId)!;
         info.names.push(
@@ -213,6 +241,7 @@ export function railwayMap(
   }
   return {
     layers: routes,
+    stationStyles,
     sourceIds,
     destinationIds,
     previewIds,

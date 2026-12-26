@@ -80,6 +80,18 @@ export type RouteStyle = {
   opacity: number;
   casing: boolean;
 };
+export type StationSymbol = {
+  shape: 'circle' | 'square' | 'diamond' | 'ring';
+  size: number;
+  color?: string;
+};
+export type StationStyle = {
+  visibility: 'auto' | 'all' | 'terminals';
+  labels: 'auto' | 'all' | 'none';
+  terminal: StationSymbol;
+  intermediate: StationSymbol;
+  shared: StationSymbol;
+};
 export type RailwayLayer = {
   id: string;
   providerId: string;
@@ -93,4 +105,5 @@ export type RailwayLayer = {
   journeyDate?: string;
   retrievedAt?: string;
   routeStyle?: RouteStyle;
+  stationStyle?: StationStyle;
 };

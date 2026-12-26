@@ -206,6 +206,7 @@ export function MapView(props: Props) {
       colors: railView.colors,
       identities: railView.identities,
       sharedColors: railView.sharedColors,
+      stationStyles: railView.stationStyles,
     });
   }, [
     ready,

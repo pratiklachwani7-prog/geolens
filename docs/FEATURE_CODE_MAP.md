@@ -1,3 +1,5 @@
+Station styles: domain/workspace.ts validates role symbols; railway/StationStyleEditor.tsx exposes presets/advanced settings; layers.ts retains per-layer memberships in stationStyles; map/railwayMarkers.ts combines visible memberships with stable canonical44pxtargets. Evidence:v211/station-style-cross-browser.json.
+
 Route styles: domain/types.ts and workspace.ts validate optional routeStyle; railway/RouteStyleEditor.tsx exposes patterns/presets/advanced fields; layers.ts projects presentation; map/groupLayers.ts retains unrelated keyed geometry and separate line opacity/casing. Three-engine two-train browser evidence: v211/route-style-cross-browser.json.
 
 Station/journey slice: railway/StationAutocomplete.tsx and stationResolution.ts implement From/To keyboard/pointer suggestions, exact identity, geographical clarification and bounded nearby resolution; lokoProvider.ts and providers/photon.ts serialize/cancel/throttle; RealRailwaySearch.tsx and RailwayPanel.tsx coordinate preview/New search/Style/Focus/selective Remove. MapView.tsx keeps visible source credits in one attribution flow. Tests: v211-stations.spec.ts and v211-journeys.spec.ts.

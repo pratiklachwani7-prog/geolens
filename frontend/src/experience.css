@@ -1,4 +1,47 @@
 /* V2.9: direct task canvas. Data colors remain user-owned. */
+.station-style-editor h4 {
+  font-size: 14px;
+  margin: 20px 0 12px;
+}
+.station-style-editor fieldset {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.station-style-editor legend {
+  font-size: 12px;
+  padding: 0 4px;
+}
+.station-style-editor label {
+  font-size: 12px;
+}
+.station-style-editor .route-presets > button[aria-pressed='true'] {
+  outline: 2px solid var(--teal);
+}
+.railway-symbol[data-shape='circle'] {
+  border-radius: 50%;
+  background-color: var(--station-color);
+}
+.railway-symbol[data-shape='square'] {
+  border-radius: 4px;
+  background-color: var(--station-color);
+}
+.railway-symbol[data-shape='diamond'] {
+  border-radius: 4px;
+  transform: rotate(45deg);
+  background-color: var(--station-color);
+}
+.railway-symbol[data-shape='diamond'] > span {
+  transform: rotate(-45deg);
+}
+.railway-symbol[data-shape='ring'] {
+  border-radius: 50%;
+  border: 3px solid var(--station-color);
+  background-color: var(--paper);
+  color: var(--ink);
+}
 .route-patterns {
   display: grid;
   grid-template-columns: 1fr 1fr;
