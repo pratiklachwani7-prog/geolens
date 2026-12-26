@@ -558,6 +558,28 @@ export function parseRailwayLayers(value: unknown): RailwayLayer[] {
     )
       throw new Error('Invalid railway layer reference/style.');
     ids.add(raw.id);
+    let routeStyle: RailwayLayer['routeStyle'];
+    if (raw.routeStyle !== undefined) {
+      const style = raw.routeStyle;
+      if (
+        !object(style) ||
+        !['solid', 'dashed', 'dotted', 'dash-dot'].includes(
+          String(style.pattern),
+        ) ||
+        !finite(style.width, 1, 10) ||
+        !finite(style.opacity, 0.15, 1) ||
+        typeof style.casing !== 'boolean'
+      )
+        throw new Error('Invalid railway route style.');
+      routeStyle = {
+        pattern: style.pattern as NonNullable<
+          RailwayLayer['routeStyle']
+        >['pattern'],
+        width: style.width,
+        opacity: style.opacity,
+        casing: style.casing,
+      };
+    }
     if (
       raw.retrievedAt !== undefined &&
       (typeof raw.retrievedAt !== 'string' ||
@@ -588,6 +610,7 @@ export function parseRailwayLayers(value: unknown): RailwayLayer[] {
       color: raw.color,
       visible: raw.visible,
       accuracyLevel: raw.accuracyLevel,
+      ...(routeStyle ? { routeStyle } : {}),
       ...(typeof raw.journeyDate === 'string'
         ? { journeyDate: raw.journeyDate }
         : {}),

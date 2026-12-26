@@ -1,4 +1,39 @@
 /* V2.9: direct task canvas. Data colors remain user-owned. */
+.route-patterns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 16px 0 8px;
+}
+.route-patterns > button {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  min-height: 60px;
+  padding: 8px;
+  font-size: 12px;
+  gap: 4px;
+}
+.route-patterns > button[aria-pressed='true'] {
+  border-color: var(--teal);
+  outline: 1px solid var(--teal);
+}
+.route-patterns svg {
+  width: 80px;
+  height: 16px;
+}
+.route-presets {
+  display: flex;
+  gap: 8px;
+}
+.route-presets > button {
+  flex: 1;
+  min-height: 44px;
+  font-size: 12px;
+}
 .journey-preview > .schedule-meta {
   display: flex;
   gap: 8px;

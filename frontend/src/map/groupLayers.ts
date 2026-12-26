@@ -45,6 +45,8 @@ export function createGroupLayers(map: L.Map, pane = 'overlayPane') {
           layer.fill,
           layer.dashed,
           layer.dashPattern,
+          layer.lineOpacity,
+          layer.casing,
           offset,
           layer.id === '__ungrouped__' ? creationToken : 0,
         ]);
@@ -86,23 +88,33 @@ export function createGroupLayers(map: L.Map, pane = 'overlayPane') {
           !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const renderer =
           layer.id !== '__ungrouped__' || animate ? L.svg({ pane }) : undefined;
-        for (const [a, b] of shape.edges)
-          L.polyline(
-            geodesicLine({ ...a, lon: frame.unwrap(a.lon) + offset }, b),
-            {
+        for (const [a, b] of shape.edges) {
+          const points = geodesicLine(
+            { ...a, lon: frame.unwrap(a.lon) + offset },
+            b,
+          );
+          if (layer.casing)
+            L.polyline(points, {
               renderer,
-              color: layer.color,
-              weight:
-                layer.id === '__ungrouped__' && layer.mode === 'hull'
-                  ? 2
-                  : layer.width,
-              opacity: 0.85,
-              dashArray:
-                layer.dashPattern ?? (layer.dashed ? '8 6' : undefined),
+              color: '#ffffff',
+              weight: layer.width + 4,
+              opacity: layer.lineOpacity ?? 0.85,
               interactive: false,
-              className: animate ? 'connection-draw' : '',
-            },
-          ).addTo(group);
+              className: 'route-casing',
+            }).addTo(group);
+          L.polyline(points, {
+            renderer,
+            color: layer.color,
+            weight:
+              layer.id === '__ungrouped__' && layer.mode === 'hull'
+                ? 2
+                : layer.width,
+            opacity: layer.lineOpacity ?? 0.85,
+            dashArray: layer.dashPattern ?? (layer.dashed ? '8 6' : undefined),
+            interactive: false,
+            className: animate ? 'connection-draw' : '',
+          }).addTo(group);
+        }
         if (layer.fill && shape.canFill)
           L.polygon(
             shape.polygon.map((p) => [p.lat, frame.unwrap(p.lon) + offset]),

@@ -62,7 +62,9 @@ export function addTrainLayer(
 export function updateTrainLayer(
   w: Workspace,
   id: string,
-  changes: Partial<Pick<RailwayLayer, 'color' | 'visible' | 'accuracyLevel'>>,
+  changes: Partial<
+    Pick<RailwayLayer, 'color' | 'visible' | 'accuracyLevel' | 'routeStyle'>
+  >,
 ): Workspace {
   return {
     ...w,
@@ -169,11 +171,20 @@ export function railwayMap(
           points: segment,
           color: layer.color,
           mode: 'path',
-          width: 3,
+          width: layer.routeStyle?.width ?? 3,
+          lineOpacity: layer.routeStyle?.opacity ?? 0.85,
+          casing: layer.routeStyle?.casing ?? false,
           opacity: 0,
           fill: false,
-          dashed: true,
-          dashPattern: routePattern(layer.serviceId),
+          dashed: layer.routeStyle?.pattern !== 'solid',
+          dashPattern: layer.routeStyle
+            ? {
+                solid: '',
+                dashed: '10 6',
+                dotted: '1 6',
+                'dash-dot': '12 5 2 5',
+              }[layer.routeStyle.pattern]
+            : routePattern(layer.serviceId),
         });
       segment = [];
     };

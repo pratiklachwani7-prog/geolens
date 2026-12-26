@@ -5,6 +5,100 @@ import { mkdirSync } from 'node:fs';
 
 test.use({ serviceWorkers: 'block' });
 
+test('route styling changes only the chosen train and preserves reference identity across save and reload', async ({
+  page,
+  context,
+}) => {
+  await page.clock.install();
+  await context.route('**/*', (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname === '127.0.0.1') return route.continue();
+    if (url.pathname.endsWith('/search/train'))
+      return route.fulfill({
+        json: [{ [url.searchParams.get('q')!]: 'Contract route' }],
+      });
+    if (url.pathname.endsWith('/train/schedule'))
+      return route.fulfill({
+        json: lokoSchedule(route.request().postDataJSON().train),
+      });
+    return route.abort('blockedbyclient');
+  });
+  const w = initialWorkspace();
+  w.settings.theme = 'grid';
+  await page.addInitScript((value) => {
+    if (!localStorage.getItem('geolens.workspace.v1'))
+      localStorage.setItem('geolens.workspace.v1', JSON.stringify(value));
+  }, w);
+  await page.goto('/#trains');
+  for (const number of ['00007', '00008']) {
+    await page
+      .getByRole('textbox', { name: 'Train name or number', exact: true })
+      .fill(number);
+    await page
+      .getByRole('button', { name: 'Find trains', exact: true })
+      .click();
+    await page.clock.runFor(800);
+    await page
+      .getByRole('button', {
+        name: `Load schedule Contract route ${number}`,
+        exact: true,
+      })
+      .click();
+    await page.clock.runFor(800);
+    await page
+      .getByRole('button', { name: new RegExp(`^Add journey ${number}`) })
+      .click();
+    if (number === '00007')
+      await page
+        .getByRole('button', { name: 'New search', exact: true })
+        .click();
+  }
+  const before = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('geolens.workspace.v1')!),
+  );
+  const map = await page.locator('.map-canvas').elementHandle();
+  await page.getByRole('button', { name: 'Style route', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Route pattern Dash-dot', exact: true })
+    .click();
+  await page.getByText('Advanced route style', { exact: true }).click();
+  await page.getByLabel('Route thickness', { exact: true }).fill('7');
+  await page.getByLabel('Route opacity', { exact: true }).fill('0.4');
+  await page.getByLabel('Route outline', { exact: true }).check();
+  const after = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('geolens.workspace.v1')!),
+  );
+  expect(after.railwayLayers[0]).toEqual(before.railwayLayers[0]);
+  expect(after.railwayLayers[1]).toMatchObject({
+    ...before.railwayLayers[1],
+    routeStyle: { pattern: 'dash-dot', width: 7, opacity: 0.4, casing: true },
+  });
+  await expect(
+    page.locator('path[stroke-dasharray="12 5 2 5"][stroke-width="7"]'),
+  ).toHaveCount(3);
+  expect(await map!.evaluate((el) => el.isConnected)).toBe(true);
+  mkdirSync('../docs/evidence/v211/journeys', { recursive: true });
+  await page.screenshot({
+    path: '../docs/evidence/v211/journeys/route-style-desktop.png',
+  });
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.getByRole('button', { name: 'Panel layout', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Expand details sheet', exact: true })
+    .click();
+  await page.screenshot({
+    path: '../docs/evidence/v211/journeys/route-style-phone.png',
+  });
+  await page.getByRole('button', { name: 'Save map', exact: true }).click();
+  await page.reload();
+  expect(
+    await page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem('geolens.workspace.v1')!).railwayLayers,
+    ),
+  ).toEqual(after.railwayLayers);
+});
+
 test('added route actions open its inspector, focus and remove only that route while keeping another saved reference', async ({
   page,
   context,

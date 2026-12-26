@@ -6,6 +6,7 @@ import { stationChoices } from './provider';
 import type { RailwayMatch } from './provider';
 import { RealRailwaySearch } from './RealRailwaySearch';
 import { RailwaySchedule } from './RailwaySchedule';
+import { RouteStyleEditor } from './RouteStyleEditor';
 import {
   addTrainLayer,
   updateTrainLayer,
@@ -293,7 +294,9 @@ function TrainDetails({
   layer: RailwayLayer;
   services: RailwayService[];
   onChange: (
-    changes: Partial<Pick<RailwayLayer, 'color' | 'accuracyLevel'>>,
+    changes: Partial<
+      Pick<RailwayLayer, 'color' | 'accuracyLevel' | 'routeStyle'>
+    >,
   ) => void;
   onRemove: () => void;
   onFit: Props['onFit'];
@@ -325,6 +328,10 @@ function TrainDetails({
           </select>
         </label>
       </div>
+      <RouteStyleEditor
+        layer={layer}
+        onChange={(routeStyle) => onChange({ routeStyle })}
+      />
       <div className="property-actions">
         <button
           className="secondary"

@@ -74,6 +74,12 @@ export type Workspace = {
   exploration?: ExplorationSettings;
 };
 /** References only: no protected timetable, credential or arbitrary geometry payload. */
+export type RouteStyle = {
+  pattern: 'solid' | 'dashed' | 'dotted' | 'dash-dot';
+  width: number;
+  opacity: number;
+  casing: boolean;
+};
 export type RailwayLayer = {
   id: string;
   providerId: string;
@@ -86,4 +92,5 @@ export type RailwayLayer = {
   accuracyLevel: 1 | 2;
   journeyDate?: string;
   retrievedAt?: string;
+  routeStyle?: RouteStyle;
 };

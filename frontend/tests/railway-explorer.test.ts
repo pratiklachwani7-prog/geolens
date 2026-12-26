@@ -9,9 +9,38 @@ import {
 import { initialWorkspace, restoreWorkspace } from '../src/domain/workspace';
 import {
   addTrainLayer,
+  updateTrainLayer,
   railwayMap,
   compareTrains,
 } from '../src/features/railway/layers';
+
+it('persists independent route patterns width opacity and casing without altering reference identity or another train', () => {
+  const service = normalizeService(serviceInput());
+  let w = addTrainLayer(
+    initialWorkspace(),
+    { service, fromSequence: 1, toSequence: 4 },
+    'one',
+  );
+  w = addTrainLayer(w, { service, fromSequence: 1, toSequence: 3 }, 'two');
+  const before = w.railwayLayers![1];
+  const styled = updateTrainLayer(w, 'one', {
+    routeStyle: { pattern: 'dash-dot', width: 7, opacity: 0.4, casing: true },
+  });
+  expect(styled.railwayLayers![1]).toEqual(before);
+  expect(restoreWorkspace(JSON.stringify(styled)).workspace).toEqual(styled);
+  const line = railwayMap(styled.railwayLayers!, [service]).layers[0];
+  expect(line).toMatchObject({
+    width: 7,
+    lineOpacity: 0.4,
+    dashPattern: '12 5 2 5',
+    casing: true,
+  });
+  expect(() =>
+    updateTrainLayer(w, 'one', {
+      routeStyle: { pattern: 'solid', width: 500, opacity: 1, casing: false },
+    }),
+  ).toThrow();
+});
 
 it('allocates new train colors around existing place and group choices without changing those choices', () => {
   const w = initialWorkspace();
