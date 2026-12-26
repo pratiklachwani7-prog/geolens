@@ -1,0 +1,499 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/multilayer-railway.spec.ts",
+      "tests/e2e/railway-migration.spec.ts",
+      "--workers=1",
+      "--reporter=list,json",
+      "--timeout=15000"
+    ],
+    "configFile": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/FIRST/OneDrive/Desktop/Pratik/Vit/Codes/Web Development/Projects/Project 9 GeoLens/frontend/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/FIRST/OneDrive/Desktop/Pratik/Vit/Codes/Web Development/Projects/Project 9 GeoLens/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/FIRST/OneDrive/Desktop/Pratik/Vit/Codes/Web Development/Projects/Project 9 GeoLens/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 15000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 15000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --port 4173 --strictPort",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "multilayer-railway.spec.ts",
+      "file": "multilayer-railway.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "mixed1000point20group3train workload preserves unrelated layers during a train update",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4234,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:02:20.415Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4b071353fc197cd47e94-498b84380196e3c19b39",
+          "file": "multilayer-railway.spec.ts",
+          "line": 93,
+          "column": 1
+        },
+        {
+          "title": "number/name search adds independent trains alongside groups, with shared stations and reference-only restoration",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3981,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:02:24.758Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4b071353fc197cd47e94-f947fbfb8d232eee1f72",
+          "file": "multilayer-railway.spec.ts",
+          "line": 179,
+          "column": 1
+        },
+        {
+          "title": "unavailable catalog references preserve geographical data without substituting a timetable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 808,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:02:28.744Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4b071353fc197cd47e94-262b1e813e8feaea7c4b",
+          "file": "multilayer-railway.spec.ts",
+          "line": 336,
+          "column": 1
+        },
+        {
+          "title": "untrusted station labels render as text in controls and map tooltips",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 652,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:02:29.556Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4b071353fc197cd47e94-a32a9dbf3c4859c25aee",
+          "file": "multilayer-railway.spec.ts",
+          "line": 362,
+          "column": 1
+        },
+        {
+          "title": "canonical station search respects loop occurrences, reverse order, empty matches and overnight details",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2974,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:02:30.212Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4b071353fc197cd47e94-face1e4d96134fc877d9",
+          "file": "multilayer-railway.spec.ts",
+          "line": 383,
+          "column": 1
+        },
+        {
+          "title": "provider failures allow deliberate retry and place search remains available without fictional fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 620,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:02:33.191Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4b071353fc197cd47e94-873ceb0072c2fe6d1929",
+          "file": "multilayer-railway.spec.ts",
+          "line": 440,
+          "column": 1
+        },
+        {
+          "title": "a delayed provider response cannot reopen a replaced search context",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 682,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:02:33.815Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4b071353fc197cd47e94-507abe6615bf1b045169",
+          "file": "multilayer-railway.spec.ts",
+          "line": 474,
+          "column": 1
+        },
+        {
+          "title": "combined railway controls remain usable at320px with dark theme",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1907,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:02:34.502Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4b071353fc197cd47e94-0e871bcfbc8da7f168d6",
+          "file": "multilayer-railway.spec.ts",
+          "line": 514,
+          "column": 3
+        },
+        {
+          "title": "combined railway controls remain usable at768px with dark theme",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1733,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:02:36.413Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4b071353fc197cd47e94-c23b269ddf50392f530e",
+          "file": "multilayer-railway.spec.ts",
+          "line": 514,
+          "column": 3
+        },
+        {
+          "title": "combined railway controls remain usable at1440px with dark theme",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2595,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:02:38.151Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4b071353fc197cd47e94-9212a269b6bcbc83eb41",
+          "file": "multilayer-railway.spec.ts",
+          "line": 514,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "railway-migration.spec.ts",
+      "file": "railway-migration.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "adding the first railway layer preserves a railway-free raw workspace before migration",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 924,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T15:02:40.773Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bee998b63bdcccbc7080-216833ed9500e940600f",
+          "file": "railway-migration.spec.ts",
+          "line": 9,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-26T15:02:18.693Z",
+    "duration": 23248.54,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

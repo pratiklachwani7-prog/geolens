@@ -1495,6 +1495,7 @@
 }
 .leaflet-control-attribution a {
   color: var(--teal);
+  text-decoration: underline;
 }
 .railway-map-notice {
   max-width: calc(100% - 90px);

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { initialWorkspace } from '../../src/domain/workspace';
+import { openTask } from '../task-navigation';
 
 // Actual worker lifecycle is isolated from provider-fixture files, which block SWs.
 for (const prefix of ['/', '/GeoLens/']) {
@@ -26,7 +27,7 @@ for (const prefix of ['/', '/GeoLens/']) {
     }, w);
     await page.goto(prefix + '#map');
     await expect(page.locator('.map-canvas')).toHaveCount(1);
-    await page.getByRole('link', { name: 'Saved', exact: true }).click();
+    await openTask(page, 'Saved');
     await page
       .getByLabel('Workspace name', { exact: true })
       .fill('Offline redesign fixture');

@@ -1,0 +1,11 @@
+{
+  "browser": "160.0.8195.19",
+  "platform": "win32",
+  "locations": 1000,
+  "groups": 20,
+  "trains": 3,
+  "sharedTrainStationMarkers": 3,
+  "restoreMs": 2719.2798,
+  "colorMs": 306.8239000000003,
+  "note": "Local invented wire fixtures, including deliberate exact-reference restoration; not live-provider or physical-device evidence."
+}

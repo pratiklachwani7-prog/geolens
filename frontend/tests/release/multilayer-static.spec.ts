@@ -2,12 +2,14 @@ import { openTask } from '../task-navigation';
 import { test, expect } from '@playwright/test';
 import { initialWorkspace } from '../../src/domain/workspace';
 import { lokoSchedule } from '../fixtures/loko';
+import { addTrain, newTrainSearch } from '../fixtures/railway-wire';
 test.use({ serviceWorkers: 'block' });
 import {
   SYNTHETIC_CATALOG_VERSION,
   SYNTHETIC_PROVIDER_ID,
 } from '../../src/features/railway/catalog';
-test.beforeEach(async ({ context }) => {
+test.beforeEach(async ({ context, page }) => {
+  await page.clock.install();
   await context.route('**/*', (r) => {
     const url = new URL(r.request().url());
     if (url.hostname === '127.0.0.1') return r.continue();
@@ -28,7 +30,7 @@ test.beforeEach(async ({ context }) => {
   });
 });
 for (const prefix of ['/', '/GeoLens/'])
-  test(`static ${prefix} restores groups and synthetic railway references using local assets`, async ({
+  test(`static ${prefix} preserves legacy references and deliberately restores exact real-adapter references`, async ({
     page,
   }) => {
     test.info().annotations.push({
@@ -93,47 +95,44 @@ for (const prefix of ['/', '/GeoLens/'])
         localStorage.setItem('geolens.workspace.v1', JSON.stringify(w));
     }, w);
     await page.goto(prefix + '#map');
-    await expect(page.locator('.railway-marker')).toHaveCount(3);
+    await expect(page.locator('.railway-marker')).toHaveCount(0);
     await expect(
       page.locator('.geolens-marker:not(.railway-marker)'),
     ).toHaveCount(3);
-    await expect(page.locator('path[stroke="#147d70"]')).toHaveCount(2);
+    await expect(page.locator('path[stroke="#147d70"]')).toHaveCount(0);
     await expect(page.locator('path[stroke="#2255aa"]')).toHaveCount(3);
-    await openTask(page, 'Search');
+    await openTask(page, 'Trains');
+    await addTrain(page, '00007');
+    await expect(page.locator('.railway-marker')).toHaveCount(3);
     await page
-      .getByRole('combobox', { name: 'Search for', exact: true })
-      .selectOption('trains');
+      .getByRole('button', { name: 'Style route', exact: true })
+      .click();
     await page
       .getByLabel('Selected train color', { exact: true })
       .fill('#b84b33');
     await page.reload();
-    await expect(page.locator('path[stroke="#b84b33"]')).toHaveCount(2);
+    await expect(page.locator('.railway-marker')).toHaveCount(0);
+    await openTask(page, 'Trains');
+    await page
+      .getByRole('button', { name: 'Load saved train 00007', exact: true })
+      .click();
+    await page.clock.runFor(800);
+    await newTrainSearch(page);
+    await expect(
+      page.locator('.leaflet-railway-connections-pane path[stroke="#b84b33"]'),
+    ).toHaveCount(3);
+    await expect(page.locator('.geolens-marker')).toHaveCount(3);
+    expect(
+      await page.evaluate(() =>
+        JSON.parse(
+          localStorage.getItem('geolens.workspace.v1')!,
+        ).railwayLayers.slice(0, 2),
+      ),
+    ).toEqual(w.railwayLayers);
     await expect(page.locator('.map-canvas')).toHaveCount(1);
     const status = await page.request.get(
       prefix + 'data/railway-synthetic.json',
     );
-    expect(status.status()).toBe(200);
-    expect(status.headers()['cache-control']).toBe('no-cache');
-    await page
-      .getByRole('combobox', { name: 'Search for', exact: true })
-      .selectOption('trains');
-    await page
-      .getByLabel('Train name or number', { exact: true })
-      .fill('00007');
-    await page
-      .getByRole('button', { name: 'Find trains', exact: true })
-      .click();
-    await page
-      .getByRole('button', {
-        name: 'Load schedule Contract fixture seven 00007',
-        exact: true,
-      })
-      .click();
-    await page
-      .getByRole('button', {
-        name: 'Add journey 00007 stops 1–4',
-        exact: true,
-      })
-      .click();
-    await expect(page.locator('.railway-marker')).toHaveCount(6);
+    expect(status.status()).toBe(404);
+    expect(await status.text()).not.toContain('synthetic:loop');
   });

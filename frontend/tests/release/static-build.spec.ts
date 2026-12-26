@@ -1,4 +1,4 @@
-import { openTask } from '../task-navigation';
+import { openTask, openMapActions, sizeTaskSheet } from '../task-navigation';
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ context }) => {
@@ -59,6 +59,7 @@ for (const prefix of ['/', '/GeoLens/']) {
       .getByRole('combobox', { name: 'Basemap', exact: true })
       .selectOption('grid');
     await openTask(page, 'Layers');
+    await page.getByRole('button', { name: 'Boundaries', exact: true }).click();
     await page.getByText(/Indian states & union territories/).click();
     await page.getByLabel('Gujarat', { exact: true }).check();
     await page
@@ -83,12 +84,16 @@ for (const prefix of ['/', '/GeoLens/']) {
         .getByRole('button', { name: 'Add point', exact: true })
         .click();
     }
+    await openTask(page, 'Workspace');
     await expect(page.getByTestId('location-card')).toHaveCount(8);
-    await nav.getByRole('link', { name: 'Workspace', exact: true }).click();
+    await openMapActions(page);
     await page.getByLabel('Ungrouped visualization mode').selectOption('shape');
     await expect(page.getByLabel('Ungrouped visualization mode')).toHaveValue(
       'shape',
     );
+    await page.keyboard.press('Escape');
+    await openTask(page, 'Measure');
+    await page.getByRole('button', { name: 'Map tools', exact: true }).click();
     await page.getByText('Spatial tools', { exact: true }).click();
     await page
       .getByRole('combobox', { name: 'Radius center', exact: true })
@@ -98,7 +103,7 @@ for (const prefix of ['/', '/GeoLens/']) {
       .click();
     await page.getByLabel('Show radius circle', { exact: true }).check();
     await expect(page.getByText('1 km radius', { exact: true })).toBeVisible();
-    await nav.getByRole('link', { name: 'Saved', exact: true }).click();
+    await openTask(page, 'Saved');
     await page
       .getByLabel('Workspace name', { exact: true })
       .fill('Release study');
@@ -110,18 +115,24 @@ for (const prefix of ['/', '/GeoLens/']) {
       .click();
     const download = page.waitForEvent('download');
     await page
+      .getByRole('group', { name: 'Library section', exact: true })
+      .getByRole('button', { name: 'Files', exact: true })
+      .click();
+    await page
       .getByRole('button', { name: 'Export workspace JSON', exact: true })
       .click();
     expect((await download).suggestedFilename()).toBe('geolens-workspace.json');
     await page.reload();
+    await page
+      .getByRole('group', { name: 'Library section', exact: true })
+      .getByRole('button', { name: 'Maps', exact: true })
+      .click();
     await expect(
       page.getByLabel('Workspace name', { exact: true }),
     ).toHaveValue('Release study');
     await page.setViewportSize({ width: 320, height: 720 });
-    await nav.getByRole('link', { name: 'Workspace', exact: true }).click();
-    await page
-      .getByRole('button', { name: 'Expand details sheet', exact: true })
-      .click();
+    await openTask(page, 'Workspace');
+    await sizeTaskSheet(page, 'Expand details sheet');
     await expect(page.locator('.sidebar')).toHaveAttribute(
       'data-sheet',
       'expanded',

@@ -57,4 +57,6 @@ Current counts:2complete,7in progress,10pending,1owner/hardware-blocked. Recover
 
 ## Exact next task
 
+CI continuation2026-12-26: railway fixture adaptation11cases and root/nested static6cases pass; attribution accessibility defect corrected. See [failure/coverage record](../../evidence/v211/CI_RECOVERY.md). Publish this verified slice and run the complete application browser suite; automatically diagnose exact hosted failures. Existing milestone counts remain unchanged because full acceptance is pending. Main stays stable.
+
 Publish station customization checkpoint, preserve remote development history, and continue consolidated map controls/interactive legend and theme/notices. Advanced route/station styles are implemented with focused three-engine evidence; broad dense/performance/full application gates remain open. Collect hosted51946786152and resolve actual regressions without weakening tests. Then source/basemap investigation, export/sharing and full responsive/release verification.

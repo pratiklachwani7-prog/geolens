@@ -1,5 +1,5 @@
 import type { Page, BrowserContext } from '@playwright/test';
-import original from './railway-synthetic.json';
+import original from './railway-synthetic.json' with { type: 'json' };
 
 /** Existing owned loop/null/shared fixtures in the documented Loko wire shape.
  * Unique train numbers replace the old deliberately duplicated synthetic number.
