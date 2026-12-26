@@ -40,7 +40,7 @@ test('route styling changes only the chosen train and preserves reference identi
     await page.clock.runFor(800);
     await page
       .getByRole('button', {
-        name: `Load schedule Contract route ${number}`,
+        name: `Preview journey Contract route ${number}`,
         exact: true,
       })
       .click();
@@ -163,7 +163,7 @@ test('added route actions open its inspector, focus and remove only that route w
   await page.clock.runFor(800);
   await page
     .getByRole('button', {
-      name: 'Load schedule Contract fixture seven 00007',
+      name: 'Preview journey Contract fixture seven 00007',
       exact: true,
     })
     .click();

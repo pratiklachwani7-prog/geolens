@@ -3,7 +3,7 @@
   "browser": "160.0.8195.19",
   "points": 1000,
   "labels": true,
-  "markersMs": 605.4311000000016,
-  "hullUpdateMs": 248.30229999999938,
+  "markersMs": 551.8411000000051,
+  "hullUpdateMs": 246.35570000000007,
   "note": "One local fixture run; timings include UI/DOM/test overhead, not a browser-independent guarantee. External tiles/search blocked."
 }

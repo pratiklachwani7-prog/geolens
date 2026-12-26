@@ -1,4 +1,4 @@
-import { openMapActions } from '../task-navigation';
+import { openMapActions, sizeTaskSheet } from '../task-navigation';
 import { openTask } from '../task-navigation';
 import { test, expect } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
@@ -15,13 +15,8 @@ test('map search reopens a minimized sheet in search mode after using coordinate
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto('/#new');
   await page.getByRole('button', { name: 'Coordinates', exact: true }).click();
-  await page
-    .getByRole('navigation', { name: 'Main navigation' })
-    .getByRole('link', { name: 'Workspace', exact: true })
-    .click();
-  await page
-    .getByRole('button', { name: 'Minimize details sheet', exact: true })
-    .click();
+  await openTask(page, 'Workspace');
+  await sizeTaskSheet(page, 'Minimize details sheet');
   await openMapActions(page);
   await page
     .getByRole('button', { name: 'Search places', exact: true })
@@ -145,7 +140,8 @@ test('group assignment is reachable before a long location list', async ({
   await page
     .getByRole('button', { name: 'Try five Indian cities', exact: true })
     .click();
-  const assignment = page.getByText('Group selected locations (0)', {
+  const assignment = page.getByRole('region', {
+    name: 'Group places',
     exact: true,
   });
   const list = page.locator('.place-list');
@@ -158,10 +154,10 @@ test('group assignment is reachable before a long location list', async ({
         ),
     ),
   ).toBe(true);
-  await assignment.click();
   await page
     .getByRole('button', { name: 'Select all locations', exact: true })
     .click();
+  await page.getByRole('button', { name: 'Create group', exact: true }).click();
   await page
     .getByLabel('Selected group name', { exact: true })
     .fill('Gujarat cities');
@@ -169,15 +165,16 @@ test('group assignment is reachable before a long location list', async ({
     .getByLabel('Selected group color', { exact: true })
     .fill('#2255aa');
   await page
-    .getByRole('button', { name: 'Add selected to group', exact: true })
+    .getByRole('button', { name: 'Create group with 5 places', exact: true })
     .click();
   await expect(list.locator('.membership-label')).toHaveCount(5);
   await expect(
-    page.getByRole('button', { name: 'Manage groups and layers', exact: true }),
+    page
+      .getByRole('navigation', { name: 'Main navigation' })
+      .getByRole('link', { name: 'Layers', exact: true }),
   ).toBeVisible();
-  await page
-    .getByRole('button', { name: 'Save current workspace', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Save map', exact: true }).click();
+  await openTask(page, 'Saved');
   await expect(page).toHaveURL(/#saved$/);
 });
 
@@ -191,7 +188,7 @@ test('search rows separate metadata and actions; add repeatedly inside the map',
     .getByRole('button', { name: 'Search', exact: true })
     .click();
   await expect(page.locator('.results li')).toHaveCount(3);
-  const folder = '../docs/evidence/redesign/usability';
+  const folder = '../docs/evidence/v211/regression/redesign/usability';
   mkdirSync(folder, { recursive: true });
   if (process.env.UI_BEFORE) {
     for (const width of [390, 820, 1440]) {
@@ -207,6 +204,7 @@ test('search rows separate metadata and actions; add repeatedly inside the map',
     row.getByRole('button', { name: 'Add Dahod, Gujarat, India' }),
   ).toHaveText('Add');
   await page.goto('/#map');
+  await openTask(page, 'Workspace');
   await page
     .getByRole('button', { name: 'Add location', exact: true })
     .first()
@@ -219,6 +217,14 @@ test('search rows separate metadata and actions; add repeatedly inside the map',
   const adds = page.locator('.results .result-action');
   await adds.nth(0).click();
   await expect(page.locator('.geolens-marker')).toHaveCount(1);
+  await expect(page.locator('.results li')).toHaveCount(0);
+  const search = page.getByLabel('Search for a place', { exact: true });
+  await expect(search).toHaveValue('');
+  await expect(search).toBeFocused();
+  await search.fill('Dahod');
+  await page.waitForTimeout(1200);
+  await search.press('Enter');
+  await expect(adds).toHaveCount(3);
   await expect(adds.nth(0)).toBeDisabled();
   await adds.nth(1).click();
   await expect(page.locator('.geolens-marker')).toHaveCount(2);

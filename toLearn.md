@@ -1,3 +1,5 @@
+GL-LEARN-053: [CI recovery and browser contracts](docs/learning/053-ci-recovery-and-browser-contracts.md). Owner study remains unchecked.
+
 GL-LEARN-052: [Independent railway styles](docs/learning/052-independent-railway-styles.md). Owner study remains unchecked.
 
 GL-LEARN-051: [Station autocomplete, resolution and preview lifecycle](docs/learning/051-station-autocomplete-and-resolution.md). Owner study remains unchecked.

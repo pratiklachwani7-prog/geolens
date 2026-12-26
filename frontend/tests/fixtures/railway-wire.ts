@@ -113,7 +113,7 @@ export async function previewTrain(page: Page, number: string) {
   await page.getByRole('button', { name: 'Find trains', exact: true }).click();
   await page.clock.runFor(800);
   await page
-    .getByRole('button', { name: new RegExp(`^Load schedule .* ${number}$`) })
+    .getByRole('button', { name: new RegExp(`^Preview journey .* ${number}$`) })
     .click();
   await page.clock.runFor(800);
 }

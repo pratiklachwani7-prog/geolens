@@ -245,9 +245,9 @@ test('canonical shared memberships are visible and group properties open as one 
       exact: true,
     }),
   ).toBeChecked();
-  mkdirSync('../docs/evidence/v29/implementation', { recursive: true });
+  mkdirSync('../docs/evidence/v211/regression/v29', { recursive: true });
   await page.screenshot({
-    path: '../docs/evidence/v29/implementation/group-inspector.png',
+    path: '../docs/evidence/v211/regression/v29/group-inspector.png',
   });
   await expect(
     page.getByRole('checkbox', {
@@ -301,7 +301,7 @@ test('schedule preview draws before Add and preserves ordered repeated stops wit
   await page.getByRole('button', { name: 'Find trains', exact: true }).click();
   await page
     .getByRole('button', {
-      name: 'Load schedule Contract fixture seven 00007',
+      name: 'Preview journey Contract fixture seven 00007',
       exact: true,
     })
     .click();
@@ -328,9 +328,9 @@ test('schedule preview draws before Add and preserves ordered repeated stops wit
   await expect(
     page.getByRole('button', { name: 'Panel layout', exact: true }),
   ).toBeVisible();
-  mkdirSync('../docs/evidence/v29/implementation', { recursive: true });
+  mkdirSync('../docs/evidence/v211/regression/v29', { recursive: true });
   await page.screenshot({
-    path: '../docs/evidence/v29/implementation/phone-preview.png',
+    path: '../docs/evidence/v211/regression/v29/phone-preview.png',
   });
   await add.click();
   await expect(page.getByText('Added to map', { exact: true })).toBeVisible();

@@ -1,13 +1,20 @@
 import { test, expect } from '@playwright/test';
+import { openMapActions, openTask } from '../task-navigation';
 test('path creation animates only an explicit action and honors reduced motion', async ({
   page,
 }) => {
-  await page.route('https://tile.openstreetmap.org/**', (r) => r.abort());
-  await page.route('https://photon.komoot.io/**', (r) => r.abort());
+  await page.route('**/*', (r) =>
+    new URL(r.request().url()).hostname === '127.0.0.1'
+      ? r.continue()
+      : r.abort('blockedbyclient'),
+  );
   await page.goto('/');
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
+  await openMapActions(page);
   await page.getByLabel('Ungrouped visualization mode').selectOption('path');
   await expect(page.locator('.connection-draw')).toHaveCount(4);
+  await page.keyboard.press('Escape');
+  await openTask(page, 'Workspace');
   await page
     .getByTestId('location-card')
     .first()
@@ -21,6 +28,7 @@ test('path creation animates only an explicit action and honors reduced motion',
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.connection-draw')).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openMapActions(page);
   await page.getByLabel('Ungrouped visualization mode').selectOption('path');
   await expect(page.locator('.connection-draw')).toHaveCount(0);
 });

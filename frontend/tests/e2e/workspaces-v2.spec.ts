@@ -5,20 +5,19 @@ import type { Page } from '@playwright/test';
 
 async function destination(
   page: Page,
-  name: 'Saved' | 'Maps' | 'New pin' | 'Layers',
+  name: 'Saved' | 'Files' | 'Maps' | 'New pin' | 'Layers',
 ) {
-  await openTask(page, name);
-  if (name === 'Saved') {
-    const summary = page.getByText('Saved workspaces & files', { exact: true });
-    if (
-      !(await summary.evaluate(
-        (el) => (el.parentElement as HTMLDetailsElement).open,
-      ))
-    )
-      await summary.click();
-  }
+  await openTask(page, name === 'Files' ? 'Saved' : name);
+  if (name === 'Saved' || name === 'Files')
+    await page
+      .getByRole('group', { name: 'Library section', exact: true })
+      .getByRole('button', {
+        name: name === 'Files' ? 'Files' : 'Maps',
+        exact: true,
+      })
+      .click();
   if (name === 'Layers')
-    await page.getByText('Location groups', { exact: true }).click();
+    await page.getByRole('button', { name: 'Groups', exact: true }).click();
 }
 
 async function addPoint(page: Page, name: string, lat: string, lon: string) {
@@ -28,12 +27,14 @@ async function addPoint(page: Page, name: string, lat: string, lon: string) {
   await page.getByLabel('Latitude', { exact: true }).fill(lat);
   await page.getByLabel('Longitude', { exact: true }).fill(lon);
   await page.getByRole('button', { name: 'Add point', exact: true }).click();
+  await destination(page, 'Maps');
   await expect(
     page.getByTestId('location-card').filter({ hasText: name }),
   ).toHaveCount(1);
 }
 
 async function downloadedText(page: Page, button: string, filename: string) {
+  await destination(page, 'Files');
   const pending = page.waitForEvent('download');
   await page.getByRole('button', { name: button, exact: true }).click();
   const download = await pending;
@@ -95,18 +96,14 @@ test('named workspaces survive switching, deletion recovery and reload', async (
     .getByRole('button', { name: 'Duplicate workspace', exact: true })
     .click();
   await destination(page, 'Saved');
-  await expect(
-    page.getByLabel('Saved workspace', { exact: true }).locator('option'),
-  ).toHaveCount(3);
+  await expect(page.locator('.saved-map-card')).toHaveCount(3);
   await page
     .getByRole('button', { name: 'Delete selected workspace', exact: true })
     .click();
   await page
     .getByRole('button', { name: 'Keep saved workspace', exact: true })
     .click();
-  await expect(
-    page.getByLabel('Saved workspace', { exact: true }).locator('option'),
-  ).toHaveCount(3);
+  await expect(page.locator('.saved-map-card')).toHaveCount(3);
   await page
     .getByRole('button', { name: 'Delete selected workspace', exact: true })
     .click();
@@ -114,9 +111,7 @@ test('named workspaces survive switching, deletion recovery and reload', async (
     .getByRole('button', { name: 'Confirm workspace deletion', exact: true })
     .click();
   await destination(page, 'Saved');
-  await expect(
-    page.getByLabel('Saved workspace', { exact: true }).locator('option'),
-  ).toHaveCount(2);
+  await expect(page.locator('.saved-map-card')).toHaveCount(2);
   await page
     .getByRole('button', { name: 'Recover deleted workspace', exact: true })
     .click();
@@ -124,8 +119,9 @@ test('named workspaces survive switching, deletion recovery and reload', async (
   await expect(page.getByTestId('location-card')).toContainText('Coastal stop');
   await destination(page, 'Saved');
   await page
-    .getByLabel('Saved workspace', { exact: true })
-    .selectOption({ label: 'River study' });
+    .locator('.saved-map-card')
+    .filter({ hasText: 'River study' })
+    .click();
   await page
     .getByRole('button', { name: 'Open workspace', exact: true })
     .click();
@@ -147,12 +143,18 @@ test('groups hide map members while retaining places and export their saved memb
     .locator('.place-select')
     .click();
   await destination(page, 'Layers');
+  await page
+    .getByRole('button', { name: 'Create a group', exact: true })
+    .click();
   await page.getByLabel('New group name', { exact: true }).fill('Research');
   await page.getByLabel('New group color', { exact: true }).fill('#225588');
   await page.getByRole('button', { name: 'Create group', exact: true }).click();
   await page
-    .getByLabel('Group for selected place', { exact: true })
-    .selectOption({ label: 'Research' });
+    .getByRole('checkbox', {
+      name: 'Grouped stop belongs to Research',
+      exact: true,
+    })
+    .check();
   await page
     .getByLabel('Rename Research', { exact: true })
     .fill('Field visits');
@@ -163,7 +165,7 @@ test('groups hide map members while retaining places and export their saved memb
   await expect(page.locator('.geolens-marker')).toHaveCount(1);
   await destination(page, 'Maps');
   await expect(page.getByTestId('location-card')).toHaveCount(2);
-  await destination(page, 'Saved');
+  await destination(page, 'Files');
   const exported = JSON.parse(
     await downloadedText(
       page,
@@ -178,12 +180,10 @@ test('groups hide map members while retaining places and export their saved memb
       visible: false,
     }),
   ]);
-  const groupId = exported.workspace.groups[0].id;
-  expect(
-    exported.workspace.places.find(
-      (place: { name: string }) => place.name === 'Grouped stop',
-    ).groupId,
-  ).toBe(groupId);
+  const placeId = exported.workspace.places.find(
+    (place: { id: string; name: string }) => place.name === 'Grouped stop',
+  ).id;
+  expect(exported.workspace.groups[0].pointIds).toEqual([placeId]);
   const csv = await downloadedText(
     page,
     'Export locations CSV',
@@ -206,7 +206,7 @@ test('groups hide map members while retaining places and export their saved memb
     ),
   ).toContainEqual([72, 23]);
   await page.reload();
-  await destination(page, 'Saved');
+  await destination(page, 'Files');
   await destination(page, 'Layers');
   await expect(
     page.getByRole('checkbox', { name: /Field visits.*1 places/ }),
@@ -215,15 +215,15 @@ test('groups hide map members while retaining places and export their saved memb
     .getByRole('button', { name: 'Select group Field visits', exact: true })
     .click();
   await expect(
-    page.getByRole('button', {
-      name: 'Select group Field visits',
-      exact: true,
-    }),
-  ).toHaveAttribute('aria-pressed', 'true');
+    page.getByLabel('Rename Field visits', { exact: true }),
+  ).toBeVisible();
   await page.getByRole('checkbox', { name: /Field visits.*1 places/ }).check();
   await expect(page.locator('.geolens-marker')).toHaveCount(2);
   await page
     .getByRole('button', { name: 'Ungroup & remove Field visits', exact: true })
+    .click();
+  await page
+    .getByRole('button', { name: 'Confirm group removal', exact: true })
     .click();
   await destination(page, 'Maps');
   await expect(page.getByTestId('location-card')).toHaveCount(2);
@@ -234,7 +234,7 @@ test('file uploads merge and deduplicate, reject malformed input, and restore a 
 }) => {
   await page.goto('/#new');
   await addPoint(page, 'Original stop', '23', '72');
-  await destination(page, 'Saved');
+  await destination(page, 'Files');
   const original = await downloadedText(
     page,
     'Export workspace JSON',
@@ -260,7 +260,7 @@ test('file uploads merge and deduplicate, reject malformed input, and restore a 
   await expect(
     page.getByTestId('location-card').filter({ hasText: 'Harbour, east' }),
   ).toHaveCount(1);
-  await destination(page, 'Saved');
+  await destination(page, 'Files');
   await page
     .getByLabel('Import file format', { exact: true })
     .selectOption('geojson');
@@ -278,7 +278,7 @@ test('file uploads merge and deduplicate, reject malformed input, and restore a 
   ).toBeVisible();
   await destination(page, 'Maps');
   await expect(page.getByTestId('location-card')).toHaveCount(2);
-  await destination(page, 'Saved');
+  await destination(page, 'Files');
   await page
     .getByLabel('Import file format', { exact: true })
     .selectOption('workspace');
@@ -309,7 +309,7 @@ test('a delayed earlier upload cannot replace the latest file selection', async 
 }) => {
   await page.goto('/#new');
   await addPoint(page, 'Original stop', '23', '72');
-  await destination(page, 'Saved');
+  await destination(page, 'Files');
   const original = await downloadedText(
     page,
     'Export workspace JSON',
@@ -387,7 +387,7 @@ test('blocked local storage leaves saved tools usable for session exports', asyn
   });
   await page.goto('/#new');
   await addPoint(page, 'Session stop', '23', '72');
-  await destination(page, 'Saved');
+  await destination(page, 'Files');
   await expect(
     page
       .getByRole('status')
@@ -403,6 +403,7 @@ test('blocked local storage leaves saved tools usable for session exports', asyn
   expect(exported.workspace.places).toEqual([
     expect.objectContaining({ name: 'Session stop' }),
   ]);
+  await destination(page, 'Saved');
   await page
     .getByRole('button', {
       name: 'Recover collection from current workspace',

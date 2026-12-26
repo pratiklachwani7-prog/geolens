@@ -30,7 +30,7 @@ test('capture empty, loading, cancelled, no-result and error states in both them
     (w) => localStorage.setItem('geolens.workspace.v1', JSON.stringify(w)),
     w,
   );
-  const folder = `../docs/evidence/redesign/states/${test.info().project.name || 'chromium'}`;
+  const folder = `../docs/evidence/v211/regression/redesign/states/${test.info().project.name || 'chromium'}`;
   mkdirSync(folder, { recursive: true });
   async function capture(state: string, theme: string) {
     for (const width of [390, 1440]) {
@@ -47,6 +47,10 @@ test('capture empty, loading, cancelled, no-result and error states in both them
     await openTask(page, 'Workspace');
     await capture('empty', theme);
     await openTask(page, 'Search');
+    await page
+      .getByRole('group', { name: 'Add locations', exact: true })
+      .getByRole('button', { name: 'Search', exact: true })
+      .click();
     const input = page.getByLabel('Search for a place', { exact: true });
     const submit = page
       .locator('.search-panel form')

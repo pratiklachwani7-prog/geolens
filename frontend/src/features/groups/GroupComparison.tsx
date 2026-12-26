@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Workspace } from '../../domain/types';
 import { groupPoints } from './groups';
 import {
@@ -10,6 +10,10 @@ import {
 import { hull } from '../../domain/spatial';
 
 export function GroupComparison({ workspace }: { workspace: Workspace }) {
+  const heading = useRef<HTMLElement>(null);
+  useEffect(() => {
+    heading.current?.focus();
+  }, []);
   const [ids, setIds] = useState<string[]>([]),
     [result, setResult] = useState<{ stamp: string; text: string } | null>(
       null,
@@ -76,7 +80,7 @@ export function GroupComparison({ workspace }: { workspace: Workspace }) {
   }
   return (
     <details data-group-comparison open>
-      <summary>Advanced group comparison</summary>
+      <summary ref={heading}>Advanced group comparison</summary>
       <p className="hint">
         Extent-midpoint centers and spherical distances; polygon overlap/union
         use a bounded regional equal-area straight-edge approximation, not

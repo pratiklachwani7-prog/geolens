@@ -391,7 +391,7 @@ export function RealRailwaySearch({
                 </div>
                 <button
                   className="secondary"
-                  aria-label={`Load schedule ${option.name} ${option.number}`}
+                  aria-label={`Preview journey ${option.name} ${option.number}`}
                   disabled={busy || option.runsOnDate === false}
                   onClick={() => load(option)}
                 >

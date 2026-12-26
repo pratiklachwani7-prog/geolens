@@ -35,8 +35,8 @@ test('continuous resizing, larger text and sheet keyboard controls keep primary 
     ).toBe(true);
   }
   await page.setViewportSize({ width: 390, height: 700 });
-  const handle = page.getByRole('button', {
-    name: 'Cycle details sheet size',
+  const handle = page.getByRole('separator', {
+    name: 'Resize task sheet',
     exact: true,
   });
   await handle.focus();

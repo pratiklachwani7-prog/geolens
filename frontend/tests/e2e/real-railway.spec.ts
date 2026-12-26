@@ -76,7 +76,7 @@ test('normal railway search uses the real adapter with fixture wire responses, a
   await page.getByRole('button', { name: 'Find trains', exact: true }).click();
   await page
     .getByRole('button', {
-      name: 'Load schedule Contract fixture seven 00007',
+      name: 'Preview journey Contract fixture seven 00007',
       exact: true,
     })
     .click();
@@ -90,7 +90,7 @@ test('normal railway search uses the real adapter with fixture wire responses, a
   await page.getByRole('button', { name: 'Find trains', exact: true }).click();
   await page
     .getByRole('button', {
-      name: 'Load schedule Contract fixture eight 00008',
+      name: 'Preview journey Contract fixture eight 00008',
       exact: true,
     })
     .click();
@@ -188,7 +188,7 @@ test('canonical dated station-pair search labels nearby alternatives and preserv
   await page.clock.runFor(1300);
   await page
     .getByRole('button', {
-      name: 'Load schedule Contract exact 00007',
+      name: 'Preview journey Contract exact 00007',
       exact: true,
     })
     .click();

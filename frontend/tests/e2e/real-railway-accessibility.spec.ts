@@ -42,7 +42,7 @@ for (const width of [320, 768, 1440])
       .click();
     await page
       .getByRole('button', {
-        name: 'Load schedule Contract fixture seven 00007',
+        name: 'Preview journey Contract fixture seven 00007',
         exact: true,
       })
       .click();

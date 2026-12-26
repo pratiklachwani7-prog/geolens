@@ -4,6 +4,7 @@ import { mkdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { initialWorkspace } from '../../src/domain/workspace';
 import { lokoSchedule } from '../fixtures/loko';
+import { addTrain, newTrainSearch } from '../fixtures/railway-wire';
 
 test.use({
   serviceWorkers: 'block',
@@ -13,6 +14,7 @@ test('capture implemented workspace domains with deterministic data', async ({
   context,
   page,
 }) => {
+  await page.clock.install();
   await context.route('**/*', (r) => {
     const u = new URL(r.request().url());
     if (u.hostname === '127.0.0.1') return r.continue();
@@ -99,7 +101,7 @@ test('capture implemented workspace domains with deterministic data', async ({
   }, w);
   const folder = process.env.REDESIGN_BASELINE
     ? '../docs/evidence/redesign/before'
-    : `../docs/evidence/redesign/usability/${process.env.UI_BASELINE ? 'before' : 'after'}`;
+    : `../docs/evidence/v211/regression/usability/${process.env.UI_BASELINE ? 'before' : 'after'}`;
   mkdirSync(folder, { recursive: true });
   async function capture(name: string) {
     for (const width of [390, 820, 1440]) {
@@ -109,6 +111,7 @@ test('capture implemented workspace domains with deterministic data', async ({
   }
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
   await page.goto('/#map');
+  await openTask(page, 'Workspace');
   await expect(page.locator('.geolens-marker')).toHaveCount(7);
   await capture('workspace-groups');
   await page.locator('.place-list').scrollIntoViewIfNeeded();
@@ -116,9 +119,13 @@ test('capture implemented workspace domains with deterministic data', async ({
   await nav.getByRole('link', { name: 'Layers', exact: true }).click();
   await page.getByText('Location groups', { exact: true }).click();
   await page
+    .getByRole('button', { name: 'Create a group', exact: true })
+    .click();
+  await page
     .getByLabel('New group name', { exact: true })
     .scrollIntoViewIfNeeded();
   await capture('groups');
+  await page.getByRole('button', { name: '← All groups', exact: true }).click();
   if (!process.env.UI_BASELINE) {
     await page
       .getByRole('button', { name: 'Compare groups', exact: true })
@@ -136,13 +143,12 @@ test('capture implemented workspace domains with deterministic data', async ({
   await expect(page.locator('.results li')).toHaveCount(3);
   await page.locator('.results').scrollIntoViewIfNeeded();
   await capture('search');
-  await page
-    .getByRole('combobox', { name: 'Search for', exact: true })
-    .selectOption('trains');
+  await openTask(page, 'Trains');
   await page
     .getByLabel('Train name or number', { exact: true })
     .fill('Contract');
   await page.getByRole('button', { name: 'Find trains', exact: true }).click();
+  await page.clock.runFor(800);
   await expect(page.locator('.rail-search-results li')).toHaveCount(2);
   if (!process.env.UI_BASELINE)
     expect(
@@ -151,26 +157,13 @@ test('capture implemented workspace domains with deterministic data', async ({
     ).toEqual([]);
   await page.locator('.rail-search-results').scrollIntoViewIfNeeded();
   await capture('trains');
-  for (const [number, name] of [
-    ['00007', 'seven'],
-    ['00008', 'eight'],
-  ]) {
-    await page
-      .getByRole('button', {
-        name: `Load schedule Contract fixture ${name} ${number}`,
-        exact: true,
-      })
-      .click();
-    await page
-      .getByRole('button', {
-        name: new RegExp(`Add journey ${number} stops`),
-      })
-      .first()
-      .click();
+  for (const number of ['00007', '00008']) {
+    await addTrain(page, number);
+    await newTrainSearch(page);
   }
-  await nav.getByRole('link', { name: 'Workspace', exact: true }).click();
+  await openTask(page, 'Workspace');
   await expect(page.locator('.railway-marker')).toHaveCount(3);
   await capture('two-trains');
-  await nav.getByRole('link', { name: 'Saved', exact: true }).click();
+  await openTask(page, 'Saved');
   await capture('saved');
 });

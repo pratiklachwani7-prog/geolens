@@ -286,6 +286,7 @@ export function ExplorerShell({
             onClick={() => {
               navigate(d.id);
               if (collapsed) onCollapse();
+              if (sheet === 'peek') setSheet('medium');
             }}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">

@@ -1,4 +1,4 @@
-import { openMapActions } from '../task-navigation';
+import { openMapActions, sizeTaskSheet } from '../task-navigation';
 import { openTask } from '../task-navigation';
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
@@ -38,6 +38,7 @@ test('custom coordinates reject invalid input, edit, reorder, drop and clear thr
   await point(page, 'South', '20', '73');
   await point(page, 'Same coordinate', '25', '72');
   await expect(page.getByRole('alert')).toContainText('already exists');
+  await navigate(page, 'Maps');
   await page
     .getByLabel('Actions and coordinates for South', { exact: true })
     .click();
@@ -45,6 +46,7 @@ test('custom coordinates reject invalid input, edit, reorder, drop and clear thr
   await page.getByLabel('Point name').fill('Southern point');
   await page.getByLabel('Latitude', { exact: true }).fill('19');
   await page.getByRole('button', { name: 'Save point', exact: true }).click();
+  await navigate(page, 'Maps');
   await page
     .getByRole('button', { name: 'Move Southern point up', exact: true })
     .click();
@@ -55,10 +57,12 @@ test('custom coordinates reject invalid input, edit, reorder, drop and clear thr
   await expect(page.getByTestId('location-card').first()).toContainText(
     'North',
   );
+  await navigate(page, 'New pin');
   await page.getByRole('button', { name: 'Drop a pin', exact: true }).click();
   await page
     .getByRole('region', { name: 'Interactive geographical map' })
     .click({ position: { x: 230, y: 200 } });
+  await navigate(page, 'Maps');
   await expect(page.getByTestId('location-card')).toHaveCount(3);
   await page
     .getByLabel('Actions and coordinates for North', { exact: true })
@@ -237,6 +241,8 @@ test('country boundaries toggle independently, Gujarat is available and unsuppor
   await expect(
     page.locator('.leaflet-country-context-pane canvas'),
   ).toHaveCount(1);
+  await page.getByLabel('Search for a place').fill('India');
+  await page.waitForTimeout(1200);
   await page
     .locator('form')
     .getByRole('button', { name: 'Search', exact: true })
@@ -245,6 +251,8 @@ test('country boundaries toggle independently, Gujarat is available and unsuppor
   await page.getByRole('button', { name: /Add Gujarat/ }).click();
   expect((await indianGeometry).ok()).toBe(true);
   await expect(page.getByText(/No bundled boundary: Gujarat/)).toHaveCount(0);
+  await page.getByLabel('Search for a place').fill('India');
+  await page.waitForTimeout(1200);
   await page
     .locator('form')
     .getByRole('button', { name: 'Search', exact: true })
@@ -283,7 +291,9 @@ test('mobile controls, expanded view and populated desktop meet automated access
   await navigate(page, 'New pin');
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
   await page.getByRole('button', { name: 'Dismiss notification' }).click();
+  await openMapActions(page);
   await page.getByLabel('Ungrouped visualization mode').selectOption('hull');
+  await page.keyboard.press('Escape');
   await openTask(page, 'Settings');
   await page.getByText('Map appearance', { exact: true }).click();
   await page
@@ -295,16 +305,22 @@ test('mobile controls, expanded view and populated desktop meet automated access
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await navigate(page, 'Maps');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page.getByRole('heading', { name: 'Workspace', exact: true }).click();
+  await page
+    .getByRole('heading', { name: 'Find a place', exact: true })
+    .click();
   await page.screenshot({
-    path: '../docs/evidence/redesign/desktop.png',
+    path: '../docs/evidence/v211/regression/redesign/desktop.png',
     fullPage: true,
   });
-  await page.getByRole('button', { name: 'Hide panel', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Hide task panel', exact: true })
+    .click();
   await expect(
-    page.getByRole('button', { name: 'Show panel', exact: true }),
+    page.getByRole('button', { name: 'Show task panel', exact: true }),
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Show panel', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Show task panel', exact: true })
+    .click();
   await openMapActions(page);
   await page.getByRole('button', { name: 'Expand map', exact: true }).click();
   await expect(
@@ -315,13 +331,9 @@ test('mobile controls, expanded view and populated desktop meet automated access
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 375, height: 900 });
   const sheet = page.getByRole('complementary', { name: 'Location workspace' });
-  await page
-    .getByRole('button', { name: 'Expand details sheet', exact: true })
-    .click();
+  await sizeTaskSheet(page, 'Expand details sheet');
   await expect(sheet).toHaveAttribute('data-sheet', 'expanded');
-  await page
-    .getByRole('button', { name: 'Minimize details sheet', exact: true })
-    .click();
+  await sizeTaskSheet(page, 'Minimize details sheet');
   await expect(sheet).toHaveAttribute('data-sheet', 'peek');
   await openMapActions(page);
   await page.getByRole('button', { name: 'Fit places', exact: true }).click();
@@ -331,9 +343,11 @@ test('mobile controls, expanded view and populated desktop meet automated access
     ),
   ).toBe(true);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page.getByRole('heading', { name: 'Workspace', exact: true }).click();
+  await page
+    .getByRole('heading', { name: 'Find a place', exact: true })
+    .click();
   await page.screenshot({
-    path: '../docs/evidence/redesign/mobile.png',
+    path: '../docs/evidence/v211/regression/redesign/mobile.png',
     fullPage: true,
   });
 });
@@ -374,6 +388,7 @@ test('dateline fit keeps markers together and camera restoration preserves an ex
     expect(box!.x).toBeGreaterThan(bounds!.x);
     expect(box!.x + box!.width).toBeLessThan(bounds!.x + bounds!.width);
   }
+  await navigate(page, 'Maps');
   await page.getByRole('button', { name: 'Focus Fiji', exact: true }).click();
   await expect
     .poll(async () =>
@@ -441,6 +456,7 @@ test('all modes and appearance toggles synchronize with markers and persist; res
   await page.goto('/');
   await navigate(page, 'New pin');
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
+  await openMapActions(page);
   for (const name of [
     'Connected path',
     'Closed shape',

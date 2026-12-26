@@ -41,7 +41,9 @@ test('responsive visual matrix exercises every destination with local fixtures',
       320, 360, 375, 390, 414, 430, 600, 768, 820, 1024, 1280, 1366, 1440, 1920,
     ],
     detailed = [320, 390, 430, 768, 1024, 1280, 1440, 1920];
-  mkdirSync('../docs/evidence/redesign/verification', { recursive: true });
+  mkdirSync('../docs/evidence/v211/regression/redesign/verification', {
+    recursive: true,
+  });
   const results = [];
   for (const width of widths) {
     await page.setViewportSize({ width, height: width < 720 ? 844 : 1000 });
@@ -68,7 +70,7 @@ test('responsive visual matrix exercises every destination with local fixtures',
       else await expect(page.locator('.sidebar-content')).toBeVisible();
       if (detailed.includes(width))
         await page.screenshot({
-          path: `../docs/evidence/redesign/verification/${browserName}-${width}-${destination}-light.png`,
+          path: `../docs/evidence/v211/regression/redesign/verification/${browserName}-${width}-${destination}-light.png`,
         });
     }
     results.push({
@@ -98,7 +100,7 @@ test('responsive visual matrix exercises every destination with local fixtures',
       ).violations;
       expect(violations, `${width}/${destination}/dark`).toEqual([]);
       await page.screenshot({
-        path: `../docs/evidence/redesign/verification/${browserName}-${width}-${destination.toLowerCase().replace(' ', '-')}-dark.png`,
+        path: `../docs/evidence/v211/regression/redesign/verification/${browserName}-${width}-${destination.toLowerCase().replace(' ', '-')}-dark.png`,
       });
     }
   }
@@ -116,10 +118,10 @@ test('responsive visual matrix exercises every destination with local fixtures',
     ),
   ).toBe(true);
   await page.screenshot({
-    path: `../docs/evidence/redesign/verification/${browserName}-landscape.png`,
+    path: `../docs/evidence/v211/regression/redesign/verification/${browserName}-landscape.png`,
   });
   writeFileSync(
-    `../docs/evidence/redesign/verification/${browserName}-matrix.json`,
+    `../docs/evidence/v211/regression/redesign/verification/${browserName}-matrix.json`,
     JSON.stringify(
       {
         method:

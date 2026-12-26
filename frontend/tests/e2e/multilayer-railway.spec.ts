@@ -398,9 +398,9 @@ test('canonical station search respects loop occurrences, reverse order, empty m
   }
   await find('SYNA', 'SYNA');
   await expect(
-    page.getByRole('button', { name: /^Load schedule/ }),
+    page.getByRole('button', { name: /^Preview journey/ }),
   ).toHaveCount(1);
-  await page.getByRole('button', { name: /^Load schedule/ }).click();
+  await page.getByRole('button', { name: /^Preview journey/ }).click();
   await page.clock.runFor(800);
   await page
     .getByRole('button', { name: 'Add journey 90001 stops 1–3', exact: true })
@@ -416,7 +416,7 @@ test('canonical station search respects loop occurrences, reverse order, empty m
   ).toBeVisible();
   await find('SYNB', 'SYNA');
   await expect(
-    page.getByRole('button', { name: /^Load schedule/ }),
+    page.getByRole('button', { name: /^Preview journey/ }),
   ).toHaveCount(2);
   await page
     .getByRole('button', { name: 'Number or name', exact: true })
@@ -427,13 +427,13 @@ test('canonical station search respects loop occurrences, reverse order, empty m
   await page.getByRole('button', { name: 'Find trains', exact: true }).click();
   await page.clock.runFor(800);
   await expect(
-    page.getByRole('button', { name: /^Load schedule Contract Return/ }),
+    page.getByRole('button', { name: /^Preview journey Contract Return/ }),
   ).toHaveCount(1);
   await page
     .getByRole('textbox', { name: 'Train name or number', exact: true })
     .fill('not a service');
   await expect(
-    page.getByRole('button', { name: /^Load schedule/ }),
+    page.getByRole('button', { name: /^Preview journey/ }),
   ).toHaveCount(0);
 });
 
@@ -459,7 +459,7 @@ test('provider failures allow deliberate retry and place search remains availabl
   await page.getByRole('button', { name: 'Find trains', exact: true }).click();
   await page.clock.runFor(800);
   await expect(
-    page.getByRole('button', { name: /^Load schedule Contract Loop/ }),
+    page.getByRole('button', { name: /^Preview journey Contract Loop/ }),
   ).toBeVisible();
   expect(count).toBe(2);
   await openTask(page, 'Search');
@@ -467,7 +467,7 @@ test('provider failures allow deliberate retry and place search remains availabl
     page.getByRole('button', { name: 'Coordinates', exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole('button', { name: /^Load schedule/ }),
+    page.getByRole('button', { name: /^Preview journey/ }),
   ).toBeHidden();
 });
 
@@ -499,14 +499,14 @@ test('a delayed provider response cannot reopen a replaced search context', asyn
     page.getByRole('button', { name: 'Coordinates', exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole('button', { name: /^Load schedule/ }),
+    page.getByRole('button', { name: /^Preview journey/ }),
   ).toHaveCount(0);
   await openTask(page, 'Trains');
   await expect(
     page.getByRole('textbox', { name: 'Train name or number', exact: true }),
   ).toHaveValue('Loop');
   await expect(
-    page.getByRole('button', { name: /^Load schedule/ }),
+    page.getByRole('button', { name: /^Preview journey/ }),
   ).toHaveCount(0);
 });
 

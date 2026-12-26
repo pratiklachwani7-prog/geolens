@@ -37,7 +37,7 @@ test('conflicting external canonical stations leave the existing map usable inst
   await page.getByRole('button', { name: 'Find trains', exact: true }).click();
   await page
     .getByRole('button', {
-      name: 'Load schedule Contract fixture seven 00007',
+      name: 'Preview journey Contract fixture seven 00007',
       exact: true,
     })
     .click();
@@ -55,7 +55,7 @@ test('conflicting external canonical stations leave the existing map usable inst
   await page.getByRole('button', { name: 'Find trains', exact: true }).click();
   await page
     .getByRole('button', {
-      name: 'Load schedule Contract fixture eight 00008',
+      name: 'Preview journey Contract fixture eight 00008',
       exact: true,
     })
     .click();

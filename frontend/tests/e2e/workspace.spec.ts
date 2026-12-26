@@ -1,4 +1,4 @@
-import { openTask } from '../task-navigation';
+import { openTask, openMapActions } from '../task-navigation';
 import { test, expect, type Page } from '@playwright/test';
 
 async function navigate(page: Page, name: 'New pin' | 'Maps') {
@@ -59,11 +59,16 @@ test('user confirms a place, adds coordinates, selects a mode and restores the w
   await page.getByRole('button', { name: 'Add point', exact: true }).click();
   await expect(page.getByTestId('location-card')).toHaveCount(2);
   await navigate(page, 'Maps');
+  await openMapActions(page);
   await page.getByLabel('Ungrouped visualization mode').selectOption('path');
+  await page.keyboard.press('Escape');
+  await openTask(page, 'Measure');
   await expect(page.getByText('Total connected path')).toBeVisible();
   await expect(page.locator('.geolens-marker')).toHaveCount(2);
   await page.reload();
+  await navigate(page, 'Maps');
   await expect(page.getByTestId('location-card')).toHaveCount(2);
+  await openMapActions(page);
   await expect(page.getByLabel('Ungrouped visualization mode')).toHaveValue(
     'path',
   );
