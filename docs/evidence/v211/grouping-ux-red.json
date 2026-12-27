@@ -1,0 +1,263 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/v211-grouping-ux.spec.ts",
+      "--workers=1",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/FIRST/OneDrive/Desktop/Pratik/Vit/Codes/Web Development/Projects/Project 9 GeoLens/frontend/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/FIRST/OneDrive/Desktop/Pratik/Vit/Codes/Web Development/Projects/Project 9 GeoLens/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/FIRST/OneDrive/Desktop/Pratik/Vit/Codes/Web Development/Projects/Project 9 GeoLens/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --port 4173 --strictPort",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "v211-grouping-ux.spec.ts",
+      "file": "v211-grouping-ux.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "normal Places exposes one compact Select control, contextual grouping and a complete cancel",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5653,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('region', { name: 'Group places', exact: true }).getByRole('button')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m5\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('region', { name: 'Group places', exact: true }).getByRole('button') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Group places', exact: true }).getByRole('button')\u001b[22m\n\u001b[2m    14 × locator resolved to 5 elements\u001b[22m\n\u001b[2m       - unexpected value \"5\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('region', { name: 'Group places', exact: true }).getByRole('button')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m5\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('region', { name: 'Group places', exact: true }).getByRole('button') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Group places', exact: true }).getByRole('button')\u001b[22m\n\u001b[2m    14 × locator resolved to 5 elements\u001b[22m\n\u001b[2m       - unexpected value \"5\"\u001b[22m\n\n    at C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-grouping-ux.spec.ts:60:47",
+                    "location": {
+                      "file": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-grouping-ux.spec.ts",
+                      "column": 47,
+                      "line": 60
+                    },
+                    "snippet": " \u001b[90m 58 |\u001b[39m     exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 59 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 60 |\u001b[39m   \u001b[36mawait\u001b[39m expect(selection\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 61 |\u001b[39m   expect((\u001b[36mawait\u001b[39m selection\u001b[33m.\u001b[39mboundingBox())\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mheight)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m60\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 62 |\u001b[39m   \u001b[36mawait\u001b[39m selection\n \u001b[90m 63 |\u001b[39m     \u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Select locations for grouping'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-grouping-ux.spec.ts",
+                        "column": 47,
+                        "line": 60
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('region', { name: 'Group places', exact: true }).getByRole('button')\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m5\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByRole('region', { name: 'Group places', exact: true }).getByRole('button') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: 'Group places', exact: true }).getByRole('button')\u001b[22m\n\u001b[2m    14 × locator resolved to 5 elements\u001b[22m\n\u001b[2m       - unexpected value \"5\"\u001b[22m\n\n\n  58 |     exact: true,\n  59 |   });\n> 60 |   await expect(selection.getByRole('button')).toHaveCount(1);\n     |                                               ^\n  61 |   expect((await selection.boundingBox())!.height).toBeLessThanOrEqual(60);\n  62 |   await selection\n  63 |     .getByRole('button', { name: 'Select locations for grouping', exact: true })\n    at C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-grouping-ux.spec.ts:60:47"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T15:40:23.895Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\test-results\\v211-grouping-ux-normal-Pl-09ac8-uping-and-a-complete-cancel\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\test-results\\v211-grouping-ux-normal-Pl-09ac8-uping-and-a-complete-cancel\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\test-results\\v211-grouping-ux-normal-Pl-09ac8-uping-and-a-complete-cancel\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-grouping-ux.spec.ts",
+                    "column": 47,
+                    "line": 60
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c4838d944b560628fb07-961fe4eb1ee21778adaa",
+          "file": "v211-grouping-ux.spec.ts",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "per-place Add and Move update shared memberships directly without a Layers detour",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5740,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-location-id=\"compact:2\"]').getByRole('combobox', { name: 'Group for Ahmedabad', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('[data-location-id=\"compact:2\"]').getByRole('combobox', { name: 'Group for Ahmedabad', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-location-id=\"compact:2\"]').getByRole('combobox', { name: 'Group for Ahmedabad', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-location-id=\"compact:2\"]').getByRole('combobox', { name: 'Group for Ahmedabad', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('[data-location-id=\"compact:2\"]').getByRole('combobox', { name: 'Group for Ahmedabad', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-location-id=\"compact:2\"]').getByRole('combobox', { name: 'Group for Ahmedabad', exact: true })\u001b[22m\n\n    at C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-grouping-ux.spec.ts:123:24",
+                    "location": {
+                      "file": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-grouping-ux.spec.ts",
+                      "column": 24,
+                      "line": 123
+                    },
+                    "snippet": " \u001b[90m 121 |\u001b[39m     exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m\n \u001b[90m 122 |\u001b[39m   })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 123 |\u001b[39m   \u001b[36mawait\u001b[39m expect(target)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 124 |\u001b[39m   \u001b[36mawait\u001b[39m target\u001b[33m.\u001b[39mselectOption(\u001b[32m'compact:first'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 125 |\u001b[39m   \u001b[36mawait\u001b[39m row\n \u001b[90m 126 |\u001b[39m     \u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Add Ahmedabad to group'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-grouping-ux.spec.ts",
+                        "column": 24,
+                        "line": 123
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-location-id=\"compact:2\"]').getByRole('combobox', { name: 'Group for Ahmedabad', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('[data-location-id=\"compact:2\"]').getByRole('combobox', { name: 'Group for Ahmedabad', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-location-id=\"compact:2\"]').getByRole('combobox', { name: 'Group for Ahmedabad', exact: true })\u001b[22m\n\n\n  121 |     exact: true,\n  122 |   });\n> 123 |   await expect(target).toBeVisible();\n      |                        ^\n  124 |   await target.selectOption('compact:first');\n  125 |   await row\n  126 |     .getByRole('button', { name: 'Add Ahmedabad to group', exact: true })\n    at C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-grouping-ux.spec.ts:123:24"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T15:40:30.208Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\test-results\\v211-grouping-ux-per-place-24462-tly-without-a-Layers-detour\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\test-results\\v211-grouping-ux-per-place-24462-tly-without-a-Layers-detour\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\test-results\\v211-grouping-ux-per-place-24462-tly-without-a-Layers-detour\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-grouping-ux.spec.ts",
+                    "column": 24,
+                    "line": 123
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c4838d944b560628fb07-8630e16ef9372899ea81",
+          "file": "v211-grouping-ux.spec.ts",
+          "line": 111,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T15:40:22.482Z",
+    "duration": 13893.018,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

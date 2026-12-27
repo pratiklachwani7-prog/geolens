@@ -2,6 +2,7 @@ import { memo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { Place, PlaceStyle } from '../domain/types';
 import { PlaceStyleEditor } from './PlaceStyleEditor';
+import { useEntityChoice } from './useEntitySelection';
 
 type Props = {
   place: Place;
@@ -18,6 +19,8 @@ type Props = {
   onToggleBulk?: (id: string) => void;
   checked?: boolean;
   memberships?: string;
+  groups?: readonly { id: string; name: string }[];
+  onAssign?: (placeId: string, groupId: string, move: boolean) => boolean;
 };
 
 /** Stable callbacks keep large lists from rebuilding every card on map/style updates. */
@@ -36,8 +39,11 @@ export const PlaceCard = memo(function PlaceCard({
   checked,
   memberships,
   onStyle,
+  groups,
+  onAssign,
 }: Props) {
   const [styling, setStyling] = useState(false);
+  const [groupTarget, setGroupTarget] = useEntityChoice(groups);
   return (
     <li
       data-testid="location-card"
@@ -106,6 +112,47 @@ export const PlaceCard = memo(function PlaceCard({
         <small className="place-coordinates">
           {p.lat.toFixed(5)}°, {p.lon.toFixed(5)}°
         </small>
+        {!!groups?.length && onAssign && (
+          <div className="place-group-actions">
+            <label>
+              Group for {p.name}
+              <select
+                value={groupTarget ?? ''}
+                onChange={(event) => setGroupTarget(event.target.value || null)}
+              >
+                <option value="">Choose group</option>
+                {groups.map((group) => (
+                  <option key={group.id} value={group.id}>
+                    {group.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="property-actions">
+              <button
+                disabled={!groupTarget}
+                aria-label={`Add ${p.name} to group`}
+                onClick={() => {
+                  if (groupTarget && onAssign(p.id, groupTarget, false))
+                    setGroupTarget(null);
+                }}
+              >
+                Add
+              </button>
+              <button
+                disabled={!groupTarget}
+                aria-label={`Move ${p.name} to group`}
+                onClick={() => {
+                  if (groupTarget && onAssign(p.id, groupTarget, true))
+                    setGroupTarget(null);
+                }}
+              >
+                Move
+              </button>
+            </div>
+            <small>Add keeps other groups. Move replaces memberships.</small>
+          </div>
+        )}
         <div className="place-actions">
           <button
             className="drag-place"

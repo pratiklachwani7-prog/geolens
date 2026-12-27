@@ -24,4 +24,6 @@ Implemented railway persistence refinement: store only exact provider/catalog/se
 
 ## Verification and migration review
 
+Corrective2026-12-27: canonical membership is unchanged. Transient inspector/comparison/Measure/entry targets reference live canonical IDs and are pruned on deletion before commit; explicit Undo restores an entity without restoring old view choices. Comparison validity includes names displayed in its result as well as geometry. Group draft color defaults are derived from current committed occupancy until explicitly overridden. These policies add neither a competing entity store nor a new persistence version; see [group audit](../design/v211/GROUP_STATE_AUDIT.md) and [contextual grouping](../design/v211/GROUPING_UX.md).
+
 Approved seams: group transitions/measurements, workspace/library/import validation, railway provider/search/selection and real fixture-driven browser UI/map. Meaningful RED→GREEN per vertical slice. Existing tests/history retained. One worker, no automated public service requests. Preserve raw pre-extension workspace once before writing a migrated current snapshot; library parser reconstructs known fields. Corrupt extension is rejected without silently deleting group/train state. Resource limits, stale/missing values and owner acceptance remain explicit. Direct internal review only, no independent-review claim.

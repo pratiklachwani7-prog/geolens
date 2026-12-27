@@ -421,6 +421,26 @@
   padding: 12px 0;
   margin: 12px 0 16px;
 }
+.group-selection.compact {
+  border: 0;
+  padding: 0;
+  margin: 8px 0;
+}
+.group-selection.selecting {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--paper);
+}
+.place-group-actions {
+  display: grid;
+  gap: 8px;
+  margin-block: 8px;
+}
+.place-group-actions .property-actions {
+  display: flex;
+  gap: 8px;
+}
 .selection-toolbar {
   display: flex;
   gap: 4px 8px;

@@ -1,3 +1,5 @@
+Contextual grouping: features/groups/GroupAssignment.tsx, ui/PlaceCard.tsx and App.tsx reuse canonical Add/Move, live target IDs and a stable committed-workspace callback. ui/useDataColorDraft.ts derives defaults until explicit override; [scope/evidence](design/v211/GROUPING_UX.md).
+
 CI artifact provenance: .github/workflows/ci.yml, frontend/scripts/ci-evidence.py and tests/ci_evidence_test.py isolate suites and stage only run-written evidence with a commit/run/hash manifest; [verification](design/v211/CI_EVIDENCE.md).
 
 Live group references: ui/useEntitySelection.ts prunes deleted view IDs before commit; App new-entry choice, Measure scope, group comparison/inspector/pending-delete/assignment target reuse it. Canonical ordered membership, IDs, colors and renderer ownership are unchanged. Audit: design/v211/GROUP_STATE_AUDIT.md; owner A/B and recovery/empty-create cases: v211-owner-groups.spec.ts; legacy/ordered sequence oracle: group-lifecycle.test.ts; learning055.

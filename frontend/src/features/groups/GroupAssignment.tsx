@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useEntityChoice } from '../../ui/useEntitySelection';
 import type { Mode, Workspace } from '../../domain/types';
-import { nextDataColor } from '../../domain/workspace';
+import { useDataColorDraft } from '../../ui/useDataColorDraft';
 import {
   addGroup,
   addMembers,
@@ -18,6 +18,7 @@ export function GroupAssignment({
   onSelectAll,
   onClear,
   onChange,
+  onNotice,
 }: {
   workspace: Workspace;
   selectedIds: string[];
@@ -26,12 +27,13 @@ export function GroupAssignment({
   onSelectAll: () => void;
   onClear: () => void;
   onChange: (w: Workspace) => void;
+  onNotice: (message: string) => void;
 }) {
   const [targetChoice, setTargetChoice] = useEntityChoice(workspace.groups);
   const target = targetChoice ?? '';
   const setTarget = (id: string) => setTargetChoice(id || null);
   const [name, setName] = useState('');
-  const [color, setColor] = useState(nextDataColor(workspace));
+  const [color, setColor, resetColor] = useDataColorDraft(workspace);
   const [mode, setMode] = useState<Mode | null>(null),
     [open, setOpen] = useState(false),
     [status, setStatus] = useState('');
@@ -60,8 +62,10 @@ export function GroupAssignment({
       setName('');
       setTarget('');
       setMode(null);
-      setColor(nextDataColor(next));
-      setStatus('Group membership updated.');
+      resetColor();
+      setStatus('');
+      onNotice('Group membership updated.');
+      onEnabled();
     } catch (error) {
       setStatus(
         error instanceof Error ? error.message : 'Group assignment failed.',
@@ -69,63 +73,72 @@ export function GroupAssignment({
     }
   }
   return (
-    <section className="group-selection" aria-label="Group places">
+    <section
+      className={`group-selection${enabled ? (open && selectedIds.length ? '' : ' selecting') : ' compact'}`}
+      aria-label="Group places"
+    >
       <div className="selection-toolbar">
         <button
           className="secondary"
           aria-pressed={enabled}
-          onClick={onEnabled}
+          aria-label={
+            enabled
+              ? 'Cancel selecting locations'
+              : 'Select locations for grouping'
+          }
+          onClick={() => {
+            setOpen(false);
+            onClear();
+            onEnabled();
+          }}
         >
-          {enabled
-            ? 'Finish selecting locations'
-            : 'Select locations for grouping'}
+          {enabled ? 'Cancel' : 'Select'}
         </button>
-        <button className="text-button" onClick={onSelectAll}>
-          Select all locations
-        </button>
-        <strong className="selection-count" role="status">
-          {selectedIds.length} selected
-        </strong>
-        <button
-          className="text-button"
-          disabled={!selectedIds.length}
-          onClick={onClear}
-        >
-          Clear group selection
-        </button>
-        <div className="selection-actions">
-          <button
-            className="primary"
-            disabled={!selectedIds.length}
-            onClick={() => {
-              setTarget('');
-              if (!name) setColor(nextDataColor(workspace));
-              setOpen(true);
-            }}
-          >
-            Create group
-          </button>
-          {!!workspace.groups?.length && (
-            <button
-              className="secondary"
-              disabled={!selectedIds.length}
-              onClick={() => {
-                setTarget(workspace.groups![0].id);
-                setOpen(true);
-              }}
-            >
-              Add to group
+        {enabled && (
+          <>
+            <button className="text-button" onClick={onSelectAll}>
+              Select all locations
             </button>
-          )}
-        </div>
+            <strong className="selection-count" role="status">
+              {selectedIds.length} selected
+            </strong>
+            <button
+              className="text-button"
+              disabled={!selectedIds.length}
+              onClick={onClear}
+            >
+              Clear group selection
+            </button>
+            {!!selectedIds.length && (
+              <div className="selection-actions">
+                <button
+                  className="primary"
+                  disabled={!selectedIds.length}
+                  onClick={() => {
+                    setTarget('');
+                    setOpen(true);
+                  }}
+                >
+                  Create group
+                </button>
+                {!!workspace.groups?.length && (
+                  <button
+                    className="secondary"
+                    disabled={!selectedIds.length}
+                    onClick={() => {
+                      setTarget(workspace.groups![0].id);
+                      setOpen(true);
+                    }}
+                  >
+                    Add to group
+                  </button>
+                )}
+              </div>
+            )}
+          </>
+        )}
       </div>
-      {!selectedIds.length && (
-        <p className="hint">
-          Select places above or below, then create a group or add them to an
-          existing one.
-        </p>
-      )}
-      {open && (
+      {enabled && !!selectedIds.length && open && (
         <form
           className="group-selection-form"
           onSubmit={(e) => {

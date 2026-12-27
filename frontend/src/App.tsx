@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useReducer,
   useState,
@@ -48,6 +49,8 @@ import {
   groupPoints,
   memberIds,
   markerGroupView,
+  addMembers,
+  moveMembers,
 } from './features/groups/groups';
 import { groupExtent } from './features/groups/comparison';
 import { GroupAssignment } from './features/groups/GroupAssignment';
@@ -134,6 +137,12 @@ export default function App() {
     [locating, setLocating] = useState(false);
   const [snapshot] = useState(readLocal);
   const [workspace, dispatch] = useReducer(transition, snapshot.workspace);
+  // Event actions use the latest committed canonical workspace without making
+  // every memoized place row receive a new callback on camera-only changes.
+  const committedWorkspace = useRef(workspace);
+  useLayoutEffect(() => {
+    committedWorkspace.current = workspace;
+  }, [workspace]);
   const [railStationId, setRailStationId] = useState<string | null>(null);
   const [railLayerId, setRailLayerId] = useState<string | null>(null);
   const [railPreview, setRailPreview] = useState<RailwayMatch | null>(null);
@@ -213,6 +222,26 @@ export default function App() {
     [],
   );
   const message = notice?.text ?? '';
+  const assignPlace = useCallback(
+    (placeId: string, groupId: string, move: boolean) => {
+      try {
+        const current = committedWorkspace.current;
+        const next = (move ? moveMembers : addMembers)(current, groupId, [
+          placeId,
+        ]);
+        dispatch({ type: 'replace', workspace: next });
+        setMessage('Group membership updated.');
+        return true;
+      } catch (error) {
+        setMessage(
+          error instanceof Error ? error.message : 'Group assignment failed.',
+          'warning',
+        );
+        return false;
+      }
+    },
+    [setMessage],
+  );
   const selectRailStation = useCallback(
     (id: string) => {
       setRailStationId(id);
@@ -763,12 +792,16 @@ export default function App() {
             </select>
           </label>
           <GroupAssignment
+            onNotice={setMessage}
             workspace={workspace}
             selectedIds={bulkIds.filter((id) =>
               workspace.places.some((p) => p.id === id),
             )}
             enabled={bulkEnabled}
-            onEnabled={() => setBulkEnabled((v) => !v)}
+            onEnabled={() => {
+              setBulkEnabled((v) => !v);
+              setBulkIds([]);
+            }}
             onSelectAll={() => {
               setBulkEnabled(true);
               setBulkIds(workspace.places.map((p) => p.id));
@@ -789,6 +822,8 @@ export default function App() {
             onStyle={stylePlace}
             bulkIds={bulkIds}
             membershipNames={membershipNames}
+            groups={workspace.groups}
+            onAssign={assignPlace}
             onToggleBulk={bulkEnabled ? toggleBulk : undefined}
             onSelect={select}
             onFocus={focusPlace}

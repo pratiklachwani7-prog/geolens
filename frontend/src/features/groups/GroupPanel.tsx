@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useEntityChoice } from '../../ui/useEntitySelection';
-import { nextDataColor } from '../../domain/workspace';
+import { useDataColorDraft } from '../../ui/useDataColorDraft';
 import type {
   Workspace,
   WorkspaceGroup,
@@ -33,8 +33,8 @@ export function GroupPanel({
   onSelectGroup?: (id: string) => void;
 }) {
   const [name, setName] = useState(''),
-    [color, setColor] = useState(nextDataColor(workspace)),
     [status, setStatus] = useState('');
+  const [color, setColor, resetColor] = useDataColorDraft(workspace);
   const [selected, setSelected] = useEntityChoice(workspace.groups);
   const [creating, setCreating] = useState(false),
     [comparing, setComparing] = useState(false);
@@ -76,7 +76,6 @@ export function GroupPanel({
               <button
                 className="secondary"
                 onClick={() => {
-                  if (!name) setColor(nextDataColor(workspace));
                   setCreating(true);
                 }}
               >
@@ -100,7 +99,7 @@ export function GroupPanel({
               if (!change(() => addGroup(workspace, name, color, id))) return;
               setSelected(id);
               setCreating(false);
-              setColor(nextDataColor(workspace));
+              resetColor();
               if (name.trim()) setName('');
             }}
           >

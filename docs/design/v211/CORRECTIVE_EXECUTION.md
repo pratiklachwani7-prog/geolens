@@ -14,8 +14,8 @@ Source publication to the existing development branch remains authorized after e
 |---|---|---|
 | A | Recovery and exact worker-v2 CI correction; unit/static/PWA/root/nested isolation | COMPLETE: exact20b9265/run52126614295 SUCCESS;102unit/7native,97browser,6static and required gates |
 | B | Canonical group/entity/membership/selection/inspector/comparison/persistence/migration audit and atomic deletion | ACTIVE: full ownership trace and owner A/B baselines; three stale view references reproduced and pruned;36affected cross-engine cases and legacy/ordered sequence checks pass; broader matrix open |
-| C | Renderer ownership/reconciliation and stale-object removal across delete/hide/import/restore/races | PENDING |
-| D | Compact normal/selection/per-place grouping UX and deterministic distinguishable colors | PENDING |
+| C | Renderer ownership/reconciliation and stale-object removal across delete/hide/import/restore/races | ACTIVE:27legacy/ordered mode and owner A cases pass across3engines, shared/unrelated nodes retained; remaining race/import matrix open |
+| D | Compact normal/selection/per-place grouping UX and deterministic distinguishable colors | ACTIVE: compact/direct membership and stale suggested-color defects reproduced and corrected;9focused3engine passes; viewport RED corrected, affected72case final run passes across3engines; source publication/CI next |
 | E | Station-first Indian railway resolution, deduplication, metropolitan alternatives and missing-service evidence | PENDING |
 | F | Verified saved metadata, compact train list/style hierarchy/Back/direct removal/shared-station cleanup | PENDING |
 | G | Competing overlay categories/focus/dismissal/bounds, notification collisions and density/copy | PENDING |

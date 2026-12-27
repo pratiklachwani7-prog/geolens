@@ -74,7 +74,21 @@ test('the owner eight-city scenario creates two independent groups through visib
     await page
       .getByRole('button', { name: 'Create group with 4 places', exact: true })
       .click();
+    // Successful assignment returns to compact normal mode. Reenter to verify
+    // the selection was actually cleared rather than merely hidden.
+    await expect(enable).toBeVisible();
+    await enable.click();
     await expect(page.getByText('0 selected', { exact: true })).toBeVisible();
+    expect(
+      await page
+        .getByRole('checkbox', { name: /^Select .* for grouping$/ })
+        .evaluateAll((inputs) =>
+          inputs.every((input) => !(input as HTMLInputElement).checked),
+        ),
+    ).toBe(true);
+    await page
+      .getByRole('button', { name: 'Cancel selecting locations', exact: true })
+      .click();
   }
   await page.getByRole('link', { name: 'Layers', exact: true }).click();
   await expect(

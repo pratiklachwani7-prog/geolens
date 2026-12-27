@@ -55,3 +55,9 @@ Current corrective protocol checks:102unit/7native,7focused PWA/theme browser an
 ## Worker correction verified remotely
 
 Exact20b9265d8242a9bed554d033d95ba630a520aa79matches remote development. Workflow52126614295(https://github.com/pratiklachwani7-prog/geolens/actions/runs/52126614295)SUCCESS:102unit/7native, geometry, build root/nested, audit0,97application browser and6static cases. Complete logs saved in the ignored recovery directory. This closes corrective phase A, not the nineteen owner defects; architecture-led B/Cinvestigation continues.
+
+## Group corrections and artifact integrity
+
+2f553b20165e8d7288835932acdbb6b862d96aa8/[52129945796](https://github.com/pratiklachwani7-prog/geolens/actions/runs/52129945796)SUCCESS:104unit/7native,101browser,6static and required gates; deletion/recovery prunes obsolete group view IDs. ac6ec0b06c62995cf1d4868be932712322137a65/[52131071429](https://github.com/pratiklachwani7-prog/geolens/actions/runs/52131071429)SUCCESS:104unit/7native,110browser,6static and required gates; renamed group/place descriptions invalidate old comparisons, with legacy/ordered renderer ownership probes retained. Exact remote comparisons and complete logs are saved.
+
+402d09be7338be5a4b5c84197b65d20440102279/[52131683624](https://github.com/pratiklachwani7-prog/geolens/actions/runs/52131683624)passed the same core110browser/6static gates plus3collector contracts. Its downloaded artifact exposed a separate integrity failure: upload-artifact's default hidden-path filtering omitted3of144declared files. No quality assertion was weakened; the bounded staging upload explicitly includes hidden files. a65d56d3718c13f0cdf9e5659573c953216686fa/[52132470011](https://github.com/pratiklachwani7-prog/geolens/actions/runs/52132470011)SUCCESS and downloaded all144files with zero missing/hash mismatches. [Protocol and evidence](../../design/v211/CI_EVIDENCE.md). Historical repository images are no longer uploaded merely because they exist.
