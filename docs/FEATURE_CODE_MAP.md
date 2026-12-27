@@ -1,3 +1,5 @@
+CI artifact provenance: .github/workflows/ci.yml, frontend/scripts/ci-evidence.py and tests/ci_evidence_test.py isolate suites and stage only run-written evidence with a commit/run/hash manifest; [verification](design/v211/CI_EVIDENCE.md).
+
 Live group references: ui/useEntitySelection.ts prunes deleted view IDs before commit; App new-entry choice, Measure scope, group comparison/inspector/pending-delete/assignment target reuse it. Canonical ordered membership, IDs, colors and renderer ownership are unchanged. Audit: design/v211/GROUP_STATE_AUDIT.md; owner A/B and recovery/empty-create cases: v211-owner-groups.spec.ts; legacy/ordered sequence oracle: group-lifecycle.test.ts; learning055.
 
 Owner corrective mapping2026-12-27: [defect register](design/v211/OWNER_DEFECTS.md) and [ordered execution](design/v211/CORRECTIVE_EXECUTION.md) track state/UI/rendering/persistence/provider consequences rather than button presence. Worker correction: tests/pwa.test.ts verifies active-v2 retention, obsolete-v1 removal, unrelated scope preservation and exact initializer path; evidence/v211/pwa-version-green.json. Group/railway/overlay root causes remain unclosed pending audit.

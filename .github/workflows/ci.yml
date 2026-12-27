@@ -23,29 +23,30 @@ jobs:
           node-version: "26"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+      - name: Record evidence baseline
+        run: python3 scripts/ci-evidence.py begin
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run format:check
       - run: npm test
+      - run: python3 -m unittest tests/ci_evidence_test.py
       - run: python3 -m unittest tests/boundary_quality_test.py
       - run: python3 scripts/check-boundaries.py
       - run: npm run build
       - run: npx vite build --base=/GeoLens/ --outDir=.release-check/nested
       - run: npm audit
       - run: npx playwright install --with-deps chromium --only-shell
-      - run: npm run test:e2e
-      - run: npm run test:static -- --project=chromium
+      - run: npm run test:e2e -- --output=.release-check/ci-browser/application
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: .release-check/ci-browser/application-report
+      - run: npm run test:static -- --project=chromium --output=.release-check/ci-browser/static
+      - name: Collect fresh evidence
+        if: always()
+        run: python3 scripts/ci-evidence.py collect
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
           name: browser-evidence
-          path: |
-            frontend/playwright-report/
-            frontend/test-results/
-            docs/evidence/*.png
-            docs/evidence/*.json
-            docs/evidence/v21/
-            docs/evidence/multilayer/
-            docs/evidence/redesign/
+          path: frontend/.release-check/ci-evidence/
           retention-days: 7

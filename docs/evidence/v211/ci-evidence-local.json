@@ -1,0 +1,29 @@
+{
+  "method": "New or rewritten files since the pre-verification baseline; historical files excluded.",
+  "startedAt": "2026-12-27T15:35:44.121758+00:00",
+  "collectedAt": "2026-12-27T15:36:26.171775+00:00",
+  "headSha": null,
+  "runId": null,
+  "files": [
+    {
+      "path": "docs/evidence/v23-static-browser.json",
+      "bytes": 12952,
+      "sha256": "3e679aaa59759ded704dba0f7379502f39374afc8fdd2ebec9985ba9486c853b"
+    },
+    {
+      "path": "frontend/.release-check/ci-browser/application/.last-run.json",
+      "bytes": 45,
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+    },
+    {
+      "path": "frontend/.release-check/ci-browser/application-report/index.html",
+      "bytes": 522828,
+      "sha256": "f2d92a631a4f8166bb689faeec40ce5af441f0c76d7cad6bb39da9a8c359023a"
+    },
+    {
+      "path": "frontend/.release-check/ci-browser/static/.last-run.json",
+      "bytes": 45,
+      "sha256": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+    }
+  ]
+}
