@@ -12,6 +12,8 @@ V2.11 continuation after exact CI recovery3ae9f63/run51967291131SUCCESS. No aest
 
 ## Evidence and limits
 
+Published5c412e9failed hosted51969935216on a missed version-specific worker unit fixture. It was reproduced locally and corrected with stronger active-v2/obsolete-v1/scope/path assertions;102unit/7native now pass. See [CI recovery](../../evidence/v211/CI_RECOVERY.md). Exact corrective hosted CI remains required; existing97/30browser results below are historical scoped evidence, not closure of newly reported owner defects.
+
 Meaningful RED: prepaint theme missing while module held; ignored device preference; strict paused-clock2second expiry; disappearing actionable warning; renderer reconstruction; unreadable transition midpoint; hidden fallback warning after a theme change. Corrections preserve assertions and existing limits.
 
 - `theme-notices-cross-browser.json`:30affected cases across Chromium/Firefox/WebKit pass, including theme/notice5cases plus5existing V2.9flows per engine.

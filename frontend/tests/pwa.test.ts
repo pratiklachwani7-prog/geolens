@@ -90,6 +90,20 @@ describe('bounded PWA worker', () => {
     expect(sw.entries.size).toBeLessThanOrEqual(80);
     expect(sw.entries.size).toBeGreaterThan(0);
   });
+  it('caches only the exact same-scope theme initializer script without query data', async () => {
+    const sw = worker();
+    const url = 'https://example.test/geolens/theme-init.js';
+    await sw.intercept(url, 'script').response;
+    expect([...sw.entries.keys()]).toEqual([url]);
+    for (const denied of [
+      `${url}?workspace=private`,
+      'https://example.test/other/theme-init.js',
+      'https://example.test/geolens/private/theme-init.js',
+      'https://provider.test/geolens/theme-init.js',
+    ])
+      expect(sw.intercept(denied, 'script').response).toBeUndefined();
+    expect(sw.intercept(url, 'document').response).toBeUndefined();
+  });
   it('does not force activation or claim clients', () => {
     const source = readFileSync(
       new URL('../public/sw.js', import.meta.url),
@@ -141,6 +155,7 @@ describe('bounded PWA worker', () => {
       'geolens-shell:%2Fother%2F:v1',
       'geolens-shell:%2Fgeolens%2F:old',
       'geolens-shell:%2Fgeolens%2F:v1',
+      'geolens-shell:%2Fgeolens%2F:v2',
     ];
     sw.context.caches.delete = async (key: string) => {
       deleted.push(key);
@@ -153,7 +168,10 @@ describe('bounded PWA worker', () => {
       },
     });
     await completion;
-    expect(deleted).toEqual(['geolens-shell:%2Fgeolens%2F:old']);
+    expect(deleted).toEqual([
+      'geolens-shell:%2Fgeolens%2F:old',
+      'geolens-shell:%2Fgeolens%2F:v1',
+    ]);
   });
   it('provides a same-scope install manifest and real PNG dimensions', () => {
     const manifest = JSON.parse(

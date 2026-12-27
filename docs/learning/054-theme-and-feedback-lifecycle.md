@@ -26,6 +26,8 @@ Files: `frontend/src/App.tsx`, `features/workspaces/WorkspacePanel.tsx`, `map/Ma
 
 ## Practice
 
+Hosted CI caught an activation fixture still treating v1 as current after the worker-v2 change; local reproduction matched. Its corrected input includes old/v1/v2 and unrelated scopes, asserting exact deletion of only obsolete same-scope caches. The added initializer test rejects query-bearing, foreign and unrelated paths. Updating a version fixture must retain the active-cache preservation assertion rather than merely accepting more deletions.
+
 - [ ] Explain parser-blocking versus module timing and why CSP remains unchanged.
 - [ ] Demonstrate explicit versus device theme without changing stored map colors.
 - [ ] Freeze a midpoint and explain why endpoint contrast is insufficient.
