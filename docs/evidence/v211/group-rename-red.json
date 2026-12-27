@@ -1,0 +1,191 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/v211-owner-groups.spec.ts",
+      "--grep",
+      "descriptive",
+      "--workers=1",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/FIRST/OneDrive/Desktop/Pratik/Vit/Codes/Web Development/Projects/Project 9 GeoLens/frontend/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/FIRST/OneDrive/Desktop/Pratik/Vit/Codes/Web Development/Projects/Project 9 GeoLens/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/FIRST/OneDrive/Desktop/Pratik/Vit/Codes/Web Development/Projects/Project 9 GeoLens/frontend/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --port 4173 --strictPort",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "v211-owner-groups.spec.ts",
+      "file": "v211-owner-groups.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "comparison invalidates descriptive results when a retained group is renamed",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7758,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.comparison-result')\nExpected substring: not \u001b[32m\"First group\"\u001b[39m\nReceived string: \u001b[31m\"\u001b[7mFirst group\u001b[27m ↔ Second group: center 86.210 km; closest 0.000 km (Godhra / Godhra); farthest 172.328 km (Dahod / Ahmedabad); projected intersection unavailable km²; projected union unavailable km². Overlap needs closed shape/hull modes.\u001b[39m\n\u001b[31mCombined extent west/south/east/north: 72.5800, 22.7800, 74.2500, 23.0200.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" locator('.comparison-result') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.comparison-result')\u001b[22m\n\u001b[2m    14 × locator resolved to <pre role=\"status\" class=\"comparison-result\">First group ↔ Second group: center 86.210 km; clo…</pre>\u001b[22m\n\u001b[2m       - unexpected value \"First group ↔ Second group: center 86.210 km; closest 0.000 km (Godhra / Godhra); farthest 172.328 km (Dahod / Ahmedabad); projected intersection unavailable km²; projected union unavailable km². Overlap needs closed shape/hull modes.\u001b[22m\n\u001b[2mCombined extent west/south/east/north: 72.5800, 22.7800, 74.2500, 23.0200.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.comparison-result')\nExpected substring: not \u001b[32m\"First group\"\u001b[39m\nReceived string: \u001b[31m\"\u001b[7mFirst group\u001b[27m ↔ Second group: center 86.210 km; closest 0.000 km (Godhra / Godhra); farthest 172.328 km (Dahod / Ahmedabad); projected intersection unavailable km²; projected union unavailable km². Overlap needs closed shape/hull modes.\u001b[39m\n\u001b[31mCombined extent west/south/east/north: 72.5800, 22.7800, 74.2500, 23.0200.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" locator('.comparison-result') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.comparison-result')\u001b[22m\n\u001b[2m    14 × locator resolved to <pre role=\"status\" class=\"comparison-result\">First group ↔ Second group: center 86.210 km; clo…</pre>\u001b[22m\n\u001b[2m       - unexpected value \"First group ↔ Second group: center 86.210 km; closest 0.000 km (Godhra / Godhra); farthest 172.328 km (Dahod / Ahmedabad); projected intersection unavailable km²; projected union unavailable km². Overlap needs closed shape/hull modes.\u001b[22m\n\u001b[2mCombined extent west/south/east/north: 72.5800, 22.7800, 74.2500, 23.0200.\"\u001b[22m\n\n    at C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-owner-groups.spec.ts:427:56",
+                    "location": {
+                      "file": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-owner-groups.spec.ts",
+                      "column": 56,
+                      "line": 427
+                    },
+                    "snippet": " \u001b[90m 425 |\u001b[39m   \u001b[36mawait\u001b[39m openTask(page\u001b[33m,\u001b[39m \u001b[32m'Measure'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 426 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Compare group Renamed group'\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeChecked()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 427 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.comparison-result'\u001b[39m))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContainText(\u001b[32m'First group'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 428 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.comparison-result'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Recalculate'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 429 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Compare selected groups'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 430 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.comparison-result'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Renamed group'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-owner-groups.spec.ts",
+                        "column": 56,
+                        "line": 427
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.comparison-result')\nExpected substring: not \u001b[32m\"First group\"\u001b[39m\nReceived string: \u001b[31m\"\u001b[7mFirst group\u001b[27m ↔ Second group: center 86.210 km; closest 0.000 km (Godhra / Godhra); farthest 172.328 km (Dahod / Ahmedabad); projected intersection unavailable km²; projected union unavailable km². Overlap needs closed shape/hull modes.\u001b[39m\n\u001b[31mCombined extent west/south/east/north: 72.5800, 22.7800, 74.2500, 23.0200.\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" locator('.comparison-result') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.comparison-result')\u001b[22m\n\u001b[2m    14 × locator resolved to <pre role=\"status\" class=\"comparison-result\">First group ↔ Second group: center 86.210 km; clo…</pre>\u001b[22m\n\u001b[2m       - unexpected value \"First group ↔ Second group: center 86.210 km; closest 0.000 km (Godhra / Godhra); farthest 172.328 km (Dahod / Ahmedabad); projected intersection unavailable km²; projected union unavailable km². Overlap needs closed shape/hull modes.\u001b[22m\n\u001b[2mCombined extent west/south/east/north: 72.5800, 22.7800, 74.2500, 23.0200.\"\u001b[22m\n\n\n  425 |   await openTask(page, 'Measure');\n  426 |   await expect(page.getByLabel('Compare group Renamed group', { exact: true })).toBeChecked();\n> 427 |   await expect(page.locator('.comparison-result')).not.toContainText('First group');\n      |                                                        ^\n  428 |   await expect(page.locator('.comparison-result')).toContainText('Recalculate');\n  429 |   await page.getByRole('button', { name: 'Compare selected groups', exact: true }).click();\n  430 |   await expect(page.locator('.comparison-result')).toContainText('Renamed group');\n    at C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-owner-groups.spec.ts:427:56"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-27T15:27:24.896Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\test-results\\v211-owner-groups-comparis-a6001-a-retained-group-is-renamed\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\test-results\\v211-owner-groups-comparis-a6001-a-retained-group-is-renamed\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\test-results\\v211-owner-groups-comparis-a6001-a-retained-group-is-renamed\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\FIRST\\OneDrive\\Desktop\\Pratik\\Vit\\Codes\\Web Development\\Projects\\Project 9 GeoLens\\frontend\\tests\\e2e\\v211-owner-groups.spec.ts",
+                    "column": 56,
+                    "line": 427
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a9dd01fe3cc9d23e46a4-b82dc8d848b5ce5cf084",
+          "file": "v211-owner-groups.spec.ts",
+          "line": 410,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T15:27:23.426Z",
+    "duration": 9813.768,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

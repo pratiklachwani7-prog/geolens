@@ -23,3 +23,5 @@ Files: App.tsx, ui/MeasurePanel.tsx, features/groups/GroupComparison.tsx, GroupA
 - [ ] Trace legacy membership through deletion and interchange without changing semantics.
 
 Interview prompt: why can deleted data disappear correctly yet a recovered entity regain an unwanted selection? Identify the state owner and demonstrate the missing invalidation seam.
+
+A result cache also owns a lifetime: if its output displays group/place names, those names belong in its validity stamp. The rename regression reproduced correct canonical options alongside stale descriptive results. Names now invalidate the comparison until explicit recalculation; geometry algorithms and chosen groups remain unchanged.

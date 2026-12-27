@@ -24,8 +24,9 @@ export function GroupComparison({ workspace }: { workspace: Workspace }) {
   const stamp = JSON.stringify(
     selected.map((g) => [
       g.id,
+      g.name,
       g.mode,
-      groupPoints(workspace, g.id).map((p) => [p.id, p.lat, p.lon]),
+      groupPoints(workspace, g.id).map((p) => [p.id, p.name, p.lat, p.lon]),
     ]),
   );
   async function calculate() {

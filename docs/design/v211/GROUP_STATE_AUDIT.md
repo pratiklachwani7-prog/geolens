@@ -29,7 +29,15 @@ Minimal coupled RED: select First/Second comparison, scope Measure to First, sel
 
 Correction: `ui/useEntitySelection.ts` derives a live ID universe from canonical entities and prunes deleted choices before commit. It owns only view choices, never entities or memberships. Comparison, Measure, entry assignment, group inspector/pending deletion and assignment target use this policy. Valid unrelated choices persist. Explicit recovery restores the entity, not its deleted selection. Batched creation is validated against the next render so a new group still opens its inspector; a dedicated empty-create/delete regression caught and corrected an over-eager intermediate candidate.
 
-No group data model, IDs, explicit colors, history, renderer/math, backend or state-management dependency was replaced. Final exact remote verification is still required for this slice.
+No group data model, IDs, explicit colors, history, renderer/math, backend or state-management dependency was replaced. The reference-pruning slice is remotely verified below.
+
+## Published reference checkpoint and descriptive-result correction
+
+Reference pruning is published as `2f553b20165e8d7288835932acdbb6b862d96aa8`, verified against the remote development branch. Exact [run52129945796](https://github.com/pratiklachwani7-prog/geolens/actions/runs/52129945796) succeeded:104unit/7native,101application browser and6static cases plus geometry/build/lint/format/audit gates. Main remains unchanged. This verifies the identified subset of GROUP-003, not every owner-reported deletion condition.
+
+A second independent RED renamed First group after calculating First/Second comparison. Canonical options showed Renamed group, while the retained result still said First group. The result stamp included IDs, modes and coordinates but omitted descriptive names. The correction includes group and place names in the stamp; it invalidates old text until explicit recalculation without clearing valid choices or requesting data. The failing report is `group-rename-red.json`; all three engines pass `group-rename-green.json` against the rebuilt production assets. An initial post-edit run used stale preview assets and is archived separately, never presented as verification of the correction.
+
+All27 fresh affected cases pass across Chromium/Firefox/WebKit in group-ownership-matrix.json. Fresh ownership probes cover both legacy Place.groupId and ordered multi-memberships across path/shape/hull/all-to-all. Hide detaches old path handles; restore creates the owned geometry; deletion removes only the selected owner while preserving unrelated/shared markers and four canonical places, and reload retains deletion. Straight SVG segments may have zero-height bounds, so ownership is asserted through attached paths with line commands, detached handles and absence after removal, rather than an inappropriate rectangular visibility test. The fixture seeds once per browser context, not on reload. Selector, SVG-bound and fixture-reseed probes are archived as harness diagnostics, not product defects.
 
 ## Remaining matrix
 
