@@ -49,4 +49,5 @@ jobs:
         with:
           name: browser-evidence
           path: frontend/.release-check/ci-evidence/
+          include-hidden-files: true
           retention-days: 7
