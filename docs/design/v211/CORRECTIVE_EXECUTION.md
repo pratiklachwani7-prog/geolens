@@ -4,7 +4,7 @@ Owner priority change2026-12-27supersedes feature-first continuation. This is th
 
 ## Recovery and publication
 
-Actual development HEAD/remote at recovery:5c412e916c9eba489a21c736b6611170760e44ce. Main/remote:dfcc4943da84d3b50dd5daff2eb9a982ed1bfe76. Uncommitted correction: worker-v2 fixture plus focused result, preserved. Exact earlier green3ae9f637a2f83c86e6d421a3e312e33c303e8796/[51967291131](https://github.com/pratiklachwani7-prog/geolens/actions/runs/51967291131); latest5c412e9/[51969935216](https://github.com/pratiklachwani7-prog/geolens/actions/runs/51969935216)failed at unit activation fixture, before build/browser steps. Complete logs retrieved and exact failure reproduced locally. The corrected exact deletion assertion preserves active v2/other scopes and removes old/v1; new exact-path cache test rejects private query data and foreign paths. Focused8worker/full102unit+7native pass; exact corrective publication/CI remains next. See [failure record](../../evidence/v211/CI_RECOVERY.md).
+Actual development HEAD/remote at recovery:5c412e916c9eba489a21c736b6611170760e44ce. Main/remote:dfcc4943da84d3b50dd5daff2eb9a982ed1bfe76. Uncommitted correction: worker-v2 fixture plus focused result, preserved. Exact earlier green3ae9f637a2f83c86e6d421a3e312e33c303e8796/[51967291131](https://github.com/pratiklachwani7-prog/geolens/actions/runs/51967291131); latest5c412e9/[51969935216](https://github.com/pratiklachwani7-prog/geolens/actions/runs/51969935216)failed at unit activation fixture, before build/browser steps. Complete logs retrieved and exact failure reproduced locally. The corrected exact deletion assertion preserves active v2/other scopes and removes old/v1; new exact-path cache test rejects private query data and foreign paths. Focused8worker/full102unit+7native pass; exact corrective20b9265/run52126614295 SUCCESS verifies the correction. See [failure record](../../evidence/v211/CI_RECOVERY.md).
 
 Source publication to the existing development branch remains authorized after every meaningful verified slice. Review, document, commit, push, compare exact remote SHA and monitor CI automatically. Do not accumulate a large unpublished corrective batch. Keep main stable until integration gates; no force push, history rewrite, public deployment, paid service, credentials change or new backend without necessary documented justification.
 
@@ -12,8 +12,8 @@ Source publication to the existing development branch remains authorized after e
 
 | Phase | Scope | State |
 |---|---|---|
-| A | Recovery and exact worker-v2 CI correction; unit/static/PWA/root/nested isolation | ACTIVE: local core green; 7focused browser/6root-nested static cases pass; exact hosted publication next |
-| B | Canonical group/entity/membership/selection/inspector/comparison/persistence/migration audit and atomic deletion | NEXT; no superficial UI-only closure |
+| A | Recovery and exact worker-v2 CI correction; unit/static/PWA/root/nested isolation | COMPLETE: exact20b9265/run52126614295 SUCCESS;102unit/7native,97browser,6static and required gates |
+| B | Canonical group/entity/membership/selection/inspector/comparison/persistence/migration audit and atomic deletion | ACTIVE: full ownership trace and owner A/B baselines; three stale view references reproduced and pruned;36affected cross-engine cases and legacy/ordered sequence checks pass; broader matrix open |
 | C | Renderer ownership/reconciliation and stale-object removal across delete/hide/import/restore/races | PENDING |
 | D | Compact normal/selection/per-place grouping UX and deterministic distinguishable colors | PENDING |
 | E | Station-first Indian railway resolution, deduplication, metropolitan alternatives and missing-service evidence | PENDING |
@@ -57,4 +57,4 @@ Capture and inspect fresh normal/selection/group deletion/train/Back/removal/ove
 
 Historical scope counts remain original15/16,group7/7,rail7/8; UX9=3C/8IP/2P/1owner-blocked, UX10=0C/15IP/0P/1owner-blocked, GL11=2C/10IP/7P/1owner-blocked. These are historical scoped ledgers under reconciliation, not corrective defect closure. Existing M12/RAIL-M1provenance/freshness/SOI/provider capacity and actual owner/device/HTTPS/deployment gates remain unresolved. Metadata research is not accepted integration.
 
-Next: finish A, publish and verify exact hosted result. While hosted checks run, begin B's read-only architecture/owner-workflow investigation. Correct through B–H before resuming I. Keep this document, defect register, original execution ledgers, feature map, learning notes and entry-point handover synchronized at each source checkpoint.
+Next: publish and verify the scoped live-reference correction, then continue B/C broader lifecycle and renderer cases. Phase A is verified complete at20b9265/run52126614295. Correct through B–H before resuming I. Keep this document, defect register, original execution ledgers, feature map, learning notes and entry-point handover synchronized at each source checkpoint.

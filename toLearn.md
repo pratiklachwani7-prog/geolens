@@ -1,3 +1,5 @@
+GL-LEARN-055: [Live entity choices and deletion](docs/learning/055-live-entity-choices.md). Owner study remains unchecked.
+
 GL-LEARN-054: [Theme and feedback lifecycle](docs/learning/054-theme-and-feedback-lifecycle.md). Owner study remains unchecked.
 
 GL-LEARN-053: [CI recovery and browser contracts](docs/learning/053-ci-recovery-and-browser-contracts.md). Owner study remains unchecked.

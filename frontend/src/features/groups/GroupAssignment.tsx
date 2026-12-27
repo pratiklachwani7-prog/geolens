@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useEntityChoice } from '../../ui/useEntitySelection';
 import type { Mode, Workspace } from '../../domain/types';
 import { nextDataColor } from '../../domain/workspace';
 import {
@@ -26,8 +27,10 @@ export function GroupAssignment({
   onClear: () => void;
   onChange: (w: Workspace) => void;
 }) {
-  const [target, setTarget] = useState(''),
-    [name, setName] = useState('');
+  const [targetChoice, setTargetChoice] = useEntityChoice(workspace.groups);
+  const target = targetChoice ?? '';
+  const setTarget = (id: string) => setTargetChoice(id || null);
+  const [name, setName] = useState('');
   const [color, setColor] = useState(nextDataColor(workspace));
   const [mode, setMode] = useState<Mode | null>(null),
     [open, setOpen] = useState(false),

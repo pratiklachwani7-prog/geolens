@@ -6,6 +6,7 @@ import { groupPoints, visiblePlaces } from '../features/groups/groups';
 import { groupSummary } from '../features/groups/comparison';
 import { GroupComparison } from '../features/groups/GroupComparison';
 import { SpatialInfo, formatDistance } from './SpatialInfo';
+import { useEntityChoice } from './useEntitySelection';
 
 export function MeasurePanel({
   workspace,
@@ -19,8 +20,8 @@ export function MeasurePanel({
   const [view, setView] = useState<'distances' | 'shape' | 'tools' | 'groups'>(
     'distances',
   );
-  const [scope, setScope] = useState('all'),
-    [fromId, setFromId] = useState(''),
+  const [scope, setScope] = useEntityChoice(workspace.groups);
+  const [fromId, setFromId] = useState(''),
     [toId, setToId] = useState('');
   const [shapeMode, setShapeMode] = useState<'shape' | 'hull'>('shape');
   const group = workspace.groups?.find((g) => g.id === scope);
@@ -82,7 +83,9 @@ export function MeasurePanel({
           <select
             aria-label="Measurement scope"
             value={group?.id ?? 'all'}
-            onChange={(e) => setScope(e.target.value)}
+            onChange={(e) =>
+              setScope(e.target.value === 'all' ? null : e.target.value)
+            }
           >
             <option value="all">All visible places · workspace order</option>
             {workspace.groups?.map((g) => (

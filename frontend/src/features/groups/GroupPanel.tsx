@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useEntityChoice } from '../../ui/useEntitySelection';
 import { nextDataColor } from '../../domain/workspace';
 import type {
   Workspace,
@@ -33,11 +34,11 @@ export function GroupPanel({
 }) {
   const [name, setName] = useState(''),
     [color, setColor] = useState(nextDataColor(workspace)),
-    [status, setStatus] = useState(''),
-    [selected, setSelected] = useState<string | null>(null);
+    [status, setStatus] = useState('');
+  const [selected, setSelected] = useEntityChoice(workspace.groups);
   const [creating, setCreating] = useState(false),
     [comparing, setComparing] = useState(false);
-  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useEntityChoice(workspace.groups);
   const selectedPlace = workspace.places.find(
     (p) => p.id === workspace.selectedId,
   );

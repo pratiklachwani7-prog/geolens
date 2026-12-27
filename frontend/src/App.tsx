@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { useAppTheme } from './ui/useAppTheme';
 import type { ThemeChoice } from './ui/useAppTheme';
+import { useEntityChoice } from './ui/useEntitySelection';
 import type {
   Place,
   PlaceStyle,
@@ -181,8 +182,10 @@ export default function App() {
   useEffect(() => {
     if (panelRequest) document.getElementById('place-search')?.focus();
   }, [panelRequest]);
-  const [newGroupId, setNewGroupId] = useState(''),
-    [bulkIds, setBulkIds] = useState<string[]>([]),
+  const [groupChoice, setGroupChoice] = useEntityChoice(workspace.groups);
+  const newGroupId = groupChoice ?? '';
+  const setNewGroupId = (id: string) => setGroupChoice(id || null);
+  const [bulkIds, setBulkIds] = useState<string[]>([]),
     [bulkEnabled, setBulkEnabled] = useState(false);
   const toggleBulk = useCallback(
     (id: string) =>

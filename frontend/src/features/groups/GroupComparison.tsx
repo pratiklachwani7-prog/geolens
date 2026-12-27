@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useEntitySelection } from '../../ui/useEntitySelection';
 import type { Workspace } from '../../domain/types';
 import { groupPoints } from './groups';
 import {
@@ -14,8 +15,8 @@ export function GroupComparison({ workspace }: { workspace: Workspace }) {
   useEffect(() => {
     heading.current?.focus();
   }, []);
-  const [ids, setIds] = useState<string[]>([]),
-    [result, setResult] = useState<{ stamp: string; text: string } | null>(
+  const [ids, setIds] = useEntitySelection(workspace.groups);
+  const [result, setResult] = useState<{ stamp: string; text: string } | null>(
       null,
     ),
     [busy, setBusy] = useState(false);
