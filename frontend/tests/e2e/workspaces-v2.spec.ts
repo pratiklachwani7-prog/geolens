@@ -71,49 +71,43 @@ test('named workspaces survive switching, deletion recovery and reload', async (
   await page.goto('/#new');
   await addPoint(page, 'River start', '23.02', '72.57');
   await destination(page, 'Saved');
-  await page.getByLabel('Workspace name', { exact: true }).fill('River study');
+  await page.getByLabel('Map name', { exact: true }).fill('River study');
+  await page.getByRole('button', { name: 'Rename map', exact: true }).click();
   await page
-    .getByRole('button', { name: 'Rename workspace', exact: true })
+    .getByRole('button', { name: 'Save this map', exact: true })
     .click();
-  await page
-    .getByRole('button', { name: 'Save current workspace', exact: true })
-    .click();
-  await page
-    .getByLabel('Workspace name', { exact: true })
-    .fill('Coastal study');
-  await page
-    .getByRole('button', { name: 'Create workspace', exact: true })
-    .click();
+  await page.getByLabel('Map name', { exact: true }).fill('Coastal study');
+  await page.getByRole('button', { name: 'Create map', exact: true }).click();
   await expect(page).toHaveURL(/#map$/);
   await expect(page.getByTestId('location-card')).toHaveCount(0);
   await addPoint(page, 'Coastal stop', '21.17', '72.83');
   await destination(page, 'Saved');
   // Remount must show the active name, rather than the first collection entry.
-  await expect(page.getByLabel('Workspace name', { exact: true })).toHaveValue(
+  await expect(page.getByLabel('Map name', { exact: true })).toHaveValue(
     'Coastal study',
   );
   await page
-    .getByRole('button', { name: 'Duplicate workspace', exact: true })
+    .getByRole('button', { name: 'Duplicate map', exact: true })
     .click();
   await destination(page, 'Saved');
   await expect(page.locator('.saved-map-card')).toHaveCount(3);
   await page
-    .getByRole('button', { name: 'Delete selected workspace', exact: true })
+    .getByRole('button', { name: 'Delete selected map', exact: true })
     .click();
   await page
-    .getByRole('button', { name: 'Keep saved workspace', exact: true })
+    .getByRole('button', { name: 'Keep saved map', exact: true })
     .click();
   await expect(page.locator('.saved-map-card')).toHaveCount(3);
   await page
-    .getByRole('button', { name: 'Delete selected workspace', exact: true })
+    .getByRole('button', { name: 'Delete selected map', exact: true })
     .click();
   await page
-    .getByRole('button', { name: 'Confirm workspace deletion', exact: true })
+    .getByRole('button', { name: 'Confirm map deletion', exact: true })
     .click();
   await destination(page, 'Saved');
   await expect(page.locator('.saved-map-card')).toHaveCount(2);
   await page
-    .getByRole('button', { name: 'Recover deleted workspace', exact: true })
+    .getByRole('button', { name: 'Recover deleted map', exact: true })
     .click();
   await expect(page.getByTestId('location-card')).toHaveCount(1);
   await expect(page.getByTestId('location-card')).toContainText('Coastal stop');
@@ -123,7 +117,7 @@ test('named workspaces survive switching, deletion recovery and reload', async (
     .filter({ hasText: 'River study' })
     .click();
   await page
-    .getByRole('button', { name: 'Open workspace', exact: true })
+    .getByRole('button', { name: 'Open selected map', exact: true })
     .click();
   await expect(page.getByTestId('location-card')).toContainText('River start');
   await page.reload();
@@ -169,7 +163,7 @@ test('groups hide map members while retaining places and export their saved memb
   const exported = JSON.parse(
     await downloadedText(
       page,
-      'Export workspace JSON',
+      'Export map file (JSON)',
       'geolens-workspace.json',
     ),
   );
@@ -237,14 +231,14 @@ test('file uploads merge and deduplicate, reject malformed input, and restore a 
   await destination(page, 'Files');
   const original = await downloadedText(
     page,
-    'Export workspace JSON',
+    'Export map file (JSON)',
     'geolens-workspace.json',
   );
   await page
     .getByLabel('Import file format', { exact: true })
     .selectOption('csv');
   await page
-    .getByLabel('Import workspace or locations', { exact: true })
+    .getByLabel('Import a map or places', { exact: true })
     .setInputFiles({
       name: 'locations.csv',
       mimeType: 'text/csv',
@@ -265,7 +259,7 @@ test('file uploads merge and deduplicate, reject malformed input, and restore a 
     .getByLabel('Import file format', { exact: true })
     .selectOption('geojson');
   await page
-    .getByLabel('Import workspace or locations', { exact: true })
+    .getByLabel('Import a map or places', { exact: true })
     .setInputFiles({
       name: 'bad.geojson',
       mimeType: 'application/json',
@@ -283,7 +277,7 @@ test('file uploads merge and deduplicate, reject malformed input, and restore a 
     .getByLabel('Import file format', { exact: true })
     .selectOption('workspace');
   await page
-    .getByLabel('Import workspace or locations', { exact: true })
+    .getByLabel('Import a map or places', { exact: true })
     .setInputFiles({
       name: 'saved.json',
       mimeType: 'application/json',
@@ -312,7 +306,7 @@ test('a delayed earlier upload cannot replace the latest file selection', async 
   await destination(page, 'Files');
   const original = await downloadedText(
     page,
-    'Export workspace JSON',
+    'Export map file (JSON)',
     'geolens-workspace.json',
   );
   // Hold the browser File read after obtaining genuine uploaded bytes. This
@@ -331,7 +325,7 @@ test('a delayed earlier upload cannot replace the latest file selection', async 
     };
   });
   await page
-    .getByLabel('Import workspace or locations', { exact: true })
+    .getByLabel('Import a map or places', { exact: true })
     .setInputFiles({
       name: 'slow.json',
       mimeType: 'application/json',
@@ -350,7 +344,7 @@ test('a delayed earlier upload cannot replace the latest file selection', async 
     .getByLabel('Import file format', { exact: true })
     .selectOption('csv');
   await page
-    .getByLabel('Import workspace or locations', { exact: true })
+    .getByLabel('Import a map or places', { exact: true })
     .setInputFiles({
       name: 'latest.csv',
       mimeType: 'text/csv',
@@ -365,7 +359,7 @@ test('a delayed earlier upload cannot replace the latest file selection', async 
   const exported = JSON.parse(
     await downloadedText(
       page,
-      'Export workspace JSON',
+      'Export map file (JSON)',
       'geolens-workspace.json',
     ),
   );
@@ -396,7 +390,7 @@ test('blocked local storage leaves saved tools usable for session exports', asyn
   const exported = JSON.parse(
     await downloadedText(
       page,
-      'Export workspace JSON',
+      'Export map file (JSON)',
       'geolens-workspace.json',
     ),
   );
@@ -406,7 +400,7 @@ test('blocked local storage leaves saved tools usable for session exports', asyn
   await destination(page, 'Saved');
   await page
     .getByRole('button', {
-      name: 'Recover collection from current workspace',
+      name: 'Rebuild saved maps from this map',
       exact: true,
     })
     .click();

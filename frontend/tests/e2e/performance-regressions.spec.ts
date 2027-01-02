@@ -85,14 +85,10 @@ test('measurement tables render only when requested and close without retaining 
   await maps(page);
   await expect(page.getByRole('table', { includeHidden: true })).toHaveCount(0);
   await openTask(page, 'Measure');
-  await page
-    .getByText('Consecutive distances & initial bearings', { exact: false })
-    .click();
+  await page.getByText('Each step', { exact: false }).click();
   await expect(page.getByRole('table')).toHaveCount(1);
   await expect(page.getByRole('table').locator('tbody tr')).toHaveCount(4);
-  await page
-    .getByText('Consecutive distances & initial bearings', { exact: false })
-    .click();
+  await page.getByText('Each step', { exact: false }).click();
   await expect(page.getByRole('table', { includeHidden: true })).toHaveCount(0);
 });
 

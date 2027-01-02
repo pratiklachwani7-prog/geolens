@@ -1,4 +1,4 @@
-/** Owner scenario with illustrative city centers in the Photon wire contract.
+/** Owner scenario with example city centers in the Photon wire contract.
  * These are deterministic local responses, never a captured live enquiry. */
 export const ownerCities = [
   { name: 'Ahmedabad', state: 'Gujarat', lat: 23.0225, lon: 72.5714 },

@@ -209,7 +209,7 @@ test('search rows separate metadata and actions; add repeatedly inside the map',
   await page.goto('/#map');
   await openTask(page, 'Workspace');
   await page
-    .getByRole('button', { name: 'Add location', exact: true })
+    .getByRole('button', { name: 'Add place', exact: true })
     .first()
     .click();
   await page.getByLabel('Search for a place', { exact: true }).fill('Dahod');

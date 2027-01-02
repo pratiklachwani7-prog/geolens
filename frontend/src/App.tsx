@@ -1,3 +1,4 @@
+import { newId } from './domain/webCrypto';
 import {
   useCallback,
   useEffect,
@@ -40,6 +41,7 @@ import { MeasurePanel } from './ui/MeasurePanel';
 import { ConfirmDialog } from './ui/ConfirmDialog';
 import { PlaceList } from './ui/PlaceList';
 import { MapLegend } from './ui/MapLegend';
+import { BasemapPicker } from './ui/BasemapPicker';
 import { MapToolbar } from './ui/MapToolbar';
 import { ExplorerShell, useDestination } from './ui/ExplorerShell';
 import { WorkspacePanel } from './features/workspaces/WorkspacePanel';
@@ -92,15 +94,15 @@ const modes: {
   },
   {
     id: 'all',
-    label: 'All-to-all',
+    label: 'Every pair joined',
     description:
       'Connect every pair of places. Limited to 50 points to keep the map responsive.',
   },
   {
     id: 'hull',
-    label: 'Convex hull',
+    label: 'Outline around all',
     description:
-      'The outer envelope ignores your ordering; interior points do not change its outline.',
+      'Draws the smallest outline that holds every place. List order does not matter.',
   },
 ];
 
@@ -138,6 +140,7 @@ export default function App() {
     captureRef.current = next;
   }, []);
   const [sharing, setSharing] = useState(false);
+  const [mapName, setMapName] = useState('My map');
   const [received, setReceived] = useState<{
     name: string;
     workspace: Workspace;
@@ -469,7 +472,7 @@ export default function App() {
     } catch {
       queueMicrotask(() =>
         setStorageWarning(
-          'Workspace could not be saved. Keep this page open; browser storage may be full or blocked.',
+          'This map could not be saved. Keep this page open; browser storage may be full or blocked.',
         ),
       );
     }
@@ -520,7 +523,7 @@ export default function App() {
 
   function add(place: Place) {
     if (isDuplicate(workspace.places, place)) {
-      setMessage('This location is already in your workspace.');
+      setMessage('This place is already on your map.');
       return false;
     }
     dispatch({
@@ -552,7 +555,7 @@ export default function App() {
       return true;
     }
     return add({
-      id: `custom:${crypto.randomUUID()}`,
+      id: `custom:${newId()}`,
       name,
       ...point,
       kind: 'custom point',
@@ -583,7 +586,7 @@ export default function App() {
           lat,
           lon,
           kind: 'city',
-          admin: 'India · illustrative city center',
+          admin: 'India · example city center',
           countryCode: 'IN',
           custom: false,
           sequence: 0,
@@ -772,7 +775,7 @@ export default function App() {
           </select>
         </label>
       )}
-      <div className="entry-tabs" role="group" aria-label="Add locations">
+      <div className="entry-tabs" role="group" aria-label="Add places">
         {(
           [
             { id: 'search', label: 'Search' },
@@ -860,9 +863,9 @@ export default function App() {
   );
   const geometryControl = (
     <label className="map-geometry-control">
-      Ungrouped geometry
+      Places outside groups
       <select
-        aria-label="Ungrouped visualization mode"
+        aria-label="Places outside groups: how they are joined"
         value={workspace.settings.mode}
         onChange={(event) => {
           setCreationToken((n) => n + 1);
@@ -884,10 +887,10 @@ export default function App() {
     <section className="places-section" aria-labelledby="places-heading">
       <div className="section-heading">
         <h2 id="places-heading">
-          Locations <span className="count">{workspace.places.length}</span>
+          Places <span className="count">{workspace.places.length}</span>
         </h2>
         <button className="secondary" onClick={openPlaceSearch}>
-          Add location
+          Add place
         </button>
         {workspace.places.length > 0 && (
           <button
@@ -917,7 +920,7 @@ export default function App() {
                 }}
               >
                 <option value="custom">Custom order</option>
-                <option value="original">Original input order</option>
+                <option value="original">Order added</option>
                 <option value="north">North → South</option>
                 <option value="south">South → North</option>
                 <option value="east">East → West</option>
@@ -944,7 +947,7 @@ export default function App() {
             />
             {workspace.selectedId && (
               <button className="text-button" onClick={clearFocus}>
-                Clear place focus
+                Deselect place
               </button>
             )}
           </div>
@@ -1005,6 +1008,7 @@ export default function App() {
           navigate(next);
         }}
         theme={appTheme}
+        mapName={mapName}
         placeCount={workspace.places.length}
         collapsed={collapsed}
         onCollapse={() => setCollapsed((v) => !v)}
@@ -1014,26 +1018,14 @@ export default function App() {
         map={
           <>
             <MapToolbar>
-              <label className="basemap-control">
-                <span className="sr-only">Map basemap</span>
-                <select
-                  aria-label="Map basemap"
-                  value={
-                    detailedBasemap
-                      ? detailedBasemap
-                      : workspace.settings.theme === 'grid'
-                        ? 'atlas'
-                        : 'street'
-                  }
-                  onChange={(e) => chooseBasemap(e.target.value)}
-                >
-                  <option value="atlas">Atlas · local</option>
-                  <option value="street">Streets · OSM</option>
-                  <option value="detail">Muted · OpenFreeMap</option>
-                  <option value="liberty">Detailed · OpenFreeMap</option>
-                  <option value="bright">Bright · OpenFreeMap</option>
-                </select>
-              </label>
+              <BasemapPicker
+                value={
+                  detailedBasemap ??
+                  (workspace.settings.theme === 'grid' ? 'atlas' : 'street')
+                }
+                dark={appTheme === 'dark'}
+                onChoose={chooseBasemap}
+              />
               <div className="map-topbar">
                 <div className="map-context">
                   <span className="context-dot" />
@@ -1059,7 +1051,7 @@ export default function App() {
                         className="secondary"
                         onClick={() => navigate('measure')}
                       >
-                        Measure geography
+                        Measure
                       </button>
                       <button
                         className="secondary"
@@ -1105,7 +1097,7 @@ export default function App() {
                         aria-pressed={expanded}
                         onClick={() => setExpanded((v) => !v)}
                       >
-                        {expanded ? 'Restore workspace' : 'Expand map'}
+                        {expanded ? 'Restore panel' : 'Expand map'}
                       </button>
                     </div>
                   </details>
@@ -1299,7 +1291,7 @@ export default function App() {
                 className="text-button"
                 onClick={() => setConfirmation('reset')}
               >
-                Reset workspace
+                Reset map
               </button>
             </div>
           </>
@@ -1374,6 +1366,7 @@ export default function App() {
             active={destination === 'saved'}
             saveControl={libraryControl}
             onNotice={setMessage}
+            onName={setMapName}
             workspace={workspace}
             onChange={(next) => {
               replace(next);
@@ -1457,7 +1450,7 @@ export default function App() {
             setSort('custom');
             setConfirmation(null);
             askMap('reset');
-            setMessage('Workspace cleared.');
+            setMessage('Map cleared.');
           }}
         />
       )}

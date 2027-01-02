@@ -21,23 +21,41 @@ export const DATA_COLORS = [
   '#6d5d20',
   '#565c70',
 ];
-export function createColorAllocator(w: Workspace): () => string {
-  const used = [
-    ...w.places.map((p) => p.style?.color ?? w.settings.markerColor),
-    ...(w.groups ?? []).map((g) => g.color),
-    ...(w.railwayLayers ?? []).map((l) => l.color),
-  ].map((c) => c.toLowerCase());
-  const counts = DATA_COLORS.map(
-    (color) => used.filter((c) => c === color).length,
-  );
+export type ColorUse = 'place' | 'group' | 'train';
+/**
+ * Two groups (or two trains) must be told apart first, so a color unused by the
+ * same kind wins. The color used least on the whole map breaks a tie.
+ */
+export function createColorAllocator(
+  w: Workspace,
+  use: ColorUse = 'place',
+): () => string {
+  const colors: Record<ColorUse, string[]> = {
+    place: w.places.map((p) => p.style?.color ?? w.settings.markerColor),
+    group: (w.groups ?? []).map((g) => g.color),
+    train: (w.railwayLayers ?? []).map((l) => l.color),
+  };
+  const count = (list: string[]) =>
+    DATA_COLORS.map(
+      (color) => list.filter((c) => c.toLowerCase() === color).length,
+    );
+  const same = count(colors[use]);
+  const all = count(Object.values(colors).flat());
   return () => {
-    const index = counts.indexOf(Math.min(...counts));
-    counts[index]++;
-    return DATA_COLORS[index];
+    let best = 0;
+    for (let i = 1; i < DATA_COLORS.length; i++)
+      if (
+        same[i] < same[best] ||
+        (same[i] === same[best] && all[i] < all[best])
+      )
+        best = i;
+    same[best]++;
+    all[best]++;
+    return DATA_COLORS[best];
   };
 }
-export function nextDataColor(w: Workspace): string {
-  return createColorAllocator(w)();
+export function nextDataColor(w: Workspace, use: ColorUse = 'place'): string {
+  return createColorAllocator(w, use)();
 }
 export function validPlaceStyle(s: unknown): s is PlaceStyle {
   return (
@@ -336,7 +354,7 @@ export function restoreWorkspace(
     return { workspace: initialWorkspace(), warning: '', repaired };
   try {
     if (raw.length > 8_000_000)
-      throw new Error('Workspace exceeds safe storage size');
+      throw new Error('This map is too large to save');
     const w: unknown = JSON.parse(raw);
     if (repair && object(w)) repaired = repairReferences(w);
     if (
@@ -573,7 +591,7 @@ export function restoreWorkspace(
     return {
       workspace: initialWorkspace(),
       warning:
-        'Saved workspace is invalid or incompatible. A fresh workspace was opened.',
+        'The saved map is invalid or incompatible. A new map was opened.',
       repaired: 0,
     };
   }

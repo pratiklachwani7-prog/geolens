@@ -182,7 +182,7 @@ export function SearchPanel({
         </div>
       </form>
       <p className="hint">
-        Worldwide search via{' '}
+        Worldwide search by{' '}
         <a
           href="https://github.com/komoot/photon#demo-server"
           target="_blank"
@@ -190,7 +190,8 @@ export function SearchPanel({
         >
           Photon
         </a>
-        . Coverage varies. Queries leave this browser; avoid private addresses.
+        . It receives what you type, so avoid private addresses. Small places
+        may be missing.
       </p>
       {loading && (
         <button
@@ -234,7 +235,7 @@ export function SearchPanel({
                     setStatus(`${p.name} added. Ready for your next place.`);
                   }
                   input.current?.focus();
-                } else setStatus('This location is already in your workspace.');
+                } else setStatus('This place is already on your map.');
               }}
               aria-label={`${addedIds.includes(p.id) ? 'Added' : 'Add'} ${p.name}, ${p.admin}`}
             >

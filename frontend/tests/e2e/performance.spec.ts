@@ -31,17 +31,21 @@ test('measures 1000 real markers and prevents quadratic connections beyond the b
   const markersMs = performance.now() - start;
   await openTask(page, 'Workspace');
   await openMapActions(page);
-  await page.getByLabel('Ungrouped visualization mode').selectOption('all');
+  await page
+    .getByLabel('Places outside groups: how they are joined')
+    .selectOption('all');
   await expect(
     page
       .locator('.boundary-notice')
-      .filter({ hasText: /All-to-all supports up to 50 points/ }),
+      .filter({ hasText: /Joining every pair works with up to 50 places/ }),
   ).toBeVisible();
   const hullStart = performance.now();
-  await page.getByLabel('Ungrouped visualization mode').selectOption('hull');
-  await expect(page.getByLabel('Ungrouped visualization mode')).toHaveValue(
-    'hull',
-  );
+  await page
+    .getByLabel('Places outside groups: how they are joined')
+    .selectOption('hull');
+  await expect(
+    page.getByLabel('Places outside groups: how they are joined'),
+  ).toHaveValue('hull');
   await expect(page.locator('.geolens-marker')).toHaveCount(1000);
   const hullUpdateMs = performance.now() - hullStart;
   writeFileSync(

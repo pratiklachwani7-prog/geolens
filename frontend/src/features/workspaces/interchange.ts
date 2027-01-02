@@ -1,3 +1,4 @@
+import { newId } from '../../domain/webCrypto';
 import type { Place, Workspace } from '../../domain/types';
 import {
   isDuplicate,
@@ -90,7 +91,7 @@ function makePlace(value: Record<string, unknown>, index: number): Place {
     throw new Error(`Invalid name in record ${index + 1}.`);
   return {
     ...point,
-    id: `import:${crypto.randomUUID()}`,
+    id: `import:${newId()}`,
     name:
       typeof rawName === 'string' && rawName.trim()
         ? rawName.trim()
@@ -226,7 +227,7 @@ export function mergeLocations(
 }
 export function exportWorkspace(workspace: Workspace): string {
   const valid = restoreWorkspace(JSON.stringify(workspace));
-  if (valid.warning) throw new Error('Cannot export an invalid workspace.');
+  if (valid.warning) throw new Error('Cannot export an invalid map.');
   return JSON.stringify(
     { format: 'geolens-workspace', version: 1, workspace: valid.workspace },
     null,
@@ -245,11 +246,11 @@ export function importWorkspace(text: string): Workspace {
     parsed.format === 'geolens-workspace' &&
     parsed.version !== 1
   )
-    throw new Error('Unsupported workspace file version.');
+    throw new Error('Unsupported map file version.');
   const result = restoreWorkspace(JSON.stringify(candidate));
-  if (result.warning) throw new Error('Invalid or unsupported workspace file.');
+  if (result.warning) throw new Error('Invalid or unsupported map file.');
   if (result.workspace.places.length > MAX_IMPORT_POINTS)
-    throw new Error('Imported workspace supports at most 5,000 points.');
+    throw new Error('An imported map supports at most 5,000 points.');
   return result.workspace;
 }
 function csvText(value: string): string {

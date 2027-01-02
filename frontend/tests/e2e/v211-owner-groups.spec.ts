@@ -64,7 +64,7 @@ async function state(page: Page) {
 async function addCity(page: Page, name: string) {
   await openTask(page, 'Search');
   await page
-    .getByRole('group', { name: 'Add locations', exact: true })
+    .getByRole('group', { name: 'Add places', exact: true })
     .getByRole('button', { name: 'Search', exact: true })
     .click();
   await page.getByLabel('Search for a place', { exact: true }).fill(name);
@@ -143,7 +143,7 @@ test('owner A: group deletion reconciles canonical membership, every dependent i
   const id = grouped.groups[0].id;
   await openTask(page, 'Measure');
   await page
-    .getByRole('combobox', { name: 'Measurement scope', exact: true })
+    .getByRole('combobox', { name: 'Places to measure', exact: true })
     .selectOption(id);
   await openTask(page, 'Layers');
   await page.getByRole('button', { name: 'Groups', exact: true }).click();
@@ -199,11 +199,11 @@ test('owner A: group deletion reconciles canonical membership, every dependent i
   await page.keyboard.press('Escape');
   await openTask(page, 'Measure');
   await expect(
-    page.getByRole('combobox', { name: 'Measurement scope', exact: true }),
+    page.getByRole('combobox', { name: 'Places to measure', exact: true }),
   ).toHaveValue('all');
   await expect(
     page
-      .getByRole('combobox', { name: 'Measurement scope', exact: true })
+      .getByRole('combobox', { name: 'Places to measure', exact: true })
       .locator('option'),
   ).toHaveCount(1);
   await openTask(page, 'Search');
@@ -280,7 +280,7 @@ test('owner B: deleting all groups clears comparison and named-map state before 
   );
   await openTask(page, 'Saved');
   await page
-    .getByRole('button', { name: 'Open workspace', exact: true })
+    .getByRole('button', { name: 'Open selected map', exact: true })
     .click();
   expect((await state(page)).groups).toEqual([]);
   await create('Fresh group', ['Dahod', 'Vadodara']);
@@ -339,7 +339,7 @@ test('deleting a compared group clears its selection before explicit recovery re
   );
   await page.goto('/#measure');
   await page
-    .getByRole('combobox', { name: 'Measurement scope', exact: true })
+    .getByRole('combobox', { name: 'Places to measure', exact: true })
     .selectOption('owner:first');
   await page.getByRole('button', { name: 'Groups', exact: true }).click();
   await page.getByLabel('Compare group First group', { exact: true }).check();
@@ -369,7 +369,7 @@ test('deleting a compared group clears its selection before explicit recovery re
     .isChecked();
   await page.getByRole('button', { name: 'Distances', exact: true }).click();
   const scope = await page
-    .getByRole('combobox', { name: 'Measurement scope', exact: true })
+    .getByRole('combobox', { name: 'Places to measure', exact: true })
     .inputValue();
   await openTask(page, 'Search');
   const entryGroup = await page

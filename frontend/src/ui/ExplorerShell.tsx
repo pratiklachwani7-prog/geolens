@@ -91,6 +91,7 @@ export function ExplorerShell({
   map,
   children,
   theme,
+  mapName,
   placeCount,
   collapsed,
   onCollapse,
@@ -104,6 +105,7 @@ export function ExplorerShell({
   map: ReactNode;
   children: ReactNode;
   theme: 'light' | 'dark';
+  mapName: string;
   placeCount: number;
   collapsed: boolean;
   onCollapse: () => void;
@@ -238,7 +240,7 @@ export function ExplorerShell({
         <a
           className="brand"
           href="#map"
-          aria-label="GeoLens workspace"
+          aria-label="GeoLens map"
           onClick={() => navigate('map')}
         >
           <svg viewBox="0 0 40 40" aria-hidden="true">
@@ -250,7 +252,8 @@ export function ExplorerShell({
           <span>GeoLens</span>
         </a>
         <span className="workspace-identity">
-          My map <small>{placeCount} places · on this device</small>
+          <span title={mapName}>{mapName}</span>{' '}
+          <small>{placeCount} places · on this device</small>
         </span>
         <div className="header-actions">
           <button className="primary header-save" onClick={onSave}>
@@ -310,7 +313,7 @@ export function ExplorerShell({
           className={`sidebar ${collapsed ? 'collapsed' : ''}`}
           data-sheet={sheet}
           id="workspace-panel"
-          aria-label="Location workspace"
+          aria-label="Map panel"
           tabIndex={-1}
         >
           <div className="sheet-controls">
@@ -375,7 +378,7 @@ export function ExplorerShell({
                   map: 'Find a place',
                   new: 'Find a place',
                   trains: 'Find a train',
-                  measure: 'Measure geography',
+                  measure: 'Measure',
                   layers: 'On this map',
                   saved: 'Your maps',
                   settings: 'Preferences',

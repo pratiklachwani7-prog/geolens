@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Place, Workspace } from '../domain/types';
-import { distanceKm, bearing } from '../domain/spatial';
+import { bearing, compass, distanceKm } from '../domain/spatial';
 import { groupPoints, visiblePlaces } from '../features/groups/groups';
 import { groupSummary } from '../features/groups/comparison';
 import { GroupComparison } from '../features/groups/GroupComparison';
@@ -54,7 +54,7 @@ export function MeasurePanel({
   return (
     <section className="measure-panel" aria-label="Geographical measurement">
       <p className="measurement-disclaimer">
-        Straight-line geography, not road, rail or travelled distance.
+        Straight lines over the map, not travel distance.
       </p>
       <div
         className="entry-tabs measurement-tabs"
@@ -79,15 +79,15 @@ export function MeasurePanel({
       </div>
       {view !== 'groups' && (
         <label>
-          Measurement scope
+          Places to measure
           <select
-            aria-label="Measurement scope"
+            aria-label="Places to measure"
             value={group?.id ?? 'all'}
             onChange={(e) =>
               setScope(e.target.value === 'all' ? null : e.target.value)
             }
           >
-            <option value="all">All visible places · workspace order</option>
+            <option value="all">All visible places</option>
             {workspace.groups?.map((g) => (
               <option key={g.id} value={g.id}>
                 {g.name}
@@ -137,16 +137,16 @@ export function MeasurePanel({
                 </label>
               </div>
               <div className="measurement-answer">
-                <span>Geographical distance</span>
+                <span>Straight-line distance</span>
                 <strong aria-label="Distance between chosen places">
                   {pair ? display(pair.km) : 'Choose two different places'}
                 </strong>
                 {pair && (
                   <small>
-                    Initial bearing{' '}
+                    Direction at the start:{' '}
                     {pair.bearing === null
-                      ? 'undefined'
-                      : `${pair.bearing.toFixed(1)}° clockwise from north`}
+                      ? 'none, the places are opposite or the same'
+                      : `${compass(pair.bearing)} (${pair.bearing.toFixed(1)}° from north)`}
                   </small>
                 )}
               </div>
@@ -162,29 +162,26 @@ export function MeasurePanel({
       {view === 'shape' && (
         <>
           <h2>Area and perimeter</h2>
-          <p className="hint">
-            Temporary analysis of this scope; it does not change any map layer.
-          </p>
+          <p className="hint">Measuring does not change your map.</p>
           <label>
-            Shape interpretation
+            Shape to measure
             <select
               value={shapeMode}
               onChange={(e) => setShapeMode(e.target.value as 'shape' | 'hull')}
             >
-              <option value="shape">Close the supplied place order</option>
-              <option value="hull">Outer convex hull</option>
+              <option value="shape">Join places in list order</option>
+              <option value="hull">Outline around all places</option>
             </select>
           </label>
           <div className="measurement-answer">
-            <span>{shapeMode === 'hull' ? 'Hull' : 'Ordered shape'} area</span>
+            <span>Area</span>
             <strong>
               {shape?.area.areaKm2 === null || !shape
                 ? 'Unavailable'
                 : `${shape.area.areaKm2.toLocaleString('en', { maximumFractionDigits: 2 })} km²`}
             </strong>
             <small>
-              {shape?.area.reason ??
-                'Supported regional spherical polygon estimate; not a surveyed boundary.'}
+              {shape?.area.reason ?? 'An estimate, not a surveyed boundary.'}
             </small>
           </div>
           <div className="measurement-answer">
@@ -211,11 +208,10 @@ export function MeasurePanel({
       <details className="measurement-method">
         <summary>How these estimates work</summary>
         <p>
-          Distances and bearings reuse the verified mean-Earth spherical
-          algorithms. Area uses the existing bounded polygon engine and can be
-          unavailable for crossings, degenerate shapes, excessive points or
-          unsupported extents. Pairwise and group comparisons retain their
-          budgets. These are never surveying or travel-route measurements.
+          Distances are the shortest line over a round Earth, usually within
+          about 0.5% of a survey-grade model. A road or railway is longer. Area
+          needs at least three places and an outline that does not cross itself.
+          Do not use these numbers for surveying.
         </p>
       </details>
     </section>

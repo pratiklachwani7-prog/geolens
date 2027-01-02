@@ -24,7 +24,7 @@ export function ConfirmDialog({
       onCancel={onCancel}
     >
       <h2 id="confirm-title">
-        {action === 'clear' ? 'Clear your places?' : 'Reset this workspace?'}
+        {action === 'clear' ? 'Clear your places?' : 'Reset this map?'}
       </h2>
       <p id="confirm-description">
         {action === 'clear'
@@ -33,7 +33,7 @@ export function ConfirmDialog({
       </p>
       <div>
         <button className="secondary" autoFocus onClick={onCancel}>
-          Keep workspace
+          Keep map
         </button>
         <button className="primary" onClick={onConfirm}>
           Confirm {action}

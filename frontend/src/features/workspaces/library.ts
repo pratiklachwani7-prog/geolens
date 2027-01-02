@@ -1,3 +1,4 @@
+import { newId } from '../../domain/webCrypto';
 import type { Workspace } from '../../domain/types';
 import { addGroup, groupPoints, updateGroup } from '../groups/groups';
 import { isDuplicate } from '../../domain/workspace';
@@ -26,27 +27,25 @@ export type WorkspaceLibrary = {
 };
 export type SavedGroup = { id: string; name: string; workspace: Workspace };
 export type StorageAdapter = Pick<Storage, 'getItem' | 'setItem'>;
-const id = () => crypto.randomUUID();
 function cleanName(value: string) {
   const name = value.trim();
   if (!name || name.length > 80)
-    throw new Error('Workspace name must contain 1–80 characters.');
+    throw new Error('Map name must contain 1–80 characters.');
   return name;
 }
 function snapshot(value: Workspace, repair = false): Workspace {
   const restored = restoreWorkspace(JSON.stringify(value), { repair });
   if (restored.warning)
-    throw new Error('Workspace is invalid and was not saved.');
+    throw new Error('This map is invalid and was not saved.');
   return restored.workspace;
 }
 function entryId(value: string) {
-  if (!value || value.length > 200)
-    throw new Error('Invalid workspace identifier.');
+  if (!value || value.length > 200) throw new Error('Invalid map identifier.');
   return value;
 }
 function active(library: WorkspaceLibrary) {
   const result = library.entries.find((e) => e.id === library.activeId);
-  if (!result) throw new Error('Active workspace is missing.');
+  if (!result) throw new Error('The active map is missing.');
   return result;
 }
 function update(
@@ -61,7 +60,7 @@ function update(
 
 export function createLibrary(
   workspace: Workspace,
-  identifier: string = id(),
+  identifier: string = newId(),
 ): WorkspaceLibrary {
   return {
     version: 1,
@@ -69,7 +68,7 @@ export function createLibrary(
     entries: [
       {
         id: identifier,
-        name: 'My workspace',
+        name: 'My map',
         workspace: snapshot(workspace),
         updatedAt: Date.now(),
       },
@@ -92,14 +91,14 @@ export function createEntry(
   library: WorkspaceLibrary,
   current: Workspace,
   name: string,
-  identifier: string = id(),
+  identifier: string = newId(),
 ): WorkspaceLibrary {
   if (library.entries.length >= 100)
     throw new Error(
-      'The local collection supports up to 100 workspaces. Export or remove an entry first.',
+      'The local collection supports up to 100 maps. Export or remove an entry first.',
     );
   if (library.entries.some((e) => e.id === identifier))
-    throw new Error('Workspace identifier already exists.');
+    throw new Error('Map identifier already exists.');
   const saved = saveActive(library, current),
     entry = {
       id: entryId(identifier),
@@ -115,7 +114,7 @@ export function openEntry(
   identifier: string,
 ): WorkspaceLibrary {
   if (!library.entries.some((e) => e.id === identifier))
-    throw new Error('Workspace no longer exists.');
+    throw new Error('This map no longer exists.');
   return { ...saveActive(library, current), activeId: identifier };
 }
 export function renameEntry(
@@ -124,7 +123,7 @@ export function renameEntry(
   name: string,
 ): WorkspaceLibrary {
   const entry = library.entries.find((e) => e.id === identifier);
-  if (!entry) throw new Error('Workspace no longer exists.');
+  if (!entry) throw new Error('This map no longer exists.');
   return update(library, {
     ...entry,
     name: cleanName(name),
@@ -134,7 +133,7 @@ export function renameEntry(
 export function duplicateEntry(
   library: WorkspaceLibrary,
   current: Workspace,
-  identifier: string = id(),
+  identifier: string = newId(),
 ): WorkspaceLibrary {
   const source = active(library),
     next = createEntry(
@@ -150,7 +149,7 @@ export function deleteEntry(
   identifier: string,
 ): WorkspaceLibrary {
   const entry = library.entries.find((e) => e.id === identifier);
-  if (!entry) throw new Error('Workspace no longer exists.');
+  if (!entry) throw new Error('This map no longer exists.');
   const entries = library.entries.filter((e) => e.id !== identifier);
   if (!entries.length) {
     const fresh = createLibrary(initialWorkspace());
@@ -170,9 +169,7 @@ export function recoverDeleted(library: WorkspaceLibrary): WorkspaceLibrary {
     library.entries.length >= 100 ||
     library.entries.some((e) => e.id === library.deleted?.id)
   )
-    throw new Error(
-      'Deleted workspace cannot be restored into this collection.',
-    );
+    throw new Error('The deleted map cannot be restored here.');
   const { deleted, ...rest } = library;
   return {
     ...rest,
@@ -279,7 +276,7 @@ export function saveGroup(
   library: WorkspaceLibrary,
   w: Workspace,
   groupId: string,
-  identifier: string = id(),
+  identifier: string = newId(),
 ): WorkspaceLibrary {
   const g = w.groups?.find((g) => g.id === groupId);
   if (!g) throw new Error('Select a group to save.');
@@ -307,7 +304,7 @@ export function saveGroup(
 export function addSavedGroup(
   w: Workspace,
   saved: SavedGroup,
-  identifier: string = id(),
+  identifier: string = newId(),
 ): Workspace {
   const source = snapshot(saved.workspace),
     g = source.groups?.[0];
@@ -329,7 +326,7 @@ export function addSavedGroup(
     }
     const point = {
       ...p,
-      id: points.some((other) => other.id === p.id) ? id() : p.id,
+      id: points.some((other) => other.id === p.id) ? newId() : p.id,
       sequence: sequence++,
     };
     points.push(point);
@@ -377,7 +374,7 @@ export function renameSavedGroup(
 export function duplicateSavedGroup(
   library: WorkspaceLibrary,
   identifier: string,
-  nextId: string = id(),
+  nextId: string = newId(),
 ): WorkspaceLibrary {
   const source = library.savedGroups?.find((g) => g.id === identifier);
   if (!source || library.savedGroups?.some((g) => g.id === nextId))
@@ -453,7 +450,7 @@ export function readLibrary(
     return {
       library: createLibrary(current),
       warning:
-        'Saved workspace collection is invalid or unavailable. Existing storage has not been overwritten. Export your current workspace or explicitly recover the collection.',
+        'Your saved maps are invalid or unavailable. Existing storage has not been overwritten. Export this map or rebuild your saved maps.',
       needsRecovery: true,
     };
   }

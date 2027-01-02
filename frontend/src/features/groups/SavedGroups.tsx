@@ -46,8 +46,8 @@ export function SavedGroups({
       <summary>Reusable saved groups</summary>
       <p className="hint">
         Saved groups are detached snapshots. Adding reuses matching coordinates;
-        editing a copy does not change the saved original. Named workspaces
-        above are collections of all groups and layers.
+        editing a copy does not change the saved original. Saved maps above are
+        collections of all groups and layers.
       </p>
       <label>
         Current group to save
@@ -115,7 +115,7 @@ export function SavedGroups({
             />
           </label>
           <button className="secondary" onClick={() => load()}>
-            Add saved group to workspace
+            Add saved group to this map
           </button>
           <button className="secondary" onClick={() => setPending('open')}>
             Open saved group
@@ -150,8 +150,8 @@ export function SavedGroups({
         <div role="group" aria-label="Confirm saved group action">
           <p>
             {pending === 'open'
-              ? 'Open this snapshot as the current workspace? The current state remains the previous save.'
-              : 'Remove this saved snapshot? Current workspaces remain unchanged; the last deleted snapshot can be recovered.'}
+              ? 'Open this saved group as the current map? Your map as it is now stays available as the previous save.'
+              : 'Remove this saved group? Your maps stay unchanged, and the last removed group can be recovered.'}
           </p>
           <button className="secondary" onClick={() => setPending(null)}>
             Cancel saved group action

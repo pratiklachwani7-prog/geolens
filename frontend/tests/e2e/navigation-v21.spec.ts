@@ -49,11 +49,11 @@ test('phone map sheet offers non-drag controls and safe narrow layout', async ({
   await page.goto('/#map');
   await sizeTaskSheet(page, 'Expand details sheet');
   await expect(
-    page.getByRole('complementary', { name: 'Location workspace' }),
+    page.getByRole('complementary', { name: 'Map panel' }),
   ).toHaveAttribute('data-sheet', 'expanded');
   await sizeTaskSheet(page, 'Minimize details sheet');
   await expect(
-    page.getByRole('complementary', { name: 'Location workspace' }),
+    page.getByRole('complementary', { name: 'Map panel' }),
   ).toHaveAttribute('data-sheet', 'peek');
   expect(
     await page.evaluate(

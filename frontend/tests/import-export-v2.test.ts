@@ -76,7 +76,7 @@ it('validates workspace and Point GeoJSON roundtrips and refuses oversized or ex
       'geojson',
     ),
   ).toThrow(/Point/);
-  expect(() => importWorkspace('{"version":99}')).toThrow(/workspace/i);
+  expect(() => importWorkspace('{"version":99}')).toThrow(/map file/i);
   expect(() => importLocations('x'.repeat(2_000_001), 'csv')).toThrow(/size/i);
 });
 

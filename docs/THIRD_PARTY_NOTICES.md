@@ -8,4 +8,6 @@ OpenStreetMap data: © OpenStreetMap contributors, https://www.openstreetmap.org
 
 Natural Earth country boundaries: public domain, https://www.naturalearthdata.com/about/terms-of-use/ . Credited voluntarily in the map. Bundled source revision and hashes are in evidence/boundary-source.json. No additional geometric simplification; only property reduction. Preserve the dataset's accuracy/dispute caveats.
 
+Map style previews are original drawings. Their colors follow the published OpenFreeMap styles and openstreetmap-carto (CC0), read on 2 January 2027. No provider tile or picture is included or requested for them.
+
 The GeoLens name is selected by the owner for this cycle. An existing independent GeoLens catalog is documented in DATA_PROVIDERS; this project is not affiliated with it. No proprietary provider branding, private API key, map screenshot scraping or unauthorized dataset is included.

@@ -48,7 +48,7 @@ test('capture empty, loading, cancelled, no-result and error states in both them
     await capture('empty', theme);
     await openTask(page, 'Search');
     await page
-      .getByRole('group', { name: 'Add locations', exact: true })
+      .getByRole('group', { name: 'Add places', exact: true })
       .getByRole('button', { name: 'Search', exact: true })
       .click();
     const input = page.getByLabel('Search for a place', { exact: true });

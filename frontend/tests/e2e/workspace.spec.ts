@@ -60,18 +60,20 @@ test('user confirms a place, adds coordinates, selects a mode and restores the w
   await expect(page.getByTestId('location-card')).toHaveCount(2);
   await navigate(page, 'Maps');
   await openMapActions(page);
-  await page.getByLabel('Ungrouped visualization mode').selectOption('path');
+  await page
+    .getByLabel('Places outside groups: how they are joined')
+    .selectOption('path');
   await page.keyboard.press('Escape');
   await openTask(page, 'Measure');
-  await expect(page.getByText('Total connected path')).toBeVisible();
+  await expect(page.getByText('Total distance')).toBeVisible();
   await expect(page.locator('.geolens-marker')).toHaveCount(2);
   await page.reload();
   await navigate(page, 'Maps');
   await expect(page.getByTestId('location-card')).toHaveCount(2);
   await openMapActions(page);
-  await expect(page.getByLabel('Ungrouped visualization mode')).toHaveValue(
-    'path',
-  );
+  await expect(
+    page.getByLabel('Places outside groups: how they are joined'),
+  ).toHaveValue('path');
 });
 
 test('saves a new point before immediate navigation', async ({ page }) => {

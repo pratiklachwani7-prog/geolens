@@ -35,6 +35,12 @@
   width: 44px;
   padding: 11px;
 }
+.place-focus svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
 .place-more > summary {
   position: absolute;
   right: 0;

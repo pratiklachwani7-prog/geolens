@@ -45,7 +45,7 @@ function loadCollection(workspace: Workspace) {
     return {
       library: createLibrary(workspace),
       warning:
-        'Browser storage is unavailable. Keep this page open and export your workspace.',
+        'Browser storage is unavailable. Keep this page open and export your map.',
       needsRecovery: true,
     };
   }
@@ -61,6 +61,7 @@ export function WorkspacePanel({
   onChange,
   saveControl,
   onNotice,
+  onName,
   active = true,
 }: {
   workspace: Workspace;
@@ -68,6 +69,7 @@ export function WorkspacePanel({
   onChange: (workspace: Workspace) => void;
   saveControl?: Ref<LibraryControl>;
   onNotice?: (message: string, kind?: 'routine' | 'warning') => void;
+  onName?: (name: string) => void;
   active?: boolean;
 }) {
   const [loaded] = useState(() => loadCollection(workspace)),
@@ -76,7 +78,7 @@ export function WorkspacePanel({
     [name, setName] = useState(
       loaded.library.entries.find(
         (entry) => entry.id === loaded.library.activeId,
-      )?.name ?? 'My workspace',
+      )?.name ?? 'My map',
     ),
     [status, setStatus] = useState(loaded.warning),
     [needsRecovery, setNeedsRecovery] = useState(loaded.needsRecovery),
@@ -90,6 +92,12 @@ export function WorkspacePanel({
   const current = useRef({ workspace, library }),
     mounted = useRef(true),
     importRequest = useRef(0);
+  const openName = library.entries.find(
+    (entry) => entry.id === library.activeId,
+  )?.name;
+  useEffect(() => {
+    if (openName) onName?.(openName);
+  }, [openName, onName]);
   useEffect(() => {
     current.current = { workspace, library };
   }, [workspace, library]);
@@ -146,9 +154,7 @@ export function WorkspacePanel({
     notify = false,
   ) {
     if (needsRecovery) {
-      setStatus(
-        'Recover the collection explicitly before changing saved workspaces.',
-      );
+      setStatus('Rebuild your saved maps before changing them.');
       if (notify)
         onNotice?.(
           'Recover the collection explicitly in Maps before saving. Current work is unchanged.',
@@ -163,7 +169,7 @@ export function WorkspacePanel({
       setChosen(next.activeId);
       const active = next.entries.find((e) => e.id === next.activeId)!;
       setName(active.name);
-      setStatus('Workspace collection saved on this device.');
+      setStatus('Maps saved on this device.');
       if (notify) onNotice?.('Map saved on this device.');
       if (open) onOpen(active.workspace);
       return true;
@@ -223,7 +229,7 @@ export function WorkspacePanel({
       const latest = current.current;
       if (latest.library.activeId !== targetId)
         throw new Error(
-          'Workspace changed while reading the file. Import cancelled; current work is unchanged.',
+          'The map changed while the file was being read. Import cancelled; your map is unchanged.',
         );
       if (format === 'collection') {
         if (needsRecovery)
@@ -264,7 +270,7 @@ export function WorkspacePanel({
       setStatus(
         error instanceof Error
           ? error.message
-          : 'Import failed; workspace unchanged.',
+          : 'Import failed; your map is unchanged.',
       );
     }
   }
@@ -283,16 +289,10 @@ export function WorkspacePanel({
           ))}
         </div>
         <div hidden={intent !== 'maps'}>
-          <section
-            className="library-current"
-            aria-label="Current workspace save"
-          >
+          <section className="library-current" aria-label="Current map save">
             <h2>Current map</h2>
             <p>
-              <strong>
-                {library.entries.find((entry) => entry.id === library.activeId)
-                  ?.name ?? 'Current workspace'}
-              </strong>
+              <strong>{openName ?? 'Current map'}</strong>
               <br />
               {workspace.places.length} places · {workspace.groups?.length ?? 0}{' '}
               groups · {workspace.railwayLayers?.length ?? 0} trains
@@ -301,14 +301,13 @@ export function WorkspacePanel({
               className="primary wide"
               onClick={() => apply((lib) => saveActive(lib, workspace))}
             >
-              Save current workspace
+              Save this map
             </button>
           </section>
-          <h2>Named workspaces</h2>
+          <h2>Saved maps</h2>
           <p className="hint">
-            Named workspaces stay on this device. Save records a previous
-            revision; switching also saves current work. No cloud account or
-            backup service.
+            Saved maps stay on this device. Opening another map saves this one
+            first. There is no cloud backup, so export a file to keep a copy.
           </p>
           {needsRecovery && (
             <button
@@ -321,46 +320,50 @@ export function WorkspacePanel({
                   setName(recovered.entries[0].name);
                   setNeedsRecovery(false);
                   setStatus(
-                    'Collection recovered from current workspace. Previous raw collection was preserved separately.',
+                    'Your saved maps were rebuilt from this map. The unreadable copy was kept separately.',
                   );
                 } catch {
                   setStatus(
-                    'Recovery could not be stored. Existing data remains unchanged; export your current workspace.',
+                    'Recovery could not be stored. Nothing was changed. Export this map to keep a copy.',
                   );
                 }
               }}
             >
-              Recover collection from current workspace
+              Rebuild saved maps from this map
             </button>
           )}
           <div className="saved-map-cards" aria-label="Saved maps">
-            {library.entries.map((entry) => (
-              <button
-                className="saved-map-card"
-                key={entry.id}
-                aria-pressed={chosen === entry.id}
-                onClick={() => {
-                  setChosen(entry.id);
-                  setName(entry.name);
-                }}
-              >
-                <svg viewBox="0 0 48 48" aria-hidden="true">
-                  <path d="m6 34 12-23 22 25Z M18 11l7 18 15 7" />
-                  <circle cx="18" cy="11" r="3" />
-                  <circle cx="6" cy="34" r="3" />
-                  <circle cx="40" cy="36" r="3" />
-                </svg>
-                <span>
-                  <strong>{entry.name}</strong>
-                  <small>
-                    {entry.workspace.places.length} places ·{' '}
-                    {entry.workspace.groups?.length ?? 0} groups ·{' '}
-                    {entry.workspace.railwayLayers?.length ?? 0} trains
-                    {entry.id === library.activeId ? ' · Active' : ''}
-                  </small>
-                </span>
-              </button>
-            ))}
+            {library.entries.map((entry) => {
+              // The open map changes before it is saved, so show what is on screen.
+              const shown =
+                entry.id === library.activeId ? workspace : entry.workspace;
+              return (
+                <button
+                  className="saved-map-card"
+                  key={entry.id}
+                  aria-pressed={chosen === entry.id}
+                  onClick={() => {
+                    setChosen(entry.id);
+                    setName(entry.name);
+                  }}
+                >
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="m6 34 12-23 22 25Z M18 11l7 18 15 7" />
+                    <circle cx="18" cy="11" r="3" />
+                    <circle cx="6" cy="34" r="3" />
+                    <circle cx="40" cy="36" r="3" />
+                  </svg>
+                  <span>
+                    <strong>{entry.name}</strong>
+                    <small>
+                      {shown.places.length} places · {shown.groups?.length ?? 0}{' '}
+                      groups · {shown.railwayLayers?.length ?? 0} trains
+                      {entry.id === library.activeId ? ' · Open now' : ''}
+                    </small>
+                  </span>
+                </button>
+              );
+            })}
           </div>
           <button
             className="secondary wide"
@@ -368,13 +371,13 @@ export function WorkspacePanel({
               apply((lib) => openEntry(lib, workspace, chosen), true)
             }
           >
-            Open workspace
+            Open selected map
           </button>
           <details className="library-management" open>
             <summary>Create or manage maps</summary>
             <div>
               <label>
-                Workspace name
+                Map name
                 <input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -389,13 +392,13 @@ export function WorkspacePanel({
                     apply((lib) => createEntry(lib, workspace, name), true)
                   }
                 >
-                  Create workspace
+                  Create map
                 </button>
                 <button
                   className="secondary"
                   onClick={() => apply((lib) => renameEntry(lib, chosen, name))}
                 >
-                  Rename workspace
+                  Rename map
                 </button>
                 <button
                   className="secondary"
@@ -403,20 +406,20 @@ export function WorkspacePanel({
                     apply((lib) => duplicateEntry(lib, workspace), true)
                   }
                 >
-                  Duplicate workspace
+                  Duplicate map
                 </button>
               </div>
               <button
                 className="text-button"
                 onClick={() => setPendingDelete(true)}
               >
-                Delete selected workspace
+                Delete selected map
               </button>
               {pendingDelete && (
                 <div
                   className="notice"
                   role="group"
-                  aria-label="Confirm workspace deletion"
+                  aria-label="Confirm map deletion"
                 >
                   <p>
                     Delete this saved entry? Its latest saved state stays
@@ -426,7 +429,7 @@ export function WorkspacePanel({
                     className="secondary"
                     onClick={() => setPendingDelete(false)}
                   >
-                    Keep saved workspace
+                    Keep saved map
                   </button>
                   <button
                     className="secondary"
@@ -439,7 +442,7 @@ export function WorkspacePanel({
                       setPendingDelete(false);
                     }}
                   >
-                    Confirm workspace deletion
+                    Confirm map deletion
                   </button>
                 </div>
               )}
@@ -466,7 +469,7 @@ export function WorkspacePanel({
                     )
                   }
                 >
-                  Recover deleted workspace
+                  Recover deleted map
                 </button>
               </div>
             </div>
@@ -483,7 +486,7 @@ export function WorkspacePanel({
           <h2>Files and backups</h2>
           <p className="hint">
             Export a portable copy. Import format states whether it merges
-            places or replaces a workspace or collection.
+            places or replaces a map or all saved maps.
           </p>
           <label>
             Import file format
@@ -493,7 +496,7 @@ export function WorkspacePanel({
               onChange={(e) => setFormat(e.target.value as typeof format)}
             >
               <option value="workspace">
-                GeoLens workspace JSON (replace current)
+                GeoLens map file (replaces this map)
               </option>
               <option value="csv">CSV locations (merge)</option>
               <option value="geojson">GeoJSON Points (merge)</option>
@@ -593,7 +596,7 @@ export function WorkspacePanel({
             Restore previous collection import
           </button>
           <label>
-            Import workspace or locations
+            Import a map or places
             <input
               type="file"
               accept=".json,.csv,.geojson,application/json,text/csv"
@@ -614,7 +617,7 @@ export function WorkspacePanel({
               className="secondary"
               onClick={() => exportFile('workspace')}
             >
-              Export workspace JSON
+              Export map file (JSON)
             </button>
             <button className="secondary" onClick={() => exportFile('csv')}>
               Export locations CSV

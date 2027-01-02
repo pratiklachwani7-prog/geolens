@@ -14,8 +14,9 @@ const TASKS = [
   'Settings',
 ];
 
-/** 320px is also a 1280px window at 400% zoom; 844x390 is a turned phone. */
+/** 320x256 is a 1280x1024 window at 400% zoom; 844x390 is a turned phone. */
 for (const [width, height, theme] of [
+  [320, 256, 'light'],
   [320, 640, 'light'],
   [390, 844, 'dark'],
   [844, 390, 'light'],

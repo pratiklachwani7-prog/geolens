@@ -1,3 +1,4 @@
+import { newId } from '../../domain/webCrypto';
 import type {
   Workspace,
   RailwayLayer,
@@ -21,7 +22,7 @@ export const TRAIN_COLORS = DATA_COLORS;
 export function addTrainLayer(
   w: Workspace,
   match: RailwayMatch,
-  id: string = crypto.randomUUID(),
+  id: string = newId(),
 ): Workspace {
   const service = match.service;
   if (!approvedRailwayService(service))
@@ -51,7 +52,7 @@ export function addTrainLayer(
     serviceId: service.serviceId,
     fromSequence: match.fromSequence,
     toSequence: match.toSequence,
-    color: nextDataColor(w),
+    color: nextDataColor(w, 'train'),
     visible: true,
     accuracyLevel: 2,
     ...(match.journeyDate ? { journeyDate: match.journeyDate } : {}),

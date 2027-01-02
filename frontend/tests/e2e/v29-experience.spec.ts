@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { openTask } from '../task-navigation';
+import { chooseBasemap, openTask } from '../task-navigation';
 import { lokoSchedule } from '../fixtures/loko';
 import { initialWorkspace } from '../../src/domain/workspace';
 import { mkdirSync } from 'node:fs';
@@ -37,7 +37,7 @@ test('header Save writes through the same guarded map library and Files is a sep
     page.getByRole('combobox', { name: 'Import file format', exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole('textbox', { name: 'Workspace name', exact: true }),
+    page.getByRole('textbox', { name: 'Map name', exact: true }),
   ).toHaveCount(0);
 });
 test('optional detailed basemap keeps Leaflet features and falls back truthfully on provider failure', async ({
@@ -98,22 +98,16 @@ test('optional detailed basemap keeps Leaflet features and falls back truthfully
   }, w);
   await page.goto('/');
   const node = await page.locator('.geolens-marker').elementHandle();
-  await page
-    .getByRole('combobox', { name: 'Map basemap', exact: true })
-    .selectOption('detail');
+  await chooseBasemap(page, 'Muted');
   await expect(page.locator('.maplibregl-canvas')).toHaveCount(1);
   await expect(
     page.getByText('Detailed map ready', { exact: true }),
   ).toBeAttached();
   expect(await node!.evaluate((el) => el.isConnected)).toBe(true);
-  await page
-    .getByRole('combobox', { name: 'Map basemap', exact: true })
-    .selectOption('atlas');
+  await chooseBasemap(page, 'Atlas');
   await expect(page.locator('.maplibregl-canvas')).toHaveCount(0);
   fail = true;
-  await page
-    .getByRole('combobox', { name: 'Map basemap', exact: true })
-    .selectOption('detail');
+  await chooseBasemap(page, 'Muted');
   await expect(
     page.getByText('Detailed map unavailable. Using local Atlas.', {
       exact: true,

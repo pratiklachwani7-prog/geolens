@@ -117,7 +117,7 @@ test('capture implemented workspace domains with deterministic data', async ({
   await page.locator('.place-list').scrollIntoViewIfNeeded();
   await capture('locations');
   await nav.getByRole('link', { name: 'Layers', exact: true }).click();
-  await page.getByText('Location groups', { exact: true }).click();
+  await page.getByText('Groups of places', { exact: true }).click();
   await page
     .getByRole('button', { name: 'Create a group', exact: true })
     .click();

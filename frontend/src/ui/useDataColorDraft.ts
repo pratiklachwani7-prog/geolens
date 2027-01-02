@@ -7,5 +7,9 @@ import { nextDataColor } from '../domain/workspace';
 export function useDataColorDraft(workspace: Workspace) {
   const [override, setOverride] = useState<string | null>(null);
   const reset = useCallback(() => setOverride(null), []);
-  return [override ?? nextDataColor(workspace), setOverride, reset] as const;
+  return [
+    override ?? nextDataColor(workspace, 'group'),
+    setOverride,
+    reset,
+  ] as const;
 }

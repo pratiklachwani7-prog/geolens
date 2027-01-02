@@ -89,7 +89,7 @@ test('five primary tasks share one workspace with visible search and secondary s
   const canvas = await page.locator('.map-canvas').elementHandle();
   await nav.getByRole('link', { name: 'Layers', exact: true }).click();
   await expect(
-    page.getByText('Location groups', { exact: true }),
+    page.getByText('Groups of places', { exact: true }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await expect(page.getByLabel('App theme', { exact: true })).toBeVisible();

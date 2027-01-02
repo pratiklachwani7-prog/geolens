@@ -202,7 +202,7 @@ test('audit rejected a0f94d2 journeys and rendered first folds with isolated pro
   await page.getByRole('button', { name: 'Prepare list', exact: true }).click();
   await capture('multiple-place', page.locator('.bulk-entry'));
   await openTask(page, 'Layers');
-  await page.getByText('Location groups', { exact: true }).click();
+  await page.getByText('Groups of places', { exact: true }).click();
   for (const name of ['Gujarat cities', 'Rajasthan cities']) {
     await page
       .getByRole('button', { name: new RegExp(`^Select group ${name} `) })
@@ -272,7 +272,7 @@ test('audit rejected a0f94d2 journeys and rendered first folds with isolated pro
     .getByLabel('Import file format', { exact: true })
     .selectOption('csv');
   await page
-    .getByLabel('Import workspace or locations', { exact: true })
+    .getByLabel('Import a map or places', { exact: true })
     .setInputFiles({
       name: 'invalid-fixture.csv',
       mimeType: 'text/csv',

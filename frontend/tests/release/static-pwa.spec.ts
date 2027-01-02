@@ -33,11 +33,9 @@ for (const prefix of ['/', '/GeoLens/']) {
     await expect(page.locator('.map-canvas')).toHaveCount(1);
     await openTask(page, 'Saved');
     await page
-      .getByLabel('Workspace name', { exact: true })
+      .getByLabel('Map name', { exact: true })
       .fill('Offline redesign fixture');
-    await page
-      .getByRole('button', { name: 'Rename workspace', exact: true })
-      .click();
+    await page.getByRole('button', { name: 'Rename map', exact: true }).click();
     const scope = await page.evaluate(
       async () => new URL((await navigator.serviceWorker.ready).scope).pathname,
     );
@@ -65,9 +63,9 @@ for (const prefix of ['/', '/GeoLens/']) {
         return urls.includes(`${prefix}theme-init.js`);
       }, prefix),
     ).toBe(true);
-    await expect(
-      page.getByLabel('Workspace name', { exact: true }),
-    ).toHaveValue('Offline redesign fixture');
+    await expect(page.getByLabel('Map name', { exact: true })).toHaveValue(
+      'Offline redesign fixture',
+    );
     expect(
       await page.evaluate(
         () =>

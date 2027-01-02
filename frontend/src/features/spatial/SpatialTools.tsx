@@ -77,20 +77,15 @@ export function SpatialTools({
       <summary>Spatial tools</summary>
       <div className="appearance-body">
         <p className="hint">
-          Spherical geographic estimates using mean Earth radius. Distances are
-          not road or travel routes.
+          Distances are straight lines, not roads or railways.
         </p>
-        <h3>Workspace overview</h3>
+        <h3>Map overview</h3>
         {analysis.error && (
           <p className="notice">
             {analysis.error} Radius and click measurements remain separate.
           </p>
         )}
-        {!places.length && (
-          <p className="hint">
-            Add locations to compare their distances and geographic extent.
-          </p>
-        )}
+        {!places.length && <p className="hint">Add places to compare them.</p>}
         {summary?.closest && (
           <p>
             Closest: {label(summary.closest.indices[0])} ↔{' '}
@@ -117,7 +112,7 @@ export function SpatialTools({
         )}
         {summary?.center && (
           <p>
-            Extent midpoint: {summary.center.lat.toFixed(4)}°,{' '}
+            Middle of the map area: {summary.center.lat.toFixed(4)}°,{' '}
             {summary.center.lon.toFixed(4)}°.
           </p>
         )}
@@ -127,21 +122,17 @@ export function SpatialTools({
             {summary.extent.north.toFixed(3)}°; longitude span{' '}
             {summary.extent.longitudeSpan.toFixed(3)}°
             {summary.extent.crossesDateline ? ' across the dateline' : ''}.
-            East/west use the smallest longitude frame; midpoint is not a
-            population or area centroid.
           </p>
         )}
         {places.length >= 3 && (
           <p>
             {area.areaKm2 === null
               ? `Outline area unavailable: ${area.reason}`
-              : `Ordered outline area: ${area.areaKm2.toLocaleString(undefined, { maximumFractionDigits: 2 })} km² (great-circle edges).`}
+              : `Area when joined in list order: ${area.areaKm2.toLocaleString(undefined, { maximumFractionDigits: 2 })} km².`}
           </p>
         )}
         <p className="hint">
-          Pairs and polygon checks support up to {MAX_SPATIAL_POINTS} locations.
-          Area follows the supplied workspace order, not a boundary dataset or
-          convex hull.
+          These comparisons work with up to {MAX_SPATIAL_POINTS} places.
         </p>
         <h3>Radius</h3>
         <label>

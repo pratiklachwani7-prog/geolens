@@ -196,7 +196,7 @@ test('primary Measure exposes a known two-place distance without changing the ma
   expect(await map!.evaluate((el) => el.isConnected)).toBe(true);
   await expect(page.locator('.geolens-marker')).toHaveCount(3);
   await page
-    .getByRole('combobox', { name: 'Measurement scope', exact: true })
+    .getByRole('combobox', { name: 'Places to measure', exact: true })
     .selectOption('pair');
   await page.getByRole('button', { name: 'Map tools', exact: true }).click();
   await page.getByText('Spatial tools', { exact: true }).click();

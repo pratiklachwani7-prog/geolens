@@ -3,7 +3,12 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import saved from '../fixtures/saved-maps.json' with { type: 'json' };
-import { openMapActions, openTask } from '../task-navigation';
+import {
+  basemapMenu,
+  chooseBasemap,
+  openMapActions,
+  openTask,
+} from '../task-navigation';
 
 test.use({ serviceWorkers: 'block', acceptDownloads: true });
 const KEY = 'geolens.workspace.v1';
@@ -157,7 +162,7 @@ test('street tiles export when allowed, and a refusal saves nothing and offers A
   await expect(page.getByText(/did not allow/)).toBeVisible();
   expect(downloads).toBe(0);
   await page.getByRole('button', { name: 'Switch to Atlas' }).click();
-  await expect(page.getByLabel('Map basemap')).toHaveValue('atlas');
+  await expect(basemapMenu(page)).toHaveAttribute('data-basemap', 'atlas');
   expect((await savePicture(page, 'PNG')).name).toBe('geolens-map.png');
 });
 
@@ -210,7 +215,7 @@ test('a link opens as a new map after agreement and keeps the current map', asyn
     JSON.parse(localStorage.getItem('geolens.library.v1')!),
   );
   expect(library.entries.map((e: { name: string }) => e.name)).toEqual([
-    'My workspace',
+    'My map',
     'Gujarat trip',
   ]);
   expect(library.entries[0].workspace.places).toHaveLength(4);
@@ -274,10 +279,10 @@ test('a colorful basemap is remembered, survives a theme change and exports', as
     });
   });
   const ready = page.getByText('Detailed map ready', { exact: true });
-  await page.getByLabel('Map basemap').selectOption('liberty');
+  await chooseBasemap(page, 'Detailed');
   await expect(ready).toBeAttached();
   await page.reload();
-  await expect(page.getByLabel('Map basemap')).toHaveValue('liberty');
+  await expect(basemapMenu(page)).toHaveAttribute('data-basemap', 'liberty');
   await expect(ready).toBeAttached();
   await openTask(page, 'Settings');
   await page.getByLabel('App theme', { exact: true }).selectOption('dark');

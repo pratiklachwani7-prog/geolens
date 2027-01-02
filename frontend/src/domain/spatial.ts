@@ -58,6 +58,20 @@ export function sortPoints<T extends Point & { sequence: number }>(
   return [...points].sort(comparison);
 }
 
+/** Nearest of eight compass names, for people who do not read degrees. */
+export function compass(degrees: number): string {
+  const names = [
+    'north',
+    'northeast',
+    'east',
+    'southeast',
+    'south',
+    'southwest',
+    'west',
+    'northwest',
+  ];
+  return names[Math.round((((degrees % 360) + 360) % 360) / 45) % 8];
+}
 /** Initial bearing in degrees clockwise from north; undefined at coincident/antipodal points. */
 export function bearing(a: Point, b: Point): number | null {
   const y = Math.sin(radians(b.lon - a.lon)) * Math.cos(radians(b.lat));
@@ -164,7 +178,7 @@ export function visualization(
         polygon: [],
         canFill: false,
         warning:
-          'All-to-all supports up to 50 points (1,225 edges). Choose path or hull for larger sets.',
+          'Joining every pair works with up to 50 places. Use a path or an outline for more.',
       };
     for (let i = 0; i < points.length; i++)
       for (let j = i + 1; j < points.length; j++)
@@ -211,7 +225,7 @@ export function visualization(
         ) {
           canFill = false;
           warning =
-            'Self-intersecting outline: fill disabled. Reorder points or use convex hull.';
+            'Self-intersecting outline: fill disabled. Reorder points or use the outline around all places.';
           break outer;
         }
       }

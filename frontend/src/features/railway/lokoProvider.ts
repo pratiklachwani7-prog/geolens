@@ -1,3 +1,4 @@
+import { sha256 } from '../../domain/webCrypto';
 import { normalizeService } from './railway';
 import type { RailwayService } from './railway';
 import type { Point } from '../../domain/types';
@@ -115,13 +116,7 @@ async function schedule(
     stations: [...stations.values()],
     stops,
   };
-  const bytes = await crypto.subtle.digest(
-    'SHA-256',
-    new TextEncoder().encode(JSON.stringify([payload, runningDays])),
-  );
-  const version = [...new Uint8Array(bytes)]
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
+  const version = sha256(JSON.stringify([payload, runningDays]));
   const retrievedAt = new Date().toISOString();
   const normalized = normalizeService(
     {

@@ -91,10 +91,12 @@ for (const prefix of ['/', '/GeoLens/']) {
     await openTask(page, 'Workspace');
     await expect(page.getByTestId('location-card')).toHaveCount(8);
     await openMapActions(page);
-    await page.getByLabel('Ungrouped visualization mode').selectOption('shape');
-    await expect(page.getByLabel('Ungrouped visualization mode')).toHaveValue(
-      'shape',
-    );
+    await page
+      .getByLabel('Places outside groups: how they are joined')
+      .selectOption('shape');
+    await expect(
+      page.getByLabel('Places outside groups: how they are joined'),
+    ).toHaveValue('shape');
     await page.keyboard.press('Escape');
     await openTask(page, 'Measure');
     await page.getByRole('button', { name: 'Map tools', exact: true }).click();
@@ -108,14 +110,10 @@ for (const prefix of ['/', '/GeoLens/']) {
     await page.getByLabel('Show radius circle', { exact: true }).check();
     await expect(page.getByText('1 km radius', { exact: true })).toBeVisible();
     await openTask(page, 'Saved');
+    await page.getByLabel('Map name', { exact: true }).fill('Release study');
+    await page.getByRole('button', { name: 'Rename map', exact: true }).click();
     await page
-      .getByLabel('Workspace name', { exact: true })
-      .fill('Release study');
-    await page
-      .getByRole('button', { name: 'Rename workspace', exact: true })
-      .click();
-    await page
-      .getByRole('button', { name: 'Save current workspace', exact: true })
+      .getByRole('button', { name: 'Save this map', exact: true })
       .click();
     const download = page.waitForEvent('download');
     await page
@@ -123,7 +121,7 @@ for (const prefix of ['/', '/GeoLens/']) {
       .getByRole('button', { name: 'Files', exact: true })
       .click();
     await page
-      .getByRole('button', { name: 'Export workspace JSON', exact: true })
+      .getByRole('button', { name: 'Export map file (JSON)', exact: true })
       .click();
     expect((await download).suggestedFilename()).toBe('geolens-workspace.json');
     await page.reload();
@@ -131,9 +129,9 @@ for (const prefix of ['/', '/GeoLens/']) {
       .getByRole('group', { name: 'Library section', exact: true })
       .getByRole('button', { name: 'Maps', exact: true })
       .click();
-    await expect(
-      page.getByLabel('Workspace name', { exact: true }),
-    ).toHaveValue('Release study');
+    await expect(page.getByLabel('Map name', { exact: true })).toHaveValue(
+      'Release study',
+    );
     await page.setViewportSize({ width: 320, height: 720 });
     await openTask(page, 'Workspace');
     await sizeTaskSheet(page, 'Expand details sheet');

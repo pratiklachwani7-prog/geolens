@@ -171,18 +171,14 @@ export function RealRailwaySearch({
       data-preview={matches.length > 0}
     >
       {!matches.length && (
-        <p className="rail-source-credit">
+        <p className="hint rail-search-note">
           <a href="https://loko.devh.in" target="_blank" rel="noreferrer">
             Train data by Loko
           </a>
-        </p>
-      )}
-      {!matches.length && (
-        <p className="hint">
-          Searches go to Loko.{' '}
+          , which receives your search.{' '}
           {method === 'stations' &&
             'Places in India without a matching station are looked up with Photon. Results include trains from stations within 25 km. '}
-          Verify schedules before travel.
+          Check times before you travel.
         </p>
       )}
       {!matches.length && (

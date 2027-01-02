@@ -70,14 +70,14 @@ test('the compact map legend toggles groups and marker families independently wi
   await expect(legend).toBeHidden();
   await page
     .getByRole('combobox', {
-      name: 'Ungrouped visualization mode',
+      name: 'Places outside groups: how they are joined',
       exact: true,
     })
     .focus();
   await page.keyboard.press('Escape');
   await expect(
     page.getByRole('combobox', {
-      name: 'Ungrouped visualization mode',
+      name: 'Places outside groups: how they are joined',
       exact: true,
     }),
   ).toBeHidden();
@@ -325,7 +325,7 @@ test('place focus toggles off independently of bulk selection and stays cleared 
   await expect(bulk).toBeChecked();
   await place.click();
   await page
-    .getByRole('button', { name: 'Clear place focus', exact: true })
+    .getByRole('button', { name: 'Deselect place', exact: true })
     .click();
   await expect(place).toHaveAttribute('aria-pressed', 'false');
   await place.click();

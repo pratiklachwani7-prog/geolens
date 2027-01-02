@@ -20,8 +20,8 @@ class AppBoundary extends Component<
       <main className="fatal-error">
         <h1>GeoLens needs a fresh look.</h1>
         <p>
-          The interface encountered an error. Your saved workspace is still on
-          this device.
+          The interface encountered an error. Your saved map is still on this
+          device.
         </p>
         <button onClick={() => location.reload()}>Reload GeoLens</button>
       </main>

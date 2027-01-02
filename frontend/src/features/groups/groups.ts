@@ -1,3 +1,4 @@
+import { newId } from '../../domain/webCrypto';
 import type {
   Place,
   Workspace,
@@ -51,7 +52,7 @@ export function addGroup(
   workspace: Workspace,
   name: string,
   color: string,
-  identifier: string = crypto.randomUUID(),
+  identifier: string = newId(),
 ): Workspace {
   if (
     !name.trim() ||
@@ -313,7 +314,7 @@ export function reorderMember(
 export function duplicateGroup(
   w: Workspace,
   groupId: string,
-  id: string = crypto.randomUUID(),
+  id: string = newId(),
 ): Workspace {
   const g = w.groups?.find((g) => g.id === groupId);
   if (!g) throw new Error('Unknown group.');

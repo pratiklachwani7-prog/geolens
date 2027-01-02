@@ -32,8 +32,90 @@
   position: static;
   min-width: 0;
 }
-.map-toolbar .basemap-control select {
-  max-width: 168px;
+.map-toolbar .basemap-control.map-menu > div {
+  width: 376px;
+  font-size: 12px;
+}
+.basemap-control .help {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.basemap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.saved-map-cards {
+  display: grid;
+  gap: 8px;
+  margin-block: 12px;
+}
+.saved-map-card {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+}
+.saved-map-card[aria-pressed='true'] {
+  border-color: var(--teal);
+}
+.saved-map-card svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.saved-map-card :is(strong, small) {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.saved-map-card small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.basemap-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 2px;
+  justify-items: start;
+  padding: 6px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  font-size: 13px;
+}
+.basemap-option svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+.basemap-option small {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 12px;
+}
+.basemap-option[aria-pressed='true'] {
+  border-color: var(--teal);
+}
+.basemap-option[aria-pressed='true'] strong::after {
+  content: ' ✓';
 }
 .map-toolbar .map-topbar {
   position: static;
@@ -109,10 +191,12 @@
     left: 8px;
     right: 8px;
   }
-  .map-toolbar .basemap-control select {
-    max-width: 116px;
-    font-size: 11px;
-    padding-left: 8px;
+  .basemap-prefix {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .map-toolbar .map-menu > summary {
     font-size: 11px;
@@ -587,9 +671,6 @@
   align-items: start;
 }
 @media (max-width: 375px) {
-  .basemap-control select {
-    width: 126px;
-  }
   .map-menu > summary {
     font-size: 12px;
     padding: 12px 10px;
@@ -662,25 +743,6 @@
   border-radius: 12px;
   background: var(--surface);
 }
-.basemap-control {
-  position: absolute;
-  left: 16px;
-  top: 16px;
-  z-index: 600;
-  margin: 0;
-  font-size: 13px;
-}
-.basemap-control select {
-  width: 180px;
-  min-height: 44px;
-  padding: 10px 28px 10px 12px;
-  margin: 0;
-  background-color: var(--paper);
-  box-shadow: var(--shadow);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--ink);
-}
 .maplibregl-map {
   font-family: Figtree, system-ui, sans-serif;
 }
@@ -698,6 +760,9 @@
 .group-controls > h2,
 .group-controls > .appearance-body {
   padding: 0;
+}
+.group-controls > h2 {
+  margin-bottom: 12px;
 }
 .layer-task-actions {
   display: flex;
@@ -1151,7 +1216,16 @@
   gap: 16px;
   align-items: center;
 }
+.workspace-identity {
+  min-width: 0;
+}
+.workspace-identity > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .workspace-identity small {
+  flex-shrink: 0;
   font-size: 12px;
   color: var(--muted);
 }
@@ -1574,14 +1648,6 @@
   }
 }
 @media (max-width: 900px) {
-  .basemap-control {
-    left: 10px;
-    top: 10px;
-  }
-  .basemap-control select {
-    width: 146px;
-    font-size: 12px;
-  }
   .destination-trains
     .sidebar:has(.real-railway-search[data-preview='true'])
     .sidebar-title {
@@ -1762,7 +1828,7 @@
     font-size: 9px !important;
   }
 }
-@media (max-height: 520px) and (orientation: landscape) and (max-width: 900px) {
+@media (max-height: 520px) and (orientation: landscape) and (min-width: 480px) and (max-width: 900px) {
   .app {
     grid-template: 48px minmax(0, 1fr) 56px / minmax(0, 1fr);
   }
@@ -1955,4 +2021,22 @@
     overflow: hidden;
     clip-path: inset(50%);
   }
+}
+
+/* A window at 400% zoom is too short for a map, a panel and two bars at once.
+   Keep a usable height and let the page scroll instead. */
+@media (max-width: 479px) and (max-height: 360px) {
+  .app {
+    min-height: 560px;
+  }
+}
+.announcements:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 24px));
+}
+.announcements button {
+  flex-shrink: 0;
 }

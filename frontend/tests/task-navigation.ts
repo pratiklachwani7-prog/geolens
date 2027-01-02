@@ -36,3 +36,16 @@ export async function sizeTaskSheet(page: Page, label: string) {
   await page.getByRole('button', { name: 'Panel layout', exact: true }).click();
   await page.getByRole('button', { name: label, exact: true }).click();
 }
+
+export const basemapMenu = (page: Page) =>
+  page.locator('.basemap-control > summary');
+export async function chooseBasemap(
+  page: Page,
+  name: 'Atlas' | 'Streets' | 'Muted' | 'Detailed' | 'Bright',
+) {
+  await basemapMenu(page).click();
+  await page
+    .getByRole('group', { name: 'Map style', exact: true })
+    .getByRole('button', { name: new RegExp(`^${name}`) })
+    .click();
+}

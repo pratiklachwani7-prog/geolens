@@ -1,3 +1,4 @@
+import { newId } from '../../domain/webCrypto';
 import { useRef, useState } from 'react';
 import { useEntityChoice } from '../../ui/useEntitySelection';
 import { useDataColorDraft } from '../../ui/useDataColorDraft';
@@ -61,7 +62,7 @@ export function GroupPanel({
   }
   return (
     <section className="group-controls" ref={root}>
-      <h2>Location groups</h2>
+      <h2>Groups of places</h2>
       <div className="appearance-body">
         <div className="layer-task-actions">
           {(selected || creating || comparing) && (
@@ -103,7 +104,7 @@ export function GroupPanel({
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              const id = crypto.randomUUID();
+              const id = newId();
               if (!change(() => addGroup(workspace, name, color, id))) return;
               setSelected(id);
               setCreating(false);
@@ -324,8 +325,8 @@ function GroupRow({
                 ['markers', 'Markers only'],
                 ['path', 'Connected path'],
                 ['shape', 'Closed shape'],
-                ['all', 'All-to-all'],
-                ['hull', 'Convex hull'],
+                ['all', 'Every pair joined'],
+                ['hull', 'Outline around all'],
               ].map(([id, label]) => (
                 <option key={id} value={id}>
                   {label}

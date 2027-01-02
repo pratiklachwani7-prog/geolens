@@ -179,7 +179,7 @@ test('bulk assignment, direct-add group, saved snapshots and collection download
     .getByRole('button', { name: 'Groups', exact: true })
     .click();
   await page
-    .getByRole('button', { name: 'Add saved group to workspace', exact: true })
+    .getByRole('button', { name: 'Add saved group to this map', exact: true })
     .click();
   await expect(page).toHaveURL(/#map$/);
   await expect(page.locator('.geolens-marker')).toHaveCount(6);
@@ -193,7 +193,7 @@ test('bulk assignment, direct-add group, saved snapshots and collection download
     .getByRole('combobox', { name: 'Import file format', exact: true })
     .selectOption('collection');
   await page
-    .getByLabel('Import workspace or locations', { exact: true })
+    .getByLabel('Import a map or places', { exact: true })
     .setInputFiles(path);
   await page
     .getByRole('button', {

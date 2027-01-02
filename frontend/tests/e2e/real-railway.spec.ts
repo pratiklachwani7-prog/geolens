@@ -228,3 +228,53 @@ test('real provider errors never load or substitute synthetic services', async (
   await expect(page.locator('.railway-marker')).toHaveCount(0);
   expect(demos).toBe(0);
 });
+
+// A phone opening the app over plain http gets neither of these from the browser.
+test('places, groups, saved maps and trains work without a secure origin', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(crypto, 'randomUUID', { value: undefined });
+    Object.defineProperty(crypto, 'subtle', { value: undefined });
+  });
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Try five Indian cities' }).click();
+  await expect(page.locator('.place-focus')).toHaveCount(5);
+  await page
+    .getByRole('button', { name: 'Select locations for grouping', exact: true })
+    .click();
+  for (const place of ['Ahmedabad', 'Surat'])
+    await page
+      .getByRole('checkbox', {
+        name: `Select ${place} for grouping`,
+        exact: true,
+      })
+      .check();
+  await page.getByRole('button', { name: 'Create group', exact: true }).click();
+  await page.getByLabel('Selected group name', { exact: true }).fill('Gujarat');
+  await page
+    .getByRole('button', { name: 'Create group with 2 places', exact: true })
+    .click();
+  await expect(
+    page.getByText('Gujarat').filter({ visible: true }).first(),
+  ).toBeVisible();
+  await page.getByRole('link', { name: 'Trains', exact: true }).click();
+  await page
+    .getByRole('textbox', { name: 'Train name or number', exact: true })
+    .fill('Contract');
+  await page.getByRole('button', { name: 'Find trains', exact: true }).click();
+  await page
+    .getByRole('button', {
+      name: 'Preview journey Contract fixture seven 00007',
+      exact: true,
+    })
+    .click();
+  await page.getByRole('button', { name: /^Add journey 00007/ }).click();
+  await expect(page.locator('.railway-marker')).toHaveCount(3);
+  await page.getByRole('button', { name: 'Save map', exact: true }).click();
+  await page.reload();
+  await expect(page.locator('.workspace-identity')).toContainText('5 places');
+  expect(errors).toEqual([]);
+});

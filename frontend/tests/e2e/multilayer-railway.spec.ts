@@ -296,7 +296,7 @@ test('number/name search adds independent trains alongside groups, with shared s
     .click();
   const waiting = page.waitForEvent('download');
   await page
-    .getByRole('button', { name: 'Export workspace JSON', exact: true })
+    .getByRole('button', { name: 'Export map file (JSON)', exact: true })
     .click();
   const downloaded = await waiting;
   const exported = JSON.parse(

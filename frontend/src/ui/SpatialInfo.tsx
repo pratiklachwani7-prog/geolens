@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { Place, Mode } from '../domain/types';
 import {
   bearing,
+  compass,
   distanceKm,
   MAX_PAIR_POINTS,
   visualization,
@@ -51,32 +52,28 @@ export function SpatialInfo({
     <section className="spatial-info" aria-labelledby="spatial-heading">
       <div className="spatial-title">
         <div>
-          <span className="eyebrow">THE GEOGRAPHICAL PICTURE</span>
-          <h2 id="spatial-heading">Distance & direction</h2>
+          <h2 id="spatial-heading">Distances in list order</h2>
         </div>
-        <span className="distance-disclaimer">
-          Straight-line geography · never travel routes
-        </span>
+        <span className="distance-disclaimer">Steps follow your list</span>
       </div>
       <div className="metrics">
         <div>
-          <span>Selected places</span>
+          <span>Places</span>
           <strong>{places.length.toLocaleString()}</strong>
         </div>
         {places.length >= 1000 && (
           <p className="notice">
-            Large workspace: 1,000 labeled markers took several seconds in local
-            testing. Hide labels for a lighter view; all-to-all and pairwise
-            views remain limited to 50 points.
+            Large map: hide labels if it feels slow. Joining every pair and the
+            pair list work with up to 50 places.
           </p>
         )}
         <div>
-          <span>Total connected path</span>
+          <span>Total distance</span>
           <strong>{displayDistance(total)}</strong>
         </div>
         <div>
           <span>
-            {mode === 'hull' ? 'Hull perimeter' : 'Closed-shape perimeter'}
+            {mode === 'hull' ? 'Outline length' : 'Length around the shape'}
           </span>
           <strong>
             {places.length >= 3 && (mode === 'shape' || mode === 'hull')
@@ -93,8 +90,7 @@ export function SpatialInfo({
       {legs.length > 0 && (
         <details onToggle={(e) => setLegsOpen(e.currentTarget.open)}>
           <summary>
-            Consecutive distances & initial bearings{' '}
-            <span>{legs.length} legs</span>
+            Each step <span>{legs.length} steps</span>
           </summary>
           {legsOpen && (
             <div className="table-scroll">
@@ -107,7 +103,7 @@ export function SpatialInfo({
                   <tr>
                     <th>From → To</th>
                     <th>Distance</th>
-                    <th>Initial bearing</th>
+                    <th>Direction</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -120,7 +116,7 @@ export function SpatialInfo({
                       <td>
                         {l.bearing === null
                           ? 'Undefined'
-                          : `${l.bearing.toFixed(1)}°`}
+                          : `${compass(l.bearing)} (${l.bearing.toFixed(1)}°)`}
                       </td>
                     </tr>
                   ))}
@@ -133,7 +129,7 @@ export function SpatialInfo({
       {places.length > 1 && (
         <details onToggle={(e) => setPairsOpen(e.currentTarget.open)}>
           <summary>
-            Pairwise distance comparison{' '}
+            Every pair{' '}
             <span>
               {places.length > MAX_PAIR_POINTS
                 ? '50-point safeguard'
@@ -173,12 +169,6 @@ export function SpatialInfo({
             ))}
         </details>
       )}
-      <p className="hint">
-        Mean-Earth spherical approximation (WGS84 coordinates). Typically within
-        about 0.5% of ellipsoidal distance; not for surveying. East/west
-        ordering uses the smallest longitude span. Hull and polygon fill are
-        local planar approximations.
-      </p>
     </section>
   );
 }

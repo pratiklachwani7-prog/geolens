@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useMemo } from 'react';
+import { controlDepth, framePadding } from './framing';
 import { createMarkerLayer } from './markers';
 import { createRailwayMarkers } from './railwayMarkers';
 import L from 'leaflet';
@@ -59,6 +60,7 @@ export function MapView(props: Props) {
     current = useRef(props);
   const [ready, setReady] = useState(false),
     [tileState, setTileState] = useState('loading'),
+    [tileNoticeHidden, hideTileNotice] = useState(false),
     [failure, setFailure] = useState('');
   const showsLoko =
     props.railwayPreview?.service.provenance.sourceId === 'loko' ||
@@ -414,6 +416,8 @@ export function MapView(props: Props) {
     tile.on('load', () => {
       clearInterval(stalled);
       setTileState(errored ? 'error' : 'ready');
+      // Working tiles end the episode, so a later failure is reported again.
+      if (!errored) hideTileNotice(false);
     });
     tile.addTo(m);
     return () => {
@@ -581,7 +585,10 @@ export function MapView(props: Props) {
           [s, w],
           [n, e],
         ],
-        { padding: [40, 50], animate: false },
+        {
+          ...framePadding(m.getSize(), controlDepth(m.getContainer())),
+          animate: false,
+        },
       );
       return;
     }
@@ -614,7 +621,7 @@ export function MapView(props: Props) {
       if (points.length) {
         const { unwrap } = longitudeFrame(points);
         m.fitBounds(L.latLngBounds(points.map((p) => [p.lat, unwrap(p.lon)])), {
-          padding: [45, 70],
+          ...framePadding(m.getSize(), controlDepth(m.getContainer())),
           maxZoom: 12,
           animate: false,
         });
@@ -636,8 +643,7 @@ export function MapView(props: Props) {
     if (places.length > 1) {
       const { unwrap } = longitudeFrame(places);
       m.fitBounds(L.latLngBounds(places.map((p) => [p.lat, unwrap(p.lon)])), {
-        paddingTopLeft: [45, 70],
-        paddingBottomRight: [45, 135],
+        ...framePadding(m.getSize(), controlDepth(m.getContainer())),
         maxZoom: 12,
         animate: false,
       });
@@ -779,11 +785,18 @@ export function MapView(props: Props) {
           )}
         {!failure &&
           props.workspace.settings.theme === 'standard' &&
-          tileState === 'error' && (
+          tileState === 'error' &&
+          !tileNoticeHidden && (
             <div className="map-notice error" role="alert">
-              Some map tiles could not load. Points remain available.{' '}
+              Some map tiles could not load.{' '}
               <button onClick={() => setRetry((n) => n + 1)}>
                 Retry tiles
+              </button>
+              <button
+                aria-label="Hide tile notice"
+                onClick={() => hideTileNotice(true)}
+              >
+                Hide
               </button>
             </div>
           )}

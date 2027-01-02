@@ -11,7 +11,9 @@ test('path creation animates only an explicit action and honors reduced motion',
   await page.goto('/');
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
   await openMapActions(page);
-  await page.getByLabel('Ungrouped visualization mode').selectOption('path');
+  await page
+    .getByLabel('Places outside groups: how they are joined')
+    .selectOption('path');
   await expect(page.locator('.connection-draw')).toHaveCount(4);
   await page.keyboard.press('Escape');
   await openTask(page, 'Workspace');
@@ -29,7 +31,9 @@ test('path creation animates only an explicit action and honors reduced motion',
   await expect(page.locator('.connection-draw')).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openMapActions(page);
-  await page.getByLabel('Ungrouped visualization mode').selectOption('path');
+  await page
+    .getByLabel('Places outside groups: how they are joined')
+    .selectOption('path');
   await expect(page.locator('.connection-draw')).toHaveCount(0);
 });
 

@@ -1,3 +1,4 @@
+import { newId } from '../../domain/webCrypto';
 import { useState } from 'react';
 import { useEntityChoice } from '../../ui/useEntitySelection';
 import type { Mode, Workspace } from '../../domain/types';
@@ -48,7 +49,7 @@ export function GroupAssignment({
       let next = workspace,
         id = target;
       if (!id) {
-        id = crypto.randomUUID();
+        id = newId();
         next = updateGroup(addGroup(next, name, color, id), id, {
           mode: mode ?? suggestedMode,
         });
@@ -195,7 +196,7 @@ export function GroupAssignment({
                 ))}
               </div>
               <label>
-                Visualization
+                How to join them
                 <select
                   value={mode ?? suggestedMode}
                   onChange={(e) => setMode(e.target.value as Mode)}
@@ -203,8 +204,10 @@ export function GroupAssignment({
                   <option value="markers">Points</option>
                   <option value="path">Connected path</option>
                   <option value="shape">Closed shape</option>
-                  <option value="hull">Convex hull</option>
-                  <option value="all">All-to-all · up to50points</option>
+                  <option value="hull">Outline around all</option>
+                  <option value="all">
+                    Every pair joined · up to 50 places
+                  </option>
                 </select>
               </label>
             </>

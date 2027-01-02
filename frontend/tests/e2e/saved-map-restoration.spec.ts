@@ -194,7 +194,7 @@ test('saving in an older tab keeps maps saved from another tab', async ({
   const older = await context.newPage();
   await older.goto('/');
   await openTask(page, 'Saved');
-  await page.getByRole('button', { name: 'Save current workspace' }).click();
+  await page.getByRole('button', { name: 'Save this map' }).click();
   await page.evaluate(() => {
     // The same change another tab makes when it saves a second map.
     const library = JSON.parse(localStorage.getItem('geolens.library.v1')!);
@@ -206,7 +206,7 @@ test('saving in an older tab keeps maps saved from another tab', async ({
     localStorage.setItem('geolens.library.v1', JSON.stringify(library));
   });
   await openTask(older, 'Saved');
-  await older.getByRole('button', { name: 'Save current workspace' }).click();
+  await older.getByRole('button', { name: 'Save this map' }).click();
   const names = await older.evaluate(() =>
     JSON.parse(localStorage.getItem('geolens.library.v1')!).entries.map(
       (e: { name: string }) => e.name,

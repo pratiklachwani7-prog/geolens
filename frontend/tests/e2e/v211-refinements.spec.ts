@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { initialWorkspace } from '../../src/domain/workspace';
-import { openTask } from '../task-navigation';
+import { basemapMenu, chooseBasemap, openTask } from '../task-navigation';
 import AxeBuilder from '@axe-core/playwright';
 
 test.use({ serviceWorkers: 'block' });
@@ -174,9 +174,7 @@ test('changing detailed map theme retains its renderer, camera and every place m
   await page
     .getByRole('button', { name: 'Try five Indian cities', exact: true })
     .click();
-  await page
-    .getByRole('combobox', { name: 'Map basemap', exact: true })
-    .selectOption('detail');
+  await chooseBasemap(page, 'Muted');
   await expect(
     page.getByText('Detailed map ready', { exact: true }),
   ).toBeAttached();
@@ -273,7 +271,6 @@ for (const width of [360, 1280])
         '.leaflet-control-attribution',
         '.leaflet-control-scale',
         '.map-menu > summary',
-        '.basemap-control',
       ].flatMap((selector) =>
         [...document.querySelectorAll(selector)].map((element) => ({
           selector,
@@ -298,7 +295,7 @@ for (const width of [360, 1280])
     await expect(
       page.getByRole('button', { name: 'India view', exact: true }),
     ).toBeVisible();
-    await page.getByRole('combobox', { name: 'Map basemap' }).focus();
+    await basemapMenu(page).focus();
     await expect(
       page.getByRole('button', { name: 'India view', exact: true }),
     ).toBeHidden();
@@ -322,10 +319,103 @@ test('the first place and its row actions are reachable on a phone without scrol
   expect((await box(row.locator('.place-main'))).bottom).toBeLessThan(nav.top);
   await row.locator('.place-focus').click();
   await expect(
-    page.getByRole('button', { name: 'Clear place focus', exact: true }),
+    page.getByRole('button', { name: 'Deselect place', exact: true }),
   ).toBeVisible();
   expect((await box(row.locator('.place-main'))).bottom).toBeLessThan(nav.top);
   const focus = await box(row.locator('.place-focus')),
     more = await box(row.locator('.place-more > summary'));
   expect(Math.abs(focus.top - more.top)).toBeLessThanOrEqual(1);
+});
+
+for (const width of [320, 390, 1280])
+  test(`map styles can be compared and chosen by keyboard at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.route('https://tile.openstreetmap.org/**', (route) =>
+      route.abort(),
+    );
+    await page.goto('/');
+    const menu = basemapMenu(page);
+    await chooseBasemap(page, 'Atlas');
+    await expect(menu).toHaveText('Map style: Atlas');
+    await menu.focus();
+    await page.keyboard.press('Enter');
+    const group = page.getByRole('group', { name: 'Map style', exact: true });
+    await expect(group.getByRole('button')).toHaveCount(5);
+    await expect(group.locator('svg')).toHaveCount(5);
+    const pressed = group.locator('[aria-pressed="true"]');
+    await expect(pressed).toHaveCount(1);
+    await expect(pressed).toContainText('Atlas');
+    const box = (await group.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    for (const option of await group.getByRole('button').all())
+      expect((await option.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    // Nothing may sit on top of a style, such as the phone's bottom sheet.
+    for (const option of await group.getByRole('button').all())
+      await option.click({ trial: true });
+    const covered = await group.getByRole('button').evaluateAll((options) =>
+      options
+        .filter((option) => {
+          const b = option.getBoundingClientRect();
+          const top = document.elementFromPoint(
+            b.left + b.width / 2,
+            b.bottom - 4,
+          );
+          return !option.contains(top);
+        })
+        .map((option) => option.textContent),
+    );
+    expect(covered).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(group).toBeHidden();
+    await expect(menu).toBeFocused();
+    await chooseBasemap(page, 'Streets');
+    await expect(menu).toBeFocused();
+    await expect(menu).toHaveAttribute('data-basemap', 'street');
+    await expect(group).toBeHidden();
+  });
+
+test('saved maps show as compact cards with a small outlined picture', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await openTask(page, 'Maps');
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  await nav.getByRole('link', { name: 'Maps', exact: true }).click();
+  const card = page.getByLabel('Saved maps', { exact: true }).locator('button');
+  await expect(card).toHaveCount(1);
+  expect((await card.boundingBox())!.height).toBeLessThan(90);
+  expect((await card.locator('svg').boundingBox())!.width).toBeLessThan(40);
+  await expect(card).toContainText('0 places');
+  await openTask(page, 'Search');
+  await page.getByRole('button', { name: 'Try five Indian cities' }).click();
+  await openTask(page, 'Maps');
+  await nav.getByRole('link', { name: 'Maps', exact: true }).click();
+  await expect(card).toContainText('5 places');
+  await expect(card).toContainText('Open now');
+});
+
+test('the header names the open map, also after a reload and with a long name', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('/');
+  const header = page.locator('.workspace-identity');
+  await expect(header).toContainText('My map');
+  await openTask(page, 'Saved');
+  const name = 'West coast trip with every stop we may still want to add later';
+  await page.getByLabel('Map name', { exact: true }).fill(name);
+  await page.getByRole('button', { name: 'Create map', exact: true }).click();
+  await expect(header).toContainText(name);
+  await page.reload();
+  await expect(header).toContainText(name);
+  const save = page.getByRole('button', { name: 'Save map', exact: true });
+  const [title, button] = [
+    await header.boundingBox(),
+    await save.boundingBox(),
+  ];
+  expect(title!.x + title!.width).toBeLessThanOrEqual(button!.x);
+  expect(title!.height).toBeLessThan(48);
 });

@@ -278,7 +278,7 @@ test('tile failure and corrupt persisted data recover with explicit warnings', a
   await page.route('https://tile.openstreetmap.org/**', (r) => r.abort());
   await page.goto('/');
   await navigate(page, 'New pin');
-  await expect(page.getByText(/Saved workspace is invalid/)).toBeVisible();
+  await expect(page.getByText(/The saved map is invalid/)).toBeVisible();
   await expect(page.getByText(/Some map tiles could not load/)).toBeVisible();
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
   await expect(page.getByTestId('location-card')).toHaveCount(5);
@@ -293,7 +293,9 @@ test('mobile controls, expanded view and populated desktop meet automated access
   await page.getByRole('button', { name: 'Try five Indian cities' }).click();
   await page.getByRole('button', { name: 'Dismiss notification' }).click();
   await openMapActions(page);
-  await page.getByLabel('Ungrouped visualization mode').selectOption('hull');
+  await page
+    .getByLabel('Places outside groups: how they are joined')
+    .selectOption('hull');
   await page.keyboard.press('Escape');
   await openTask(page, 'Settings');
   await page.getByText('Map appearance', { exact: true }).click();
@@ -331,7 +333,7 @@ test('mobile controls, expanded view and populated desktop meet automated access
   ).toBeVisible();
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 375, height: 900 });
-  const sheet = page.getByRole('complementary', { name: 'Location workspace' });
+  const sheet = page.getByRole('complementary', { name: 'Map panel' });
   await sizeTaskSheet(page, 'Expand details sheet');
   await expect(sheet).toHaveAttribute('data-sheet', 'expanded');
   await sizeTaskSheet(page, 'Minimize details sheet');
@@ -437,7 +439,7 @@ test('untrusted place names remain text and unavailable storage is reported', as
   );
   await page.goto('/');
   await navigate(page, 'New pin');
-  await expect(page.getByText(/Workspace could not be saved/)).toBeVisible();
+  await expect(page.getByText(/This map could not be saved/)).toBeVisible();
   await page.getByLabel('Search for a place').fill('Unsafe');
   await page
     .locator('form')
@@ -461,11 +463,13 @@ test('all modes and appearance toggles synchronize with markers and persist; res
   for (const name of [
     'Connected path',
     'Closed shape',
-    'All-to-all',
-    'Convex hull',
+    'Every pair joined',
+    'Outline around all',
     'Markers only',
   ]) {
-    const control = page.getByLabel('Ungrouped visualization mode');
+    const control = page.getByLabel(
+      'Places outside groups: how they are joined',
+    );
     await control.selectOption({ label: name });
     await expect(control.locator('option:checked')).toHaveText(name);
   }
@@ -507,9 +511,7 @@ test('all modes and appearance toggles synchronize with markers and persist; res
     .click();
   await expect(page.locator('.geolens-marker')).toHaveCount(5);
   await expect(page.locator('.place-label')).toHaveCount(5);
-  await page
-    .getByRole('button', { name: 'Reset workspace', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Reset map', exact: true }).click();
   await page
     .getByRole('button', { name: 'Confirm reset', exact: true })
     .click();
@@ -535,7 +537,7 @@ test('switching entry panels preserves the query cache and request safeguards', 
   await expect(page.getByText(/No results found/)).toBeVisible();
   await page.getByRole('button', { name: 'Coordinates', exact: true }).click();
   await page
-    .getByRole('group', { name: 'Add locations' })
+    .getByRole('group', { name: 'Add places' })
     .getByRole('button', { name: 'Search', exact: true })
     .click();
   await page.getByLabel('Search for a place').fill('Ahmedabad');
