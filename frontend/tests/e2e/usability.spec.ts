@@ -154,6 +154,9 @@ test('group assignment is reachable before a long location list', async ({
         ),
     ),
   ).toBe(true);
+  await assignment
+    .getByRole('button', { name: 'Select locations for grouping', exact: true })
+    .click();
   await page
     .getByRole('button', { name: 'Select all locations', exact: true })
     .click();

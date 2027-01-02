@@ -38,6 +38,8 @@ test('a place enquiry survives a task change without sending a provider request'
 test('returning to the workspace restores its inspector scroll position', async ({
   page,
 }) => {
+  // Short enough that the compact five-place workspace must scroll past 240px.
+  await page.setViewportSize({ width: 1280, height: 560 });
   await page.goto('/');
   await page
     .getByRole('button', { name: 'Try five Indian cities', exact: true })
