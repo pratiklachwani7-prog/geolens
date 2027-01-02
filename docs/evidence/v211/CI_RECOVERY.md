@@ -67,3 +67,9 @@ Exact20b9265d8242a9bed554d033d95ba630a520aa79matches remote development. Workflo
 The hosted run for `ded87ae` failed `redesign-shell` (scroll restore) and `usability` (bulk grouping). Neither was a product fault: the more compact workspace no longer scrolled at the test's height, and grouping now starts with an explicit Select step. The first test uses a shorter window and the second performs the Select step. Their assertions are unchanged.
 
 Result: run [53269991565](https://github.com/pratiklachwani7-prog/geolens/actions/runs/53269991565) succeeded for `d2c1eb3855094684c339964ff116bfed9160593e`, matching the remote branch. That push also updated the linter's pattern matcher, because three new advisories would have failed `npm audit`.
+
+## Group fix and export checkpoint, 2027-01-02
+
+Run [53279784073](https://github.com/pratiklachwani7-prog/geolens/actions/runs/53279784073) succeeded for `cd9960f` (deleted groups stay deleted). Run [53282916115](https://github.com/pratiklachwani7-prog/geolens/actions/runs/53282916115) succeeded for `7ce5e775d193c1a6790aeaafe2adbf6aeaa807b4` (export, sharing, basemaps, phone and touch). Both matched the remote branch.
+
+The newest specs then ran in Firefox and WebKit. Two failures were the test's own clipboard permission, which only Chromium accepts. Two were a real fault: WebKit sends no error event for a cancelled tile, so the map said "Loading map tiles" forever. The map now also checks for tiles that finished without a picture. The new regression test fails without that change.

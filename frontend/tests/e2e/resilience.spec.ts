@@ -1,3 +1,4 @@
+import { initialWorkspace } from '../../src/domain/workspace';
 import { openMapActions, sizeTaskSheet } from '../task-navigation';
 import { openTask } from '../task-navigation';
 import { test, expect, type Page } from '@playwright/test';
@@ -579,3 +580,30 @@ test('provider configuration is resolved before any default tile or search reque
 });
 
 test.use({ serviceWorkers: 'block' });
+
+test('tiles that finish empty without an error event are reported, not loading forever', async ({
+  page,
+}) => {
+  const workspace = initialWorkspace();
+  workspace.settings.theme = 'standard';
+  await page.route('**/*', (route) =>
+    new URL(route.request().url()).hostname === '127.0.0.1'
+      ? route.continue()
+      : route.abort('blockedbyclient'),
+  );
+  // WebKit sends no event for a cancelled image; hide it here so every engine behaves that way.
+  await page.addInitScript((value) => {
+    localStorage.setItem('geolens.workspace.v1', JSON.stringify(value));
+    window.addEventListener(
+      'error',
+      (event) => {
+        if (event.target instanceof HTMLImageElement)
+          event.stopImmediatePropagation();
+      },
+      true,
+    );
+  }, workspace);
+  await page.goto('/');
+  await expect(page.getByText(/Some map tiles could not load/)).toBeVisible();
+  await expect(page.getByText('Loading map tiles…')).toHaveCount(0);
+});

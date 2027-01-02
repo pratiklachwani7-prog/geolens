@@ -391,17 +391,33 @@ export function MapView(props: Props) {
       keepBuffer: 1,
     });
     let errored = false;
+    // Safari's engine sends no error event when a tile request is cancelled, as a
+    // content blocker does. Such a tile is complete but has no picture.
+    let stalled: ReturnType<typeof setInterval> | undefined;
     tile.on('loading', () => {
       errored = false;
       setTileState('loading');
+      clearInterval(stalled);
+      stalled = setInterval(() => {
+        const images = tile.getContainer()?.querySelectorAll('img') ?? [];
+        if ([...images].some((i) => i.complete && i.naturalWidth === 0)) {
+          errored = true;
+          setTileState('error');
+          clearInterval(stalled);
+        }
+      }, 2000);
     });
     tile.on('tileerror', () => {
       errored = true;
       setTileState('error');
     });
-    tile.on('load', () => setTileState(errored ? 'error' : 'ready'));
+    tile.on('load', () => {
+      clearInterval(stalled);
+      setTileState(errored ? 'error' : 'ready');
+    });
     tile.addTo(m);
     return () => {
+      clearInterval(stalled);
       // Leaflet's internal remove listener detaches map-level view events.
       // Removing all layer listeners first leaves stale tile handlers on zoom.
       tile.remove();

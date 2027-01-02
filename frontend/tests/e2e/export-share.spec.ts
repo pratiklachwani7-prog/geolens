@@ -164,8 +164,21 @@ test('street tiles export when allowed, and a refusal saves nothing and offers A
 test('a link opens as a new map after agreement and keeps the current map', async ({
   page,
   context,
+  browserName,
 }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  // Only Chromium lets a test grant clipboard access; elsewhere record what the app copies.
+  if (browserName === 'chromium')
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  else
+    await page.addInitScript(() => {
+      let copied = '';
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {
+          writeText: async (text: string) => void (copied = text),
+          readText: async () => copied,
+        },
+      });
+    });
   const own = structuredClone(saved.main);
   own.places[3].custom = true;
   await start(page, own);

@@ -53,11 +53,11 @@ The knowledge base remains read-only at E:/AI/DESIGN_INTELLIGENCE_SYSTEM. V1.0.0
 | GL11-M15 | Verified permitted PNG/PDF export/failure alternative | COMPLETE: PNG and single-page PDF with title, legend, scale, north and attribution; a blocked online map saves nothing and offers the local atlas |
 | GL11-M16 | Explicit private sharing and validated bounded restore | COMPLETE: private link kept entirely in the address fragment, size-limited and validated; own pins left out unless chosen; opens as a new saved map after confirmation |
 | GL11-M17 | Theme/notification/search refinements fully verified | IN_PROGRESS: prepaint/device theme, readable200msdecoration, retained renderer and1800ms/persistent notice lifecycle pass30three-engine cases; search-ranking/information audit remains |
-| GL11-M18 | Complete browser/accessibility/performance evidence | IN_PROGRESS: full Chromium suite, axe on every task at five sizes and performance checks pass; three-engine run of the newest specs pending |
+| GL11-M18 | Complete browser/accessibility/performance evidence | IN_PROGRESS: full Chromium suite, axe on every task at five sizes and performance checks pass. Newest export, sharing, responsive and refinement specs pass in Firefox and WebKit (touch tests need Chromium). That run found one fault: WebKit showed "Loading map tiles" forever when tile requests were cancelled; fixed with a Chromium regression test. Repeating the whole suite in all three engines is pending |
 | GL11-M19 | Documentation, normal source publication/exact CI/clean tree | PENDING |
 | GL11-M20 | Owner/device acceptance and deployment gate preparation | BLOCKED_OWNER/HARDWARE; preparation can proceed, acceptance cannot be invented |
 
-Current counts:2complete,10in progress,7pending,1owner/hardware-blocked. Recovery counts were0complete/2in progress/17pending/1blocked. Original15/16, groups7/7, railway7/8; UX9=3complete/8in progress/2pending/1acceptance-blocked; reconciled UX10=0complete/15in progress/0pending/1acceptance-blocked. These are separate scope ledgers, never an aggregate completion percentage. External source/legal/capacity/physical/HTTPS gates remain independently unresolved.
+Current counts (2 January 2027): 6 complete, 11 in progress, 2 pending, 1 owner/hardware-blocked. Earlier count:2complete,10in progress,7pending,1owner/hardware-blocked. Recovery counts were0complete/2in progress/17pending/1blocked. Original15/16, groups7/7, railway7/8; UX9=3complete/8in progress/2pending/1acceptance-blocked; reconciled UX10=0complete/15in progress/0pending/1acceptance-blocked. These are separate scope ledgers, never an aggregate completion percentage. External source/legal/capacity/physical/HTTPS gates remain independently unresolved.
 
 ## Exact next task
 
