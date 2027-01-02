@@ -42,3 +42,18 @@ All27 fresh affected cases pass across Chromium/Firefox/WebKit in group-ownershi
 ## Remaining matrix
 
 Complete legacy/ordered sequence invariants, save/export/import after deletion, hidden/shared groups, Measure and comparison recovery, all-place deletion, empty/populated groups, rapid cycles, workspace replacement, delayed responses and renderer label/popup ownership. Preserve shape/path/hull/all-to-all limits and unrelated geometry/marker/camera identity. Test normal-mode and per-place assignment discoverability separately; the inspected current capture confirms an oversized disabled grouping block, to be redesigned in phase D. Investigate stale-build/worker provenance if a reported disappearance problem does not reproduce; owner screenshot files are currently unavailable.
+
+## Persisted-state investigation, 2027-01-02
+
+A fresh browser session did not show the owner's defects, so old saved data and other open copies were tested.
+
+| Checked | Finding |
+|---|---|
+| Local storage | Three faults, all reproduced by a failing test first: an older tab overwrote newer changes (map and saved collection); one stale reference discarded the whole map; a deleted group's outline was redrawn by the map-wide mode |
+| IndexedDB | Not used anywhere in `frontend/src` |
+| Older maps | Fixtures in `tests/fixtures/saved-maps.json` were produced by running the group code at `d8a0a65` (single membership) and `dfcc494` (`main`). Both open unchanged and delete cleanly |
+| Service worker | Network first for the page and its files, so an online visit gets the current build. Offline it can serve the last build. A tab left open keeps its old code until reloaded |
+| Renderer | Group lines are SVG owned by group ID and were removed correctly. Ungrouped lines are painted on a shared canvas, which SVG-only checks cannot see; the new checks count both |
+| `main` versus this branch | Same membership rules. `main` has all three faults above |
+
+Deletion policy: places stay, all membership references go, the last removed group can be recovered. Repair only drops references; it never changes places, coordinates or styles, and imported files stay strict. If two tabs edit at the same moment, the last save wins.

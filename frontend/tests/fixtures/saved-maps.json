@@ -1,0 +1,192 @@
+{
+  "source": {
+    "legacy": "produced by the group functions at d8a0a65",
+    "main": "produced by the group functions at dfcc494"
+  },
+  "legacy": {
+    "version": 1,
+    "places": [
+      {
+        "id": "city:Ahmedabad",
+        "name": "Ahmedabad",
+        "lat": 23.0225,
+        "lon": 72.5714,
+        "kind": "city",
+        "admin": "Gujarat, India",
+        "countryCode": "IN",
+        "custom": false,
+        "sequence": 0,
+        "groupId": "west"
+      },
+      {
+        "id": "city:Vadodara",
+        "name": "Vadodara",
+        "lat": 22.3072,
+        "lon": 73.1812,
+        "kind": "city",
+        "admin": "Gujarat, India",
+        "countryCode": "IN",
+        "custom": false,
+        "sequence": 1,
+        "groupId": "west"
+      },
+      {
+        "id": "city:Surat",
+        "name": "Surat",
+        "lat": 21.1702,
+        "lon": 72.8311,
+        "kind": "city",
+        "admin": "Gujarat, India",
+        "countryCode": "IN",
+        "custom": false,
+        "sequence": 2,
+        "groupId": "west"
+      },
+      {
+        "id": "city:Dahod",
+        "name": "Dahod",
+        "lat": 22.83,
+        "lon": 74.25,
+        "kind": "city",
+        "admin": "Gujarat, India",
+        "countryCode": "IN",
+        "custom": false,
+        "sequence": 3,
+        "groupId": "east"
+      }
+    ],
+    "selectedId": "city:Dahod",
+    "settings": {
+      "mode": "markers",
+      "markers": true,
+      "labels": true,
+      "boundaries": true,
+      "fill": true,
+      "markerColor": "#141b4d",
+      "lineColor": "#2b3a9e",
+      "lineWidth": 5,
+      "theme": "grid"
+    },
+    "camera": {
+      "lat": 22.5,
+      "lon": 79,
+      "zoom": 5
+    },
+    "groups": [
+      {
+        "id": "west",
+        "name": "West",
+        "color": "#2b3a9e",
+        "visible": true
+      },
+      {
+        "id": "east",
+        "name": "East",
+        "color": "#d65b4b",
+        "visible": true
+      }
+    ]
+  },
+  "main": {
+    "version": 1,
+    "places": [
+      {
+        "id": "city:Ahmedabad",
+        "name": "Ahmedabad",
+        "lat": 23.0225,
+        "lon": 72.5714,
+        "kind": "city",
+        "admin": "Gujarat, India",
+        "countryCode": "IN",
+        "custom": false,
+        "sequence": 0
+      },
+      {
+        "id": "city:Vadodara",
+        "name": "Vadodara",
+        "lat": 22.3072,
+        "lon": 73.1812,
+        "kind": "city",
+        "admin": "Gujarat, India",
+        "countryCode": "IN",
+        "custom": false,
+        "sequence": 1
+      },
+      {
+        "id": "city:Surat",
+        "name": "Surat",
+        "lat": 21.1702,
+        "lon": 72.8311,
+        "kind": "city",
+        "admin": "Gujarat, India",
+        "countryCode": "IN",
+        "custom": false,
+        "sequence": 2
+      },
+      {
+        "id": "city:Dahod",
+        "name": "Dahod",
+        "lat": 22.83,
+        "lon": 74.25,
+        "kind": "city",
+        "admin": "Gujarat, India",
+        "countryCode": "IN",
+        "custom": false,
+        "sequence": 3
+      }
+    ],
+    "selectedId": "city:Dahod",
+    "settings": {
+      "mode": "markers",
+      "markers": true,
+      "labels": true,
+      "boundaries": true,
+      "fill": true,
+      "markerColor": "#141b4d",
+      "lineColor": "#2b3a9e",
+      "lineWidth": 5,
+      "theme": "grid"
+    },
+    "camera": {
+      "lat": 22.5,
+      "lon": 79,
+      "zoom": 5
+    },
+    "groupSchemaVersion": 2,
+    "groups": [
+      {
+        "id": "west",
+        "name": "West",
+        "color": "#2b3a9e",
+        "visible": true,
+        "pointIds": ["city:Ahmedabad", "city:Vadodara", "city:Surat"],
+        "mode": "shape",
+        "lineStyle": "solid",
+        "lineWidth": 3,
+        "fillOpacity": 0.18
+      },
+      {
+        "id": "east",
+        "name": "East",
+        "color": "#d65b4b",
+        "visible": true,
+        "pointIds": ["city:Vadodara", "city:Surat", "city:Dahod"],
+        "mode": "path",
+        "lineStyle": "solid",
+        "lineWidth": 3,
+        "fillOpacity": 0.18
+      }
+    ],
+    "groupRecovery": {
+      "id": "gone",
+      "name": "Removed earlier",
+      "color": "#147d70",
+      "visible": true,
+      "pointIds": ["city:Ahmedabad"],
+      "mode": "markers",
+      "lineStyle": "solid",
+      "lineWidth": 3,
+      "fillOpacity": 0.18
+    }
+  }
+}

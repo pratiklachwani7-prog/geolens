@@ -101,15 +101,28 @@ const modes: {
 function readLocal() {
   try {
     const original = localStorage.getItem(STORAGE_KEY);
-    return { ...restoreWorkspace(original), original };
+    const restored = restoreWorkspace(original, { repair: true });
+    return {
+      ...restored,
+      original,
+      warning: restored.repaired
+        ? `This map contained ${restored.repaired} out-of-date reference${restored.repaired === 1 ? '' : 's'} to removed places or groups. They were cleaned up; a copy of the original is kept on this device.`
+        : restored.warning,
+    };
   } catch {
     return {
       workspace: initialWorkspace(),
       original: null,
+      repaired: 0,
       warning:
         'Browser storage is unavailable. Changes will only last for this session.',
     };
   }
+}
+
+/** What another tab can change. Camera and focus belong to each tab. */
+function sharedContent(workspace: Workspace) {
+  return JSON.stringify({ ...workspace, camera: null, selectedId: null });
 }
 
 export default function App() {
@@ -346,21 +359,68 @@ export default function App() {
       });
     return () => abort.abort();
   }, [setMessage]);
+  // A tab that was open before another tab changed the map must not save its old
+  // copy over the newer one: that brought deleted groups back.
+  const seenStorage = useRef(snapshot.original);
+  useEffect(() => {
+    const adopt = () => {
+      let raw: string | null;
+      try {
+        raw = localStorage.getItem(STORAGE_KEY);
+      } catch {
+        return;
+      }
+      if (raw === null || raw === seenStorage.current) return;
+      seenStorage.current = raw;
+      const incoming = restoreWorkspace(raw, { repair: true });
+      const current = committedWorkspace.current;
+      if (
+        incoming.warning ||
+        sharedContent(incoming.workspace) === sharedContent(current)
+      )
+        return;
+      dispatch({
+        type: 'replace',
+        workspace: {
+          ...incoming.workspace,
+          camera: current.camera,
+          selectedId: incoming.workspace.places.some(
+            (p) => p.id === current.selectedId,
+          )
+            ? current.selectedId
+            : null,
+        },
+      });
+      setMessage('Map updated from another GeoLens tab.');
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY) adopt();
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') adopt();
+    };
+    window.addEventListener('storage', onStorage);
+    window.addEventListener('pageshow', adopt); // Restored from the back cache.
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('pageshow', adopt);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [setMessage]);
   useEffect(() => {
     // Save committed state immediately: a debounce can lose points on fast reload/navigation.
     try {
       const raw = JSON.stringify(workspace);
       if (raw.length > 8_000_000) throw new Error('Storage size');
       const previous = localStorage.getItem(STORAGE_KEY);
+      const backup = `${STORAGE_KEY}.${snapshot.repaired ? 'repair' : 'invalid'}-backup`;
       if (
         snapshot.warning &&
         snapshot.original &&
-        localStorage.getItem(`${STORAGE_KEY}.invalid-backup`) === null
+        localStorage.getItem(backup) === null
       )
-        localStorage.setItem(
-          `${STORAGE_KEY}.invalid-backup`,
-          snapshot.original,
-        );
+        localStorage.setItem(backup, snapshot.original);
       if (
         previous &&
         ((workspace.groupSchemaVersion === 2 &&
@@ -374,6 +434,7 @@ export default function App() {
           snapshot.original ?? previous,
         );
       localStorage.setItem(STORAGE_KEY, raw);
+      seenStorage.current = raw;
     } catch {
       queueMicrotask(() =>
         setStorageWarning(

@@ -33,8 +33,8 @@ function cleanName(value: string) {
     throw new Error('Workspace name must contain 1–80 characters.');
   return name;
 }
-function snapshot(value: Workspace): Workspace {
-  const restored = restoreWorkspace(JSON.stringify(value));
+function snapshot(value: Workspace, repair = false): Workspace {
+  const restored = restoreWorkspace(JSON.stringify(value), { repair });
   if (restored.warning)
     throw new Error('Workspace is invalid and was not saved.');
   return restored.workspace;
@@ -195,7 +195,7 @@ export function restorePrevious(
   });
 }
 
-function parseLibrary(raw: string): WorkspaceLibrary {
+function parseLibrary(raw: string, repair = false): WorkspaceLibrary {
   if (raw.length > 8_000_000)
     throw new Error('Collection exceeds the safe storage size.');
   const value: unknown = JSON.parse(raw);
@@ -226,9 +226,9 @@ function parseLibrary(raw: string): WorkspaceLibrary {
       id: entryId(e.id),
       name: cleanName(e.name),
       updatedAt: e.updatedAt,
-      workspace: snapshot(e.workspace as Workspace),
+      workspace: snapshot(e.workspace as Workspace, repair),
       ...(e.previous !== undefined
-        ? { previous: snapshot(e.previous as Workspace) }
+        ? { previous: snapshot(e.previous as Workspace, repair) }
         : {}),
     };
   };
@@ -242,7 +242,7 @@ function parseLibrary(raw: string): WorkspaceLibrary {
     const item = raw as Record<string, unknown>;
     if (typeof item.id !== 'string' || typeof item.name !== 'string')
       throw new Error('Invalid saved group.');
-    const workspace = snapshot(item.workspace as Workspace);
+    const workspace = snapshot(item.workspace as Workspace, repair);
     const members = new Set(
       workspace.groups?.length === 1
         ? groupPoints(workspace, workspace.groups[0].id).map((p) => p.id)
@@ -445,7 +445,7 @@ export function readLibrary(
   try {
     const raw = storage.getItem(LIBRARY_KEY);
     return {
-      library: raw === null ? createLibrary(current) : parseLibrary(raw),
+      library: raw === null ? createLibrary(current) : parseLibrary(raw, true),
       warning: '',
       needsRecovery: false,
     };

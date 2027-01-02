@@ -290,15 +290,55 @@ export function validPlace(p: unknown): p is Place {
   );
 }
 
-export function restoreWorkspace(raw: string | null): {
+/**
+ * Removes references to places or groups that no longer exist. Places, groups,
+ * coordinates and styles are never changed, so anything else that is wrong
+ * still fails validation. Returns how many references were dropped.
+ */
+function repairReferences(w: Record<string, unknown>): number {
+  if (!Array.isArray(w.places) || !w.places.every(object)) return 0;
+  let dropped = 0;
+  const places = new Set(w.places.map((p) => p.id));
+  const prune = (group: unknown) => {
+    if (!object(group) || !Array.isArray(group.pointIds)) return;
+    const kept = [...new Set(group.pointIds)].filter((id) => places.has(id));
+    dropped += group.pointIds.length - kept.length;
+    group.pointIds = kept;
+  };
+  if (Array.isArray(w.groups)) w.groups.forEach(prune);
+  prune(w.groupRecovery);
+  const groups = new Set(
+    Array.isArray(w.groups) ? w.groups.filter(object).map((g) => g.id) : [],
+  );
+  for (const place of w.places)
+    if (place.groupId !== undefined && !groups.has(place.groupId)) {
+      delete place.groupId;
+      dropped++;
+    }
+  if (w.selectedId !== null && !places.has(w.selectedId)) {
+    w.selectedId = null;
+    dropped++;
+  }
+  return dropped;
+}
+
+/** `repair` is for this device's own saved maps; imported files stay strict. */
+export function restoreWorkspace(
+  raw: string | null,
+  { repair = false }: { repair?: boolean } = {},
+): {
   workspace: Workspace;
   warning: string;
+  repaired: number;
 } {
-  if (raw === null) return { workspace: initialWorkspace(), warning: '' };
+  let repaired = 0;
+  if (raw === null)
+    return { workspace: initialWorkspace(), warning: '', repaired };
   try {
     if (raw.length > 8_000_000)
       throw new Error('Workspace exceeds safe storage size');
     const w: unknown = JSON.parse(raw);
+    if (repair && object(w)) repaired = repairReferences(w);
     if (
       !object(w) ||
       w.version !== 1 ||
@@ -427,8 +467,10 @@ export function restoreWorkspace(raw: string | null): {
           places: w.places.map((p) => ({ ...p, groupId: undefined })),
         }),
       );
-      if (recovery.warning) throw new Error('Invalid group recovery');
-      groupRecovery = recovery.workspace.groups![0];
+      if (!recovery.warning) groupRecovery = recovery.workspace.groups![0];
+      else if (repair)
+        repaired++; // An unusable undo record must not cost the map.
+      else throw new Error('Invalid group recovery');
     }
     if (
       w.places.some((p) => p.groupId !== undefined && !groupIds.has(p.groupId))
@@ -525,12 +567,14 @@ export function restoreWorkspace(raw: string | null): {
         ...(exploration !== undefined ? { exploration } : {}),
       },
       warning: '',
+      repaired,
     };
   } catch {
     return {
       workspace: initialWorkspace(),
       warning:
         'Saved workspace is invalid or incompatible. A fresh workspace was opened.',
+      repaired: 0,
     };
   }
 }

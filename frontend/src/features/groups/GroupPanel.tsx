@@ -200,8 +200,14 @@ export function GroupPanel({
             <button
               className="secondary"
               onClick={() => {
-                if (change(() => removeGroup(workspace, pendingDelete)))
+                const next = removeGroup(workspace, pendingDelete);
+                if (change(() => next)) {
                   setSelected(null);
+                  if (next.settings.mode !== 'markers')
+                    setStatus(
+                      'Group removed. Its places now follow the Ungrouped geometry setting in Map actions, which still draws lines.',
+                    );
+                }
                 setPendingDelete(null);
               }}
             >

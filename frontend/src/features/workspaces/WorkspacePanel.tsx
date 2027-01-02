@@ -8,6 +8,7 @@ import {
   duplicateEntry,
   openEntry,
   persistLibrary,
+  LIBRARY_KEY,
   readLibrary,
   recoverDeleted,
   recoverLibrary,
@@ -91,6 +92,44 @@ export function WorkspacePanel({
     mounted.current = true;
     return () => {
       mounted.current = false;
+    };
+  }, []);
+  useEffect(() => {
+    // Another tab may have saved or deleted maps; saving this tab's older copy
+    // would undo that.
+    const refresh = () => {
+      try {
+        const latest = readLibrary(localStorage, current.current.workspace);
+        if (
+          latest.needsRecovery ||
+          localStorage.getItem(LIBRARY_KEY) === null ||
+          JSON.stringify(latest.library) ===
+            JSON.stringify(current.current.library)
+        )
+          return;
+        setLibrary(latest.library);
+        setChosen(latest.library.activeId);
+        setName(
+          latest.library.entries.find((e) => e.id === latest.library.activeId)!
+            .name,
+        );
+      } catch {
+        /* Storage is unavailable; keep this tab's copy. */
+      }
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === LIBRARY_KEY) refresh();
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh();
+    };
+    window.addEventListener('storage', onStorage);
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('pageshow', refresh);
+      document.removeEventListener('visibilitychange', onVisible);
     };
   }, []);
   useEffect(() => {

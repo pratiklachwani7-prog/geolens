@@ -171,7 +171,11 @@ export function removeGroup(
 ): Workspace {
   const old = workspace.groups?.find((g) => g.id === identifier);
   if (!old) return workspace;
-  return {
+  const hasUngrouped = (w: Workspace) => {
+    const members = new Set(w.groups?.flatMap((g) => memberIds(w, g)));
+    return w.places.some((p) => !members.has(p.id));
+  };
+  const next: Workspace = {
     ...workspace,
     groupRecovery: { ...old, pointIds: memberIds(workspace, old) },
     groups: (workspace.groups ?? []).filter((g) => g.id !== identifier),
@@ -181,6 +185,18 @@ export function removeGroup(
       void groupId;
       return rest;
     }),
+  };
+  // Freed places would be joined again by the map-wide mode, so the deleted
+  // group would seem to remain. If nothing else used that mode, turn it off and
+  // keep the look of groups that inherit it.
+  const mode = workspace.settings.mode;
+  if (mode === 'markers' || hasUngrouped(workspace) || !hasUngrouped(next))
+    return next;
+  return {
+    ...next,
+    settings: { ...next.settings, mode: 'markers' },
+    groupRecovery: { ...next.groupRecovery!, mode: old.mode ?? mode },
+    groups: next.groups!.map((g) => ({ ...g, mode: g.mode ?? mode })),
   };
 }
 export function recoverGroup(w: Workspace): Workspace {
