@@ -212,7 +212,7 @@ test('groups hide map members while retaining places and export their saved memb
     page.getByRole('checkbox', { name: /Field visits.*1 places/ }),
   ).not.toBeChecked();
   await page
-    .getByRole('button', { name: 'Select group Field visits', exact: true })
+    .getByRole('button', { name: /^Select group Field visits / })
     .click();
   await expect(
     page.getByLabel('Rename Field visits', { exact: true }),

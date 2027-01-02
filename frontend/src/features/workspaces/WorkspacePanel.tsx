@@ -50,6 +50,11 @@ function loadCollection(workspace: Workspace) {
     };
   }
 }
+export type LibraryControl = {
+  save: () => void;
+  /** Saves the current map, then opens this one as a new entry. */
+  openShared: (name: string, shared: Workspace) => boolean;
+};
 export function WorkspacePanel({
   workspace,
   onOpen,
@@ -61,7 +66,7 @@ export function WorkspacePanel({
   workspace: Workspace;
   onOpen: (workspace: Workspace) => void;
   onChange: (workspace: Workspace) => void;
-  saveControl?: Ref<{ save: () => void }>;
+  saveControl?: Ref<LibraryControl>;
   onNotice?: (message: string, kind?: 'routine' | 'warning') => void;
   active?: boolean;
 }) {
@@ -161,6 +166,7 @@ export function WorkspacePanel({
       setStatus('Workspace collection saved on this device.');
       if (notify) onNotice?.('Map saved on this device.');
       if (open) onOpen(active.workspace);
+      return true;
     } catch (error) {
       setStatus(
         error instanceof Error
@@ -175,7 +181,19 @@ export function WorkspacePanel({
     }
   }
   useImperativeHandle(saveControl, () => ({
-    save: () => apply((lib) => saveActive(lib, workspace), false, true),
+    save: () => void apply((lib) => saveActive(lib, workspace), false, true),
+    openShared: (name, shared) =>
+      !!apply((lib) => {
+        const next = createEntry(lib, workspace, name);
+        return {
+          ...next,
+          entries: next.entries.map((entry) =>
+            entry.id === next.activeId
+              ? { ...entry, workspace: shared }
+              : entry,
+          ),
+        };
+      }, true),
   }));
   function exportFile(kind: 'workspace' | 'csv' | 'geojson') {
     try {

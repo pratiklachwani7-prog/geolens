@@ -320,6 +320,11 @@ test('the first place and its row actions are reachable on a phone without scrol
     page.getByRole('navigation', { name: 'Main navigation' }),
   );
   expect((await box(row.locator('.place-main'))).bottom).toBeLessThan(nav.top);
+  await row.locator('.place-focus').click();
+  await expect(
+    page.getByRole('button', { name: 'Clear place focus', exact: true }),
+  ).toBeVisible();
+  expect((await box(row.locator('.place-main'))).bottom).toBeLessThan(nav.top);
   const focus = await box(row.locator('.place-focus')),
     more = await box(row.locator('.place-more > summary'));
   expect(Math.abs(focus.top - more.top)).toBeLessThanOrEqual(1);

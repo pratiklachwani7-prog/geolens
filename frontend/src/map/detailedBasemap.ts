@@ -9,8 +9,10 @@ setWorkerUrl(workerUrl);
 const attribution =
   '<a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>';
 type Theme = 'light' | 'dark';
-const styleUrl = (theme: Theme) =>
-  `https://tiles.openfreemap.org/styles/${theme === 'dark' ? 'dark' : 'positron'}`;
+/** The colorful styles are published in one version only. */
+export type DetailStyle = 'detail' | 'liberty' | 'bright';
+const styleUrl = (theme: Theme, style: DetailStyle) =>
+  `https://tiles.openfreemap.org/styles/${style !== 'detail' ? style : theme === 'dark' ? 'dark' : 'positron'}`;
 
 /** Optional base renderer only: Leaflet owns every feature, camera and gesture.
  * Never prefetch or add provider responses to the service-worker shell cache. */
@@ -19,12 +21,13 @@ export function createDetailedBasemap(
   theme: Theme,
   onReady: (theme: Theme) => void,
   onFailure: (theme: Theme) => void,
+  style: DetailStyle = 'detail',
 ) {
   const layer = maplibreGL(
     Object.assign(
       { padding: 0, updateInterval: 32 },
       {
-        style: styleUrl(theme),
+        style: styleUrl(theme, style),
         attributionControl: false as const,
         interactive: false,
         fadeDuration: 0,
@@ -74,13 +77,36 @@ export function createDetailedBasemap(
     setTheme(next: Theme) {
       if (removed || next === activeTheme) return;
       activeTheme = next;
+      if (style !== 'detail') {
+        if (settled) onReady(next);
+        return;
+      }
       settled = false;
       deadline();
       try {
-        gl.setStyle(styleUrl(next), { diff: true });
+        gl.setStyle(styleUrl(next, style), { diff: true });
       } catch {
         failed();
       }
+    },
+    /** WebGL clears its picture after drawing, so copy it during a frame. */
+    frame() {
+      return new Promise<HTMLCanvasElement>((resolve, reject) => {
+        const timeout = window.setTimeout(
+          () => reject(new Error('The detailed map did not respond.')),
+          5000,
+        );
+        gl.once('render', () => {
+          clearTimeout(timeout);
+          const source = gl.getCanvas(),
+            copy = document.createElement('canvas');
+          copy.width = source.width;
+          copy.height = source.height;
+          copy.getContext('2d')!.drawImage(source, 0, 0);
+          resolve(copy);
+        });
+        gl.triggerRepaint();
+      });
     },
     remove() {
       if (removed) return;

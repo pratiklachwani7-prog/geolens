@@ -690,7 +690,7 @@ test('deleting hidden, overlapping and train-sharing layers leaves no owned geom
 
   for (const mode of Object.keys(colors) as (keyof typeof colors)[]) {
     await page
-      .getByRole('button', { name: `Select group Group ${mode}`, exact: true })
+      .getByRole('button', { name: new RegExp(`^Select group Group ${mode} `) })
       .click();
     await page
       .getByRole('button', {

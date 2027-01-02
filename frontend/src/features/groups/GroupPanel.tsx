@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useEntityChoice } from '../../ui/useEntitySelection';
 import { useDataColorDraft } from '../../ui/useDataColorDraft';
 import type {
@@ -42,6 +42,11 @@ export function GroupPanel({
   const selectedPlace = workspace.places.find(
     (p) => p.id === workspace.selectedId,
   );
+  const root = useRef<HTMLElement>(null);
+  const focusNext = (selector: string) =>
+    requestAnimationFrame(() =>
+      root.current?.querySelector<HTMLElement>(selector)?.focus(),
+    );
   function change(operation: () => Workspace) {
     try {
       onChange(operation());
@@ -55,17 +60,20 @@ export function GroupPanel({
     }
   }
   return (
-    <section className="group-controls">
+    <section className="group-controls" ref={root}>
       <h2>Location groups</h2>
       <div className="appearance-body">
         <div className="layer-task-actions">
           {(selected || creating || comparing) && (
             <button
-              className="text-button"
+              className="text-button group-back"
               onClick={() => {
+                const from = selected;
                 setSelected(null);
                 setCreating(false);
                 setComparing(false);
+                // Return to the row the person came from, even far down a list.
+                if (from) focusNext(`[data-group-row="${CSS.escape(from)}"]`);
               }}
             >
               ← All groups
@@ -180,6 +188,7 @@ export function GroupPanel({
                   onSelect={() => {
                     setSelected(group.id);
                     onSelectGroup?.(group.id);
+                    focusNext('.group-back');
                   }}
                 />
               ))}
@@ -285,9 +294,10 @@ function GroupRow({
       {!selected && (
         <button
           className="layer-name"
-          aria-label={`Select group ${group.name}`}
+          data-group-row={group.id}
           onClick={onSelect}
         >
+          <span className="sr-only">Select group </span>
           <strong>{group.name}</strong>
           <small>
             {count} places · {group.mode}

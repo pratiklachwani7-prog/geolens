@@ -144,6 +144,6 @@ test('a rejected group creation retains the form and never focuses a nonexistent
   await expect(name).toHaveValue('Retain this draft');
   await page.getByRole('button', { name: '← All groups', exact: true }).click();
   await expect(
-    page.getByRole('button', { name: 'Select group Existing 0', exact: true }),
+    page.getByRole('button', { name: /^Select group Existing 0 / }),
   ).toBeVisible();
 });

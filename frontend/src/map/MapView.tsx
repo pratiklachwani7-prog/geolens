@@ -4,6 +4,8 @@ import { createRailwayMarkers } from './railwayMarkers';
 import L from 'leaflet';
 import type { FeatureCollection } from 'geojson';
 import type { Camera, Point, Workspace } from '../domain/types';
+import type { MapCapture } from '../features/export/captureMap';
+import type { DetailStyle } from './detailedBasemap';
 import { initialWorkspace } from '../domain/workspace';
 import { geodesicLine, longitudeFrame, wrapLongitude } from '../domain/spatial';
 import { selectBoundaries } from '../domain/boundaries';
@@ -28,7 +30,9 @@ export type MapRequest = {
 };
 type Props = {
   appTheme?: 'light' | 'dark';
-  detailedBasemap?: boolean;
+  detailedBasemap?: DetailStyle | null;
+  /** Receives a function that draws what is visible now. */
+  onCapture?: (capture: (() => Promise<MapCapture>) | null) => void;
   workspace: Workspace;
   tileUrl: string;
   pinMode: boolean;
@@ -95,10 +99,12 @@ export function MapView(props: Props) {
   const detailLayer = useRef<{
     remove: () => void;
     setTheme: (theme: 'light' | 'dark') => void;
+    frame: () => Promise<HTMLCanvasElement>;
   } | null>(null);
   useEffect(() => {
     const instance = map.current;
-    if (!ready || !instance || !props.detailedBasemap) return;
+    const style = props.detailedBasemap;
+    if (!ready || !instance || !style) return;
     let cancelled = false,
       failed = false,
       layer: NonNullable<typeof detailLayer.current> | undefined;
@@ -123,6 +129,7 @@ export function MapView(props: Props) {
               setDetailState({ theme, status: 'ready' });
           },
           fail,
+          style,
         );
         detailLayer.current = layer;
         if (failed) layer.remove();
@@ -143,6 +150,21 @@ export function MapView(props: Props) {
   useEffect(() => {
     detailLayer.current?.setTheme(props.appTheme ?? 'light');
   }, [props.appTheme]);
+  const onCapture = props.onCapture;
+  useEffect(() => {
+    if (!ready || !onCapture) return;
+    onCapture(async () => {
+      const { captureMap, BasemapCaptureError } =
+        await import('../features/export/captureMap');
+      const instance = map.current;
+      if (!instance) throw new Error('The map is not available.');
+      if (current.current.detailedBasemap && detailStatus === 'loading')
+        throw new BasemapCaptureError('The detailed map is still loading.');
+      const detail = detailStatus === 'ready' ? detailLayer.current : null;
+      return captureMap(instance, detail ? () => detail.frame() : undefined);
+    });
+    return () => onCapture(null);
+  }, [ready, onCapture, detailStatus]);
   const [countries, setCountries] = useState<FeatureCollection | null>(null),
     [boundaryError, setBoundaryError] = useState(false),
     [retry, setRetry] = useState(0);

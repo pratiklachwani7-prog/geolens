@@ -205,7 +205,7 @@ test('audit rejected a0f94d2 journeys and rendered first folds with isolated pro
   await page.getByText('Location groups', { exact: true }).click();
   for (const name of ['Gujarat cities', 'Rajasthan cities']) {
     await page
-      .getByRole('button', { name: `Select group ${name}`, exact: true })
+      .getByRole('button', { name: new RegExp(`^Select group ${name} `) })
       .click();
     await page
       .getByRole('combobox', { name: `Mode for ${name}`, exact: true })

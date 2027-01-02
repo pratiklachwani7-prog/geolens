@@ -43,6 +43,10 @@ import { MapLegend } from './ui/MapLegend';
 import { MapToolbar } from './ui/MapToolbar';
 import { ExplorerShell, useDestination } from './ui/ExplorerShell';
 import { WorkspacePanel } from './features/workspaces/WorkspacePanel';
+import type { LibraryControl } from './features/workspaces/WorkspacePanel';
+import { SharedMapDialog } from './features/share/SharedMapDialog';
+import type { MapCapture } from './features/export/captureMap';
+import type { DetailStyle } from './map/detailedBasemap';
 import { GroupPanel } from './features/groups/GroupPanel';
 import {
   visiblePlaces,
@@ -58,11 +62,13 @@ import { stationChoices } from './features/railway/provider';
 import type { RailwayMatch } from './features/railway/provider';
 import { addTrainLayer, trainMetrics } from './features/railway/layers';
 const RailwayPanel = lazy(() => import('./features/railway/RailwayPanel'));
+const ShareDialog = lazy(() => import('./features/export/ShareDialog'));
 import { IndianBoundaryPanel } from './features/boundaries/IndianBoundaryPanel';
 import { findIndianRegion } from './features/boundaries/indianRegions';
 import type { ExplorationSettings, Workspace } from './domain/types';
 import { SpatialTools } from './features/spatial/SpatialTools';
 
+const DETAIL_STYLES: DetailStyle[] = ['detail', 'liberty', 'bright'];
 const modes: {
   id: Mode;
   label: string;
@@ -126,7 +132,16 @@ function sharedContent(workspace: Workspace) {
 }
 
 export default function App() {
-  const libraryControl = useRef<{ save: () => void }>(null);
+  const libraryControl = useRef<LibraryControl>(null);
+  const captureRef = useRef<(() => Promise<MapCapture>) | null>(null);
+  const setCapture = useCallback((next: (() => Promise<MapCapture>) | null) => {
+    captureRef.current = next;
+  }, []);
+  const [sharing, setSharing] = useState(false);
+  const [received, setReceived] = useState<{
+    name: string;
+    workspace: Workspace;
+  } | null>(null);
   const [destination, navigate] = useDestination();
   const [preferences, setPreferences] = useState<{
     theme: ThemeChoice;
@@ -164,13 +179,29 @@ export default function App() {
     'groups' | 'trains' | 'boundaries'
   >('groups');
   const [placeIntent, setPlaceIntent] = useState<'find' | 'list'>('find');
-  const [detailedBasemap, setDetailedBasemap] = useState(() => {
+  const [detailedBasemap, setDetailedBasemap] = useState<DetailStyle | null>(
+    () => {
+      try {
+        const saved = localStorage.getItem('geolens.basemap.v1');
+        return DETAIL_STYLES.find((style) => style === saved) ?? null;
+      } catch {
+        return null;
+      }
+    },
+  );
+  const chooseBasemap = (value: string) => {
+    const detail = DETAIL_STYLES.find((style) => style === value) ?? null;
+    setDetailedBasemap(detail);
     try {
-      return localStorage.getItem('geolens.basemap.v1') === 'detail';
+      localStorage.setItem('geolens.basemap.v1', detail ?? 'legacy');
     } catch {
-      return false;
+      /* Optional map preference. */
     }
-  });
+    dispatch({
+      type: 'settings',
+      settings: { theme: value === 'street' ? 'standard' : 'grid' },
+    });
+  };
   const [realServices, setRealServices] = useState<
     import('./features/railway/railway').RailwayService[]
   >([]);
@@ -443,6 +474,28 @@ export default function App() {
       );
     }
   }, [workspace, snapshot]);
+  useEffect(() => {
+    const open = () => {
+      const { hash } = location;
+      if (!hash.startsWith('#share=')) return;
+      // Take the map out of the address bar so a later copy is not accidental.
+      history.replaceState(null, '', '#map');
+      import('./features/share/shareLink')
+        .then(({ readShareLink }) => readShareLink(hash))
+        .then((shared) => setReceived(shared))
+        .catch((error: unknown) =>
+          setMessage(
+            error instanceof Error
+              ? error.message
+              : 'The shared map could not be opened.',
+            'warning',
+          ),
+        );
+    };
+    open();
+    window.addEventListener('hashchange', open);
+    return () => window.removeEventListener('hashchange', open);
+  }, [setMessage]);
   useEffect(() => {
     const escape = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !e.defaultPrevented) {
@@ -851,7 +904,7 @@ export default function App() {
             className={bulkEnabled ? 'place-tools selecting' : 'place-tools'}
           >
             <label className="sort-label">
-              Arrange by
+              <span>Arrange by</span>
               <select
                 value={sort}
                 onChange={(e) => {
@@ -967,34 +1020,18 @@ export default function App() {
                   aria-label="Map basemap"
                   value={
                     detailedBasemap
-                      ? 'detail'
+                      ? detailedBasemap
                       : workspace.settings.theme === 'grid'
                         ? 'atlas'
                         : 'street'
                   }
-                  onChange={(e) => {
-                    const detail = e.target.value === 'detail';
-                    setDetailedBasemap(detail);
-                    try {
-                      localStorage.setItem(
-                        'geolens.basemap.v1',
-                        detail ? 'detail' : 'legacy',
-                      );
-                    } catch {
-                      /* Optional map preference. */
-                    }
-                    dispatch({
-                      type: 'settings',
-                      settings: {
-                        theme:
-                          e.target.value === 'street' ? 'standard' : 'grid',
-                      },
-                    });
-                  }}
+                  onChange={(e) => chooseBasemap(e.target.value)}
                 >
                   <option value="atlas">Atlas · local</option>
                   <option value="street">Streets · OSM</option>
                   <option value="detail">Muted · OpenFreeMap</option>
+                  <option value="liberty">Detailed · OpenFreeMap</option>
+                  <option value="bright">Bright · OpenFreeMap</option>
                 </select>
               </label>
               <div className="map-topbar">
@@ -1033,6 +1070,13 @@ export default function App() {
                       </button>
                       <button className="secondary" onClick={openPlaceSearch}>
                         Search places
+                      </button>
+                      <button
+                        className="secondary"
+                        disabled={!configReady}
+                        onClick={() => setSharing(true)}
+                      >
+                        Export or share
                       </button>
                       <button
                         className="secondary"
@@ -1083,6 +1127,7 @@ export default function App() {
                   railwayServices={railwayServices}
                   railwayPreview={destination === 'trains' ? railPreview : null}
                   detailedBasemap={detailedBasemap}
+                  onCapture={setCapture}
                   selectedRailStationId={railStationId}
                   onRailStationSelect={selectRailStation}
                   creationToken={creationToken}
@@ -1363,6 +1408,42 @@ export default function App() {
           </button>
         )}
       </div>
+      {sharing && (
+        <Suspense fallback={null}>
+          <ShareDialog
+            workspace={workspace}
+            services={realServices}
+            capture={() =>
+              captureRef.current?.() ??
+              Promise.reject(new Error('The map is not available.'))
+            }
+            onUseAtlas={() => chooseBasemap('atlas')}
+            onClose={() => setSharing(false)}
+          />
+        </Suspense>
+      )}
+      {received && (
+        <SharedMapDialog
+          name={received.name}
+          workspace={received.workspace}
+          onCancel={() => setReceived(null)}
+          onOpen={() => {
+            if (
+              libraryControl.current?.openShared(
+                received.name,
+                received.workspace,
+              )
+            )
+              setMessage('Shared map opened. Your earlier map is in Maps.');
+            else
+              setMessage(
+                'The shared map could not be saved on this device. Your current map is unchanged.',
+                'warning',
+              );
+            setReceived(null);
+          }}
+        />
+      )}
       {confirmation && (
         <ConfirmDialog
           action={confirmation}

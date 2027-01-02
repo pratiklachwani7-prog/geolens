@@ -1,3 +1,4 @@
+GL-LEARN-059: [Exporting a live map and sharing it without a server](docs/learning/059-map-export-and-private-links.md) - implementation notes; owner study pending.
 GL-LEARN-058: [Ranking and disambiguating search results](docs/learning/058-search-disambiguation.md) - implementation notes; owner study pending.
 
 GL-LEARN-057: [Contextual grouping and draft colors](docs/learning/057-grouping-draft-state.md) - implementation notes; owner study pending.

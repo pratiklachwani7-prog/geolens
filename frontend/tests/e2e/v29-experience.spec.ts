@@ -243,7 +243,7 @@ test('canonical shared memberships are visible and group properties open as one 
     page.getByRole('textbox', { name: 'Rename Rajasthan cities', exact: true }),
   ).toHaveCount(0);
   await page
-    .getByRole('button', { name: 'Select group Rajasthan cities', exact: true })
+    .getByRole('button', { name: /^Select group Rajasthan cities / })
     .click();
   await expect(
     page.getByRole('textbox', { name: 'Rename Rajasthan cities', exact: true }),

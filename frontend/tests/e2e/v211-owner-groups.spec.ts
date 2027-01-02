@@ -148,7 +148,7 @@ test('owner A: group deletion reconciles canonical membership, every dependent i
   await openTask(page, 'Layers');
   await page.getByRole('button', { name: 'Groups', exact: true }).click();
   await page
-    .getByRole('button', { name: 'Select group Western cities', exact: true })
+    .getByRole('button', { name: /^Select group Western cities / })
     .click();
   await page
     .getByRole('combobox', { name: 'Mode for Western cities', exact: true })
@@ -172,8 +172,7 @@ test('owner A: group deletion reconciles canonical membership, every dependent i
     .click();
   await expect(
     page.getByRole('button', {
-      name: 'Select group Western cities',
-      exact: true,
+      name: /^Select group Western cities /,
     }),
   ).toHaveCount(0);
   await expect(
@@ -257,7 +256,7 @@ test('owner B: deleting all groups clears comparison and named-map state before 
     await openTask(page, 'Layers');
     await page.getByRole('button', { name: 'Groups', exact: true }).click();
     await page
-      .getByRole('button', { name: `Select group ${name}`, exact: true })
+      .getByRole('button', { name: new RegExp(`^Select group ${name} `) })
       .click();
     await page
       .getByRole('button', { name: `Ungroup & remove ${name}`, exact: true })
@@ -347,7 +346,7 @@ test('deleting a compared group clears its selection before explicit recovery re
   await page.getByLabel('Compare group Second group', { exact: true }).check();
   await openTask(page, 'Layers');
   await page
-    .getByRole('button', { name: 'Select group First group', exact: true })
+    .getByRole('button', { name: /^Select group First group / })
     .click();
   await page
     .getByRole('button', { name: 'Ungroup & remove First group', exact: true })
@@ -430,7 +429,7 @@ test('comparison invalidates descriptive results when a retained group is rename
   await expect(page.locator('.comparison-result')).toContainText('First group');
   await openTask(page, 'Layers');
   await page
-    .getByRole('button', { name: 'Select group First group', exact: true })
+    .getByRole('button', { name: /^Select group First group / })
     .click();
   await page
     .getByRole('textbox', { name: 'Rename First group', exact: true })
@@ -521,7 +520,7 @@ for (const legacy of [true, false]) {
         .nth(legacy ? 3 : 1)
         .elementHandle();
       await page
-        .getByRole('button', { name: 'Select group First group', exact: true })
+        .getByRole('button', { name: /^Select group First group / })
         .click();
       const visible = page.getByRole('checkbox', {
         name: 'First group · 3 places',
@@ -560,8 +559,7 @@ for (const legacy of [true, false]) {
       await page.reload();
       await expect(
         page.getByRole('button', {
-          name: 'Select group Second group',
-          exact: true,
+          name: /^Select group Second group /,
         }),
       ).toBeVisible();
       await expect(owned).toHaveCount(0);

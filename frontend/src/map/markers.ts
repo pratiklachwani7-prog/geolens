@@ -129,6 +129,7 @@ export function createMarkerLayer(
             : 'place';
         const placeColor = colors?.get(p.id) ?? color;
         const membershipColors = sharedColors?.get(p.id) ?? [];
+        entry.dot.dataset.colors = membershipColors.join(',');
         entry.dot.style.background =
           membershipColors.length > 1
             ? `conic-gradient(${membershipColors.map((c, i) => `${c} ${(i * 100) / membershipColors.length}% ${((i + 1) * 100) / membershipColors.length}%`).join(',')})`

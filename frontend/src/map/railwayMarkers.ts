@@ -197,6 +197,7 @@ export function createRailwayMarkers(
       const colors = [
         ...new Set(styles.map((m) => m.symbol?.color ?? m.color)),
       ];
+      entry.dot.dataset.colors = shared ? colors.join(',') : '';
       entry.dot.style.background =
         shared && colors.length > 1
           ? `conic-gradient(${colors.map((c, i) => `${c} ${(i * 100) / colors.length}% ${((i + 1) * 100) / colors.length}%`).join(',')})`

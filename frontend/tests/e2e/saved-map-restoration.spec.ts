@@ -45,7 +45,7 @@ const paths = (page: Page) =>
 async function deleteGroup(page: Page, name: string) {
   await openTask(page, 'Layers');
   await page
-    .getByRole('button', { name: `Select group ${name}`, exact: true })
+    .getByRole('button', { name: new RegExp(`^Select group ${name} `) })
     .click();
   await page
     .getByRole('button', { name: `Ungroup & remove ${name}`, exact: true })

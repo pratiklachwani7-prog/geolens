@@ -73,9 +73,7 @@ test('independent shapes/colors, shared markers, updates, ordering, hide and rec
       '.geolens-marker[aria-label*="Blue #3"][aria-label*="Coral #1"]',
     ),
   ).toHaveCount(1);
-  await page
-    .getByRole('button', { name: 'Select group Blue', exact: true })
-    .click();
+  await page.getByRole('button', { name: /^Select group Blue / }).click();
   await page
     .getByRole('combobox', { name: 'Mode for Blue', exact: true })
     .selectOption('hull');
@@ -96,9 +94,7 @@ test('independent shapes/colors, shared markers, updates, ordering, hide and rec
   await page
     .getByRole('button', { name: 'Recover removed group', exact: true })
     .click();
-  await page
-    .getByRole('button', { name: 'Select group Coral', exact: true })
-    .click();
+  await page.getByRole('button', { name: /^Select group Coral / }).click();
   await page
     .getByText('Coral ordered members and measurements', { exact: true })
     .click();
@@ -230,9 +226,7 @@ test('every group mode and style acts independently without a global cross-group
   await page.goto('/#layers');
   await expect(page.locator('path[stroke="#2255aa"]')).toHaveCount(6);
   await expect(page.locator('path[stroke="#dd6655"]')).toHaveCount(1);
-  await page
-    .getByRole('button', { name: 'Select group Blue', exact: true })
-    .click();
+  await page.getByRole('button', { name: /^Select group Blue / }).click();
   const mode = page.getByRole('combobox', {
     name: 'Mode for Blue',
     exact: true,
@@ -352,9 +346,7 @@ test('representative1000point20group workload keeps unrelated geometry and marke
   await page.goto('/#layers');
   await expect(page.locator('.geolens-marker')).toHaveCount(1000);
   const restoreMs = performance.now() - start;
-  await page
-    .getByRole('button', { name: 'Select group Group 0', exact: true })
-    .click();
+  await page.getByRole('button', { name: /^Select group Group 0 / }).click();
   const untouched = await page
     .locator('path[stroke="#dd6655"]')
     .first()

@@ -50,11 +50,14 @@ test('warmed local shell survives offline reload without caching map, config or 
   });
   expect(keys.length).toBeGreaterThan(1);
   expect(keys.every((url) => new URL(url).hostname === '127.0.0.1')).toBe(true);
-  expect(
-    keys.some((url) =>
-      /config\.json|data\/|photon|tile\.openstreetmap|workspace/.test(url),
-    ),
-  ).toBe(false);
+  // An exact allow-list: only the page, built code, fonts and icons may be stored.
+  // Built files can carry module names such as "workspace", which are code, not data.
+  const shellFile =
+    /^\/(index\.html|theme-init\.js|assets\/[\w.-]+\.(js|css)|fonts\/[\w.-]+\.woff2?|icons\/icon-(192|512)\.png)?$/;
+  expect(keys.filter((url) => !shellFile.test(new URL(url).pathname))).toEqual(
+    [],
+  );
+  expect(keys.filter((url) => new URL(url).search)).toEqual([]);
   await context.setOffline(false);
 });
 

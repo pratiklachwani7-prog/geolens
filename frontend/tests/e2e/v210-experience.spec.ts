@@ -92,10 +92,10 @@ test('the owner eight-city scenario creates two independent groups through visib
   }
   await page.getByRole('link', { name: 'Layers', exact: true }).click();
   await expect(
-    page.getByRole('button', { name: 'Select group Gujarat', exact: true }),
+    page.getByRole('button', { name: /^Select group Gujarat / }),
   ).toBeVisible();
   await expect(
-    page.getByRole('button', { name: 'Select group Rajasthan', exact: true }),
+    page.getByRole('button', { name: /^Select group Rajasthan / }),
   ).toBeVisible();
   await expect(page.locator('path[stroke="#3379a7"]')).toHaveCount(4);
   await expect(page.locator('path[stroke="#c46e40"]')).toHaveCount(4);
@@ -103,7 +103,7 @@ test('the owner eight-city scenario creates two independent groups through visib
   await page.reload();
   await expect(page.locator('.geolens-marker')).toHaveCount(8);
   await expect(
-    page.getByRole('button', { name: 'Select group Gujarat', exact: true }),
+    page.getByRole('button', { name: /^Select group Gujarat / }),
   ).toBeVisible();
   await page.clock.runFor(6000);
   await page.screenshot({ path: capture('desktop-groups-light') });

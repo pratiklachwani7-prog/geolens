@@ -38,9 +38,9 @@ The knowledge base remains read-only at E:/AI/DESIGN_INTELLIGENCE_SYSTEM. V1.0.0
 |---|---|---|
 | GL11-M01 | Actual recovery, counts and recoverable source checkpoint | COMPLETE: refs/counts/hash refresh and verified recoverable b098fb5 checkpoint |
 | GL11-M02 | KB trace and complete source/rendered UX audit | IN_PROGRESS: existing49sources unchanged; new owner/agent findings being mapped |
-| GL11-M03 | Responsive architecture and input/viewport verification | PENDING |
+| GL11-M03 | Responsive architecture and input/viewport verification | COMPLETE in emulation: five sizes including 320px and turned phone, all tasks, both themes; real touch events for pinch, pan, sheet, list, rotation and keyboard-sized viewport. Physical devices remain M20 |
 | GL11-M04 | Hamburger/panel/contextual resize/navigation | COMPLETE in scoped engineering terms: persistent toggle, retained drafts, compact click/keyboard alternatives and9three-engine control cases; owner/device acceptance separate |
-| GL11-M05 | Independent focus/clear state and controlled wheel/pinch | IN_PROGRESS: null/toggle/Escape/empty clicks/bulk independence and bounded wheel/keyboard verified; pinch/physical-input coverage pending |
+| GL11-M05 | Independent focus/clear state and controlled wheel/pinch | COMPLETE in emulation: independent focus, clear, wheel, keyboard and two-finger pinch verified. Physical input remains M20 |
 | GL11-M06 | Consumer hierarchy/copy with essential disclosures | PENDING |
 | GL11-M07 | Accessible station autocomplete/resolution/coverage guards | IN_PROGRESS:15three-engine station cases, ambiguity/cancellation/coverage and visible distance pass; final keyboard scroll correction and full regression pending |
 | GL11-M08 | Results/preview/timeline/added actions/saved-train journey | IN_PROGRESS:17affected Chromium and3three-engine action cases pass; compact preview/Style/Focus/selective Remove/New search implemented; complete acceptance pending |
@@ -48,12 +48,12 @@ The knowledge base remains read-only at E:/AI/DESIGN_INTELLIGENCE_SYSTEM. V1.0.0
 | GL11-M10 | Track source investigation and qualified integration or precise blocker | IN_PROGRESS: published Loko route schema/terms inspected; upstream track rights/version/alignment qualification remains unresolved; preserve L1/L2 |
 | GL11-M11 | Stable place/group identity and persisted marker styles | IN_PROGRESS: central defaults, individual shape/size/labels, reversible group precedence and6three-engine styling/limit cases pass; full multi-layer/performance pending |
 | GL11-M12 | Licensed progressive administrative levels or precise source limits | IN_PROGRESS: ADM2/ADM3 metadata/licences/dates/size limits inspected; no geometry download or SOI/current hierarchy acceptance |
-| GL11-M13 | Supported basemap expansion, previews and fallback | PENDING |
+| GL11-M13 | Supported basemap expansion, previews and fallback | IN_PROGRESS: three OpenFreeMap styles and the local atlas, with saved choice, attribution and fallback. Picture previews of each style not built |
 | GL11-M14 | Consolidated controls and interactive truthful legend | IN_PROGRESS: compact toolbar/legend and independent visibility,15three-engine control cases; complete visual/full release matrix pending |
-| GL11-M15 | Verified permitted PNG/PDF export/failure alternative | PENDING |
-| GL11-M16 | Explicit private sharing and validated bounded restore | PENDING |
+| GL11-M15 | Verified permitted PNG/PDF export/failure alternative | COMPLETE: PNG and single-page PDF with title, legend, scale, north and attribution; a blocked online map saves nothing and offers the local atlas |
+| GL11-M16 | Explicit private sharing and validated bounded restore | COMPLETE: private link kept entirely in the address fragment, size-limited and validated; own pins left out unless chosen; opens as a new saved map after confirmation |
 | GL11-M17 | Theme/notification/search refinements fully verified | IN_PROGRESS: prepaint/device theme, readable200msdecoration, retained renderer and1800ms/persistent notice lifecycle pass30three-engine cases; search-ranking/information audit remains |
-| GL11-M18 | Complete browser/accessibility/performance evidence | PENDING |
+| GL11-M18 | Complete browser/accessibility/performance evidence | IN_PROGRESS: full Chromium suite, axe on every task at five sizes and performance checks pass; three-engine run of the newest specs pending |
 | GL11-M19 | Documentation, normal source publication/exact CI/clean tree | PENDING |
 | GL11-M20 | Owner/device acceptance and deployment gate preparation | BLOCKED_OWNER/HARDWARE; preparation can proceed, acceptance cannot be invented |
 
