@@ -1,5 +1,9 @@
 import { test, expect, vi } from 'vitest';
-import { resolveStation } from '../src/features/railway/stationResolution';
+import {
+  rankStations,
+  resolveStation,
+  stationsNear,
+} from '../src/features/railway/stationResolution';
 import { createGeocoder } from '../src/providers/photon';
 
 test('explicit multi-location resolution waits for the existing geocoder interval without transmitting cancelled work', async () => {
@@ -89,4 +93,119 @@ test('station resolution prefers an exact code and never silently chooses a fuzz
       nearbyStations: async () => [],
     }),
   ).toMatchObject({ kind: 'clarify' });
+});
+
+const delhi = [
+  { code: 'DEC', name: 'DELHI CANTT' },
+  { code: 'DLI', name: 'DELHI' },
+  { code: 'NDLS', name: 'NEW DELHI' },
+  { code: 'NDLS', name: 'NEW DELHI' },
+  { code: 'DLX', name: 'DEHLI ON SOUND' },
+];
+const sources = (stations: { code: string; name: string }[]) => ({
+  searchStations: async () => stations,
+  geocode: async () => [] as (typeof point)[],
+  nearbyStations: async () => [],
+});
+
+test('a city name offers its distinct stations instead of silently choosing one or asking about places', async () => {
+  let geocoded = 0;
+  const result = await resolveStation('Delhi', new AbortController().signal, {
+    ...sources(delhi),
+    geocode: async () => {
+      geocoded++;
+      return [];
+    },
+  });
+  expect(result).toMatchObject({ kind: 'choose-station' });
+  expect(
+    result.kind === 'choose-station' && result.stations.map((s) => s.code),
+  ).toEqual(['DLI', 'DEC', 'NDLS']);
+  expect(geocoded).toBe(0);
+});
+
+test('a typed station code is exact even when names also match', async () => {
+  expect(
+    await resolveStation('nzm', new AbortController().signal, {
+      ...sources([
+        { code: 'NZMX', name: 'NZM YARD' },
+        { code: 'NZM', name: 'HAZRAT NIZAMUDDIN' },
+      ]),
+    }),
+  ).toMatchObject({ kind: 'station', station: { code: 'NZM' } });
+});
+
+test('station suggestions are unique and rank code, whole name, then word matches', () => {
+  expect(rankStations('Delhi', delhi).map((s) => s.code)).toEqual([
+    'DLI',
+    'DEC',
+    'NDLS',
+    'DLX',
+  ]);
+  expect(
+    rankStations('ms', [
+      { code: 'MSX', name: 'MS PURAM' },
+      { code: 'MS', name: 'CHENNAI EGMORE' },
+    ])[0].code,
+  ).toBe('MS');
+});
+
+test('railway place lookup stays in India and merges repeated records of one city', async () => {
+  const place = { ...point, name: 'Delhi', lat: 28.65, lon: 77.23 };
+  const signal = new AbortController().signal;
+  const places = [
+    { ...place, id: 'us', countryCode: 'US', lat: 42.27, lon: -74.91 },
+    { ...place, id: 'city' },
+    { ...place, id: 'state', lat: 28.66, lon: 77.2 },
+  ];
+  const nearby = {
+    code: 'DLI',
+    name: 'DELHI',
+    lat: 28.66,
+    lon: 77.22,
+    distanceKm: 1.5,
+    trains: 90,
+  };
+  let searched: { lat: number } | null = null;
+  expect(
+    await resolveStation('Delhi', signal, {
+      ...sources([]),
+      geocode: async () => places,
+      nearbyStations: async (p) => {
+        searched = p;
+        return [nearby];
+      },
+    }),
+  ).toMatchObject({ kind: 'station', station: { code: 'DLI' } });
+  expect(searched!.lat).toBe(28.65);
+  expect(
+    await resolveStation('Delhi', signal, {
+      ...sources([]),
+      geocode: async () => [places[0]],
+    }),
+  ).toMatchObject({ kind: 'clarify', message: expect.stringMatching(/India/) });
+});
+
+test('stations near a city include differently named terminals, busiest first', async () => {
+  const signal = new AbortController().signal;
+  const near = (code: string, name: string, trains: number) => ({
+    code,
+    name,
+    trains,
+    lat: 28.6,
+    lon: 77.2,
+    distanceKm: 5,
+  });
+  const result = await stationsNear('Delhi', signal, {
+    ...sources([]),
+    geocode: async () => [{ ...point, name: 'Delhi' }],
+    nearbyStations: async () => [
+      near('HALT', 'SMALL HALT', 2),
+      near('NZM', 'HAZRAT NIZAMUDDIN', 120),
+      near('ANVT', 'ANAND VIHAR TERMINAL', 110),
+    ],
+  });
+  expect(
+    result.kind === 'choose-station' && result.stations.map((s) => s.code),
+  ).toEqual(['NZM', 'ANVT', 'HALT']);
 });

@@ -145,6 +145,7 @@ export default function App() {
   }, [workspace]);
   const [railStationId, setRailStationId] = useState<string | null>(null);
   const [railLayerId, setRailLayerId] = useState<string | null>(null);
+  const [railReturn, setRailReturn] = useState(false);
   const [railPreview, setRailPreview] = useState<RailwayMatch | null>(null);
   const [layerKind, setLayerKind] = useState<
     'groups' | 'trains' | 'boundaries'
@@ -485,6 +486,9 @@ export default function App() {
     [config.photonUrl],
   );
 
+  const inspectingTrain = !!workspace.railwayLayers?.some(
+    (layer) => layer.id === railLayerId,
+  );
   const activeMode = modes.find((m) => m.id === workspace.settings.mode)!;
   const exploration: ExplorationSettings = workspace.exploration ?? {
     boundaryIds: [],
@@ -576,8 +580,20 @@ export default function App() {
       <Suspense fallback={<p role="status">Loading railway controls…</p>}>
         <RailwayPanel
           selectedLayerId={railLayerId}
-          onSelectLayer={setRailLayerId}
+          onSelectLayer={(id) => {
+            setRailLayerId(id);
+            setRailReturn(false);
+          }}
+          onReturn={
+            railReturn
+              ? () => {
+                  setRailReturn(false);
+                  navigate('trains');
+                }
+              : undefined
+          }
           onManage={() => {
+            setRailReturn(true);
             setLayerKind('trains');
             navigate('layers');
           }}
@@ -1197,7 +1213,7 @@ export default function App() {
             </div>
             <div hidden={layerKind !== 'groups'}>{groupControls}</div>
             <section className="train-layers" hidden={layerKind !== 'trains'}>
-              <h2>
+              <h2 hidden={inspectingTrain}>
                 Train layers{' '}
                 <span className="count">
                   {workspace.railwayLayers?.length ?? 0}
@@ -1206,6 +1222,7 @@ export default function App() {
               <div className="appearance-body">
                 <button
                   className="secondary"
+                  hidden={inspectingTrain}
                   onClick={() => {
                     navigate('trains');
                   }}

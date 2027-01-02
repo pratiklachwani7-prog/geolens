@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { createGeocoder } from '../../providers/photon';
 import type { Workspace, RailwayLayer } from '../../domain/types';
 import type { RailwayService } from './railway';
@@ -15,6 +15,7 @@ import {
   trainMetrics,
   compareTrains,
   resolveTrain,
+  trainLabel,
 } from './layers';
 
 type Props = {
@@ -32,6 +33,8 @@ type Props = {
   selectedLayerId: string | null;
   onSelectLayer: (id: string | null) => void;
   onManage: () => void;
+  /** Set when styling was opened from a journey in Trains. */
+  onReturn?: () => void;
 };
 export default function RailwayPanel(props: Props) {
   const { workspace, services } = props;
@@ -39,6 +42,16 @@ export default function RailwayPanel(props: Props) {
     [compareIds, setCompareIds] = useState<string[]>([]);
   const selected = props.selectedLayerId,
     setSelected = props.onSelectLayer;
+  const list = useRef<HTMLDivElement>(null);
+  /** Return keyboard and scroll position to the row that was open. */
+  function showList(id?: string) {
+    setSelected(null);
+    requestAnimationFrame(() => {
+      const row =
+        id && list.current?.querySelector<HTMLElement>(`[data-layer="${id}"]`);
+      (row || list.current)?.focus();
+    });
+  }
   function change(operation: () => Workspace) {
     try {
       props.onChange(operation());
@@ -75,6 +88,7 @@ export default function RailwayPanel(props: Props) {
       {!props.managementOnly && (
         <RealRailwaySearch
           geocode={props.geocode}
+          services={services}
           active={props.active}
           workspace={workspace}
           onService={props.onRealService}
@@ -95,7 +109,6 @@ export default function RailwayPanel(props: Props) {
           onPreview={(match) => props.onPreview?.(match)}
         />
       )}
-      {props.managementOnly && <h2>Scheduled journeys</h2>}
       {props.managementOnly && layers.some((l) => l.providerId === 'loko') && (
         <p className="rail-source-credit">
           <a href="https://loko.devh.in" target="_blank" rel="noreferrer">
@@ -104,36 +117,46 @@ export default function RailwayPanel(props: Props) {
         </p>
       )}
       {props.managementOnly && layers.length > 0 && (
-        <>
-          <h3>Selected railway layers</h3>
-          <button
-            className="secondary"
-            onClick={() => {
-              const extent = compareTrains(
-                layers.filter((l) => l.visible),
-                services,
-              ).combinedExtent;
-              if (!extent) {
-                setStatus('No known visible train coordinates to fit.');
-                return;
-              }
-              props.onFit(extent.bounds);
-            }}
-          >
-            Fit visible trains
-          </button>
-          {active && (
-            <button className="text-button" onClick={() => setSelected(null)}>
-              ← All train layers
+        <div ref={list} tabIndex={-1} className="rail-layers">
+          {!active && (
+            <button
+              className="secondary"
+              onClick={() => {
+                const extent = compareTrains(
+                  layers.filter((l) => l.visible),
+                  services,
+                ).combinedExtent;
+                if (!extent) {
+                  setStatus('No known visible train coordinates to fit.');
+                  return;
+                }
+                props.onFit(extent.bounds);
+              }}
+            >
+              Fit visible trains
             </button>
+          )}
+          {active && (
+            <div className="inspector-back">
+              {props.onReturn && (
+                <button className="text-button" onClick={props.onReturn}>
+                  ← Back to journey
+                </button>
+              )}
+              <button
+                className="text-button"
+                onClick={() => showList(active.id)}
+              >
+                ← All train layers
+              </button>
+            </div>
           )}
           {!active && (
             <ul className="rail-layer-list">
               {layers.map((layer) => {
-                const s = resolveTrain(layer, services)?.service,
-                  name = s
-                    ? `${s.train.name} ${s.train.number} · ${layer.fromSequence}–${layer.toSequence}`
-                    : `Unavailable reference ${layer.serviceId}`;
+                const loaded = resolveTrain(layer, services),
+                  label = trainLabel(layer, services),
+                  name = `${label.name} ${label.number} · ${layer.fromSequence}–${layer.toSequence}`;
                 return (
                   <li key={layer.id} className="train-layer-row">
                     <label className="check">
@@ -157,16 +180,19 @@ export default function RailwayPanel(props: Props) {
                     </label>
                     <button
                       className="layer-name"
+                      data-layer={layer.id}
                       aria-label={`Select railway layer ${name}`}
                       onClick={() => setSelected(layer.id)}
                     >
-                      <strong>{s?.train.name ?? layer.serviceId}</strong>
+                      <strong>{label.name}</strong>
                       <small>
-                        {s?.train.number ?? 'Unavailable'} · Stops{' '}
-                        {layer.fromSequence}–{layer.toSequence}
+                        {label.number} · Stops {layer.fromSequence}–
+                        {layer.toSequence}
                         {layer.providerId === 'geolens-synthetic'
                           ? ' · Saved fictional reference'
-                          : ' · Scheduled'}
+                          : loaded
+                            ? ' · Scheduled'
+                            : ' · Timetable not loaded'}
                       </small>
                     </button>
                     <label
@@ -187,6 +213,17 @@ export default function RailwayPanel(props: Props) {
                       <span className="sr-only">Compare train {name}</span>
                       <span aria-hidden="true">Compare</span>
                     </label>
+                    <button
+                      className="text-button remove-layer"
+                      aria-label={`Remove train ${name}`}
+                      title={`Remove train ${name}`}
+                      onClick={() => {
+                        change(() => removeTrainLayer(workspace, layer.id));
+                        showList();
+                      }}
+                    >
+                      <span aria-hidden="true">×</span>
+                    </button>
                   </li>
                 );
               })}
@@ -200,14 +237,15 @@ export default function RailwayPanel(props: Props) {
               onChange={(changes) =>
                 change(() => updateTrainLayer(workspace, active.id, changes))
               }
-              onRemove={() =>
-                change(() => removeTrainLayer(workspace, active.id))
-              }
+              onRemove={() => {
+                change(() => removeTrainLayer(workspace, active.id));
+                showList();
+              }}
               onFit={props.onFit}
               onStation={props.onStation}
             />
           )}
-        </>
+        </div>
       )}
       {props.managementOnly &&
         compareIds.filter((id) => layers.some((l) => l.id === id)).length >=
@@ -309,7 +347,7 @@ function TrainDetails({
   const metrics = trainMetrics(layer, services);
   return (
     <div aria-label="Selected train controls" className="train-inspector">
-      <h3>{metrics ? metrics.service.train.name : layer.serviceId}</h3>
+      <h3>{trainLabel(layer, services).name}</h3>
       <div className="train-style-controls">
         <label>
           Selected train color
@@ -354,9 +392,8 @@ function TrainDetails({
       </div>
       {!metrics ? (
         <p role="status">
-          Dataset/version unavailable. The reference and style are preserved; no
-          fallback to a different timetable. Load its exact saved reference from
-          Trains.
+          Timetable not loaded. Load this train in Trains to show its route. Its
+          style is kept.
         </p>
       ) : (
         <>

@@ -58,6 +58,8 @@ export function addTrainLayer(
     ...(service.provenance.retrievedAt
       ? { retrievedAt: service.provenance.retrievedAt }
       : {}),
+    trainNumber: service.train.number,
+    trainName: service.train.name,
   };
   return {
     ...w,
@@ -87,6 +89,22 @@ export function updateTrainLayer(
 }
 export function removeTrainLayer(w: Workspace, id: string): Workspace {
   return { ...w, railwayLayers: w.railwayLayers?.filter((l) => l.id !== id) };
+}
+/** A readable identity for a saved train, whether or not its timetable is loaded. */
+export function trainLabel(
+  layer: RailwayLayer,
+  services: readonly RailwayService[],
+) {
+  const train =
+    resolveTrain(layer, services)?.service.train ??
+    services.find(
+      (s) =>
+        s.serviceId === layer.serviceId &&
+        s.provenance.sourceId === layer.providerId,
+    )?.train;
+  const number =
+    train?.number ?? layer.trainNumber ?? layer.serviceId.replace(/^.*:/, '');
+  return { number, name: train?.name ?? layer.trainName ?? `Train ${number}` };
 }
 export function resolveTrain(
   layer: RailwayLayer,

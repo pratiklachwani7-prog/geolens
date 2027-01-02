@@ -1,5 +1,6 @@
 import type { Workspace } from '../domain/types';
 import type { RailwayService } from '../features/railway/railway';
+import { trainLabel } from '../features/railway/layers';
 export function MapLegend({
   workspace: w,
   services,
@@ -82,9 +83,12 @@ export function MapLegend({
               s.serviceId === layer.serviceId &&
               s.provenance.datasetVersion === layer.catalogVersion,
           );
+          const label = trainLabel(layer, services);
           const name = service
             ? `${service.train.number} ${service.train.name}`
-            : `Saved train ${layer.serviceId.replace(/^loko:/, '')}`;
+            : label.name.includes(label.number)
+              ? label.name
+              : `${label.number} ${label.name}`;
           return (
             <label className="check legend-row" key={layer.id}>
               <input

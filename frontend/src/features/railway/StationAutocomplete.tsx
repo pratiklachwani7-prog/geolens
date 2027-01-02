@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { lokoProvider } from './lokoProvider';
 import type { StationOption } from './lokoProvider';
+import { rankStations } from './stationResolution';
 
 export function StationAutocomplete({
   label,
@@ -42,7 +43,7 @@ export function StationAutocomplete({
           if (!controller.signal.aborted)
             setResult({
               query: value,
-              items,
+              items: rankStations(value, items),
               status: items.length
                 ? ''
                 : 'No station suggestions. You can enter a place and use Find trains.',

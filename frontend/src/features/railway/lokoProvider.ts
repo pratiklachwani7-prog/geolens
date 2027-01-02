@@ -168,7 +168,14 @@ async function json(response: Response): Promise<unknown> {
       raw += decoder.decode(value, { stream: true });
     }
     raw += decoder.decode();
-    return JSON.parse(raw);
+    try {
+      return JSON.parse(raw);
+    } catch {
+      // Loko refuses a request with HTTP 200 and plain text.
+      throw new Error(
+        'Loko did not accept this request. Saved trains are unaffected. Try again later; loko.devh.in/docs explains its access rules.',
+      );
+    }
   } finally {
     await reader.cancel().catch(() => {});
   }
@@ -368,7 +375,11 @@ export function createLokoProvider(fetcher: typeof fetch = fetch) {
               : {}),
           };
         })
-        .slice(0, 50);
+        .sort(
+          (a, b) =>
+            Number(a.runsOnDate === false) - Number(b.runsOnDate === false) ||
+            Number(a.nearby) - Number(b.nearby),
+        );
     },
   };
 }

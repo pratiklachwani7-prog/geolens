@@ -356,3 +356,104 @@ test('an unselected location resolves through verified nearby coordinates and an
     page.getByRole('combobox', { name: 'From', exact: true }),
   ).toHaveValue('Contract nearby (NEAR)');
 });
+
+test('a city search offers its stations, widens to nearby terminals, and never shows foreign places', async ({
+  page,
+  context,
+}) => {
+  await page.clock.install();
+  let submitted: { from?: string; to?: string } = {};
+  await context.route('**/*', (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname === '127.0.0.1') return route.continue();
+    if (url.pathname === '/api/v1/search/station')
+      return route.fulfill({
+        json: url.searchParams.get('q')?.startsWith('MAS')
+          ? [{ code: 'MAS', name: 'MGR CHENNAI CENTRAL' }]
+          : [
+              { code: 'NDLS', name: 'NEW DELHI' },
+              { code: 'DLI', name: 'DELHI' },
+              { code: 'NDLS', name: 'NEW DELHI' },
+            ],
+      });
+    if (url.pathname === '/api/v1/stations/near')
+      return route.fulfill({
+        json: {
+          lat: Number(url.searchParams.get('lat')),
+          lng: Number(url.searchParams.get('lng')),
+          radius_km: 25,
+          count: 1,
+          stations: [
+            {
+              code: 'NZM',
+              name: 'HAZRAT NIZAMUDDIN',
+              lat: 28.588,
+              lng: 77.254,
+              distance_km: 7.2,
+              trains: 120,
+            },
+          ],
+        },
+      });
+    if (url.pathname === '/api/v1/search/route') {
+      submitted = route.request().postDataJSON();
+      return route.fulfill({
+        json: { from: 'MAS', to: 'NZM', date: '2026-12-29', trains: [] },
+      });
+    }
+    if (url.searchParams.get('q'))
+      return route.fulfill({
+        json: {
+          type: 'FeatureCollection',
+          features: [
+            ['New York', 'US', -74.9, 42.2],
+            ['Delhi', 'IN', 77.22, 28.65],
+          ].map(([state, countrycode, lon, lat], i) => ({
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: [lon, lat] },
+            properties: {
+              osm_type: 'R',
+              osm_id: i + 1,
+              name: 'Delhi',
+              type: 'city',
+              state,
+              countrycode,
+            },
+          })),
+        },
+      });
+    return route.abort('blockedbyclient');
+  });
+  await page.goto('/#trains');
+  await page
+    .getByRole('button', { name: 'Between stations', exact: true })
+    .click();
+  await page.getByRole('combobox', { name: 'From', exact: true }).fill('MAS');
+  await page.getByRole('combobox', { name: 'To', exact: true }).fill('Delhi');
+  await page.getByLabel('Journey date', { exact: true }).fill('2026-12-29');
+  const find = page.getByRole('button', { name: 'Find trains', exact: true });
+  await find.click();
+  await page.clock.runFor(3000);
+  const choices = page.getByRole('group', { name: 'Which station for To?' });
+  await expect(choices.getByRole('button')).toHaveText([
+    'DELHI DLI',
+    'NEW DELHI NDLS',
+    'Show all stations near this city',
+  ]);
+  await expect(page.getByText(/New York/)).toHaveCount(0);
+  await choices
+    .getByRole('button', { name: 'Show all stations near this city' })
+    .click();
+  await page.clock.runFor(3000);
+  await page
+    .getByRole('group', { name: 'Stations within 25 km of Delhi' })
+    .getByRole('button', { name: /^HAZRAT NIZAMUDDIN NZM/ })
+    .click();
+  await expect(
+    page.getByRole('combobox', { name: 'To', exact: true }),
+  ).toHaveValue('HAZRAT NIZAMUDDIN (NZM)');
+  await find.click();
+  await page.clock.runFor(3000);
+  await expect(page.getByText(/No trains found/)).toBeVisible();
+  expect(submitted).toMatchObject({ from: 'MAS', to: 'NZM' });
+});

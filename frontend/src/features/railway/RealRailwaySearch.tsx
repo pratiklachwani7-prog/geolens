@@ -8,7 +8,8 @@ import { lokoProvider } from './lokoProvider';
 import type { TrainOption } from './lokoProvider';
 import { RailwaySchedule } from './RailwaySchedule';
 import { StationAutocomplete } from './StationAutocomplete';
-import { resolveStation } from './stationResolution';
+import { resolveStation, stationsNear } from './stationResolution';
+import { trainLabel } from './layers';
 import type { StationResolution } from './stationResolution';
 type Side = 'from' | 'to';
 
@@ -22,6 +23,7 @@ export function RealRailwaySearch({
   onStyle,
   onFocus,
   onRemove,
+  services,
 }: {
   workspace: Workspace;
   onService: (s: RailwayService) => void;
@@ -32,6 +34,7 @@ export function RealRailwaySearch({
   onStyle: (id: string) => void;
   onFocus: (id: string) => void;
   onRemove: (id: string) => void;
+  services: RailwayService[];
 }) {
   const [method, setMethod] = useState('train'),
     [query, setQuery] = useState(''),
@@ -103,6 +106,18 @@ export function RealRailwaySearch({
       if (id === version.current) setBusy(false);
     }
   }
+  function chooseStation(side: Side, station: { code: string; name: string }) {
+    invalidate();
+    (side === 'from' ? setSource : setDestination)(
+      `${station.name} (${station.code})`,
+    );
+    setCodes((old) => ({ ...old, [side]: station.code }));
+    setResolutions((old) => ({ ...old, [side]: { kind: 'station', station } }));
+  }
+  const stationSources = {
+    ...lokoProvider,
+    geocode: (q: string, signal: AbortSignal) => geocode(q, signal, true),
+  };
   function load(option: TrainOption, existingVersion?: string) {
     setMatches([]);
     setSelectedMatch(0);
@@ -166,7 +181,7 @@ export function RealRailwaySearch({
         <p className="hint">
           Searches go to Loko.{' '}
           {method === 'stations' &&
-            'Places without an exact station are looked up with Photon, then matched within Loko’s25km coverage. '}
+            'Places in India without a matching station are looked up with Photon. Results include trains from stations within 25 km. '}
           Verify schedules before travel.
         </p>
       )}
@@ -225,17 +240,7 @@ export function RealRailwaySearch({
                       setResolutions((old) => ({ ...old, [side]: undefined }));
                       setChosenPlaces((old) => ({ ...old, [side]: undefined }));
                     }}
-                    onSelect={(station) => {
-                      invalidate();
-                      (side === 'from' ? setSource : setDestination)(
-                        `${station.name} (${station.code})`,
-                      );
-                      setCodes((old) => ({ ...old, [side]: station.code }));
-                      setResolutions((old) => ({
-                        ...old,
-                        [side]: { kind: 'station', station },
-                      }));
-                    }}
+                    onSelect={(station) => chooseStation(side, station)}
                   />
                   {resolutions[side]?.kind === 'station' &&
                     resolutions[side].nearby && (
@@ -248,6 +253,51 @@ export function RealRailwaySearch({
                         does not guarantee a direct train.
                       </p>
                     )}
+                  {resolutions[side]?.kind === 'choose-station' && (
+                    <fieldset className="place-clarification station-choices">
+                      <legend>
+                        {resolutions[side].placeName
+                          ? `Stations within 25 km of ${resolutions[side].placeName}`
+                          : `Which station for ${side === 'from' ? 'From' : 'To'}?`}
+                      </legend>
+                      {resolutions[side].stations.map((station) => (
+                        <button
+                          className="secondary"
+                          key={station.code}
+                          onClick={() => chooseStation(side, station)}
+                        >
+                          {station.name} <span>{station.code}</span>
+                          {station.distanceKm !== undefined &&
+                            ` · ${station.distanceKm.toFixed(1)} km`}
+                        </button>
+                      ))}
+                      {!resolutions[side].placeName && (
+                        <button
+                          className="text-button"
+                          disabled={busy}
+                          onClick={() =>
+                            void run(
+                              (signal) =>
+                                stationsNear(
+                                  side === 'from' ? source : destination,
+                                  signal,
+                                  stationSources,
+                                ),
+                              (result) =>
+                                result.kind === 'clarify'
+                                  ? setStatus(result.message)
+                                  : setResolutions((old) => ({
+                                      ...old,
+                                      [side]: result,
+                                    })),
+                            )
+                          }
+                        >
+                          Show all stations near this city
+                        </button>
+                      )}
+                    </fieldset>
+                  )}
                   {resolutions[side]?.kind === 'choose-place' && (
                     <fieldset className="place-clarification">
                       <legend>
@@ -313,10 +363,7 @@ export function RealRailwaySearch({
                     const result = await resolveStation(
                       side === 'from' ? source : destination,
                       signal,
-                      {
-                        ...lokoProvider,
-                        geocode: (q, signal) => geocode(q, signal, true),
-                      },
+                      stationSources,
                       chosenPlaces[side],
                     );
                     resolved[side] = result;
@@ -356,9 +403,11 @@ export function RealRailwaySearch({
                     clarification
                       ? clarification.kind === 'clarify'
                         ? clarification.message
-                        : 'Choose which place you mean, then find trains.'
+                        : clarification.kind === 'choose-station'
+                          ? 'Choose a station, then find trains.'
+                          : 'Choose which place you mean, then find trains.'
                       : items.length
-                        ? `${items.length} provider matches displayed (maximum50); refine if needed.`
+                        ? `${items.length} ${items.length === 1 ? 'train' : 'trains'} found.`
                         : 'No trains found. Change your search and try again.',
                   );
                 },
@@ -538,34 +587,54 @@ export function RealRailwaySearch({
           <details open={!query && !matches.length && !options.length}>
             <summary>Saved trains</summary>
             <p>
-              Opening a workspace does not poll a provider. Explicitly load each
-              saved timetable; changed content never replaces an old version
-              silently.
+              Load a train to show its timetable and route. Saved versions are
+              never replaced silently.
             </p>
             {workspace.railwayLayers
               .filter((l) => l.providerId === 'loko')
-              .map((layer) => (
-                <button
-                  className="secondary"
-                  key={layer.id}
-                  disabled={busy}
-                  onClick={() => {
-                    const number = layer.serviceId.replace(/^loko:/, '');
-                    load(
-                      {
-                        number,
-                        name: 'Saved train',
-                        ...(layer.journeyDate
-                          ? { journeyDate: layer.journeyDate }
-                          : {}),
-                      },
-                      layer.catalogVersion,
-                    );
-                  }}
-                >
-                  Load saved train {layer.serviceId.replace(/^loko:/, '')}
-                </button>
-              ))}
+              .map((layer) => {
+                const { name, number } = trainLabel(layer, services);
+                return (
+                  <div className="saved-train" key={layer.id}>
+                    <span className="layer-name">
+                      <strong>{name}</strong>
+                      <small>
+                        {number}
+                        {layer.journeyDate && ` · ${layer.journeyDate}`}
+                      </small>
+                    </span>
+                    <button
+                      className="secondary"
+                      aria-label={`Load saved train ${number}`}
+                      disabled={busy}
+                      onClick={() =>
+                        load(
+                          {
+                            number: layer.serviceId.replace(/^loko:/, ''),
+                            name,
+                            ...(layer.journeyDate
+                              ? { journeyDate: layer.journeyDate }
+                              : {}),
+                          },
+                          layer.catalogVersion,
+                        )
+                      }
+                    >
+                      Load
+                    </button>
+                    <button
+                      className="text-button"
+                      aria-label={`Remove saved train ${number}`}
+                      onClick={() => {
+                        onRemove(layer.id);
+                        setStatus(`${name} removed.`);
+                      }}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                );
+              })}
           </details>
         )}
       {!matches.length && (

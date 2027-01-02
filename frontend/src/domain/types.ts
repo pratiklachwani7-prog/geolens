@@ -105,6 +105,9 @@ export type RailwayLayer = {
   accuracyLevel: 1 | 2;
   journeyDate?: string;
   retrievedAt?: string;
+  /** Identity shown while the timetable is not loaded; never schedule data. */
+  trainNumber?: string;
+  trainName?: string;
   routeStyle?: RouteStyle;
   stationStyle?: StationStyle;
 };

@@ -638,6 +638,9 @@ export function parseRailwayLayers(value: unknown): RailwayLayer[] {
           raw.journeyDate)
     )
       throw new Error('Invalid railway journey date.');
+    for (const label of [raw.trainNumber, raw.trainName])
+      if (label !== undefined && (!text(label, 200) || !label))
+        throw new Error('Invalid saved train name or number.');
     stops += raw.toSequence - raw.fromSequence + 1;
     if (stops > 10000)
       throw new Error('Railway selections exceed10,000stop budget.');
@@ -658,6 +661,12 @@ export function parseRailwayLayers(value: unknown): RailwayLayer[] {
         : {}),
       ...(typeof raw.retrievedAt === 'string'
         ? { retrievedAt: raw.retrievedAt }
+        : {}),
+      ...(typeof raw.trainNumber === 'string'
+        ? { trainNumber: raw.trainNumber }
+        : {}),
+      ...(typeof raw.trainName === 'string'
+        ? { trainName: raw.trainName }
         : {}),
     };
   });

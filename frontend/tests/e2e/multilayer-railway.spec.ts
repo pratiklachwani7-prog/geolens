@@ -345,10 +345,12 @@ test('unavailable catalog references preserve geographical data without substitu
   await manage(page);
   await page
     .getByRole('button', {
-      name: /^Select railway layer Unavailable reference/,
+      name: /^Select railway layer Contract Loop .* 90001/,
     })
     .click();
-  await expect(page.getByText(/Dataset\/version unavailable/)).toBeVisible();
+  await expect(
+    page.getByText(/Timetable not loaded\. Load this train/),
+  ).toBeVisible();
   await expect(page.locator('.geolens-marker')).toHaveCount(3);
   expect(
     await page.evaluate(
@@ -562,3 +564,173 @@ for (const width of [320, 768, 1440])
       ).toEqual([]);
     }
   });
+
+test('saved trains stay readable offline, style Back returns to the journey, and removal is direct', async ({
+  page,
+  context,
+}) => {
+  await seed(page, await withTrains());
+  await page.goto('/#trains');
+  const saved = page.getByRole('region', { name: 'Indian railway search' });
+  await expect(saved.getByText('Contract Loop Demonstration')).toBeVisible();
+  await expect(page.getByText(/loko:/)).toHaveCount(0);
+  await restore(page);
+  await expect(page.locator('.railway-marker')).toHaveCount(3);
+
+  await page
+    .getByRole('button', { name: 'Load saved train 90001', exact: true })
+    .click();
+  await page.clock.runFor(800);
+  await page.getByRole('button', { name: 'Style route', exact: true }).click();
+  await page
+    .getByRole('button', { name: '← Back to journey', exact: true })
+    .click();
+  await expect(
+    page.getByRole('button', { name: 'Style route', exact: true }),
+  ).toBeVisible();
+
+  await manage(page);
+  const row = page.getByRole('button', {
+    name: /^Select railway layer Contract Coast/,
+  });
+  if (!(await row.isVisible()))
+    await page
+      .getByRole('button', { name: '← All train layers', exact: true })
+      .click();
+  await row.click();
+  await expect(
+    page.getByRole('button', { name: '← Back to journey', exact: true }),
+  ).toHaveCount(0);
+  await page
+    .getByRole('button', { name: '← All train layers', exact: true })
+    .click();
+  await page.clock.runFor(100);
+  await expect(row).toBeFocused();
+
+  await page
+    .getByRole('button', { name: /^Remove train Contract Loop/ })
+    .click();
+  await expect(
+    page.locator('.leaflet-railway-connections-pane path[stroke="#147d70"]'),
+  ).toHaveCount(0);
+  await expect(
+    page.locator('.leaflet-railway-connections-pane path[stroke="#7755bb"]'),
+  ).toHaveCount(2);
+  await expect(page.locator('.geolens-marker')).toHaveCount(3);
+
+  await context.route('**/api/v1/**', (route) =>
+    route.fulfill({ contentType: 'text/plain', body: 'Have a nice day!' }),
+  );
+  await page.reload();
+  await openTask(page, 'Trains');
+  await expect(saved.getByText('Contract Coast Demonstration')).toBeVisible();
+  await page
+    .getByRole('button', { name: 'Load saved train 90002', exact: true })
+    .click();
+  await page.clock.runFor(800);
+  await expect(
+    page.getByText(/Loko did not accept this request/),
+  ).toBeVisible();
+  await page
+    .getByRole('button', { name: 'Remove saved train 90002', exact: true })
+    .click();
+  await expect(
+    page.getByRole('button', { name: /^Load saved train/ }),
+  ).toHaveCount(0);
+  expect(
+    await page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem('geolens.workspace.v1')!).railwayLayers
+          .length,
+    ),
+  ).toBe(0);
+});
+
+test('deleting hidden, overlapping and train-sharing layers leaves no owned geometry, markers or labels behind', async ({
+  page,
+}) => {
+  page.setDefaultTimeout(5000);
+  const w = await withTrains(1);
+  const colors = {
+    markers: '#111199',
+    path: '#991111',
+    all: '#119911',
+    hull: '#991199',
+  };
+  w.settings.markerColor = '#223344';
+  w.groups = Object.entries(colors).map(([mode, color]) => ({
+    id: mode,
+    name: `Group ${mode}`,
+    color,
+    visible: true,
+    pointIds: ['a', 'b', 'c'],
+    mode: mode as 'markers' | 'path' | 'all' | 'hull',
+  }));
+  await seed(page, w);
+  await page.goto('/');
+  await restore(page, ['90001']);
+  const train = page.locator(
+    '.leaflet-railway-connections-pane path[stroke="#147d70"]',
+  );
+  await expect(train).toHaveCount(2);
+  await openTask(page, 'Layers');
+  await page.getByRole('button', { name: 'Groups', exact: true }).click();
+  const paths = (color: string) =>
+    page.locator(`.map-canvas path[stroke="${color}"]`);
+  for (const mode of ['path', 'all', 'hull'] as const)
+    await expect(paths(colors[mode])).not.toHaveCount(0);
+
+  // Hide one first: a hidden layer must not return when its group is deleted.
+  await page.getByText('Map layers', { exact: true }).click();
+  await page
+    .getByRole('checkbox', { name: 'Group Group path', exact: true })
+    .uncheck();
+  await page.keyboard.press('Escape');
+  await expect(paths(colors.path)).toHaveCount(0);
+
+  for (const mode of Object.keys(colors) as (keyof typeof colors)[]) {
+    await page
+      .getByRole('button', { name: `Select group Group ${mode}`, exact: true })
+      .click();
+    await page
+      .getByRole('button', {
+        name: `Ungroup & remove Group ${mode}`,
+        exact: true,
+      })
+      .click();
+    await page
+      .getByRole('group', { name: 'Confirm group removal' })
+      .getByRole('button', { name: 'Confirm group removal', exact: true })
+      .click();
+    await expect(paths(colors[mode])).toHaveCount(0);
+    await expect(page.locator('.geolens-marker')).toHaveCount(3);
+    await expect(train).toHaveCount(2);
+  }
+  await page.getByText('Map layers', { exact: true }).click();
+  await expect(
+    page.getByRole('group', { name: 'Map legend' }).getByText(/^Group /),
+  ).toHaveCount(0);
+  await page.keyboard.press('Escape');
+
+  await openTask(page, 'Maps');
+  await page.getByRole('button', { name: 'Clear all', exact: true }).click();
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: /clear/i })
+    .click();
+  await expect(page.locator('.geolens-marker')).toHaveCount(0);
+  await expect(page.locator('.place-label')).toHaveCount(0);
+  await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(0);
+  await expect(train).toHaveCount(2);
+
+  await manage(page);
+  await page
+    .getByRole('button', { name: /^Remove train Contract Loop/ })
+    .click();
+  await expect(page.locator('.railway-marker')).toHaveCount(0);
+  await expect(train).toHaveCount(0);
+  await expect(page.locator('.leaflet-tooltip')).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('.map-canvas path[stroke]')).toHaveCount(0);
+  await expect(page.locator('.geolens-marker, .railway-marker')).toHaveCount(0);
+});

@@ -245,3 +245,42 @@ it('uses documented real-provider search and preserves exact leading-zero identi
     },
   ]);
 });
+
+it('a refused request is explained instead of leaking a JSON parser error', async () => {
+  const provider = createLokoProvider(
+    async () =>
+      new Response('Have a nice day!\nBlocked? See the documentation.', {
+        headers: { 'Content-Type': 'text/plain' },
+      }),
+  );
+  await expect(
+    provider.searchStations('Delhi', new AbortController().signal),
+  ).rejects.toThrow(/Loko did not accept this request/);
+});
+
+it('route results keep every returned train, running and exact-station services first', async () => {
+  const stop = (stn_code: string) => ({ stn_code });
+  const train = (i: number, to: string, runs_today: boolean) => ({
+    number: String(10000 + i),
+    name: `Contract ${i}`,
+    from_stop: stop('MAS'),
+    to_stop: stop(to),
+    runs_today,
+  });
+  const trains = [
+    ...Array.from({ length: 60 }, (_, i) => train(i, 'NZM', false)),
+    train(60, 'NDLS', true),
+    train(61, 'NZM', true),
+  ];
+  const provider = createLokoProvider(async () =>
+    Response.json({ from: 'MAS', to: 'NZM', date: '2026-12-29', trains }),
+  );
+  const found = await provider.findTrains(
+    'MAS',
+    'NZM',
+    '2026-12-29',
+    new AbortController().signal,
+  );
+  expect(found).toHaveLength(62);
+  expect(found.slice(0, 2).map((t) => t.number)).toEqual(['10061', '10060']);
+});
