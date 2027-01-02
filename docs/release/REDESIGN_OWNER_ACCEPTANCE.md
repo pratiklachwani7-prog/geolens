@@ -1,5 +1,7 @@
 # Redesign owner review and physical-device checklist
 
+Updated 2 January 2027: some buttons below have new names ("map" instead of "workspace", "Outline around all" instead of "Convex hull"). The short current list is [OWNER_STEPS](OWNER_STEPS.md).
+
 Current frontend status: **CHANGES_REQUESTED**, awaiting actual owner review of the new cartographic workbench. Agent screenshots, accessibility tools and emulation do not grant acceptance. Review the exact commit supplied in the final engineering report; retain feedback per revision, device, orientation and theme.
 
 ## Run privately

@@ -95,3 +95,5 @@ V2.11 corrections (2027-01-02):
 - Saved train identity: `layers.trainLabel`, stored as `trainName`/`trainNumber` and validated in `workspace.parseRailwayLayers`.
 - Train Back, focus return and removal: `RailwayPanel.showList`, with `onReturn` from `App`.
 - Map notices: `.map-notices` in `MapView`; menu dismissal in `MapToolbar`.
+- Map style pictures: `ui/BasemapPicker`. Default colors by kind: `workspace.createColorAllocator`. Framing below the buttons: `map/framing`.
+- Identifiers and schedule fingerprints that work without https: `domain/webCrypto`.

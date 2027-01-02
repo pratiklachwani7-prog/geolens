@@ -1,3 +1,5 @@
+GL-LEARN-060: [Random action tests, default colors and map framing](docs/learning/060-model-tests-and-framing.md) - implementation notes; owner study pending.
+
 GL-LEARN-059: [Exporting a live map and sharing it without a server](docs/learning/059-map-export-and-private-links.md) - implementation notes; owner study pending.
 GL-LEARN-058: [Ranking and disambiguating search results](docs/learning/058-search-disambiguation.md) - implementation notes; owner study pending.
 

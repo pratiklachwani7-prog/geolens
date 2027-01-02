@@ -73,3 +73,13 @@ Result: run [53269991565](https://github.com/pratiklachwani7-prog/geolens/action
 Run [53279784073](https://github.com/pratiklachwani7-prog/geolens/actions/runs/53279784073) succeeded for `cd9960f` (deleted groups stay deleted). Run [53282916115](https://github.com/pratiklachwani7-prog/geolens/actions/runs/53282916115) succeeded for `7ce5e775d193c1a6790aeaafe2adbf6aeaa807b4` (export, sharing, basemaps, phone and touch). Both matched the remote branch.
 
 The newest specs then ran in Firefox and WebKit. Two failures were the test's own clipboard permission, which only Chromium accepts. Two were a real fault: WebKit sends no error event for a cancelled tile, so the map said "Loading map tiles" forever. The map now also checks for tiles that finished without a picture. The new regression test fails without that change.
+
+## Wording, map styles and audit fixes, 2027-01-02
+
+Run [53300159089](https://github.com/pratiklachwani7-prog/geolens/actions/runs/53300159089) succeeded for `b089456`, which matched the remote branch.
+
+Local results on the same source: 159 unit and 7 native tests; Chromium 159 passed; Firefox and WebKit 304 passed, 14 skipped. Skipped cases are touch, offline and rendering checks that need Chromium; they ran there.
+
+The first push of this work, `16d327e`, failed [run 53299279871](https://github.com/pratiklachwani7-prog/geolens/actions/runs/53299279871) with 158 of 159 browser tests passing. Framing places below the map buttons had cost a zoom level, so two pins overlapped at 390px. The touch-size check was kept and the framing corrected.
+
+An earlier three-engine run on the older build had four failures. Two were missing trace files, because a second run that I started at the same time cleared the shared results folder. One WebKit case passed its time limit, and one Firefox case restored 1,000 places in 10.8 seconds against a limit of 10 while other work was running. All four passed in the final run.
