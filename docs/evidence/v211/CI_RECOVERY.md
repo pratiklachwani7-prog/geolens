@@ -65,3 +65,5 @@ Exact20b9265d8242a9bed554d033d95ba630a520aa79matches remote development. Workflo
 ## Two stale browser tests, corrected 2027-01-02
 
 The hosted run for `ded87ae` failed `redesign-shell` (scroll restore) and `usability` (bulk grouping). Neither was a product fault: the more compact workspace no longer scrolled at the test's height, and grouping now starts with an explicit Select step. The first test uses a shorter window and the second performs the Select step. Their assertions are unchanged.
+
+Result: run [53269991565](https://github.com/pratiklachwani7-prog/geolens/actions/runs/53269991565) succeeded for `d2c1eb3855094684c339964ff116bfed9160593e`, matching the remote branch. That push also updated the linter's pattern matcher, because three new advisories would have failed `npm audit`.
