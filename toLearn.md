@@ -1,3 +1,5 @@
+GL-LEARN-058: [Ranking and disambiguating search results](docs/learning/058-search-disambiguation.md) - implementation notes; owner study pending.
+
 GL-LEARN-057: [Contextual grouping and draft colors](docs/learning/057-grouping-draft-state.md) - implementation notes; owner study pending.
 
 GL-LEARN-056: [CI evidence provenance](docs/learning/056-ci-evidence-provenance.md) - implementation notes; owner study pending.

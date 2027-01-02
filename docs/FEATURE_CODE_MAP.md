@@ -86,3 +86,10 @@ Requirements and failure/acceptance design are in DEVELOPMENT_PLAN. Evidence com
 | F13 responsive/accessibility | `styles.css`, native labeled controls/dialog, marker names, map/list alternatives, reduced-motion and skip link | desktop1440/mobile375 axe, keyboard Escape and controls, no horizontal overflow; Chromium only, no full manual screen-reader certification                                      |
 
 Historical V1 scope: road/rail routing, accounts, cloud/database and collaboration were absent; import/export was added in V2. Learning001–025 remains preserved,026–034 covers the continuation. Current implementation/evidence is listed above.
+
+V2.11 corrections (2027-01-02):
+
+- Station choice: `stationResolution.rankStations/resolveStation/stationsNear`, used by `RealRailwaySearch` and `StationAutocomplete`.
+- Saved train identity: `layers.trainLabel`, stored as `trainName`/`trainNumber` and validated in `workspace.parseRailwayLayers`.
+- Train Back, focus return and removal: `RailwayPanel.showList`, with `onReturn` from `App`.
+- Map notices: `.map-notices` in `MapView`; menu dismissal in `MapToolbar`.

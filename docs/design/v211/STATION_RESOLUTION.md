@@ -1,5 +1,16 @@
 # Station resolution contract and source review
 
+## Resolution order (2027-01-02)
+
+1. An exact station code, or a station name only one station has, is used directly.
+2. Otherwise the matching stations are offered as a choice, unique by code: whole name first, then names that start with the text, then names containing it as a word.
+3. "Show all stations near this city" looks the place up in India and lists the provider's stations within 25 km, busiest first. Use it for terminals with other names, such as Hazrat Nizamuddin for Delhi.
+4. With no matching station, the place lookup runs directly, India only.
+
+General Places search still covers the world.
+
+**Provider access.** Loko answers a refused request with HTTP 200 and plain text. The app now says so instead of showing a JSON error. Its public documentation says script and crawler requests are blocked and browser pages are accepted when a person is using them, so live results were not checked from scripts and no headers were altered. To check: open the app in a normal browser, choose Trains, then Between stations, and search Chennai to Delhi for a date within the provider's range. Until then, which Delhi terminals and Rajdhani trains Loko returns is unverified.
+
 Reviewed2026-12-26 against current official [station search](https://loko.devh.in/docs/station-search), [nearby stations](https://loko.devh.in/docs/stations-nearby), [coordinate lookup](https://loko.devh.in/docs/station-coordinates) and [API usage](https://loko.devh.in/docs). This is documentation research, not live provider-data validation. Automated browsers remain fixture-only. Loko's source provenance/freshness acceptance is still open.
 
 ## Interaction
