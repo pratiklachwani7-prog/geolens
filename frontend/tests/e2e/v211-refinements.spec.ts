@@ -303,3 +303,24 @@ for (const width of [360, 1280])
       page.getByRole('button', { name: 'India view', exact: true }),
     ).toBeHidden();
   });
+
+test('the first place and its row actions are reachable on a phone without scrolling', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page
+    .getByRole('button', { name: 'Try five Indian cities', exact: true })
+    .click();
+  await openTask(page, 'Maps');
+  const row = page.locator('[data-location-id]').first();
+  const box = (locator: ReturnType<typeof row.locator>) =>
+    locator.evaluate((element) => element.getBoundingClientRect().toJSON());
+  const nav = await box(
+    page.getByRole('navigation', { name: 'Main navigation' }),
+  );
+  expect((await box(row.locator('.place-main'))).bottom).toBeLessThan(nav.top);
+  const focus = await box(row.locator('.place-focus')),
+    more = await box(row.locator('.place-more > summary'));
+  expect(Math.abs(focus.top - more.top)).toBeLessThanOrEqual(1);
+});

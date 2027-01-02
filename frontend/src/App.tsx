@@ -786,50 +786,54 @@ export default function App() {
       </div>
       {workspace.places.length > 0 ? (
         <>
-          <label className="sort-label">
-            Arrange by
-            <select
-              value={sort}
-              onChange={(e) => {
-                const order = e.target.value as SortOrder;
-                setSort(order);
-                dispatch({
-                  type: 'order',
-                  places: sortPoints(workspace.places, order),
-                });
+          <div
+            className={bulkEnabled ? 'place-tools selecting' : 'place-tools'}
+          >
+            <label className="sort-label">
+              Arrange by
+              <select
+                value={sort}
+                onChange={(e) => {
+                  const order = e.target.value as SortOrder;
+                  setSort(order);
+                  dispatch({
+                    type: 'order',
+                    places: sortPoints(workspace.places, order),
+                  });
+                }}
+              >
+                <option value="custom">Custom order</option>
+                <option value="original">Original input order</option>
+                <option value="north">North → South</option>
+                <option value="south">South → North</option>
+                <option value="east">East → West</option>
+                <option value="west">West → East</option>
+              </select>
+            </label>
+            <GroupAssignment
+              onNotice={setMessage}
+              workspace={workspace}
+              selectedIds={bulkIds.filter((id) =>
+                workspace.places.some((p) => p.id === id),
+              )}
+              enabled={bulkEnabled}
+              onEnabled={() => {
+                setBulkEnabled((v) => !v);
+                setBulkIds([]);
               }}
-            >
-              <option value="custom">Custom order</option>
-              <option value="original">Original input order</option>
-              <option value="north">North → South</option>
-              <option value="south">South → North</option>
-              <option value="east">East → West</option>
-              <option value="west">West → East</option>
-            </select>
-          </label>
-          <GroupAssignment
-            onNotice={setMessage}
-            workspace={workspace}
-            selectedIds={bulkIds.filter((id) =>
-              workspace.places.some((p) => p.id === id),
+              onSelectAll={() => {
+                setBulkEnabled(true);
+                setBulkIds(workspace.places.map((p) => p.id));
+              }}
+              onClear={() => setBulkIds([])}
+              onChange={replace}
+            />
+            {workspace.selectedId && (
+              <button className="text-button" onClick={clearFocus}>
+                Clear place focus
+              </button>
             )}
-            enabled={bulkEnabled}
-            onEnabled={() => {
-              setBulkEnabled((v) => !v);
-              setBulkIds([]);
-            }}
-            onSelectAll={() => {
-              setBulkEnabled(true);
-              setBulkIds(workspace.places.map((p) => p.id));
-            }}
-            onClear={() => setBulkIds([])}
-            onChange={replace}
-          />
-          {workspace.selectedId && (
-            <button className="text-button" onClick={clearFocus}>
-              Clear place focus
-            </button>
-          )}
+          </div>
           <PlaceList
             places={workspace.places}
             selectedId={workspace.selectedId}
@@ -1213,22 +1217,23 @@ export default function App() {
             </div>
             <div hidden={layerKind !== 'groups'}>{groupControls}</div>
             <section className="train-layers" hidden={layerKind !== 'trains'}>
-              <h2 hidden={inspectingTrain}>
-                Train layers{' '}
-                <span className="count">
-                  {workspace.railwayLayers?.length ?? 0}
-                </span>
-              </h2>
+              {!inspectingTrain && (
+                <div className="section-heading">
+                  <h2>
+                    Train layers{' '}
+                    <span className="count">
+                      {workspace.railwayLayers?.length ?? 0}
+                    </span>
+                  </h2>
+                  <button
+                    className="secondary"
+                    onClick={() => navigate('trains')}
+                  >
+                    Search trains
+                  </button>
+                </div>
+              )}
               <div className="appearance-body">
-                <button
-                  className="secondary"
-                  hidden={inspectingTrain}
-                  onClick={() => {
-                    navigate('trains');
-                  }}
-                >
-                  Search trains
-                </button>
                 {railwayControls(true)}
                 {!workspace.railwayLayers?.length && (
                   <p className="hint">

@@ -109,13 +109,6 @@ export default function RailwayPanel(props: Props) {
           onPreview={(match) => props.onPreview?.(match)}
         />
       )}
-      {props.managementOnly && layers.some((l) => l.providerId === 'loko') && (
-        <p className="rail-source-credit">
-          <a href="https://loko.devh.in" target="_blank" rel="noreferrer">
-            Train data by Loko
-          </a>
-        </p>
-      )}
       {props.managementOnly && layers.length > 0 && (
         <div ref={list} tabIndex={-1} className="rail-layers">
           {!active && (
@@ -316,6 +309,13 @@ export default function RailwayPanel(props: Props) {
             . No live service claim.
           </p>
         </div>
+      )}
+      {props.managementOnly && layers.some((l) => l.providerId === 'loko') && (
+        <p className="rail-source-credit">
+          <a href="https://loko.devh.in" target="_blank" rel="noreferrer">
+            Train data by Loko
+          </a>
+        </p>
       )}
       {status && <p role="status">{status}</p>}
     </section>

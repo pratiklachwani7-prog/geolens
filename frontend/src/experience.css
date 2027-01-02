@@ -693,10 +693,6 @@
   font-weight: 650;
 }
 .group-controls > h2,
-.train-layers > h2 {
-  font-size: 14px;
-  margin: 0 0 16px;
-}
 .group-controls > .appearance-body {
   padding: 0;
 }
@@ -1873,4 +1869,45 @@
   .leaflet-bottom .leaflet-control-scale {
     margin-bottom: 40px !important;
   }
+}
+
+/* List tools share one row. While selecting, the wrapper leaves the layout so
+   the selection bar can stay visible for the whole list. */
+.place-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+}
+.place-tools.selecting {
+  display: contents;
+}
+.place-tools .sort-label {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.place-tools .sort-label select {
+  min-width: 0;
+}
+.train-layers > .appearance-body {
+  padding: 0;
+}
+.map-notices > .map-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.map-notices .map-notice button {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+/* The actions button is pinned to the row's top; keep its neighbours level. */
+.place-main > :is(.place-style-swatch, .place-focus) {
+  align-self: flex-start;
+}
+.place-tools > :is(.sort-label, .group-selection.compact) {
+  margin-block: 4px;
+}
+.train-layer-row > .layer-name {
+  border: 0;
 }
