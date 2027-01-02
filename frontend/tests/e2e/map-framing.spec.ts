@@ -54,6 +54,19 @@ for (const [width, height] of [
         ).length;
       });
     await expect.poll(covered).toBe(0);
+    // Pins that are framed too far out cover each other and cannot be tapped.
+    const closest = await pins.evaluateAll((elements) => {
+      const at = elements.map((e) => {
+        const r = e.getBoundingClientRect();
+        return [r.x, r.y];
+      });
+      return Math.min(
+        ...at.flatMap(([x, y], i) =>
+          at.slice(i + 1).map(([a, b]) => Math.hypot(a - x, b - y)),
+        ),
+      );
+    });
+    expect(closest).toBeGreaterThanOrEqual(24);
   });
 
 test('a failed map style can be hidden and does not return while moving the map', async ({

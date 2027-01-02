@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useMemo } from 'react';
-import { controlDepth, framePadding } from './framing';
+import { frameBounds } from './framing';
 import { createMarkerLayer } from './markers';
 import { createRailwayMarkers } from './railwayMarkers';
 import L from 'leaflet';
@@ -580,15 +580,12 @@ export function MapView(props: Props) {
     }
     if (request.type === 'bounds' && request.bounds) {
       const [w, s, e, n] = request.bounds;
-      m.fitBounds(
-        [
+      frameBounds(
+        m,
+        L.latLngBounds([
           [s, w],
           [n, e],
-        ],
-        {
-          ...framePadding(m.getSize(), controlDepth(m.getContainer())),
-          animate: false,
-        },
+        ]),
       );
       return;
     }
@@ -620,11 +617,11 @@ export function MapView(props: Props) {
         });
       if (points.length) {
         const { unwrap } = longitudeFrame(points);
-        m.fitBounds(L.latLngBounds(points.map((p) => [p.lat, unwrap(p.lon)])), {
-          ...framePadding(m.getSize(), controlDepth(m.getContainer())),
-          maxZoom: 12,
-          animate: false,
-        });
+        frameBounds(
+          m,
+          L.latLngBounds(points.map((p) => [p.lat, unwrap(p.lon)])),
+          12,
+        );
       }
       return;
     }
@@ -642,11 +639,11 @@ export function MapView(props: Props) {
     }
     if (places.length > 1) {
       const { unwrap } = longitudeFrame(places);
-      m.fitBounds(L.latLngBounds(places.map((p) => [p.lat, unwrap(p.lon)])), {
-        ...framePadding(m.getSize(), controlDepth(m.getContainer())),
-        maxZoom: 12,
-        animate: false,
-      });
+      frameBounds(
+        m,
+        L.latLngBounds(places.map((p) => [p.lat, unwrap(p.lon)])),
+        12,
+      );
     }
   }, [ready, props.request]);
 

@@ -16,3 +16,11 @@ test('fitted pins stay below the map buttons and keep room on a short map', () =
     expect(320 - 2 * paddingTopLeft[0]).toBeGreaterThan(150);
   }
 });
+
+test('label room is given up only when asked, and the pin always fits', () => {
+  const size = { x: 390, y: 350 };
+  const roomy = framePadding(size, 56).paddingTopLeft[1],
+    tight = framePadding(size, 56, false).paddingTopLeft[1];
+  expect(roomy - tight).toBe(30);
+  expect(tight).toBeGreaterThanOrEqual(56 + 52);
+});
