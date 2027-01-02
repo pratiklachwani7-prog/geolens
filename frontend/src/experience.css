@@ -678,19 +678,6 @@
   border-radius: 8px;
   color: var(--ink);
 }
-.basemap-status {
-  position: absolute;
-  top: 70px;
-  left: 16px;
-  max-width: calc(100% - 96px);
-  z-index: 500;
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 12px;
-}
 .maplibregl-map {
   font-family: Figtree, system-ui, sans-serif;
 }
@@ -1532,19 +1519,6 @@
   color: var(--teal);
   text-decoration: underline;
 }
-.railway-map-notice {
-  max-width: calc(100% - 90px);
-  font-size: 12px;
-  border-radius: 8px;
-  padding: 8px 12px;
-  left: 16px;
-  bottom: 88px;
-  right: auto;
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-}
 .map-notice,
 .map-loading {
   font-size: 13px;
@@ -1608,10 +1582,6 @@
   .basemap-control select {
     width: 146px;
     font-size: 12px;
-  }
-  .basemap-status {
-    top: 62px;
-    left: 10px;
   }
   .destination-trains
     .sidebar:has(.real-railway-search[data-preview='true'])
@@ -1774,13 +1744,6 @@
     min-height: 40px;
     max-width: 180px;
   }
-  .railway-map-notice {
-    left: 10px;
-    bottom: 82px;
-    font-size: 11px;
-    padding: 6px 8px;
-    max-width: calc(100% - 76px);
-  }
   .panel-collapsed .explorer-main {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(104px, 1fr) 0;
@@ -1833,5 +1796,81 @@
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.saved-train {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.saved-train > .layer-name {
+  flex: 1;
+  min-width: 0;
+}
+.rail-layers:focus {
+  outline: none;
+}
+.inspector-back {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  background: var(--paper);
+}
+.rail-layer-list > .train-layer-row {
+  grid-template-columns: 44px minmax(0, 1fr) 52px 44px;
+}
+.remove-layer {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 20px;
+}
+
+/* One stack for every map notice, below the toolbar and clear of the zoom,
+   scale and attribution controls. */
+.map-notices {
+  position: absolute;
+  z-index: 460;
+  top: 68px;
+  left: 12px;
+  right: 68px;
+  max-height: calc(100% - 130px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  overflow: auto;
+  pointer-events: none;
+}
+.map-notices > :not(.sr-only) {
+  position: static;
+  flex-shrink: 0;
+  max-width: 420px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.map-notices button {
+  pointer-events: auto;
+}
+.remove-layer {
+  text-decoration: none;
+}
+@media (max-width: 900px) {
+  .announcements {
+    bottom: 76px;
+  }
+  .leaflet-bottom .leaflet-control-scale {
+    margin-bottom: 40px !important;
   }
 }

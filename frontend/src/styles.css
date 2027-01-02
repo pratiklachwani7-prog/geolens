@@ -1041,22 +1041,6 @@ th {
   border: 1px solid currentColor;
   flex-shrink: 0;
 }
-.railway-map-notice {
-  position: absolute;
-  z-index: 459;
-  top: 8px;
-  left: 12px;
-  right: 70px;
-  max-height: 28%;
-  overflow: auto;
-  padding: 6px 8px;
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 0.75rem;
-  line-height: 1.4;
-}
 .rail-search-results,
 .rail-layer-list {
   padding-inline-start: 0;

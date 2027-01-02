@@ -233,3 +233,73 @@ test('theme transition keeps header and primary navigation readable at its midpo
     );
   }
 });
+
+for (const width of [360, 1280])
+  test(`simultaneous map notices never cover each other or the controls at ${width}px`, async ({
+    page,
+    context,
+  }) => {
+    const w = initialWorkspace();
+    w.settings.mode = 'all';
+    w.settings.theme = 'standard';
+    w.places = Array.from({ length: 60 }, (_, i) => ({
+      id: `p${i}`,
+      name: `Point ${i}`,
+      lat: 20 + i / 20,
+      lon: 75 + i / 20,
+      sequence: i,
+      kind: 'custom',
+      admin: '',
+      countryCode: '',
+      custom: true,
+    }));
+    await context.route('**/*', (route) =>
+      new URL(route.request().url()).hostname === '127.0.0.1'
+        ? route.continue()
+        : route.abort('blockedbyclient'),
+    );
+    await page.addInitScript((value) => {
+      localStorage.setItem('geolens.workspace.v1', JSON.stringify(value));
+    }, w);
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await expect(page.getByText(/Some map tiles could not load/)).toBeVisible();
+    await expect(page.locator('.boundary-notice').first()).toBeVisible();
+    const overlaps = await page.evaluate(() => {
+      const items = [
+        '.map-notice',
+        '.boundary-notice',
+        '.leaflet-control-zoom',
+        '.leaflet-control-attribution',
+        '.leaflet-control-scale',
+        '.map-menu > summary',
+        '.basemap-control',
+      ].flatMap((selector) =>
+        [...document.querySelectorAll(selector)].map((element) => ({
+          selector,
+          box: element.getBoundingClientRect(),
+        })),
+      );
+      return items.flatMap((a, i) =>
+        items
+          .slice(i + 1)
+          .filter(
+            (b) =>
+              a.box.left < b.box.right - 1 &&
+              b.box.left < a.box.right - 1 &&
+              a.box.top < b.box.bottom - 1 &&
+              b.box.top < a.box.bottom - 1,
+          )
+          .map((b) => `${a.selector} over ${b.selector}`),
+      );
+    });
+    expect(overlaps).toEqual([]);
+    await page.getByText('Map actions', { exact: true }).click();
+    await expect(
+      page.getByRole('button', { name: 'India view', exact: true }),
+    ).toBeVisible();
+    await page.getByRole('combobox', { name: 'Map basemap' }).focus();
+    await expect(
+      page.getByRole('button', { name: 'India view', exact: true }),
+    ).toBeHidden();
+  });

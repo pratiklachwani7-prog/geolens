@@ -698,62 +698,66 @@ export function MapView(props: Props) {
         aria-label="Interactive geographical map"
         tabIndex={0}
       />
-      {props.detailedBasemap && (
-        <span
-          className={detailStatus === 'error' ? 'basemap-status' : 'sr-only'}
-          role="status"
-        >
-          {detailStatus === 'ready'
-            ? 'Detailed map ready'
-            : detailStatus === 'error'
-              ? 'Detailed map unavailable. Using local Atlas.'
-              : 'Loading detailed map; local Atlas remains available.'}
-        </span>
-      )}
-      {geometryWarnings.length > 0 && (
-        <div className={'boundary-notice'} role={'status'}>
-          {geometryWarnings.join(' ')}
-        </div>
-      )}
-      {failure && (
-        <div className="map-notice error" role="alert">
-          {failure}
-        </div>
-      )}
-      {indianError && (
-        <div className="boundary-notice" role="status">
-          Indian region outlines could not load. Places and other layers remain
-          available.
-        </div>
-      )}
-      {settings.labels && places.length > 200 && (
-        <div className="label-density" role="status">
-          Labels are sampled for this dense map. Select a pin to see its name.
-        </div>
-      )}
-      {!failure &&
-        props.workspace.settings.theme === 'standard' &&
-        tileState === 'loading' && (
-          <div className="map-loading" role="status">
-            Loading map tiles…
+      <div className="map-notices">
+        {props.detailedBasemap && (
+          <span
+            className={detailStatus === 'error' ? 'basemap-status' : 'sr-only'}
+            role="status"
+          >
+            {detailStatus === 'ready'
+              ? 'Detailed map ready'
+              : detailStatus === 'error'
+                ? 'Detailed map unavailable. Using local Atlas.'
+                : 'Loading detailed map; local Atlas remains available.'}
+          </span>
+        )}
+        {geometryWarnings.length > 0 && (
+          <div className={'boundary-notice'} role={'status'}>
+            {geometryWarnings.join(' ')}
           </div>
         )}
-      {!failure &&
-        props.workspace.settings.theme === 'standard' &&
-        tileState === 'error' && (
+        {failure && (
           <div className="map-notice error" role="alert">
-            Some map tiles could not load. Points remain available.{' '}
-            <button onClick={() => setRetry((n) => n + 1)}>Retry tiles</button>
+            {failure}
           </div>
         )}
-      {props.workspace.settings.boundaries &&
-        (boundaryError || missing.length > 0) && (
-          <div className="boundary-notice">
-            {boundaryError
-              ? 'Country boundaries unavailable. Markers remain available.'
-              : `No bundled boundary: ${missing.join(', ')}. Showing markers.`}
+        {indianError && (
+          <div className="boundary-notice" role="status">
+            Indian region outlines could not load. Places and other layers
+            remain available.
           </div>
         )}
+        {settings.labels && places.length > 200 && (
+          <div className="label-density" role="status">
+            Labels are sampled for this dense map. Select a pin to see its name.
+          </div>
+        )}
+        {!failure &&
+          props.workspace.settings.theme === 'standard' &&
+          tileState === 'loading' && (
+            <div className="map-loading" role="status">
+              Loading map tiles…
+            </div>
+          )}
+        {!failure &&
+          props.workspace.settings.theme === 'standard' &&
+          tileState === 'error' && (
+            <div className="map-notice error" role="alert">
+              Some map tiles could not load. Points remain available.{' '}
+              <button onClick={() => setRetry((n) => n + 1)}>
+                Retry tiles
+              </button>
+            </div>
+          )}
+        {props.workspace.settings.boundaries &&
+          (boundaryError || missing.length > 0) && (
+            <div className="boundary-notice">
+              {boundaryError
+                ? 'Country boundaries unavailable. Markers remain available.'
+                : `No bundled boundary: ${missing.join(', ')}. Showing markers.`}
+            </div>
+          )}
+      </div>
     </>
   );
 }

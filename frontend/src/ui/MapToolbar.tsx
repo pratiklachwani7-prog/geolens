@@ -3,14 +3,17 @@ import type { ReactNode } from 'react';
 export function MapToolbar({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const dismiss = (event: PointerEvent) => {
-      if (!root.current?.contains(event.target as Node))
-        root.current
-          ?.querySelectorAll('details[open]')
-          .forEach((item) => item.removeAttribute('open'));
-    };
+    // A menu stays open only while the pointer or focus is inside it.
+    const dismiss = (event: Event) =>
+      root.current?.querySelectorAll('details[open]').forEach((item) => {
+        if (!item.contains(event.target as Node)) item.removeAttribute('open');
+      });
     document.addEventListener('pointerdown', dismiss);
-    return () => document.removeEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+    };
   }, []);
   return (
     <div
